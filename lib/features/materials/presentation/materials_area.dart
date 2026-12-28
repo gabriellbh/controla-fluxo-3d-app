@@ -8,6 +8,8 @@ import '../../../core/records.dart';
 import '../domain/material_type_repository.dart';
 import '../domain/roll_repository.dart';
 import 'materials_page.dart';
+import 'rolls/roll_detail_page.dart';
+import 'rolls/roll_form_page.dart';
 import 'types/material_type_detail_page.dart';
 import 'types/material_type_form_page.dart';
 
@@ -36,6 +38,8 @@ abstract final class MaterialRoutes {
   static String type(String id) => '/materials/types/$id';
   static String editType(String id) => '/materials/types/$id/edit';
   static String roll(String id) => '/materials/$id';
+  static String editRoll(String id) => '/materials/$id/edit';
+  static String duplicate(String id) => '/materials/new?from=$id';
 }
 
 /// "Materiais" em "Mais" (RF-M005-09).
@@ -46,6 +50,12 @@ AppArea materialsArea(MaterialsDeps deps) => AppArea(
   place: AreaPlace.more,
   builder: (context) => MaterialsPage(deps: deps),
   routes: (root) => [
+    formRoute(
+      root,
+      path: 'new',
+      builder: (context, state) =>
+          RollFormPage(deps: deps, from: state.uri.queryParameters['from']),
+    ),
     // Tipos é uma visão de Materiais, sem empilhar; as telas de um tipo, sim.
     GoRoute(
       path: 'types',
@@ -72,6 +82,20 @@ AppArea materialsArea(MaterialsDeps deps) => AppArea(
               ),
             ),
           ],
+        ),
+      ],
+    ),
+    recordRoute(
+      missingTitle: 'Este rolo não existe mais',
+      backLabel: 'Ver os rolos',
+      listPath: MaterialRoutes.rolls,
+      builder: (context, id) => RollDetailPage(deps: deps, id: id),
+      routes: [
+        formRoute(
+          root,
+          path: 'edit',
+          builder: (context, state) =>
+              RollFormPage(deps: deps, id: state.pathParameters['id']),
         ),
       ],
     ),

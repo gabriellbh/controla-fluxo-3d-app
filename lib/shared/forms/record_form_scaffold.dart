@@ -39,6 +39,7 @@ class RecordFormScaffold<V> extends StatefulWidget {
     required this.onDeleted,
     required this.onViewList,
     this.onReload,
+    this.summary,
     this.focusNodes = const {},
     super.key,
   });
@@ -53,6 +54,14 @@ class RecordFormScaffold<V> extends StatefulWidget {
   final void Function(BuildContext context, String id) onSaved;
   final void Function(BuildContext context) onDeleted;
   final void Function(BuildContext context) onViewList;
+
+  /// Resumo fixo acima da ação. [compact] com o teclado aberto.
+  final Widget Function(
+    BuildContext context,
+    RecordFormState<V> state, {
+    required bool compact,
+  })?
+  summary;
 
   /// Preencher os campos com os valores recarregados.
   final ValueChanged<V>? onReload;
@@ -199,33 +208,50 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
             child: Text(widget.texts.title),
           ),
         ),
-        body: Column(
-          children: [
-            const ConnectionBanner(form: true),
-            Expanded(
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppSpacing.lg,
-                  children: [
-                    if (failed) _failure(state.failure!),
-                    ...widget.fields(context, state),
-                  ],
+        body: LayoutBuilder(
+          builder: (_, body) => Column(
+            children: [
+              const ConnectionBanner(form: true),
+              Expanded(
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppSpacing.lg,
+                    children: [
+                      if (failed) _failure(state.failure!),
+                      ...widget.fields(context, state),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            CfFooterActions(
-              children: [
-                CfButton(
-                  label: failed ? 'Tentar salvar de novo' : widget.texts.submit,
-                  loading: saving,
-                  onPressed: _cubit.submit,
+              if (widget.summary != null)
+                // Com teclado e fonte ampliada, o resumo rola em vez de empurrar
+                // a ação para fora da tela.
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: body.maxHeight * 0.3),
+                  child: SingleChildScrollView(
+                    child: widget.summary!(
+                      context,
+                      state,
+                      compact: MediaQuery.viewInsetsOf(context).bottom > 0,
+                    ),
+                  ),
                 ),
-              ],
-            ),
-          ],
+              CfFooterActions(
+                children: [
+                  CfButton(
+                    label: failed
+                        ? 'Tentar salvar de novo'
+                        : widget.texts.submit,
+                    loading: saving,
+                    onPressed: _cubit.submit,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
