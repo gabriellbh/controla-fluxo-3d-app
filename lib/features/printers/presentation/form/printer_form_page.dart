@@ -85,8 +85,7 @@ class _FormState extends State<_Form> {
     save: _save,
     validate: _validate,
     reload: _reload,
-    fieldErrors: (code) =>
-        code == AppErrorCode.duplicate ? {'name': code.message} : null,
+    fieldErrors: _fieldErrors,
   );
 
   final _name = TextEditingController();
@@ -119,6 +118,10 @@ class _FormState extends State<_Form> {
     ])
       field: FocusNode(),
   };
+
+  /// Tipos que o banco já não tem, entre os que receberam potência.
+  Set<String> _deleted = const {};
+  final _notice = GlobalKey();
 
   /// A máxima passa a acompanhar as potências depois do primeiro erro.
   bool _watchMax = false;
@@ -165,6 +168,46 @@ class _FormState extends State<_Form> {
     _cubit.close();
     super.dispose();
   }
+
+  Map<String, String>? _fieldErrors(AppErrorCode code) {
+    switch (code) {
+      case AppErrorCode.duplicate:
+        return {'name': code.message};
+      // O banco não diz qual: comparar com os tipos de agora.
+      case AppErrorCode.missingReference:
+        unawaited(_findDeleted());
+        return const {};
+      case _:
+        return null;
+    }
+  }
+
+  Future<void> _findDeleted() async {
+    final filled = _cubit.state.values.materials.keys.toSet();
+    final Set<String> deleted;
+    try {
+      final current = {for (final t in await widget.deps.types.options()) t.id};
+      deleted = filled.difference(current);
+    } on AppError catch (error) {
+      if (mounted) _toast(error.message);
+      return;
+    }
+    if (!mounted) return;
+    if (deleted.isEmpty) return _toast(AppErrorCode.missingReference.message);
+    setState(() => _deleted = deleted);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final notice = _notice.currentContext;
+      if (notice != null) unawaited(Scrollable.ensureVisible(notice));
+    });
+  }
+
+  void _toast(String message) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+
+  /// Excluído e já apagado: o campo deixa de existir.
+  bool _visible(MaterialTypeOption type) =>
+      !_deleted.contains(type.id) || _materials[type.id]!.text.isNotEmpty;
 
   Map<String, String> _validate(PrinterValues values) {
     final errors = validatePrinter(
@@ -280,74 +323,93 @@ class _FormState extends State<_Form> {
         : context.pop(),
     onDeleted: (context) => context.go(PrinterRoutes.list),
     onViewList: (context) => context.go(PrinterRoutes.list),
-    fields: (context, state) => [
-      _section('Identificação'),
-      _text('name', 'Nome', _name, state),
-      _text('manufacturer', 'Fabricante (opcional)', _manufacturer, state),
-      _text('model', 'Modelo (opcional)', _model, state),
-      _section('Custo e vida útil'),
-      DecimalField.money(
-        label: 'Valor de aquisição',
-        controller: _price,
-        optional: true,
-        focusNode: _focus['price'],
-        error: state.errors['price'],
-        onChanged: (_) => _change('price'),
-      ),
-      DecimalField(
-        label: 'Vida útil',
-        unit: 'h',
-        controller: _lifespan,
-        optional: true,
-        focusNode: _focus['lifespan'],
-        error: state.errors['lifespan'],
-        onChanged: (_) => _change('lifespan'),
-      ),
-      DepreciationBox(
-        value: depreciationPerHour(
-          decimalOf(state.values.price),
-          hoursOf(state.values.lifespan),
+    fields: (context, state) {
+      final types = _types.where(_visible).toList();
+      final deleted = [
+        for (final type in types)
+          if (_deleted.contains(type.id)) type.name,
+      ];
+      return [
+        if (deleted.isNotEmpty)
+          CfNote(
+            key: _notice,
+            kind: CfNoteKind.error,
+            message: [
+              for (final name in deleted)
+                'O tipo $name foi excluído. Apague a potência dele para '
+                    'salvar.',
+            ].join('\n'),
+          ),
+        _section('Identificação'),
+        _text('name', 'Nome', _name, state),
+        _text('manufacturer', 'Fabricante (opcional)', _manufacturer, state),
+        _text('model', 'Modelo (opcional)', _model, state),
+        _section('Custo e vida útil'),
+        DecimalField.money(
+          label: 'Valor de aquisição',
+          controller: _price,
+          optional: true,
+          focusNode: _focus['price'],
+          error: state.errors['price'],
+          onChanged: (_) => _change('price'),
         ),
-      ),
-      _section('Potência e manutenção'),
-      FieldPair(
-        _watts('power', 'Potência padrão', _power, state),
-        _watts('maxPower', 'Potência máxima', _maxPower, state),
-      ),
-      if (_types.isNotEmpty)
-        Text(
-          'Por material, opcional',
-          style: AppText.support.copyWith(color: context.colors.textSecondary),
+        DecimalField(
+          label: 'Vida útil',
+          unit: 'h',
+          controller: _lifespan,
+          optional: true,
+          focusNode: _focus['lifespan'],
+          error: state.errors['lifespan'],
+          onChanged: (_) => _change('lifespan'),
         ),
-      for (var i = 0; i < _types.length; i += 2)
+        DepreciationBox(
+          value: depreciationPerHour(
+            decimalOf(state.values.price),
+            hoursOf(state.values.lifespan),
+          ),
+        ),
+        _section('Potência e manutenção'),
         FieldPair(
-          _material(_types[i], state),
-          i + 1 < _types.length
-              ? _material(_types[i + 1], state)
-              : const SizedBox.shrink(),
+          _watts('power', 'Potência padrão', _power, state),
+          _watts('maxPower', 'Potência máxima', _maxPower, state),
         ),
-      _watts('standby', 'Potência em standby', _standby, state),
-      DecimalField.money(
-        label: 'Manutenção por hora',
-        unit: '/h',
-        controller: _maintenance,
-        optional: true,
-        focusNode: _focus['maintenance'],
-        error: state.errors['maintenance'],
-        help: _maintenance.text.trim().isEmpty
-            ? 'Usa o valor geral de manutenção.'
-            : null,
-        onChanged: (_) => _change('maintenance'),
-      ),
-      _text(
-        'notes',
-        'Observações (opcional)',
-        _notes,
-        state,
-        maxLength: 2000,
-        maxLines: 4,
-      ),
-    ],
+        if (types.isNotEmpty)
+          Text(
+            'Por material, opcional',
+            style: AppText.support.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+        for (var i = 0; i < types.length; i += 2)
+          FieldPair(
+            _material(types[i], state),
+            i + 1 < types.length
+                ? _material(types[i + 1], state)
+                : const SizedBox.shrink(),
+          ),
+        _watts('standby', 'Potência em standby', _standby, state),
+        DecimalField.money(
+          label: 'Manutenção por hora',
+          unit: '/h',
+          controller: _maintenance,
+          optional: true,
+          focusNode: _focus['maintenance'],
+          error: state.errors['maintenance'],
+          help: _maintenance.text.trim().isEmpty
+              ? 'Usa o valor geral de manutenção.'
+              : null,
+          onChanged: (_) => _change('maintenance'),
+        ),
+        _text(
+          'notes',
+          'Observações (opcional)',
+          _notes,
+          state,
+          maxLength: 2000,
+          maxLines: 4,
+        ),
+      ];
+    },
   );
 
   Widget _material(

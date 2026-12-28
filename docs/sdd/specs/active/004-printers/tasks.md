@@ -29,8 +29,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `printers/presentation/form/`, rotas de `/printers`, `RecordFormCubit.setError` (máxima conferida a cada potência depois do primeiro erro). `tool/check.sh` verde.
 
 ## T005 — Tipo excluído durante o cadastro
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** CA-M004-08, RF-005-11 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** CA-M004-08, RF-005-11 · **Plano:** §4
 - **Pronto quando:** a mensagem cita o tipo, o digitado continua, e apagar a potência permite salvar.
+
+**Registro:** arquivos: `printer_form_page.dart`, teste em `printer_form_test.dart`. O formulário relê os tipos, cita o excluído pelo nome da abertura, rola até o aviso e tira o campo quando a potência é apagada. `tool/check.sh` verde.
 
 ## T006 — Detalhe
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M004-02, 05, 06, CA-M004-05 · **Plano:** §5

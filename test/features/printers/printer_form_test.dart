@@ -234,6 +234,37 @@ void main() {
     );
   });
 
+  testWidgets('CA-M004-08: tipo excluído explica, mantém e libera salvar', (
+    tester,
+  ) async {
+    final nylon = materials.addType('Nylon');
+    await openNew(tester);
+    tester.view.physicalSize = const Size(400, 640);
+    await tester.pumpAndSettle();
+    await type(tester, 'Nome', 'Bancada');
+    await type(tester, 'PLA (opcional)', '80');
+    await type(tester, 'Nylon (opcional)', '90');
+    materials.types.remove(nylon);
+    await save(tester);
+
+    const message =
+        'O tipo Nylon foi excluído. Apague a potência dele para salvar.';
+    expect(find.text(message), findsOneWidget);
+    // A mensagem fica à vista, no topo.
+    expect(tester.getRect(find.text(message)).top, greaterThan(0));
+    expect(tester.getRect(find.text(message)).bottom, lessThan(640));
+    expect(find.widgetWithText(TextField, 'Bancada'), findsOneWidget);
+    expect(find.widgetWithText(TextField, '90'), findsOneWidget);
+    expect(db.printers, isEmpty);
+
+    await type(tester, 'Nylon (opcional)', '');
+    await tester.pumpAndSettle();
+    expect(find.text(message), findsNothing);
+    expect(find.widgetWithText(CfField, 'Nylon (opcional)'), findsNothing);
+    await save(tester);
+    expect(db.printers.values.single.input.materialPowers, hasLength(1));
+  });
+
   testWidgets('CA-M003-07: formulário em 360 px a 200%', (tester) async {
     smallScreen(tester);
     materials.addType('Poliacetal reforçado com fibra');
