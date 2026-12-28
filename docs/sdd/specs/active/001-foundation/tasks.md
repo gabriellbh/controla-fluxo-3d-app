@@ -100,6 +100,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Arquivo: `.github/workflows/check.yml` (actions: checkout v7, setup-java v6, flutter-action v2). Os goldens também ficam fora (só valem no macOS).
 - YAML lido sem erro. **Nunca executado:** falta autorização do usuário para o envio, e depois a prova com um teste quebrado em branch.
 
+**Atualização (28/12/2026)**
+- Envio feito pelo usuário. Execução [52212385934](https://github.com/gabriellbh/controla-fluxo-3d-app/actions/runs/52212385934) em `cc0c1e5`: job `check` com sucesso em todos os passos, inclusive o pacote Android de desenvolvimento.
+- Job `ios` ignorado, como previsto (só em PR para `main` ou acionamento manual); ainda não executado.
+- **Falta:** provar que um teste quebrado de propósito, em branch, reprova o workflow.
+
 ## T010 — Validação e documentação
 **Situação:** Bloqueada · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
 - `README.md` com preparo, comandos, endereços locais e testes de contrato; `CLAUDE.md` do projeto, apontando para a constituição.
