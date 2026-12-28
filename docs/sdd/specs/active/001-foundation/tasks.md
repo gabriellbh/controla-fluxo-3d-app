@@ -101,7 +101,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - YAML lido sem erro. **Nunca executado:** falta autorização do usuário para o envio, e depois a prova com um teste quebrado em branch.
 
 ## T010 — Validação e documentação
-**Situação:** Pendente · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
+**Situação:** Bloqueada · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
 - `README.md` com preparo, comandos, endereços locais e testes de contrato; `CLAUDE.md` do projeto, apontando para a constituição.
 - Buscar `sb_secret_` e a conexão do banco nos pacotes gerados, dos dois sistemas.
 - **Pronto quando:** um clone limpo abre o aplicativo seguindo só o README, a busca não encontra nada, e o índice está em `in_validation`.
+
+**Registro (27/12/2026)**
+- Arquivos: `README.md`, `CLAUDE.md`, `ios/Runner/Info-dev.plist` (permissão de rede local, para o aparelho físico).
+- Clone limpo com `config/dev.json`: `tool/check.sh` e `tool/build.sh dev apk --debug` com código 0.
+- Busca em `prod` (APK e iOS de aparelho, release) e `dev` (APK e simulador iOS): chave secreta local e conexão do banco, nada. `sb_secret_` só nos pacotes de depuração, e é a constante de prefixo do pacote `supabase` colada ao texto seguinte, não uma chave. Chave `sb_secret_` em `config/dev.json` foi recusada pelo `build.sh`.
+- **Pendente:** abrir o aplicativo a partir do clone em aparelho (CA-M001-01) e concluir T001, T003, T008 e T009.
+

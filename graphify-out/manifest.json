@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798415688.9103158,
-    "seen": 1798420267.34514,
-    "ast_hash": "63ce5363a78c31bfe641661758444954",
+    "mtime": 1798424712.978412,
+    "seen": 1798425087.31661,
+    "ast_hash": "56e3c8b90956b16e9820ebe2863446e3",
     "semantic_hash": ""
   },
   "docs/design-controla-fluxo-3d/README.md": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798420207.6389394,
-    "seen": 1798420267.345163,
-    "ast_hash": "7eb8fdf72845212b97b86e2dd3638052",
+    "mtime": 1798425046.4251778,
+    "seen": 1798425087.316637,
+    "ast_hash": "25fbd726d5ae83706c636451e27061f0",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/001-foundation/tasks.md": {
-    "mtime": 1798424669.162861,
-    "seen": 1798424670.588856,
-    "ast_hash": "7f8a49e83d3f53656a9e8974398c692f",
+    "mtime": 1798425046.421298,
+    "seen": 1798425087.316641,
+    "ast_hash": "7b41f7cc6c281c1cf4ea9d664a9b8200",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/002-auth/plan.md": {
@@ -2145,6 +2145,18 @@
     "mtime": 1798424641.0863237,
     "seen": 1798424670.588651,
     "ast_hash": "791b5e41f77393d228eb367f66611213",
+    "semantic_hash": ""
+  },
+  ".github/workflows/check.yml": {
+    "mtime": 1798424712.8470557,
+    "seen": 1798425087.316509,
+    "ast_hash": "0250b98ed34c7f1b5475b3e3711a9a59",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1798424712.9804683,
+    "seen": 1798425087.316609,
+    "ast_hash": "87925e650e57d35dbe36f4549bcb020d",
     "semantic_hash": ""
   }
 }

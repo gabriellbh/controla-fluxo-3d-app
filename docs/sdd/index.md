@@ -6,7 +6,7 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 
 | ID | Nome | Status | Localização | Arquivada em | Observação |
 | --- | --- | --- | --- | --- | --- |
-| 001 | Fundação e ambientes | `in_progress` | [`specs/active/001-foundation/`](specs/active/001-foundation/) | — | M001 |
+| 001 | Fundação e ambientes | `in_validation` | [`specs/active/001-foundation/`](specs/active/001-foundation/) | — | M001. Falta verificar em aparelho físico e rodar o GitHub Actions |
 | 002 | Login e sessão | `planned` | [`specs/active/002-auth/`](specs/active/002-auth/) | — | M002. Depende da 001 |
 | 003 | Navegação, interface e padrões comuns | `planned` | [`specs/active/003-app-shell-ui/`](specs/active/003-app-shell-ui/) | — | M003. Depende da 002 |
 | 005 | Materiais e filamentos | `planned` | [`specs/active/005-materials/`](specs/active/005-materials/) | — | M005. Depende da 003 |

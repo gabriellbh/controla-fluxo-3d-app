@@ -1,17 +1,17 @@
 # Graph Report - controla-fluxo-3d-app  (2026-12-27)
 
 ## Corpus Check
-- 171 files · ~385,534 words
+- 173 files · ~386,233 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .xml 9, .plist 5, (none) 4)
 
 ## Summary
-- 1986 nodes · 2188 edges · 146 communities (128 shown, 18 thin omitted)
+- 2017 nodes · 2227 edges · 147 communities (128 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `18b71f8a`
+- Built from commit: `ecc0be98`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -61,16 +61,17 @@
 - cf_screen.dart
 - cf_button.dart
 - cf_summary_bar.dart
+- prompts/README.md
 - Tarefas — 002
 - Tarefas — 003
 - Tarefas — 004
 - 005 — Materiais e filamentos
 - Plano técnico — 013
 - M003 — Navegação, interface e padrões comuns
-- 001 — Plano técnico
+- 001 — Tarefas
 - connection_fakes.dart
 - StatelessWidget
-- network_test.dart
+- error_mapper_test.dart
 - Plano técnico — 001
 - 004 — Impressoras
 - Plano técnico — 009
@@ -102,7 +103,7 @@
 - M014 — Backup
 - Contrato com o Supabase
 - 004 — Tarefas
-- no_double_test.dart
+- with
 - ../../app/theme/app_typography.dart
 - M005 — Materiais e filamentos
 - M013 — Relatórios e CSV
@@ -130,28 +131,29 @@
 - tags
 - 7. Telas
 - 7. Telas
-- supabase_errors.dart
+- ../../core/errors/app_error.dart
 - graphify-only.sh
 - LaunchImage.imageset/README.md
-- README.md
+- 001 — Plano técnico
 - check.sh
 - gen.sh
 - 003 — Plano técnico
 - timeout_client.dart
 - 003 — Tarefas
-- _
+- 001 — Fundação e ambientes
 - connection_fakes.dart
-- log.dart
+- rules.dart
 - Decisões sem estar no pedido
 - check_env.dart
 - Tokens
 - Componentes
 - flutter_launcher_icons
 - flutter_launcher_icons
-- package:flutter/material.dart
+- main.dart
 - create_test_user.sh
 - build.sh
 - run.sh
+- Controla Fluxo 3D — aplicativo
 
 ## God Nodes (most connected - your core abstractions)
 1. `_` - 30 edges
@@ -168,19 +170,19 @@
 ## Surprising Connections (you probably didn't know these)
 - `FakeConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
   test/features/connection/connection_fakes.dart → lib/features/connection/domain/connection_repository.dart
-- `HealthConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
-  lib/features/connection/data/health_connection_repository.dart → lib/features/connection/domain/connection_repository.dart
-- `_` --references--> `ConnectionRepository`  [EXTRACTED]
-  lib/app/injection.config.dart → lib/features/connection/domain/connection_repository.dart
 - `_` --references--> `AppEnv`  [EXTRACTED]
   lib/app/injection.config.dart → lib/app/env.dart
 - `_` --references--> `AppLog`  [EXTRACTED]
   lib/app/injection.config.dart → lib/core/log.dart
+- `HealthConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
+  lib/features/connection/data/health_connection_repository.dart → lib/features/connection/domain/connection_repository.dart
+- `build` --references--> `ConnectionCubit`  [EXTRACTED]
+  lib/features/connection/presentation/connection_page.dart → lib/features/connection/presentation/connection_cubit.dart
 
 ## Import Cycles
 - None detected.
 
-## Communities (146 total, 18 thin omitted)
+## Communities (147 total, 19 thin omitted)
 
 ### Community 0 - "app_colors.dart"
 Cohesion: 0.04
@@ -188,7 +190,7 @@ Nodes (42): action, AppColors, AppColorsContext, background, border, borderField
 
 ### Community 1 - "app_dimens.dart"
 Cohesion: 0.04
-Nodes (43): AppMotion, AppRadius, AppSizes, AppSpacing, control, curve, dialog, header (+35 more)
+Nodes (44): AppMotion, AppRadius, AppSizes, AppSpacing, control, curve, dialog, header (+36 more)
 
 ### Community 2 - "002 — Plano técnico"
 Cohesion: 0.05
@@ -259,8 +261,8 @@ Cohesion: 0.10
 Nodes (20): 011 — Vendas, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, a confirmar na revisão, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Dados (+12 more)
 
 ### Community 19 - "injection.dart"
-Cohesion: 0.07
-Nodes (11): AppEnv, AppModule, configureDependencies, connection, getIt, httpClient, log, supabase (+3 more)
+Cohesion: 0.10
+Nodes (9): AppEnv, AppModule, configureDependencies, connection, getIt, httpClient, log, supabase (+1 more)
 
 ### Community 20 - "cf_list_row.dart"
 Cohesion: 0.11
@@ -331,8 +333,8 @@ Cohesion: 0.13
 Nodes (15): Cobertura, T001 — Libera edição e exclusão no banco, T002 — Consulta e altera simulações no Supabase, T003 — Calcula com os valores salvos, T004 — Mantém o resultado sem mudança no cálculo, T005 — Planeja a atualização de parâmetros, T006 — Filtra e ordena a lista, T007 — Muda a situação e exclui (+7 more)
 
 ### Community 38 - "cf_selection.dart"
-Cohesion: 0.09
-Nodes (18): build, CfNavBar, currentIndex, _item, _items, onSelected, build, CfChip (+10 more)
+Cohesion: 0.14
+Nodes (12): build, CfChip, CfSegmented, icon, label, onChanged, onTap, options (+4 more)
 
 ### Community 39 - "003 — Navegação, interface e padrões comuns"
 Cohesion: 0.14
@@ -386,21 +388,21 @@ Nodes (13): 10. Riscos, 1. Ideia central, 2. Estrutura, 3.1 Recorte comum, 3.2 F
 Cohesion: 0.17
 Nodes (12): Acessibilidade, Aparência, Conexão e dados, Critérios de aceite, Formulários, Listas, M003 — Navegação, interface e padrões comuns, Navegação (+4 more)
 
-### Community 53 - "001 — Plano técnico"
-Cohesion: 0.05
-Nodes (35): 001 — Plano técnico, 10. Testes, 11. Riscos, 1. Situação atual, 2. Pacotes, 3. Estrutura criada, 4. Ambientes, 5. Rede e erros (+27 more)
+### Community 53 - "001 — Tarefas"
+Cohesion: 0.15
+Nodes (11): 001 — Tarefas, T001 — Criar o projeto, T002 — Comandos e regras de arquitetura, T003 — Ambientes, T004 — Decimais, T005 — Erros, tempo limite e repetição, T006 — Cliente Supabase e paginação, T007 — Provar o decimal exato (+3 more)
 
 ### Community 54 - "connection_fakes.dart"
-Cohesion: 0.15
-Nodes (8): HealthConnectionRepository, check, ConnectionRepository, answers, calls, check, connectionPage, FakeConnectionRepository
+Cohesion: 0.10
+Nodes (11): _, GetItInjectableX, init, HealthConnectionRepository, check, ConnectionRepository, answers, calls (+3 more)
 
 ### Community 55 - "StatelessWidget"
 Cohesion: 0.12
-Nodes (14): AppMaxTextScale, CfSkeleton, CfSearchField, CfSelectField, CfStepper, CfKeyValue, CfListRow, CfPairWrap (+6 more)
+Nodes (13): CfSkeleton, CfSearchField, CfSelectField, CfStepper, CfKeyValue, CfListRow, CfPairWrap, App (+5 more)
 
-### Community 56 - "network_test.dart"
-Cohesion: 0.17
-Nodes (3): main, repository, main
+### Community 56 - "error_mapper_test.dart"
+Cohesion: 0.08
+Nodes (14): _httpStatus, mapSupabaseError, _neutral, buildSupabaseClient, _auth, cases, _code, _db (+6 more)
 
 ### Community 57 - "Plano técnico — 001"
 Cohesion: 0.17
@@ -419,8 +421,8 @@ Cohesion: 0.17
 Nodes (12): 012 — Dashboard, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, confirmados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Indicadores, 5. Requisitos funcionais (+4 more)
 
 ### Community 61 - "decimal_math.dart"
-Cohesion: 0.05
-Nodes (33): addDecimals, ceilDecimal, compareDecimals, digits, divideDecimals, dividend, divideWithRemainder, divisor (+25 more)
+Cohesion: 0.08
+Nodes (23): addDecimals, ceilDecimal, compareDecimals, digits, divideDecimals, dividend, divideWithRemainder, divisor (+15 more)
 
 ### Community 62 - "cf_accordion_section.dart"
 Cohesion: 0.20
@@ -526,13 +528,13 @@ Nodes (9): Acesso, Compatibilidade, Contrato com o Supabase, Erros, Fotos, Funç
 Cohesion: 0.22
 Nodes (9): 004 — Tarefas, T001 — Domínio, T002 — Dados, T003 — Lista, filtros e "Mais", T004 — Formulário, T005 — Tipo excluído durante o cadastro, T006 — Detalhe, T007 — Ações (+1 more)
 
-### Community 89 - "no_double_test.dart"
-Cohesion: 0.22
-Nodes (5): d, main, table, main, _ok
+### Community 89 - "with"
+Cohesion: 0.10
+Nodes (23): runs-on, steps, if, runs-on, steps, jobs, check, ios (+15 more)
 
 ### Community 90 - "../../app/theme/app_typography.dart"
-Cohesion: 0.14
-Nodes (10): build, _CfSheet, child, footer, title, build, CfStatus, CfStatusKind (+2 more)
+Cohesion: 0.09
+Nodes (16): build, CfNavBar, currentIndex, _item, _items, onSelected, build, _CfSheet (+8 more)
 
 ### Community 91 - "M005 — Materiais e filamentos"
 Cohesion: 0.25
@@ -555,8 +557,8 @@ Cohesion: 0.25
 Nodes (8): 005 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Consultas, 4. Gravação, 5. Telas, 6. Testes, 7. Riscos
 
 ### Community 96 - "app_theme.dart"
-Cohesion: 0.29
-Nodes (3): buildAppTheme, c, scheme
+Cohesion: 0.17
+Nodes (6): buildAppTheme, c, scheme, build, InvalidConfigPage, variable
 
 ### Community 97 - "connection_cubit.dart"
 Cohesion: 0.16
@@ -599,8 +601,8 @@ Cohesion: 0.25
 Nodes (4): Design do aplicativo, Levar para o aplicativo, Limites do protótipo, Regras dos componentes
 
 ### Community 108 - "health_connection_repository.dart"
-Cohesion: 0.22
-Nodes (5): check, _http, _key, _log, _uri
+Cohesion: 0.13
+Nodes (8): AppLog, failure, verbose, check, _http, _key, _log, _uri
 
 ### Community 111 - "page.dart"
 Cohesion: 0.14
@@ -634,9 +636,9 @@ Nodes (3): 7. Telas, Formatos novos, Situações
 Cohesion: 0.67
 Nodes (3): 7. Telas, Formatos, Situações
 
-### Community 120 - "supabase_errors.dart"
-Cohesion: 0.20
-Nodes (4): _delays, _httpStatus, mapSupabaseError, _neutral
+### Community 124 - "001 — Plano técnico"
+Cohesion: 0.17
+Nodes (12): 001 — Plano técnico, 10. Testes, 11. Riscos, 1. Situação atual, 2. Pacotes, 3. Estrutura criada, 4. Ambientes, 5. Rede e erros (+4 more)
 
 ### Community 130 - "003 — Plano técnico"
 Cohesion: 0.17
@@ -650,17 +652,17 @@ Nodes (5): close, _inner, send, timeout, TimeoutClient
 Cohesion: 0.17
 Nodes (12): 003 — Tarefas, T001 — Tema e componentes do design, T002 — Componentes novos e galeria, T003 — Formatos, T004 — Campos, T005 — Casca, abas e "Mais", T006 — Base de lista, T007 — Base de formulário e detalhe (+4 more)
 
-### Community 133 - "_"
-Cohesion: 0.12
-Nodes (11): _, GetItInjectableX, init, buildSupabaseClient, _auth, cases, _code, _db (+3 more)
+### Community 133 - "001 — Fundação e ambientes"
+Cohesion: 0.17
+Nodes (12): 001 — Fundação e ambientes, 1. Objetivo, 2. Escopo, 3. Requisitos funcionais, 4. Regras, 5. Erros, 6. Telas e estados, 7. Critérios de aceite (+4 more)
 
 ### Community 134 - "connection_fakes.dart"
-Cohesion: 0.17
-Nodes (7): dir, load, _loadFonts, main, screens, main, open
+Cohesion: 0.10
+Nodes (12): d, main, table, main, _ok, dir, load, _loadFonts (+4 more)
 
-### Community 135 - "log.dart"
-Cohesion: 0.33
-Nodes (3): AppLog, failure, verbose
+### Community 135 - "rules.dart"
+Cohesion: 0.17
+Nodes (10): _code, _comments, _directive, doubleViolations, importViolations, _interpolation, isGenerated, _strings (+2 more)
 
 ### Community 136 - "Decisões sem estar no pedido"
 Cohesion: 0.40
@@ -686,33 +688,33 @@ Nodes (5): flutter_launcher_icons, android, image_path, ios, remove_alpha_ios
 Cohesion: 0.33
 Nodes (5): flutter_launcher_icons, android, image_path, ios, remove_alpha_ios
 
-### Community 142 - "package:flutter/material.dart"
-Cohesion: 0.40
-Nodes (3): build, InvalidConfigPage, variable
-
 ### Community 143 - "create_test_user.sh"
 Cohesion: 0.83
 Nodes (3): call(), create_test_user.sh script, value()
 
+### Community 146 - "Controla Fluxo 3D — aplicativo"
+Cohesion: 0.33
+Nodes (6): Comandos, Controla Fluxo 3D — aplicativo, Executar, Goldens, Preparo, Testes de contrato
+
 ## Knowledge Gaps
-- **462 isolated node(s):** `_small`, `_large`, `_unbounded`, `client`, `cleanup` (+457 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1559 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **462 isolated node(s):** `action`, `background`, `border`, `borderField`, `chart1` (+457 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1575 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AppEnv` connect `injection.dart` to `page_test.dart`, `_`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **What connects `_small`, `_large`, `_unbounded` to the rest of the system?**
+- **Why does `AppEnv` connect `injection.dart` to `page_test.dart`, `main.dart`, `connection_fakes.dart`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **What connects `action`, `background`, `border` to the rest of the system?**
   _462 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app_colors.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
-- **Why does `001 — Fundação, Docker e Supabase Cloud` connect `001 — Fundação, Docker e Supabase Cloud` to `prompts/README.md`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `003 — Tarefas` connect `003 — Tarefas` to `design-controla-fluxo-3d/README.md`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Should `app_dimens.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
-- **Why does `_` connect `_` to `timeout_client.dart`, `log.dart`, `check_env.dart`, `injection.dart`, `connection_fakes.dart`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+  _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
+- **Why does `005 — Tarefas` connect `005 — Tarefas` to `active/005-materials/spec.md`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Should `002 — Plano técnico` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
