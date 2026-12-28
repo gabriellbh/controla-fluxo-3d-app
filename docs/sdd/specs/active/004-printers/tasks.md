@@ -5,8 +5,10 @@
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
 
 ## T001 — Domínio
-**Situação:** Pendente · **Depende de:** 005 · **Cobre:** RN-004-01, RN-004-09, CA-M004-02 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** 005 · **Cobre:** RN-004-01, RN-004-09, CA-M004-02 · **Plano:** §2
 - **Pronto quando:** os casos de `printerRules.test.ts` do web passam, menos os de sugestão de potência, que ficam para a M008.
+
+**Registro:** arquivos: `lib/features/printers/domain/`, `test/features/printers/printer_rules_test.dart`. `tool/check.sh` verde. Branch `feat/004-printers` a partir de `feat/005-materials`.
 
 ## T002 — Dados
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** CA-M004-01, 03, 06, 07 · **Plano:** §3, §4
