@@ -51,6 +51,10 @@ class SampleFormPage extends StatefulWidget {
 class _SampleFormPageState extends State<SampleFormPage> {
   late final SampleValues _initial =
       widget.original?.$1 ?? SampleRepository.empty;
+
+  /// Guardado na abertura: o `go_router` perde o `extra` quando o roteador se
+  /// atualiza, como na sessão expirada.
+  late final bool _editing;
   late final _cubit = RecordFormCubit<SampleValues>(
     initial: _initial,
     target: widget.original?.$2,
@@ -73,6 +77,9 @@ class _SampleFormPageState extends State<SampleFormPage> {
   @override
   void initState() {
     super.initState();
+    // Os dois na abertura, antes de o roteador poder reconstruir a tela.
+    _editing = widget.original != null;
+    _cubit;
     _fill(_initial);
   }
 
@@ -117,7 +124,7 @@ class _SampleFormPageState extends State<SampleFormPage> {
     focusNodes: _focus,
     onReload: _fill,
     texts: (
-      title: widget.original == null ? 'Novo registro' : 'Editar registro',
+      title: _editing ? 'Editar registro' : 'Novo registro',
       submit: 'Salvar registro',
       saved: 'Registro salvo.',
       failed: 'O registro não foi salvo.',

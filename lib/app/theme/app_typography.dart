@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// Oito estilos, com a fonte do sistema: SF Pro no iOS e Roboto no Android.
@@ -5,12 +6,21 @@ import 'package:flutter/material.dart';
 abstract final class AppText {
   static const _tabular = [FontFeature.tabularFigures()];
 
+  /// Botão, cabeçalho e aviso breve usam o estilo sem herdar do tema: sem a
+  /// família aqui, o iOS não usaria a SF.
+  static String _family(double size) => switch (defaultTargetPlatform) {
+    TargetPlatform.iOS || TargetPlatform.macOS =>
+      size < 20 ? 'CupertinoSystemText' : 'CupertinoSystemDisplay',
+    _ => 'Roboto',
+  };
+
   static TextStyle _style(
     double size,
     double line,
     FontWeight weight, [
     double spacing = 0,
   ]) => TextStyle(
+    fontFamily: _family(size),
     fontSize: size,
     height: line / size,
     fontWeight: weight,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
 import 'package:controla_fluxo_3d/features/auth/presentation/session_cubit.dart';
+import 'package:controla_fluxo_3d/shared/components/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -25,7 +26,10 @@ void main() {
   void signInFails(AppErrorCode code) =>
       when(() => h.repository.signIn(any(), any())).thenThrow(AppError(code));
 
-  Finder field(String label) => find.widgetWithText(TextField, label);
+  Finder field(String label) => find.descendant(
+    of: find.widgetWithText(CfField, label),
+    matching: find.byType(TextField),
+  );
 
   String typed(WidgetTester tester, String label) =>
       tester.widget<TextField>(field(label)).controller!.text;
@@ -37,7 +41,7 @@ void main() {
   }) async {
     await tester.enterText(field('E-mail'), email);
     await tester.enterText(field('Senha'), password);
-    await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
+    await tester.tap(find.widgetWithText(CfButton, 'Entrar'));
     await tester.pump();
   }
 
@@ -106,7 +110,14 @@ void main() {
     await submit(tester);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      tester
+          .widget<TextButton>(
+            find.descendant(
+              of: find.byType(CfButton),
+              matching: find.byType(TextButton),
+            ),
+          )
+          .onPressed,
       isNull,
     );
     await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -197,7 +208,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     signInFails(AppErrorCode.rateLimited);
     await pumpApp(tester, h);
-    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Entrar'));
+    await tester.ensureVisible(find.widgetWithText(CfButton, 'Entrar'));
     await submit(tester);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

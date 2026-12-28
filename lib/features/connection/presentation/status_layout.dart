@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_dimens.dart';
+import '../../../app/theme/app_typography.dart';
+
 /// Conteúdo centralizado, que rola quando a fonte grande não cabe.
-/// Visual provisório: o tema e os componentes chegam na spec 003.
 class StatusLayout extends StatelessWidget {
   const StatusLayout({
     required this.title,
@@ -20,42 +23,34 @@ class StatusLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final c = context.colors;
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xxl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.md,
               children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 32),
-                  const SizedBox(height: 12),
-                ],
+                if (icon != null)
+                  Icon(icon, size: AppSpacing.xxl, color: c.textSecondary),
                 Text(
                   title,
-                  style: text.titleLarge,
+                  style: AppText.title.copyWith(color: c.text),
                   textAlign: TextAlign.center,
                 ),
-                for (final line in lines) ...[
-                  const SizedBox(height: 12),
+                for (final line in lines)
                   Text(
                     line,
-                    style: text.bodyLarge,
+                    style: AppText.body.copyWith(color: c.textSecondary),
                     textAlign: TextAlign.center,
                   ),
-                ],
-                if (busy) ...[
-                  const SizedBox(height: 24),
+                if (busy)
                   const CircularProgressIndicator(
                     semanticsLabel: 'Verificando',
                   ),
-                ],
-                for (final action in actions) ...[
-                  const SizedBox(height: 16),
-                  action,
-                ],
+                ...actions,
               ],
             ),
           ),

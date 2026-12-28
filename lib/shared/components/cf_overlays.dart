@@ -12,10 +12,12 @@ Future<T?> showCfSheet<T>(
   required String title,
   required WidgetBuilder builder,
   Widget? footer,
+  bool enableDrag = true,
 }) => showModalBottomSheet<T>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
+  enableDrag: enableDrag,
   sheetAnimationStyle: AnimationStyle(
     duration: AppMotion.of(context, AppMotion.sheet),
   ),
@@ -65,7 +67,8 @@ class _CfSheet extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
+                    // Respeita o `PopScope` de quem abriu a folha.
+                    onPressed: () => Navigator.of(context).maybePop(),
                     tooltip: 'Fechar',
                     icon: const Icon(AppIcons.close),
                     constraints: const BoxConstraints.tightFor(

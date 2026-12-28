@@ -78,18 +78,6 @@ Iterable<String> importViolations(Map<String, String> sources) {
   return violations;
 }
 
-/// Telas da 001 e da 002 que ainda têm medidas escritas à mão. A lista só
-/// encolhe: a T005 e a T010 da spec 003 a esvaziam.
-const pendingStyle = [
-  'lib/features/auth/presentation/auth_widgets.dart',
-  'lib/features/auth/presentation/login/login_page.dart',
-  'lib/features/auth/presentation/password/change_password_page.dart',
-  'lib/features/auth/presentation/session_expired/session_expired_sheet.dart',
-  'lib/features/auth/presentation/splash_page.dart',
-  'lib/features/connection/presentation/connection_page.dart',
-  'lib/features/connection/presentation/status_layout.dart',
-];
-
 final _literalColor = RegExp(
   r'\bColor(\.from\w+)?\(|\b(Cupertino)?Colors\.(?!transparent\b)',
 );

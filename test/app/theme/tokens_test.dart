@@ -68,6 +68,8 @@ void main() {
 
     for (final MapEntry(key: name, value: style) in styles.entries) {
       final token = _group('typography')[name]! as Map<String, Object?>;
+      // Botão e cabeçalho usam o estilo sem herdar do tema.
+      expect(style.fontFamily, 'Roboto', reason: name);
       expect(style.fontSize, token['fontSize'], reason: name);
       expect(
         style.height! * style.fontSize!,

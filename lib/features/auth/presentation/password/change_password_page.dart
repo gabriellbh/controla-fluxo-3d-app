@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../app/theme/app_dimens.dart';
 import '../../../../core/open_forms.dart';
+import '../../../../shared/components/components.dart';
+import '../../../../shared/connection/connection_banner.dart';
 import '../auth_widgets.dart';
 import 'change_password_cubit.dart';
 
@@ -58,25 +61,15 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   }
 
   Future<void> _confirmDiscard() async {
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: const Text('Sair sem salvar?'),
-        content: const Text('O que você digitou será perdido.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Continuar editando'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Descartar e sair'),
-          ),
-        ],
-      ),
+    final discard = await showCfConfirm(
+      context,
+      title: 'Sair sem salvar?',
+      message: 'O que você digitou será perdido.',
+      confirmLabel: 'Descartar e sair',
+      cancelLabel: 'Continuar editando',
+      kind: CfConfirmKind.discard,
     );
-    if (discard == true && mounted) Navigator.of(context).pop();
+    if (discard && mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -103,61 +96,57 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       leading: const CloseButton(),
       title: const Text('Trocar senha'),
     ),
-    body: SafeArea(
-      child: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: AutofillGroup(
-                onDisposeAction: AutofillContextAction.cancel,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (state.failure case final failure?) ...[
-                      MessageBox(failure),
-                      const SizedBox(height: 16),
-                    ],
-                    PasswordField(
-                      controller: _current,
-                      label: 'Senha atual',
-                      error: state.currentError,
-                      enabled: !state.busy,
-                    ),
-                    const SizedBox(height: 24),
-                    PasswordField(
-                      controller: _next,
-                      label: 'Nova senha',
-                      autofillHint: AutofillHints.newPassword,
-                      error: state.nextError,
-                      enabled: !state.busy,
-                    ),
-                    const SizedBox(height: 24),
-                    PasswordField(
-                      controller: _confirmation,
-                      label: 'Repita a nova senha',
-                      autofillHint: AutofillHints.newPassword,
-                      error: state.confirmationError,
-                      helper: 'Mínimo de 10 caracteres.',
-                      enabled: !state.busy,
-                      onSubmitted: _submit,
-                    ),
-                  ],
-                ),
+    body: Column(
+      children: [
+        const ConnectionBanner(form: true),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: AutofillGroup(
+              onDisposeAction: AutofillContextAction.cancel,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.lg,
+                children: [
+                  if (state.failure case final failure?)
+                    CfNote(kind: CfNoteKind.error, message: failure),
+                  PasswordField(
+                    controller: _current,
+                    label: 'Senha atual',
+                    error: state.currentError,
+                    enabled: !state.busy,
+                  ),
+                  PasswordField(
+                    controller: _next,
+                    label: 'Nova senha',
+                    autofillHint: AutofillHints.newPassword,
+                    error: state.nextError,
+                    enabled: !state.busy,
+                  ),
+                  PasswordField(
+                    controller: _confirmation,
+                    label: 'Repita a nova senha',
+                    autofillHint: AutofillHints.newPassword,
+                    error: state.confirmationError,
+                    help: 'Mínimo de 10 caracteres.',
+                    enabled: !state.busy,
+                    onSubmitted: _submit,
+                  ),
+                ],
               ),
             ),
           ),
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: SubmitButton(
+        ),
+        CfFooterActions(
+          children: [
+            CfButton(
               label: 'Trocar senha',
-              busy: state.busy,
+              loading: state.busy,
               onPressed: _submit,
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
+      ],
     ),
   );
 }

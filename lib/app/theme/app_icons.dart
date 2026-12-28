@@ -37,4 +37,6 @@ abstract final class AppIcons {
   static const IconData missing = LucideIcons.fileX;
   static const IconData password = LucideIcons.keyRound;
   static const IconData signOut = LucideIcons.logOut;
+  static const IconData database = LucideIcons.database;
+  static const IconData databaseOutdated = LucideIcons.databaseBackup;
 }

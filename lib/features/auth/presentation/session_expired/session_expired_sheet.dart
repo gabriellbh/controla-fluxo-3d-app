@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_dimens.dart';
+import '../../../../app/theme/app_typography.dart';
+import '../../../../shared/components/components.dart';
 import '../auth_widgets.dart';
 import '../session_cubit.dart';
 import 'reauth_cubit.dart';
@@ -10,10 +14,9 @@ import 'reauth_cubit.dart';
 Future<void> showSessionExpiredSheet(
   BuildContext context, {
   required ReauthCubit Function() create,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
+}) => showCfSheet<void>(
+  context,
+  title: 'Entre de novo para continuar',
   // Arrastar fecharia durante o envio.
   enableDrag: false,
   builder: (_) => BlocProvider(
@@ -45,8 +48,9 @@ class _SessionExpiredSheetState extends State<_SessionExpiredSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final c = context.colors;
     final reauth = context.read<ReauthCubit>();
+    final secondary = AppText.support.copyWith(color: c.textSecondary);
     return BlocListener<SessionCubit, SessionState>(
       // Sem sessão, o roteador já tira a tela e a folha.
       listener: (context, state) {
@@ -55,74 +59,53 @@ class _SessionExpiredSheetState extends State<_SessionExpiredSheet> {
       child: BlocBuilder<ReauthCubit, ReauthState>(
         builder: (context, state) => PopScope(
           canPop: !state.busy,
-          child: Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.viewInsetsOf(context).bottom,
-            ),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: AutofillGroup(
-                onDisposeAction: AutofillContextAction.cancel,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: AutofillGroup(
+            onDisposeAction: AutofillContextAction.cancel,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.lg,
+              children: [
+                Text(
+                  'Sua sessão expirou. O formulário continua aberto.',
+                  style: AppText.body.copyWith(color: c.textSecondary),
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Entre de novo para continuar',
-                            style: text.titleLarge,
-                          ),
-                        ),
-                        const CloseButton(),
-                      ],
-                    ),
-                    const Divider(),
+                    Text('Conta', style: secondary),
                     Text(
-                      'Sua sessão expirou. O formulário continua aberto.',
-                      style: text.bodyLarge,
-                    ),
-                    const SizedBox(height: 16),
-                    Text('Conta', style: text.bodySmall),
-                    Text(reauth.account.email, style: text.titleMedium),
-                    const SizedBox(height: 16),
-                    if (state.failure case final failure?) ...[
-                      MessageBox(failure),
-                      const SizedBox(height: 16),
-                    ],
-                    PasswordField(
-                      controller: _password,
-                      label: 'Senha',
-                      error: state.passwordError,
-                      enabled: !state.busy,
-                      onSubmitted: _submit,
-                    ),
-                    const SizedBox(height: 16),
-                    SubmitButton(
-                      label: 'Entrar e continuar',
-                      busy: state.busy,
-                      onPressed: _submit,
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                      onPressed: state.busy
-                          ? null
-                          : context.read<SessionCubit>().signOut,
-                      child: const Text('Usar outra conta'),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Com outra conta, o que foi digitado é descartado.',
-                      style: text.bodySmall,
+                      reauth.account.email,
+                      style: AppText.bodyStrong.copyWith(color: c.text),
                     ),
                   ],
                 ),
-              ),
+                if (state.failure case final failure?)
+                  CfNote(kind: CfNoteKind.error, message: failure),
+                PasswordField(
+                  controller: _password,
+                  label: 'Senha',
+                  error: state.passwordError,
+                  enabled: !state.busy,
+                  onSubmitted: _submit,
+                ),
+                CfButton(
+                  label: 'Entrar e continuar',
+                  loading: state.busy,
+                  onPressed: _submit,
+                ),
+                CfButton(
+                  label: 'Usar outra conta',
+                  variant: CfButtonVariant.text,
+                  onPressed: state.busy
+                      ? null
+                      : context.read<SessionCubit>().signOut,
+                ),
+                Text(
+                  'Com outra conta, o que foi digitado é descartado.',
+                  style: secondary,
+                ),
+              ],
             ),
           ),
         ),

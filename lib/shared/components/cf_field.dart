@@ -36,6 +36,8 @@ class CfField extends StatefulWidget {
     this.autofillHints,
     this.maxLength,
     this.autocorrect = true,
+    this.readOnly = false,
+    this.onSubmitted,
     super.key,
   });
 
@@ -78,6 +80,10 @@ class CfField extends StatefulWidget {
 
   /// Desligado em e-mail, código e senha.
   final bool autocorrect;
+
+  /// Bloqueado durante o envio, sem aparência de desabilitado.
+  final bool readOnly;
+  final VoidCallback? onSubmitted;
 
   @override
   State<CfField> createState() => _CfFieldState();
@@ -191,6 +197,10 @@ class _CfFieldState extends State<CfField> {
                     controller: widget.controller,
                     focusNode: _node,
                     enabled: widget.enabled,
+                    readOnly: widget.readOnly,
+                    onSubmitted: widget.onSubmitted == null
+                        ? null
+                        : (_) => widget.onSubmitted!(),
                     obscureText: widget.obscure,
                     maxLines: widget.obscure ? 1 : widget.maxLines,
                     onChanged: widget.onChanged,

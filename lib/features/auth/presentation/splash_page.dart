@@ -1,38 +1,43 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_dimens.dart';
+import '../../../app/theme/app_typography.dart';
+
 /// Abertura, até saber se há sessão (RF-M002-03): nem dados, nem login.
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final c = context.colors;
     return Scaffold(
+      backgroundColor: c.surfaceNav,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.lg,
               children: [
                 Text(
                   'Controla Fluxo 3D',
-                  style: text.headlineSmall,
+                  style: AppText.headline.copyWith(color: c.text),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 16),
                 Row(
                   mainAxisSize: MainAxisSize.min,
+                  spacing: AppSpacing.sm,
                   children: [
                     const SizedBox.square(
-                      dimension: 16,
+                      dimension: AppSizes.iconStatus,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
-                    const SizedBox(width: 8),
                     Flexible(
                       child: Text(
                         'Verificando seu acesso',
-                        style: text.bodyLarge,
+                        style: AppText.body.copyWith(color: c.textSecondary),
                       ),
                     ),
                   ],

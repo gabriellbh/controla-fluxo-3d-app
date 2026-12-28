@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme/app_icons.dart';
 import 'status_layout.dart';
 
 /// Pacote gerado com configuração errada: mostra o nome do valor, nunca o
@@ -11,7 +12,7 @@ class InvalidConfigPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => StatusLayout(
-    icon: Icons.error_outline,
+    icon: AppIcons.error,
     title: 'Este aplicativo foi gerado com a configuração errada.',
     lines: [variable],
   );

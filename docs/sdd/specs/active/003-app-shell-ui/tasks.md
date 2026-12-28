@@ -108,8 +108,17 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Para a M008:** a limpeza de `LocalData` também roda quando a sessão expira sem formulário aberto (RN-M002-03), e leva o rascunho junto.
 
 ## T010 — Telas da 002 no tema
-**Situação:** Pendente · **Depende de:** T004, T005, T007 · **Cobre:** RNF-M002-01, RN-M003-05
+**Situação:** Concluída (28/12/2026) · **Depende de:** T004, T005, T007 · **Cobre:** RNF-M002-01, RN-M003-05
 - **Pronto quando:** login, abertura, senha, sessão expirada e conexão seguem as imagens do design, e **todos** os testes da 002 continuam passando.
+
+**Registro**
+- Arquivos: telas de `lib/features/auth/presentation/` e `lib/features/connection/presentation/`, `app_theme.dart`, `app_typography.dart`, `app_icons.dart`, `cf_field.dart` (`readOnly`, `onSubmitted`), `cf_overlays.dart`, testes e goldens.
+- `MessageBox` e `SubmitButton` saíram: entram `CfNote` e `CfButton`. `pendingStyle` foi removida; o teste de estilo vale para `lib/` inteiro.
+- Testes da 002: mudaram os localizadores (`CfField`, `CfButton`, fechar pela dica "Fechar"), não o que verificam. Todos passam.
+- Goldens da conexão regravados com o tema, conferidos contra o design.
+- Defeitos achados e corrigidos: os estilos do design não declaravam a família da fonte, e botão, cabeçalho e aviso não usariam a SF no iOS; o fechar da folha usava `pop`, que ignora o `PopScope` e fecharia a sessão expirada durante o envio.
+- **Para as próximas specs:** o `go_router` descarta o `extra` quando o roteador se atualiza. Não depender dele depois da abertura; preferir o `id` no caminho.
+- `tool/check.sh` verde.
 
 ## T011 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T010 · **Cobre:** RNF-M003-02, CA-M003-02, 04, 06, 07

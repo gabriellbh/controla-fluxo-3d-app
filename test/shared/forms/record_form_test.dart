@@ -2,9 +2,11 @@ import 'package:controla_fluxo_3d/app/sample/sample_area.dart';
 import 'package:controla_fluxo_3d/app/sample/sample_form_page.dart';
 import 'package:controla_fluxo_3d/app/sample/sample_repository.dart';
 import 'package:controla_fluxo_3d/core/records.dart';
+import 'package:controla_fluxo_3d/features/auth/domain/auth_repository.dart';
 import 'package:controla_fluxo_3d/shared/components/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
 import '../../features/auth/auth_app.dart';
 import '../../features/auth/auth_fakes.dart';
@@ -217,5 +219,20 @@ void main() {
     await save(tester);
 
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('RF-M002-07: sessão expirada mantém o formulário como estava', (
+    tester,
+  ) async {
+    await open(tester);
+    await fillPrice(tester);
+    when(h.repository.currentSession).thenReturn(null);
+    h.events.add(AuthEvent.sessionEnded);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Entre de novo para continuar'), findsOneWidget);
+    expect(find.text('Editar registro'), findsOneWidget);
+    // O campo perdeu o foco para a folha e ganhou as casas.
+    expect(find.widgetWithText(TextField, '100,00'), findsOneWidget);
   });
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_dimens.dart';
+import 'app_icons.dart';
 import 'app_typography.dart';
 
 /// Tema único do aplicativo, montado só com os tokens do design.
@@ -30,6 +31,10 @@ ThemeData buildAppTheme() {
     colorScheme: scheme,
     scaffoldBackgroundColor: c.background,
     extensions: const [c],
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (context) => const Icon(AppIcons.back),
+      closeButtonIconBuilder: (context) => const Icon(AppIcons.close),
+    ),
     textTheme: TextTheme(
       displaySmall: AppText.display,
       headlineSmall: AppText.headline,

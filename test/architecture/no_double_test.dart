@@ -23,9 +23,7 @@ void main() {
     });
 
     test('RF-M003-07: nenhuma tela escreve cor ou tamanho', () {
-      final sources = _libSources()
-        ..removeWhere((path, _) => pendingStyle.contains(path));
-      expect(styleViolations(sources), isEmpty);
+      expect(styleViolations(_libSources()), isEmpty);
     });
   });
 
