@@ -1,5 +1,7 @@
 # 005 — Tarefas
 
+**Status:** `completed` · **Arquivada em:** 28/12/2026
+
 [Spec](spec.md) · [Plano](plan.md) · Branch `feat/005-materials` · Um commit por tarefa
 
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
@@ -76,3 +78,8 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 | CA-M003-07 | testes em 360 px com fonte em 200% em cada tela | verificado por teste; aparelho **não verificado** |
 
 A spec 003 já está arquivada; a tabela da §10 dela não foi alterada.
+
+**Fechamento (28/12/2026):** a tabela e o parágrafo acima são o retrato anterior aos testes manuais.
+
+- **Confirmado pelo usuário em 28/12/2026**, no arquivamento: "Fiz todos, passaram", sobre CA-M005-08 e CA-M005-03 (abrir no web), CA-M003-03 (conflito nas duas ordens com o web), CA-M003-04 (modo avião), CA-M003-06 (VoiceOver/TalkBack), CA-M003-07 (360 px com fonte em 200% no aparelho) e CA-M005-07 (aparelho em outro fuso). Aparelhos, versões e data de execução **não foram informados**. O agente não presenciou esses testes.
+- **Reexecutado em 28/12/2026**, no commit `10c6758`: `tool/check.sh` (formato, análise e 567 testes verdes) e `flutter test --tags contract` (23 verdes, Supabase local).

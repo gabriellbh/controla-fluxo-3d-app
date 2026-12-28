@@ -33,13 +33,43 @@ jobs:
             $(git ls-files lib test tool | grep '\.dart$' | grep -vE '\.(g|freezed|config)\.dart$')
       - name: Análise
         run: flutter analyze --fatal-infos --fatal-warnings
-      # Contrato precisa do Supabase local; golden só vale no macOS.
+      # Contrato roda no job `contract`; golden só vale no macOS.
       - name: Testes
         run: flutter test --exclude-tags "contract || golden"
       - name: Pacote de desenvolvimento do Android
         run: |
           printf '{"APP_ENV":"dev","SUPABASE_URL":"http://127.0.0.1:54321","SUPABASE_PUBLISHABLE_KEY":"sb_publishable_ci"}' > config/dev.json
           ./tool/build.sh dev apk --debug
+
+  contract:
+    # PR de fork não recebe os secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # Os PRs dividem as mesmas contas e um teste troca senha: um de cada vez.
+    concurrency:
+      group: supabase-test
+    env:
+      # Projeto Supabase só de teste, nunca o de produção.
+      SUPABASE_TEST_URL: ${{ secrets.SUPABASE_TEST_URL }}
+      SUPABASE_TEST_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_TEST_PUBLISHABLE_KEY }}
+      SUPABASE_TEST_ACCOUNTS: ${{ secrets.SUPABASE_TEST_ACCOUNTS }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Configuração do Supabase de teste
+        run: |
+          for name in SUPABASE_TEST_URL SUPABASE_TEST_PUBLISHABLE_KEY SUPABASE_TEST_ACCOUNTS; do
+            [ -n "$(printenv "$name")" ] || { echo "::error::Crie o secret $name (veja o README)."; exit 1; }
+          done
+          printf '{"APP_ENV":"dev","SUPABASE_URL":"%s","SUPABASE_PUBLISHABLE_KEY":"%s"}' \
+            "$SUPABASE_TEST_URL" "$SUPABASE_TEST_PUBLISHABLE_KEY" > config/dev.json
+          printf '%s' "$SUPABASE_TEST_ACCOUNTS" > config/contract.json
+      - name: Testes de contrato
+        run: flutter test --tags contract
 
   ios:
     # A máquina macOS custa mais: só em PR para main.
