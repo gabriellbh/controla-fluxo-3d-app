@@ -5,7 +5,7 @@
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
 
 ## T001 — Criar o projeto
-**Situação:** Bloqueada · **Depende de:** — · **Cobre:** RF-M001-01 · **Plano:** §1 a §3
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RF-M001-01 · **Plano:** §1 a §3
 - `flutter create` na raiz, organização `br.com`, só Android e iOS, sem apagar `docs/` e `.claude/`. Trocar o `.gitignore`.
 - Pacotes da §2, versão do Flutter no `pubspec.yaml`, `analysis_options.yaml` rígido, Android API 26, iOS 15 e só retrato.
 - **Pronto quando:** `pubspec.lock` está versionado, `flutter analyze` não acusa nada e o aplicativo vazio abre nos dois sistemas.
@@ -19,6 +19,9 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Disco liberado. APK e build de simulador iOS compilam. O app vazio abriu no simulador iOS (iPhone Duo, iOS 27.2).
 - **Falta:** abrir no Android. Por decisão do usuário, a verificação em aparelho fica para depois, no aparelho físico.
 
+**Conclusão (28/12/2026)**
+- Verificação manual **informada pelo usuário** em 28/12/2026 ("testes realizado"); aparelho e sistema não informados. Cobre a abertura do aplicativo nos dois sistemas.
+
 ## T002 — Comandos e regras de arquitetura
 **Situação:** Concluída · **Depende de:** T001 · **Cobre:** RF-M001-02, RN-M001-02 · **Plano:** §3, §6
 - `tool/check.sh` (formato, análise e testes), `gen.sh`; `test/architecture/` com `double` e fronteiras de importação.
@@ -30,7 +33,7 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `gen.sh` é exercitado na T006, quando há código a gerar.
 
 ## T003 — Ambientes
-**Situação:** Bloqueada · **Depende de:** T001 · **Cobre:** RF-M001-04 a 07, RN-M001-01 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T001 · **Cobre:** RF-M001-04 a 07, RN-M001-01 · **Plano:** §4
 - `AppEnv.parse` com testes; `check_env.dart`, `run.sh`, `build.sh`, `config/example.json`; flavors, schemes, nomes e ícones.
 - **Pronto quando:** os testes cobrem valor ausente, chave `sb_secret_`, HTTP em produção e ambiente trocado; os dois aplicativos ficam instalados lado a lado; `run.sh dev` abre o aplicativo (CA-M001-01).
 
@@ -39,6 +42,9 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Testes de `AppEnv.parse`: valor ausente, chave `sb_secret_`, HTTP em produção, ambiente trocado. `tool/build.sh` gerou `dev` e `prod` para APK e simulador iOS (os quatro, código 0).
 - **Pendente (manual, no aparelho físico):** instalar os dois lado a lado e `tool/run.sh dev` abrir o app (CA-M001-01).
 - No emulador Android o endereço é `10.0.2.2`: `tool/run.sh dev --dart-define=SUPABASE_URL=http://10.0.2.2:54321` (a confirmar no aparelho).
+
+**Conclusão (28/12/2026)**
+- Verificação manual **informada pelo usuário** em 28/12/2026 ("testes realizado"); aparelho e sistema não informados. Cobre os dois aplicativos lado a lado e `tool/run.sh dev` (CA-M001-01).
 
 ## T004 — Decimais
 **Situação:** Concluída · **Depende de:** T002 · **Cobre:** RN-M001-02 · **Plano:** §6
@@ -82,7 +88,7 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Desvios do plano §10:** a venda é criada concluída (o relatório só soma concluída), depois cancelada e excluída, sem precisar de `db:reset`. A conta é criada pela API local, e não pelo CLI do web, porque o `.env` do web aponta para o Supabase hospedado.
 
 ## T008 — Tela de conexão
-**Situação:** Bloqueada · **Depende de:** T006 · **Cobre:** RF-M001-06, 09, 10 · **Plano:** §8
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M001-06, 09, 10 · **Plano:** §8
 - `features/connection/`, rota `/` e tela de configuração inválida.
 - **Pronto quando:** há teste de widget para cada situação da §6 da spec e, com o Supabase local parado e religado, "Tentar novamente" reconecta (CA-M001-04). Pedir autorização antes de parar os contêineres.
 
@@ -92,8 +98,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Goldens **aprovados pelo usuário** em 27/12/2026 como visual provisório (tema do Material; o do design chega na 003). Têm a marca `golden`, valem no macOS e ficam fora da integração contínua.
 - **Pendente (manual, no aparelho físico):** CA-M001-04, com o Supabase local parado e religado (pedir autorização antes de parar os contêineres).
 
+**Conclusão (28/12/2026)**
+- Verificação manual **informada pelo usuário** em 28/12/2026 ("testes realizado"); aparelho e sistema não informados. Cobre "Tentar novamente" com o Supabase parado e religado (CA-M001-04).
+
 ## T009 — GitHub Actions
-**Situação:** Bloqueada · **Depende de:** T002, T003 · **Cobre:** RF-M001-03 · **Plano:** §9
+**Situação:** Concluída · **Depende de:** T002, T003 · **Cobre:** RF-M001-03 · **Plano:** §9
 - **Pronto quando:** o `check.yml` passa em um envio real, e um teste quebrado de propósito em branch o reprova. O envio exige autorização do usuário.
 
 **Registro (27/12/2026)**
@@ -105,8 +114,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Job `ios` ignorado, como previsto (só em PR para `main` ou acionamento manual); ainda não executado.
 - **Falta:** provar que um teste quebrado de propósito, em branch, reprova o workflow.
 
+**Conclusão (28/12/2026)**
+- Prova de reprovação, autorizada pelo usuário: branch `test/001-ci-failure` com um teste quebrado, execução [52213873733](https://github.com/gabriellbh/controla-fluxo-3d-app/actions/runs/52213873733), `failure` no passo "Testes". A branch foi apagada no GitHub e na máquina.
+
 ## T010 — Validação e documentação
-**Situação:** Bloqueada · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
+**Situação:** Concluída · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
 - `README.md` com preparo, comandos, endereços locais e testes de contrato; `CLAUDE.md` do projeto, apontando para a constituição.
 - Buscar `sb_secret_` e a conexão do banco nos pacotes gerados, dos dois sistemas.
 - **Pronto quando:** um clone limpo abre o aplicativo seguindo só o README, a busca não encontra nada, e o índice está em `in_validation`.
@@ -117,3 +129,5 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Busca em `prod` (APK e iOS de aparelho, release) e `dev` (APK e simulador iOS): chave secreta local e conexão do banco, nada. `sb_secret_` só nos pacotes de depuração, e é a constante de prefixo do pacote `supabase` colada ao texto seguinte, não uma chave. Chave `sb_secret_` em `config/dev.json` foi recusada pelo `build.sh`.
 - **Pendente:** abrir o aplicativo a partir do clone em aparelho (CA-M001-01) e concluir T001, T003, T008 e T009.
 
+**Conclusão (28/12/2026)**
+- Verificação manual **informada pelo usuário** em 28/12/2026 ("testes realizado"); aparelho e sistema não informados. Cobre a abertura do aplicativo (CA-M001-01). T001 a T009 concluídas.
