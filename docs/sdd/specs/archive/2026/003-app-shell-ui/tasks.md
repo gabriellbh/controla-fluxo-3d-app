@@ -1,5 +1,7 @@
 # 003 — Tarefas
 
+**Status:** `completed` · **Arquivada em:** 28/12/2026
+
 [Spec](spec.md) · [Plano](plan.md) · Branch `feat/003-app-shell-ui` · Um commit por tarefa
 
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
@@ -141,3 +143,18 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Testes de contrato contra o Supabase local: 11 verdes em 28/12/2026.
 - Também falta ver em aparelho iOS o botão "Avançar"/"Concluir" do teclado numérico (decisão da T004).
 - Teste novo: `CA-M003-06` em `test/shared/forms/record_form_test.dart`.
+
+**Teste em aparelho (confirmado pelo usuário em 28/12/2026)**
+
+O usuário informou ter testado em aparelho Android e iOS, com todos os itens abaixo aprovados. Modelos e versões do sistema não foram informados. Não há captura nem log: a evidência é a declaração dele. Substitui, para estes itens, a tabela e as ressalvas acima.
+
+| Item | Android | iOS |
+| --- | --- | --- |
+| Digitar e-mail e senha no login | Aprovado | Aprovado |
+| Leitor de tela no formulário de amostra | Aprovado (TalkBack) | Aprovado (VoiceOver) |
+| Aparelho em inglês, com `1234,5` | Aprovado | Aprovado |
+| Salvar em modo avião | Aprovado | Aprovado |
+| Gesto e botão de voltar, reduzir movimento | Aprovado | Aprovado |
+| Botão "Avançar"/"Concluir" do teclado numérico | — | Aprovado |
+
+**Conferência no arquivamento, em 28/12/2026:** `tool/check.sh` com código 0, 500 testes verdes e análise sem apontamentos. Testes de contrato não reexecutados.
