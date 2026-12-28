@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
+import 'package:controla_fluxo_3d/core/session_signals.dart';
 import 'package:controla_fluxo_3d/features/auth/data/auth_datasource.dart';
 import 'package:controla_fluxo_3d/features/auth/data/auth_repository_impl.dart';
 import 'package:controla_fluxo_3d/infrastructure/http/timeout_client.dart';
@@ -41,7 +42,10 @@ void main() {
       httpClient: detector,
     );
     clients.add(client);
-    return (client, AuthRepositoryImpl(AuthDatasource(client), detector));
+    return (
+      client,
+      AuthRepositoryImpl(AuthDatasource(client), detector, SessionSignals()),
+    );
   }
 
   tearDownAll(() async {

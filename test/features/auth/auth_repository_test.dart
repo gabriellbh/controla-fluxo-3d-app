@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
+import 'package:controla_fluxo_3d/core/session_signals.dart';
 import 'package:controla_fluxo_3d/features/auth/data/auth_repository_impl.dart';
 import 'package:controla_fluxo_3d/features/auth/domain/auth_repository.dart';
 import 'package:controla_fluxo_3d/infrastructure/supabase/revocation_detector.dart';
@@ -20,6 +21,7 @@ void main() {
   late RevocationDetector detector;
   late StreamController<AuthState> changes;
   late AuthRepositoryImpl repository;
+  late SessionSignals signals;
   var banned = false;
 
   setUp(() {
@@ -35,7 +37,8 @@ void main() {
     changes = StreamController<AuthState>.broadcast();
     when(() => source.changes).thenAnswer((_) => changes.stream);
     when(source.currentSession).thenReturn(anaSession);
-    repository = AuthRepositoryImpl(source, detector);
+    signals = SessionSignals();
+    repository = AuthRepositoryImpl(source, detector, signals);
   });
 
   tearDown(() => changes.close());
@@ -107,6 +110,20 @@ void main() {
       verify(() => source.updatePassword('a', 'b')).called(1);
     },
   );
+
+  test('RF-M002-07: operação sem sessão avisa quem cuida da sessão', () async {
+    when(() => source.updatePassword(any(), any()))
+        .thenThrow(AuthSessionMissingException());
+    var notices = 0;
+    final subscription = signals.onExpired.listen((_) => notices++);
+    addTearDown(subscription.cancel);
+    await expectLater(
+      repository.changePassword('a', 'b'),
+      _fails(AppErrorCode.sessionExpired),
+    );
+    await pumpEventQueue();
+    expect(notices, 1);
+  });
 
   test('RF-M002-08: sair sem rede não falha', () async {
     when(source.signOut).thenAnswer(

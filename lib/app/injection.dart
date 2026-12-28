@@ -1,15 +1,21 @@
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/log.dart';
+import '../core/open_forms.dart';
+import '../core/session_signals.dart';
 import '../features/auth/data/auth_datasource.dart';
 import '../features/auth/data/auth_repository_impl.dart';
 import '../features/auth/domain/auth_repository.dart';
+import '../features/auth/domain/check_access.dart';
+import '../features/auth/presentation/session_cubit.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
 import '../infrastructure/http/timeout_client.dart';
+import '../infrastructure/session/local_data.dart';
 import '../infrastructure/session/secure_session_storage.dart';
 import '../infrastructure/supabase/revocation_detector.dart';
 import '../infrastructure/supabase/supabase_module.dart';
@@ -53,8 +59,38 @@ abstract class AppModule {
   );
 
   @lazySingleton
-  AuthRepository auth(SupabaseClient client, RevocationDetector revocation) =>
-      AuthRepositoryImpl(AuthDatasource(client), revocation);
+  AuthRepository auth(
+    SupabaseClient client,
+    RevocationDetector revocation,
+    SessionSignals signals,
+  ) => AuthRepositoryImpl(AuthDatasource(client), revocation, signals);
+
+  @lazySingleton
+  SessionSignals sessionSignals() => SessionSignals();
+
+  @lazySingleton
+  OpenForms openForms() => OpenForms();
+
+  @lazySingleton
+  LocalData localData() => LocalData(temporaryDirectory: getTemporaryDirectory);
+
+  @lazySingleton
+  CheckAccess checkAccess(AuthRepository auth) => CheckAccess(auth);
+
+  @lazySingleton
+  SessionCubit session(
+    AuthRepository auth,
+    CheckAccess checkAccess,
+    SessionSignals signals,
+    OpenForms forms,
+    LocalData localData,
+  ) => SessionCubit(
+    repository: auth,
+    checkAccess: checkAccess,
+    signals: signals,
+    forms: forms,
+    clearLocalData: localData.clear,
+  );
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

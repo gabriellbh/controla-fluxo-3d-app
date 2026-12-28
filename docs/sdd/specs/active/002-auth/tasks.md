@@ -38,9 +38,17 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - CA-M002-01: as contas de teste são criadas pela API de administração local, e não pelo CLI do web, cujo `.env` pode apontar para a produção. A entrada simultânea no web real **não foi verificada**.
 
 ## T004 — Estado da sessão e rotas
-**Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M002-03, 04, 08, 09, RN-M002-02, RN-M002-03 · **Plano:** §5, §6
+**Situação:** Concluída · **Depende de:** T003 · **Cobre:** RF-M002-03, 04, 08, 09, RN-M002-02, RN-M002-03 · **Plano:** §5, §6
 - `SessionCubit`, `SessionSignals`, `OpenForms`, `LocalData`, abertura e redirecionamento.
 - **Pronto quando:** os testes provam que a rede não encerra a sessão, que o perfil ausente encerra, que sair funciona sem rede e que trocar de conta recria as telas.
+
+**Registro:**
+- Arquivos: `lib/core/{open_forms,session_signals}.dart`, `lib/infrastructure/session/local_data.dart`, `lib/features/auth/presentation/{session_cubit,splash_page}.dart`, `lib/app/{app,router,start,login_gate,injection}.dart`, `lib/main.dart`, `test/features/auth/`, `test/infrastructure/session/local_data_test.dart`. `login_page.dart` e `more_page.dart` nascem vazias (T005 e T006).
+- `tool/check.sh`: 290 verdes. `flutter test --tags contract`: 11 verdes.
+- Desvios do plano: a chave pelo `id` da conta fica em cada página autenticada, porque acima do roteador o `Navigator` (`GlobalKey`) só mudaria de lugar; `path_provider` entrou como dependência direta para limpar a pasta temporária; a montagem foi para `app/start.dart`, porque `getIt` só vale em `app/`.
+- O perfil só é conferido ao voltar do segundo plano com sessão ativa, para não atropelar um login em andamento.
+- A tela de conexão da 001 cobre o login quando o banco está fora do ar ou desatualizado.
+- **Para as próximas specs:** depois que o cliente apaga a sessão, consultas e gravações em tabelas saem anônimas e podem voltar `42501`, e não sessão expirada. Quem gravar deve conferir a sessão e publicar em `SessionSignals`.
 
 ## T005 — Tela de login
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M002-01, RF-M002-02 · **Plano:** §8

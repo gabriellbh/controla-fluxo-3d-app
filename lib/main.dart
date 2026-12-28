@@ -3,8 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app/app.dart';
 import 'app/env.dart';
-import 'app/injection.dart';
-import 'app/router.dart';
+import 'app/start.dart';
 import 'features/connection/presentation/invalid_config_page.dart';
 
 Future<void> main() async {
@@ -21,6 +20,5 @@ Future<void> main() async {
     runApp(InvalidConfigApp(home: InvalidConfigPage(variable: error.variable)));
     return;
   }
-  await configureDependencies(env);
-  runApp(App(router: buildRouter()));
+  runApp(await buildApp(env));
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/app_error.dart';
+import '../../../core/session_signals.dart';
 import '../../../infrastructure/http/retry_read.dart';
 import '../../../infrastructure/supabase/revocation_detector.dart';
 import '../../../infrastructure/supabase/supabase_errors.dart';
@@ -14,10 +15,11 @@ import 'auth_datasource.dart';
 const _signOutWait = Duration(seconds: 3);
 
 final class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._source, this._revocation);
+  AuthRepositoryImpl(this._source, this._revocation, this._signals);
 
   final AuthDatasource _source;
   final RevocationDetector _revocation;
+  final SessionSignals _signals;
 
   @override
   Account? currentSession() => _source.currentSession();
@@ -72,7 +74,9 @@ final class AuthRepositoryImpl implements AuthRepository {
     try {
       await call();
     } on Object catch (cause, stack) {
-      Error.throwWithStackTrace(mapSupabaseError(cause, op: op), stack);
+      final error = mapSupabaseError(cause, op: op);
+      if (error.code == AppErrorCode.sessionExpired) _signals.expired();
+      Error.throwWithStackTrace(error, stack);
     }
   }
 }
