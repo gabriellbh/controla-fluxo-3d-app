@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798487590.4902494,
-    "seen": 1798487593.7219682,
-    "ast_hash": "fd9092db4535992594c7386cfb382f26",
+    "mtime": 1798487668.5873628,
+    "seen": 1798487671.707801,
+    "ast_hash": "c8621d2fd20b5bbd1a1d0fb22ee3e9f0",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3543,6 +3543,54 @@
     "mtime": 1798487566.550291,
     "seen": 1798487593.721864,
     "ast_hash": "5fa2583b6717e17136f7685a8d1a9352",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/data/settings_datasource.dart": {
+    "mtime": 1798487646.991528,
+    "seen": 1798487671.707575,
+    "ast_hash": "89d2c98693286e14a9afdc4b3410d380",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/data/settings_dto.dart": {
+    "mtime": 1798487646.9936903,
+    "seen": 1798487671.707577,
+    "ast_hash": "b922b2021361e69b032c4f5c25763d34",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/data/settings_repository_impl.dart": {
+    "mtime": 1798487646.9972708,
+    "seen": 1798487671.7075782,
+    "ast_hash": "7031d5a1e8760f4d8ba9c8601ebe0108",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/domain/settings.dart": {
+    "mtime": 1798487646.984673,
+    "seen": 1798487671.707579,
+    "ast_hash": "3bab0ccaec16331cfced6e31591aac02",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/domain/settings_repository.dart": {
+    "mtime": 1798487646.9894125,
+    "seen": 1798487671.7075799,
+    "ast_hash": "4cb4c3d158d80fe3afe6e389e6bbef7f",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/domain/settings_rules.dart": {
+    "mtime": 1798487647.41335,
+    "seen": 1798487671.707581,
+    "ast_hash": "966e80801ce5e48d1876835c1a86c42e",
+    "semantic_hash": ""
+  },
+  "test/contract/settings_contract_test.dart": {
+    "mtime": 1798487647.5491185,
+    "seen": 1798487671.707671,
+    "ast_hash": "81980e1cc318887ea023b7faeaba2620",
+    "semantic_hash": ""
+  },
+  "test/features/settings/settings_rules_test.dart": {
+    "mtime": 1798487647.749242,
+    "seen": 1798487671.7077272,
+    "ast_hash": "164901a930f802dd9c7b57f277fdffdb",
     "semantic_hash": ""
   }
 }

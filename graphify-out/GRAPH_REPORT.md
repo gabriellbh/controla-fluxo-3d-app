@@ -1,17 +1,17 @@
 # Graph Report - controla-fluxo-3d-app-006  (2026-12-28)
 
 ## Corpus Check
-- 404 files · ~472,921 words
+- 412 files · ~474,567 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 33 file(s) not represented in the graph (top: .xml 9, (none) 5, .plist 5)
 
 ## Summary
-- 5088 nodes · 6939 edges · 297 communities (271 shown, 26 thin omitted)
+- 5167 nodes · 7046 edges · 309 communities (281 shown, 28 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6c8d0e70`
+- Built from commit: `058088aa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -51,7 +51,6 @@
 - Plano técnico — 006
 - Tarefas — 006
 - 013 — Relatórios e CSV
-- components.dart
 - Tarefas — 008
 - Tarefas — 009
 - app_typography.dart
@@ -108,7 +107,7 @@
 - with
 - formats.dart
 - M005 — Materiais e filamentos
-- M013 — Relatórios e CSV
+- prompts/README.md
 - M015 — Distribuição por teste interno
 - _
 - field_rules.dart
@@ -137,7 +136,7 @@
 - lib/app/theme/app_icons.dart
 - graphify-only.sh
 - LaunchImage.imageset/README.md
-- channel_repository.dart
+- settings_repository_impl.dart
 - check.sh
 - gen.sh
 - _
@@ -155,7 +154,7 @@
 - create_test_user.sh
 - build.sh
 - run.sh
-- prompts/README.md
+- M009 — Histórico e comparação de simulações
 - material_type_contract_test.dart
 - router.dart
 - printer_form_page.dart
@@ -166,7 +165,7 @@
 - shell_test.dart
 - lib/app/theme/app_colors.dart
 - channel_detail_page.dart
-- change_password_test.dart
+- settings_contract_test.dart
 - health_connection_repository.dart
 - type_picker_sheet.dart
 - printer_form_values.dart
@@ -194,7 +193,7 @@
 - printer_list_page.dart
 - flutter/lib/shared/components/cf_button.dart
 - lib/app/gallery/component_gallery_page.dart
-- lib/shared/components/cf_nav_bar.dart
+- flutter/lib/shared/components/cf_profit_ledger.dart
 - change_password_cubit.dart
 - channel_repository_impl.dart
 - app_error.dart
@@ -216,14 +215,14 @@
 - area_routes.dart
 - package:flutter/material.dart
 - decimal_field_controller.dart
-- record_detail_scaffold.dart
+- start.dart
 - Plano técnico — 002
 - lib/shared/components/cf_price_ruler.dart
 - lib/shared/components/cf_summary_bar.dart
 - 003 — Navegação, interface e padrões comuns
 - material_type_repository_impl.dart
 - 2. Banco
-- roll_detail_cubit.dart
+- channel_detail_cubit.dart
 - 3. CLI
 - records.dart
 - 003 — Plano técnico
@@ -232,22 +231,22 @@
 - 003 — Tarefas
 - printer_datasource.dart
 - materials_app.dart
-- decimal_contract_test.dart
+- package:supabase_flutter/supabase_flutter.dart
 - form_loader.dart
-- auth_repository_test.dart
+- auth_repository.dart
 - network_interface.dart
 - login_cubit.dart
 - file_draft_store.dart
 - material_type_repository.dart
-- flutter/lib/shared/components/cf_profit_ledger.dart
+- login_gate.dart
 - 006 — Tarefas
-- ../../../core/page_result.dart
+- shell_test.dart
 - 008 — Plano técnico
 - contract_client.dart
 - sample_page.dart
 - 003 — Navegação, interface e padrões comuns
 - design-controla-fluxo-3d/README.md
-- login_page.dart
+- settings.dart
 - 007 — Motor de cálculo em Dart
 - _
 - material_type_datasource.dart
@@ -264,39 +263,49 @@
 - 005 — Tarefas
 - 006 — Plano técnico
 - package:flutter/services.dart
-- connection_status_cubit.dart
+- settings_rules.dart
 - lib/shared/components/cf_profit_ledger.dart
 - 007 — Plano técnico
 - 004 — Plano técnico
 - list_fakes.dart
 - AppColors
-- roll_form_values.dart
+- ../../../core/decimal.dart
 - flutter/lib/shared/components/cf_summary_bar.dart
 - 005 — Plano técnico
 - static const
 - M014 — Backup
 - package:flutter_bloc/flutter_bloc.dart
-- local_data.dart
+- _
 - 001 — Plano técnico
 - package:flutter_test/flutter_test.dart
-- package:go_router/go_router.dart
+- printer_repository.dart
 - 001 — Tarefas
 - 7. Telas
-- ../../core/decimal.dart
+- reauth_cubit.dart
+- settings_repository.dart
 - dart:io
 - connection_cubit.dart
 - channel_dto.dart
 - incomplete_printers.dart
+- revocation_detector.dart
 - printers_area.dart
 - package:controla_fluxo_3d/core/records.dart
 - printer_detail_cubit.dart
-- docs/sdd/project/architecture.md
+- connection_fakes.dart
+- printer_rules_test.dart
+- Controla Fluxo 3D — aplicativo
 - Tokens
-- record_detail_cubit.dart
+- M012 — Início
 - Componentes
+- 6. Regras
 - auth_datasource.dart
+- Arquitetura e decisões
 - record_action.dart
+- 5. Requisitos funcionais
 - package:flutter/widgets.dart
+- Índice de specs
+- 3. Requisitos funcionais
+- Índice das specs
 - material_type_list.dart
 
 ## God Nodes (most connected - your core abstractions)
@@ -316,17 +325,17 @@
   test/features/auth/auth_fakes.dart → lib/features/auth/domain/auth_repository.dart
 - `_Drafts` --implements--> `DraftStore`  [EXTRACTED]
   test/app/shell/sign_out_draft_test.dart → lib/core/draft_store.dart
+- `FakeConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
+  test/features/connection/connection_fakes.dart → lib/features/connection/domain/connection_repository.dart
 - `_Types` --implements--> `MaterialTypeRepository`  [EXTRACTED]
   test/features/materials/materials_fakes.dart → lib/features/materials/domain/material_type_repository.dart
 - `_Rolls` --implements--> `RollRepository`  [EXTRACTED]
   test/features/materials/materials_fakes.dart → lib/features/materials/domain/roll_repository.dart
-- `FakeConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
-  test/features/connection/connection_fakes.dart → lib/features/connection/domain/connection_repository.dart
 
 ## Import Cycles
 - None detected.
 
-## Communities (297 total, 26 thin omitted)
+## Communities (309 total, 28 thin omitted)
 
 ### Community 0 - "app_colors.dart"
 Cohesion: 0.07
@@ -365,8 +374,8 @@ Cohesion: 0.08
 Nodes (25): actionLabel, actions, build, CfEmptyState, CfNote, CfNoteKind, CfSkeleton, fullWidth (+17 more)
 
 ### Community 9 - "009 — Histórico e comparação de simulações"
-Cohesion: 0.09
-Nodes (22): 009 — Histórico e comparação de simulações, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, aprovados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Requisitos funcionais (+14 more)
+Cohesion: 0.12
+Nodes (16): 009 — Histórico e comparação de simulações, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, aprovados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Requisitos funcionais (+8 more)
 
 ### Community 10 - "010 — Catálogo de produtos"
 Cohesion: 0.09
@@ -417,8 +426,8 @@ Cohesion: 0.11
 Nodes (17): 10. Decisões, 11. Riscos, 12. Referências, 1. Estrutura, 2.1 `extend_material_types`, 2.2 `create_filament_rolls`, 2.3 Permissões, 2.4 Obrigação da 008 (+9 more)
 
 ### Community 22 - "008 — Nova simulação e resultado"
-Cohesion: 0.11
-Nodes (18): 008 — Nova simulação e resultado, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, a conferir na aprovação, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Dados, 5. Requisitos funcionais (+10 more)
+Cohesion: 0.15
+Nodes (13): 008 — Nova simulação e resultado, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, a conferir na aprovação, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Dados, 6. Regras (+5 more)
 
 ### Community 23 - "Tarefas — 010"
 Cohesion: 0.11
@@ -468,10 +477,6 @@ Nodes (15): Rastreabilidade, T001 — Compartilha a paginação e as abas, T002 
 Cohesion: 0.12
 Nodes (16): 013 — Relatórios e CSV, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, confirmados em 25/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Requisitos funcionais (+8 more)
 
-### Community 35 - "components.dart"
-Cohesion: 0.11
-Nodes (7): build, CfCostBars, fraction, items, label, share, value
-
 ### Community 36 - "Tarefas — 008"
 Cohesion: 0.13
 Nodes (14): Cobertura, T001 — Consulta os cadastros para escolha, T002 — Cria as simulações no banco, T003 — Calcula a simulação, T004 — Compara canais e monta o retrato, T005 — Acessa as simulações no Supabase, T006 — Mostra a lista e o detalhe, T007 — Lê e explica o formulário (+6 more)
@@ -502,11 +507,11 @@ Nodes (14): Cobertura, T001 — Cria as tabelas e funções de vendas, T002 — 
 
 ### Community 43 - "lib/shared/components/cf_screen.dart"
 Cohesion: 0.06
-Nodes (29): actionLabel, build, CfHeroValue, CfSection, child, color, label, onAction (+21 more)
+Nodes (27): actionLabel, build, CfHeroValue, CfSection, child, color, label, onAction (+19 more)
 
 ### Community 44 - "start_supabase_test.dart"
 Cohesion: 0.09
-Nodes (14): SecureSessionStorage, buildSupabaseClient, _postgrest, startSupabase, supabase, guard, main, secure (+6 more)
+Nodes (13): buildSupabaseClient, _postgrest, startSupabase, supabase, guard, main, secure, _session (+5 more)
 
 ### Community 45 - "package:http/http.dart"
 Cohesion: 0.08
@@ -581,7 +586,7 @@ Cohesion: 0.06
 Nodes (31): applyFilters, _changes, clearFilters, close, _code, copyWith, error, filters (+23 more)
 
 ### Community 63 - "M008 — Nova simulação e resultado"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): Critérios de aceite, M008 — Nova simulação e resultado, Objetivo, Pontos a confirmar, Preenchimento, Regras, Regras do web que valem, Requisitos funcionais (+2 more)
 
 ### Community 64 - "Specs — Aplicativo mobile do Controla Fluxo 3D"
@@ -597,8 +602,8 @@ Cohesion: 0.18
 Nodes (11): 1. Produto, 2. Stack, 3. Arquitetura, 4. Configuração e segredos, 5. Banco e segurança, 6. Interface, 7. Testes, 8. Convenções (+3 more)
 
 ### Community 67 - "State"
-Cohesion: 0.14
-Nodes (13): CfField, _CfFieldState, ComponentGalleryPage, PasswordField, _PasswordFieldState, _Form, _FormState, _Form (+5 more)
+Cohesion: 0.13
+Nodes (15): CfField, _CfFieldState, ComponentGalleryPage, PasswordField, _PasswordFieldState, _Form, _FormState, RollDetailPage (+7 more)
 
 ### Community 68 - "Plano técnico — 012"
 Cohesion: 0.18
@@ -617,7 +622,7 @@ Cohesion: 0.20
 Nodes (10): Ambientes, Base comum, Critérios de aceite, Escopo, M001 — Fundação e ambientes, Objetivo, Pontos confirmados em 27/12/2026, Projeto (+2 more)
 
 ### Community 72 - "M007 — Motor de cálculo em Dart"
-Cohesion: 0.22
+Cohesion: 0.15
 Nodes (9): Conteúdo dos vetores, Critérios de aceite, M007 — Motor de cálculo em Dart, Objetivo, Pontos a confirmar, Referência, Regras, Requisitos funcionais (+1 more)
 
 ### Community 73 - "M010 — Catálogo de produtos"
@@ -637,12 +642,12 @@ Cohesion: 0.05
 Nodes (37): 010 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Dados, 4. Foto, 5. Telas, 6. Testes, 7. Decisão e verificações (+29 more)
 
 ### Community 77 - "String?"
-Cohesion: 0.07
-Nodes (25): build, CfStatus, CfStatusKind, kind, label, autofillHint, build, controller (+17 more)
+Cohesion: 0.06
+Nodes (26): email, hashCode, id, name, operator, withName, autofillHint, build (+18 more)
 
 ### Community 78 - "auth_fakes.dart"
-Cohesion: 0.04
-Nodes (46): _reached, report, AuthDatasource, ana, anaSession, cleared, cubit, dispose (+38 more)
+Cohesion: 0.03
+Nodes (76): _reached, report, AuthDatasource, CheckAccess, ana, anaSession, cleared, cubit (+68 more)
 
 ### Community 79 - "password_rules.dart"
 Cohesion: 0.14
@@ -696,17 +701,17 @@ Nodes (31): date, _dateOnly, formatCostPerGram, formatCostPerHour, formatCostPer
 Cohesion: 0.25
 Nodes (8): Critérios de aceite, Diferenças em relação ao design, M005 — Materiais e filamentos, Objetivo, Pontos confirmados em 27/12/2026, Regras, Regras do web que valem, Requisitos funcionais
 
-### Community 92 - "M013 — Relatórios e CSV"
-Cohesion: 0.25
-Nodes (7): Critérios de aceite, M013 — Relatórios e CSV, Objetivo, Pontos a confirmar, Regras, Regras do web que valem, Requisitos funcionais
+### Community 92 - "prompts/README.md"
+Cohesion: 0.16
+Nodes (8): controla-fluxo-3d-app, Critérios de aceite, M013 — Relatórios e CSV, Objetivo, Pontos a confirmar, Regras, Regras do web que valem, Requisitos funcionais
 
 ### Community 93 - "M015 — Distribuição por teste interno"
 Cohesion: 0.25
 Nodes (8): Critérios de aceite, Escopo, Herdado da 002, M015 — Distribuição por teste interno, Objetivo, Pontos a confirmar, Regras, Requisitos funcionais
 
 ### Community 94 - "_"
-Cohesion: 0.11
-Nodes (10): _, GetItInjectableX, init, account, clients, _config, _fails, main (+2 more)
+Cohesion: 0.17
+Nodes (7): account, clients, _config, _fails, main, open, password
 
 ### Community 95 - "field_rules.dart"
 Cohesion: 0.11
@@ -725,8 +730,8 @@ Cohesion: 0.29
 Nodes (7): Critérios de aceite, Diferenças em relação ao design, M004 — Impressoras, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
 
 ### Community 99 - "package:controla_fluxo_3d/core/errors/app_error.dart"
-Cohesion: 0.07
-Nodes (19): answers, calls, check, connectionPage, dir, load, _loadFonts, main (+11 more)
+Cohesion: 0.10
+Nodes (13): dir, load, _loadFonts, main, screens, main, open, build (+5 more)
 
 ### Community 100 - "Arquitetura"
 Cohesion: 0.29
@@ -757,28 +762,28 @@ Cohesion: 0.10
 Nodes (18): build, _busy, createState, _cubit, deps, _Detail, dispose, _error (+10 more)
 
 ### Community 107 - "paged_list_view.dart"
-Cohesion: 0.10
-Nodes (19): build, createLabel, cubit, emptyFilteredTitle, emptyMessage, emptyTitle, errorTitle, header (+11 more)
+Cohesion: 0.06
+Nodes (29): actions, backLabel, build, _content, cubit, errorTitle, missingTitle, onBack (+21 more)
 
 ### Community 108 - "material_type_form_page.dart"
 Cohesion: 0.09
 Nodes (21): _change, _cost, createState, _cubit, deps, dispose, _fill, _focus (+13 more)
 
 ### Community 111 - "check_access.dart"
-Cohesion: 0.11
-Nodes (18): Account, email, hashCode, id, name, operator, withName, Access (+10 more)
+Cohesion: 0.21
+Nodes (11): Account, Access, account, Active, call, hashCode, operator, _repository (+3 more)
 
 ### Community 112 - "roll_detail_page.dart"
-Cohesion: 0.06
-Nodes (28): _Action, _actions, _archive, build, createState, _cubit, deps, dispose (+20 more)
+Cohesion: 0.08
+Nodes (20): _Action, _actions, _archive, build, createState, _cubit, deps, dispose (+12 more)
 
 ### Community 113 - "009 — Tarefas"
 Cohesion: 0.14
 Nodes (14): 009 — Tarefas, Cobertura, T001 — Camada de valores salvos, T002 — Plano de atualização, T003 — Comparação e nome da cópia, T004 — Dados, T005 — Busca, filtros e ordem, T006 — Edição (+6 more)
 
 ### Community 114 - "roll_list.dart"
-Cohesion: 0.11
-Nodes (17): RollFilters, RollSummary, build, close, createState, _cubit, deps, didUpdateWidget (+9 more)
+Cohesion: 0.06
+Nodes (29): ListFilters, ChannelFilters, showChannelFilterSheet, _statuses, RollFilters, RollSummary, showRollFilterSheet, _sorts (+21 more)
 
 ### Community 115 - "sample_form_page.dart"
 Cohesion: 0.08
@@ -800,17 +805,17 @@ Nodes (3): 7. Telas, Formatos, Situações
 Cohesion: 0.05
 Nodes (40): actions, add, adjusted, AppIcons, archived, back, calendar, cancelled (+32 more)
 
-### Community 124 - "channel_repository.dart"
-Cohesion: 0.17
-Nodes (10): archive, counts, create, find, findDefault, list, reactivate, remove (+2 more)
+### Community 124 - "settings_repository_impl.dart"
+Cohesion: 0.09
+Nodes (16): RecordChanges, _decimal, energyValues, laborValues, maintenanceValues, productionValues, toSettings, _changes (+8 more)
 
 ### Community 130 - "_"
-Cohesion: 0.09
-Nodes (17): NetworkSignals, close, _inner, ReachabilityClient, send, _signals, close, _inner (+9 more)
+Cohesion: 0.12
+Nodes (12): NetworkSignals, close, _inner, ReachabilityClient, send, _signals, close, _inner (+4 more)
 
 ### Community 131 - "roll_form_page.dart"
-Cohesion: 0.06
-Nodes (31): _announce, _announcement, _brand, _change, _color, _costs, createState, _cubit (+23 more)
+Cohesion: 0.05
+Nodes (37): _announce, _announcement, _brand, _change, _color, _costs, createState, _cubit (+29 more)
 
 ### Community 132 - "page_test.dart"
 Cohesion: 0.12
@@ -837,8 +842,8 @@ Cohesion: 0.09
 Nodes (19): _Action, _actions, _archive, build, _content, createState, _cubit, deps (+11 more)
 
 ### Community 138 - "more_page.dart"
-Cohesion: 0.09
-Nodes (15): areas, build, drafts, forms, _leaveDrafts, MorePage, _saved, _signOut (+7 more)
+Cohesion: 0.15
+Nodes (8): areas, build, drafts, forms, _leaveDrafts, MorePage, _saved, _signOut
 
 ### Community 139 - "secure_session_storage.dart"
 Cohesion: 0.09
@@ -856,12 +861,12 @@ Nodes (5): flutter_launcher_icons, android, image_path, ios, remove_alpha_ios
 Cohesion: 0.70
 Nodes (4): call(), create(), create_test_user.sh script, value()
 
-### Community 146 - "prompts/README.md"
-Cohesion: 0.08
-Nodes (21): Critérios de aceite, M009 — Histórico e comparação de simulações, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais, Critérios de aceite, M012 — Início (+13 more)
+### Community 146 - "M009 — Histórico e comparação de simulações"
+Cohesion: 0.29
+Nodes (6): Critérios de aceite, M009 — Histórico e comparação de simulações, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
 
 ### Community 147 - "material_type_contract_test.dart"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (9): changes, client, create, created, insertRoll, main, name, published (+1 more)
 
 ### Community 148 - "router.dart"
@@ -889,8 +894,8 @@ Cohesion: 0.20
 Nodes (10): build, createState, cubit, dispose, hint, ListSearchField, _ListSearchFieldState, _text (+2 more)
 
 ### Community 154 - "shell_test.dart"
-Cohesion: 0.05
-Nodes (30): SampleRepository, _area, _areas, h, _id, main, offset, tab (+22 more)
+Cohesion: 0.08
+Nodes (22): SampleRepository, exists, h, main, noSuchMethod, tap, _back, _form (+14 more)
 
 ### Community 155 - "lib/app/theme/app_colors.dart"
 Cohesion: 0.08
@@ -900,17 +905,17 @@ Nodes (25): action, background, border, borderField, chart1, chart2, chart3, col
 Cohesion: 0.09
 Nodes (19): _Action, _actions, _archive, build, ChannelDetailPage, _ChannelDetailPageState, _content, createState (+11 more)
 
-### Community 157 - "change_password_test.dart"
-Cohesion: 0.11
-Nodes (18): _again, changeFails, changeWorks, _current, enterText, field, fill, h (+10 more)
+### Community 157 - "settings_contract_test.dart"
+Cohesion: 0.10
+Nodes (12): EnergyInput, changes, client, main, original, published, repository, target (+4 more)
 
 ### Community 158 - "health_connection_repository.dart"
 Cohesion: 0.12
 Nodes (8): AppLog, failure, verbose, check, _http, _key, _log, _uri
 
 ### Community 159 - "type_picker_sheet.dart"
-Cohesion: 0.14
-Nodes (14): build, createState, _creating, dispose, _error, _name, options, _Picker (+6 more)
+Cohesion: 0.10
+Nodes (19): _count, materialTypeValues, readDecimal, toMaterialType, toMaterialTypeSummary, build, createState, _creating (+11 more)
 
 ### Community 160 - "printer_form_values.dart"
 Cohesion: 0.07
@@ -933,16 +938,16 @@ Cohesion: 0.12
 Nodes (15): actionLabel, actions, build, CfEmptyState, CfNote, CfNoteKind, CfSkeleton, fullWidth (+7 more)
 
 ### Community 165 - "paged_list_view_test.dart"
-Cohesion: 0.05
-Nodes (17): main, position, _pump, pumpWidget, _scrollThrough, _libSources, main, pumpThemed (+9 more)
+Cohesion: 0.06
+Nodes (16): _group, _hex, main, _tokens, pumpThemed, main, _pump, _type (+8 more)
 
 ### Community 167 - "008 — Nova simulação e resultado"
 Cohesion: 0.15
 Nodes (13): 008 — Nova simulação e resultado, 1. Objetivo, 2. Escopo, 3. Dados, 4. Requisitos funcionais, 5. Regras, 6. Telas, 7. Critérios de aceite (+5 more)
 
 ### Community 168 - "001 — Fundação e ambientes"
-Cohesion: 0.17
-Nodes (12): 001 — Fundação e ambientes, 1. Objetivo, 2. Escopo, 3. Requisitos funcionais, 4. Regras, 5. Erros, 6. Telas e estados, 7. Critérios de aceite (+4 more)
+Cohesion: 0.25
+Nodes (8): 001 — Fundação e ambientes, 1. Objetivo, 2. Escopo, 4. Regras, 5. Erros, 6. Telas e estados, 7. Critérios de aceite, 8. Pontos confirmados
 
 ### Community 169 - "sample_repository.dart"
 Cohesion: 0.12
@@ -973,19 +978,19 @@ Cohesion: 0.05
 Nodes (37): PrinterRepositoryImpl, PrinterRepository, button, db, h, main, menu, _noDefault (+29 more)
 
 ### Community 176 - "material_type.dart"
-Cohesion: 0.14
-Nodes (12): RecordInfo, activeRolls, archivedRolls, defaultCostPerKg, defaultCostUpdatedAt, id, info, MaterialType (+4 more)
+Cohesion: 0.13
+Nodes (13): activeRolls, archivedRolls, defaultCostPerKg, defaultCostUpdatedAt, id, info, MaterialType, MaterialTypeInput (+5 more)
 
 ### Community 177 - "materials_area.dart"
-Cohesion: 0.11
-Nodes (12): duplicate, editRoll, editType, MaterialRoutes, materialsArea, newRoll, newType, roll (+4 more)
+Cohesion: 0.07
+Nodes (20): duplicate, editRoll, editType, MaterialRoutes, materialsArea, newRoll, newType, roll (+12 more)
 
 ### Community 178 - "channels_fakes.dart"
 Cohesion: 0.06
 Nodes (31): _add, addBlank, archive, _at, changes, channelInput, channels, counts (+23 more)
 
 ### Community 179 - "lib/app/theme/app_typography.dart"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (19): AppMaxTextScale, AppText, AppTextScale, body, bodyStrong, build, child, display (+11 more)
 
 ### Community 180 - "date_field.dart"
@@ -993,32 +998,32 @@ Cohesion: 0.14
 Nodes (11): build, DateField, error, first, help, label, last, onChanged (+3 more)
 
 ### Community 181 - "channel_routes.dart"
-Cohesion: 0.10
-Nodes (10): form, path, sample, sampleArea, channel, ChannelRoutes, ChannelsDeps, create (+2 more)
+Cohesion: 0.20
+Nodes (6): channel, ChannelRoutes, ChannelsDeps, create, edit, list
 
 ### Community 183 - "009 — Histórico e comparação de simulações"
 Cohesion: 0.15
 Nodes (13): 009 — Histórico e comparação de simulações, 1. Objetivo, 2. Escopo, 3. Requisitos funcionais, 4. Regras, 5. Telas, 6. Critérios de aceite, 7. Pontos confirmados em 28/12/2026 (+5 more)
 
 ### Community 184 - "printer_list_page.dart"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (14): build, createState, _cubit, deps, dispose, _filter, _header, PrinterListCubit (+6 more)
 
 ### Community 185 - "flutter/lib/shared/components/cf_button.dart"
-Cohesion: 0.05
-Nodes (33): build, CfButton, CfButtonVariant, CfFooterActions, children, compact, icon, label (+25 more)
+Cohesion: 0.06
+Nodes (31): build, CfButton, CfButtonVariant, CfFooterActions, children, compact, icon, label (+23 more)
 
 ### Community 186 - "lib/app/gallery/component_gallery_page.dart"
 Cohesion: 0.09
 Nodes (20): build, _ComponentGalleryPageState, createState, dispose, _hours, _ledger, _margin, _minutes (+12 more)
 
-### Community 187 - "lib/shared/components/cf_nav_bar.dart"
-Cohesion: 0.07
-Nodes (24): build, CfCostBar, CfCostBars, fraction, items, label, share, value (+16 more)
+### Community 187 - "flutter/lib/shared/components/cf_profit_ledger.dart"
+Cohesion: 0.04
+Nodes (42): build, CfCostBar, CfCostBars, fraction, items, label, share, value (+34 more)
 
 ### Community 188 - "change_password_cubit.dart"
-Cohesion: 0.17
-Nodes (11): busy, ChangePasswordCubit, ChangePasswordState, confirmationError, currentError, done, failure, nextError (+3 more)
+Cohesion: 0.14
+Nodes (12): busy, ChangePasswordCubit, ChangePasswordState, confirmationError, currentError, done, failure, nextError (+4 more)
 
 ### Community 189 - "channel_repository_impl.dart"
 Cohesion: 0.11
@@ -1037,7 +1042,7 @@ Cohesion: 0.11
 Nodes (17): build, CfChip, CfFilterButton, CfSegmented, count, description, focusNode, icon (+9 more)
 
 ### Community 193 - "channel_list_page.dart"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (11): build, ChannelListCubit, ChannelListPage, _ChannelListPageState, createState, _cubit, deps, dispose (+3 more)
 
 ### Community 194 - "002 — Login e sessão"
@@ -1053,28 +1058,28 @@ Cohesion: 0.20
 Nodes (10): 002 — Tarefas, T001 — Sessão no armazenamento seguro, T002 — Domínio e regras de senha, T003 — Dados e contrato, T004 — Estado da sessão e rotas, T005 — Tela de login, T006 — Mais, provisória, e saída, T007 — Trocar senha (+2 more)
 
 ### Community 197 - "../../app/theme/app_dimens.dart"
-Cohesion: 0.05
-Nodes (31): build, _CfSheet, child, footer, title, build, SplashPage, channelStatus (+23 more)
+Cohesion: 0.06
+Nodes (32): build, _CfSheet, child, footer, title, build, CfStatus, CfStatusKind (+24 more)
 
 ### Community 198 - "areas.dart"
-Cohesion: 0.09
-Nodes (13): AppArea, appAreas, AreaPlace, builder, devTools, icon, label, path (+5 more)
+Cohesion: 0.07
+Nodes (17): AppArea, appAreas, AreaPlace, builder, devTools, icon, label, path (+9 more)
 
 ### Community 200 - "sao_paulo.dart"
 Cohesion: 0.50
 Nodes (3): inSaoPaulo, _offset, todayInSaoPaulo
 
 ### Community 201 - "flutter/lib/shared/components/cf_selection.dart"
-Cohesion: 0.10
-Nodes (18): build, CfNavBar, currentIndex, _item, _items, onSelected, build, CfChip (+10 more)
+Cohesion: 0.08
+Nodes (21): build, CfNavBar, currentIndex, _item, _items, onSelected, build, CfChip (+13 more)
 
 ### Community 202 - "flutter/lib/app/gallery/component_gallery_page.dart"
 Cohesion: 0.12
 Nodes (17): build, ComponentGalleryPage, _ComponentGalleryPageState, createState, dispose, _ledger, _margin, _open (+9 more)
 
 ### Community 206 - "materials_page.dart"
-Cohesion: 0.08
-Nodes (20): _cost, rollValues, toRoll, toRollSummary, type, MaterialsDeps, _address, build (+12 more)
+Cohesion: 0.12
+Nodes (15): MaterialsDeps, _address, build, _built, _content, createState, deps, didChangeDependencies (+7 more)
 
 ### Community 207 - "auth_app.dart"
 Cohesion: 0.10
@@ -1092,9 +1097,9 @@ Nodes (43): SessionHarness, db, h, main, openTypes, expectLater, _guidelines, ma
 Cohesion: 0.20
 Nodes (6): allowNegative, decimal, decimals, focusChanged, minDecimals, parsed
 
-### Community 211 - "record_detail_scaffold.dart"
-Cohesion: 0.15
-Nodes (10): actions, backLabel, build, _content, cubit, errorTitle, missingTitle, onBack (+2 more)
+### Community 211 - "start.dart"
+Cohesion: 0.13
+Nodes (7): build, child, PerAccount, buildApp, configureDependencies, env, session
 
 ### Community 212 - "Plano técnico — 002"
 Cohesion: 0.20
@@ -1113,32 +1118,32 @@ Cohesion: 0.14
 Nodes (14): 003 — Navegação, interface e padrões comuns, 10. Critérios de aceite, 11. Pontos confirmados, 1. Objetivo, 2. Escopo, 3. Navegação, 4. Aparência, 5. Listas (+6 more)
 
 ### Community 216 - "material_type_repository_impl.dart"
-Cohesion: 0.14
-Nodes (12): _changes, create, find, list, materialTypeEntity, options, remove, setDefaultCost (+4 more)
+Cohesion: 0.10
+Nodes (17): _changes, create, find, list, materialTypeEntity, options, remove, setDefaultCost (+9 more)
 
 ### Community 217 - "2. Banco"
 Cohesion: 0.33
 Nodes (6): 2. Banco, Configuração do Auth, Função `private.is_active_user()`, Padrão para as próximas specs, Permissões de `profiles`, Tabela `public.profiles`
 
-### Community 218 - "roll_detail_cubit.dart"
-Cohesion: 0.11
-Nodes (13): archive, _channels, reactivate, remove, setDefault, archive, close, reactivate (+5 more)
+### Community 218 - "channel_detail_cubit.dart"
+Cohesion: 0.22
+Nodes (5): archive, _channels, reactivate, remove, setDefault
 
 ### Community 219 - "3. CLI"
 Cohesion: 0.40
 Nodes (5): 3. CLI, Comandos, Erros, Interpretador, Senha
 
 ### Community 220 - "records.dart"
-Cohesion: 0.11
-Nodes (16): _changes, createdAt, createdBy, id, isRecordId, of, publish, publishAll (+8 more)
+Cohesion: 0.12
+Nodes (15): _changes, createdAt, createdBy, id, isRecordId, of, publish, publishAll (+7 more)
 
 ### Community 221 - "003 — Plano técnico"
 Cohesion: 0.17
 Nodes (12): 003 — Plano técnico, 10. Testes, 11. Riscos, 1. Pacotes novos, 2. Código do design, 3. Casca e rotas, 4. Formatos, 5. Campos (+4 more)
 
 ### Community 222 - "session_expired_sheet.dart"
-Cohesion: 0.19
-Nodes (10): ReauthCubit, ReauthState, build, createState, dispose, _password, _SessionExpiredSheet, _SessionExpiredSheetState (+2 more)
+Cohesion: 0.11
+Nodes (19): build, createState, dispose, _email, LoginPage, _LoginPageState, _password, _submit (+11 more)
 
 ### Community 223 - "roll_contract_test.dart"
 Cohesion: 0.14
@@ -1153,60 +1158,60 @@ Cohesion: 0.10
 Nodes (18): _client, countIncomplete, create, delete, _detail, find, list, _order (+10 more)
 
 ### Community 226 - "materials_app.dart"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (11): ensureVisible, enterText, fieldNamed, openMaterials, pump, pumpAndSettle, router, smallScreen (+3 more)
 
-### Community 227 - "decimal_contract_test.dart"
-Cohesion: 0.17
-Nodes (9): cleanup, client, _config, insert, _large, main, name, _small (+1 more)
+### Community 227 - "package:supabase_flutter/supabase_flutter.dart"
+Cohesion: 0.08
+Nodes (18): _client, _columns, find, patch, SettingsDatasource, _table, _httpStatus, mapSupabaseError (+10 more)
 
 ### Community 228 - "form_loader.dart"
 Cohesion: 0.17
 Nodes (10): backLabel, build, createState, _cubit, dispose, errorTitle, FormLoader, _FormLoaderState (+2 more)
 
-### Community 229 - "auth_repository_test.dart"
-Cohesion: 0.08
-Nodes (20): AuthRepositoryImpl, AuthEvent, AuthRepository, changePassword, currentSession, events, findProfile, signIn (+12 more)
+### Community 229 - "auth_repository.dart"
+Cohesion: 0.18
+Nodes (9): AuthRepositoryImpl, AuthEvent, AuthRepository, changePassword, currentSession, events, findProfile, signIn (+1 more)
 
 ### Community 230 - "network_interface.dart"
 Cohesion: 0.40
 Nodes (3): source, _up, watchNetworkInterface
 
 ### Community 231 - "login_cubit.dart"
-Cohesion: 0.10
-Nodes (17): attempted, busy, _checkAccess, emailError, failure, passwordError, _refuse, _repository (+9 more)
+Cohesion: 0.17
+Nodes (11): attempted, busy, _checkAccess, emailError, failure, LoginCubit, LoginState, passwordError (+3 more)
 
 ### Community 232 - "file_draft_store.dart"
 Cohesion: 0.10
 Nodes (17): delete, DraftKind, DraftStore, exists, read, write, clear, delete (+9 more)
 
 ### Community 233 - "material_type_repository.dart"
-Cohesion: 0.14
-Nodes (12): MaterialTypeSummary, activeCount, create, find, list, NoFilters, options, remove (+4 more)
+Cohesion: 0.18
+Nodes (9): activeCount, create, find, list, options, remove, setDefaultCost, summary (+1 more)
 
-### Community 234 - "flutter/lib/shared/components/cf_profit_ledger.dart"
-Cohesion: 0.15
-Nodes (12): build, CfLedgerKind, CfProfitLedger, end, entries, entry, kind, label (+4 more)
+### Community 234 - "login_gate.dart"
+Cohesion: 0.14
+Nodes (9): build, child, isProduction, repository, serverUrl, HealthConnectionRepository, check, ConnectionRepository (+1 more)
 
 ### Community 235 - "006 — Tarefas"
 Cohesion: 0.17
 Nodes (12): 006 — Tarefas, Cobertura, T001 — Domínio dos canais, T002 — Dados dos canais, T003 — Lista de canais, T004 — Formulário do canal, T005 — Detalhe e ações do canal, T006 — Domínio e dados dos parâmetros (+4 more)
 
-### Community 236 - "../../../core/page_result.dart"
-Cohesion: 0.20
-Nodes (8): defaultCostFrom, _join, rollCostFor, rollCostPerGram, rollCostPerKg, rollLabel, rollTitle, rollTotalCost
+### Community 236 - "shell_test.dart"
+Cohesion: 0.15
+Nodes (8): _area, _areas, h, _id, main, offset, tab, tap
 
 ### Community 237 - "008 — Plano técnico"
 Cohesion: 0.18
 Nodes (11): 008 — Plano técnico, 10. Riscos, 1. Estrutura, 2. Domínio, 3. Dados, 4. Formulário, 5. Atalhos, 6. Rascunho (+3 more)
 
 ### Community 238 - "contract_client.dart"
-Cohesion: 0.12
-Nodes (13): _httpStatus, mapSupabaseError, _neutral, account, client, _config, contractClient, createSimulation (+5 more)
+Cohesion: 0.18
+Nodes (10): account, client, _config, contractClient, createSimulation, env, printerId, sales (+2 more)
 
 ### Community 239 - "sample_page.dart"
-Cohesion: 0.13
-Nodes (11): build, createState, _cubit, dispose, path, _Record, repository, SamplePage (+3 more)
+Cohesion: 0.11
+Nodes (14): build, createState, _cubit, dispose, path, _Record, repository, SamplePage (+6 more)
 
 ### Community 240 - "003 — Navegação, interface e padrões comuns"
 Cohesion: 0.12
@@ -1216,12 +1221,12 @@ Nodes (17): 003 — Navegação, interface e padrões comuns, 1. Objetivo, 2. Es
 Cohesion: 0.15
 Nodes (9): Aprovadas, Dados inventados, Decisões sem estar no pedido, O que foi conferido, Requisitos das specs ainda sem desenho, Design do aplicativo, Levar para o aplicativo, Limites do protótipo (+1 more)
 
-### Community 242 - "login_page.dart"
-Cohesion: 0.20
-Nodes (9): LoginCubit, LoginState, createState, dispose, _email, LoginPage, _LoginPageState, _password (+1 more)
+### Community 242 - "settings.dart"
+Cohesion: 0.17
+Nodes (11): RecordInfo, energy, info, labor, LaborInput, maintenance, MaintenanceInput, MaintenanceMode (+3 more)
 
 ### Community 243 - "007 — Motor de cálculo em Dart"
-Cohesion: 0.14
+Cohesion: 0.20
 Nodes (10): 007 — Motor de cálculo em Dart, 1. Objetivo, 2. Escopo, 3. Requisitos funcionais, 4. Regras, 5. Diferença de tipos, 6. Conteúdo dos vetores, 7. Trabalho no repositório web (+2 more)
 
 ### Community 244 - "_"
@@ -1233,8 +1238,8 @@ Cohesion: 0.15
 Nodes (11): _client, _counts, delete, find, insert, list, MaterialTypeDatasource, options (+3 more)
 
 ### Community 246 - "../../../core/records.dart"
-Cohesion: 0.09
-Nodes (18): archive, create, find, list, reactivate, remove, update, archive (+10 more)
+Cohesion: 0.08
+Nodes (19): archive, counts, create, find, findDefault, list, reactivate, remove (+11 more)
 
 ### Community 247 - "../components/components.dart"
 Cohesion: 0.18
@@ -1261,8 +1266,8 @@ Cohesion: 0.20
 Nodes (10): 004 — Tarefas, Encerramento, T001 — Domínio, T002 — Dados, T003 — Lista, filtros e "Mais", T004 — Formulário, T005 — Tipo excluído durante o cadastro, T006 — Detalhe (+2 more)
 
 ### Community 253 - "page_result.dart"
-Cohesion: 0.18
-Nodes (10): activeCount, items, ListFilters, ListQuery, PageResult, pageSize, summary, total (+2 more)
+Cohesion: 0.22
+Nodes (7): activeCount, items, ListQuery, PageResult, pageSize, summary, total
 
 ### Community 254 - "005 — Materiais e filamentos"
 Cohesion: 0.20
@@ -1284,9 +1289,9 @@ Nodes (9): 006 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Consultas, 4. G
 Cohesion: 0.12
 Nodes (8): AppEnv, env, main, _currency, DecimalInputFormatter, formatEditUpdate, _insertedRange, integer
 
-### Community 260 - "connection_status_cubit.dart"
-Cohesion: 0.25
-Nodes (6): close, ConnectionStatusCubit, _interface, _reached, _subscriptions, _update
+### Community 260 - "settings_rules.dart"
+Cohesion: 0.17
+Nodes (11): budgetPerHour, checkChannel, divideDecimals, general, generalMaintenance, MaintenanceSource, PendingItem, pendingItems (+3 more)
 
 ### Community 261 - "lib/shared/components/cf_profit_ledger.dart"
 Cohesion: 0.13
@@ -1304,9 +1309,9 @@ Nodes (8): 004 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Consultas, 4. G
 Cohesion: 0.13
 Nodes (14): activeCount, Call, calls, changes, cubit, failure, FakeList, hold (+6 more)
 
-### Community 267 - "roll_form_values.dart"
-Cohesion: 0.13
-Nodes (13): _empty, emptyRoll, liveCost, _max, price, rollInputOf, RollValues, rollValuesOf (+5 more)
+### Community 267 - "../../../core/decimal.dart"
+Cohesion: 0.06
+Nodes (28): isPercentSumValid, percentSum, defaultCostFrom, _join, rollCostFor, rollCostPerGram, rollCostPerKg, rollLabel (+20 more)
 
 ### Community 268 - "flutter/lib/shared/components/cf_summary_bar.dart"
 Cohesion: 0.15
@@ -1317,8 +1322,8 @@ Cohesion: 0.25
 Nodes (8): 005 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Consultas, 4. Gravação, 5. Telas, 6. Testes, 7. Riscos
 
 ### Community 270 - "static const"
-Cohesion: 0.22
-Nodes (5): InstallGuard, marker, _preferences, run, _storage
+Cohesion: 0.18
+Nodes (6): InstallGuard, marker, _preferences, run, _storage, SecureSessionStorage
 
 ### Community 271 - "M014 — Backup"
 Cohesion: 0.22
@@ -1328,21 +1333,21 @@ Nodes (8): Critérios de aceite, Escopo, M014 — Backup, Objetivo, Pontos a con
 Cohesion: 0.29
 Nodes (4): build, ConnectionBanner, form, offline
 
-### Community 274 - "local_data.dart"
-Cohesion: 0.29
-Nodes (5): _cleaners, clear, _clearTemporary, LocalData, register
+### Community 274 - "_"
+Cohesion: 0.12
+Nodes (8): _, GetItInjectableX, init, _cleaners, clear, _clearTemporary, LocalData, register
 
 ### Community 275 - "001 — Plano técnico"
-Cohesion: 0.14
+Cohesion: 0.17
 Nodes (12): 001 — Plano técnico, 10. Testes, 11. Riscos, 1. Situação atual, 2. Pacotes, 3. Estrutura criada, 4. Ambientes, 5. Rede e erros (+4 more)
 
 ### Community 276 - "package:flutter_test/flutter_test.dart"
-Cohesion: 0.05
-Nodes (25): d, main, table, main, _ok, main, next, main (+17 more)
+Cohesion: 0.06
+Nodes (20): d, main, table, main, _ok, main, next, main (+12 more)
 
-### Community 277 - "package:go_router/go_router.dart"
-Cohesion: 0.29
-Nodes (4): openMore, openPrinters, router, tapOn
+### Community 277 - "printer_repository.dart"
+Cohesion: 0.18
+Nodes (9): archive, countIncomplete, create, find, list, reactivate, remove, setDefault (+1 more)
 
 ### Community 278 - "001 — Tarefas"
 Cohesion: 0.17
@@ -1352,29 +1357,37 @@ Nodes (12): 001 — Tarefas, Fecho — `completed` em 28/12/2026, T001 — Criar
 Cohesion: 0.67
 Nodes (3): 7. Telas, Formatos, Situações
 
-### Community 281 - "../../core/decimal.dart"
-Cohesion: 0.14
-Nodes (10): isPercentSumValid, percentSum, fixedFeeBasisLabels, hasNoFees, isZero, depreciationPerHour, divideDecimals, isMaxPowerValid (+2 more)
+### Community 281 - "reauth_cubit.dart"
+Cohesion: 0.20
+Nodes (8): account, busy, _checkAccess, failure, passwordError, _refuse, _repository, submit
+
+### Community 282 - "settings_repository.dart"
+Cohesion: 0.25
+Nodes (6): SettingsRepositoryImpl, saveEnergy, saveLabor, saveMaintenance, saveProduction, SettingsRepository
 
 ### Community 283 - "dart:io"
-Cohesion: 0.06
-Nodes (23): _key, main, _parse, _rejects, _group, _hex, main, _tokens (+15 more)
+Cohesion: 0.05
+Nodes (26): _key, main, _parse, _rejects, main, position, _pump, pumpWidget (+18 more)
 
 ### Community 284 - "connection_cubit.dart"
-Cohesion: 0.08
-Nodes (19): build, child, isProduction, LoginGate, repository, serverUrl, HealthConnectionRepository, check (+11 more)
+Cohesion: 0.16
+Nodes (10): LoginGate, check, ConnectionCubit, ConnectionStatus, _repository, _running, build, ConnectionPage (+2 more)
 
 ### Community 285 - "channel_dto.dart"
-Cohesion: 0.25
-Nodes (7): _bases, _basis, channelValues, _decimal, summary, toChannel, toChannelSummary
+Cohesion: 0.15
+Nodes (10): _bases, _basis, channelValues, _decimal, summary, toChannel, toChannelSummary, fixedFeeBasisLabels (+2 more)
 
 ### Community 286 - "incomplete_printers.dart"
-Cohesion: 0.14
-Nodes (13): build, _changes, close, createState, _cubit, deps, dispose, IncompletePrintersSummary (+5 more)
+Cohesion: 0.13
+Nodes (13): build, _changes, close, createState, _cubit, deps, dispose, IncompletePrintersCubit (+5 more)
+
+### Community 287 - "revocation_detector.dart"
+Cohesion: 0.29
+Nodes (5): close, _inner, reset, _revoked, send
 
 ### Community 288 - "printers_area.dart"
 Cohesion: 0.15
-Nodes (6): create, edit, list, printer, PrinterRoutes, printersArea
+Nodes (7): create, edit, list, printer, PrinterRoutes, printersArea, PrintersDeps
 
 ### Community 289 - "package:controla_fluxo_3d/core/records.dart"
 Cohesion: 0.25
@@ -1384,53 +1397,89 @@ Nodes (5): build, changes, failure, main, value
 Cohesion: 0.18
 Nodes (7): archive, close, _printers, reactivate, remove, setDefault, _typeChanges
 
-### Community 293 - "docs/sdd/project/architecture.md"
-Cohesion: 0.17
-Nodes (11): controla-fluxo-3d-app, Arquivadas, Ativas, na ordem de implementação, Vocabulário de status, Índice de specs, Comandos, Controla Fluxo 3D — aplicativo, Executar (+3 more)
+### Community 291 - "connection_fakes.dart"
+Cohesion: 0.29
+Nodes (4): answers, calls, check, connectionPage
+
+### Community 292 - "printer_rules_test.dart"
+Cohesion: 0.29
+Nodes (5): d, hours, main, power, price
+
+### Community 293 - "Controla Fluxo 3D — aplicativo"
+Cohesion: 0.33
+Nodes (6): Comandos, Controla Fluxo 3D — aplicativo, Executar, Goldens, Preparo, Testes de contrato
 
 ### Community 294 - "Tokens"
 Cohesion: 0.40
 Nodes (5): Cores, Elevação e movimento, Espaçamento, raios e tamanhos, Tipografia, Tokens
 
-### Community 295 - "record_detail_cubit.dart"
-Cohesion: 0.20
-Nodes (8): _changes, close, DetailStatus, error, record, refresh, _request, status
+### Community 295 - "M012 — Início"
+Cohesion: 0.33
+Nodes (6): Critérios de aceite, M012 — Início, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
 
 ### Community 296 - "Componentes"
 Cohesion: 0.50
 Nodes (3): Componentes, Diferenças entre o código e o design, Sem componente próprio
 
+### Community 297 - "6. Regras"
+Cohesion: 0.33
+Nodes (6): 6. Regras, Itens arquivados e atualização de parâmetros, Lista e comparação, Situação e gravação, Trocas, Valores salvos
+
 ### Community 299 - "auth_datasource.dart"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (7): changes, _client, currentSession, findProfile, signIn, signOut, updatePassword
+
+### Community 300 - "Arquitetura e decisões"
+Cohesion: 0.40
+Nodes (5): Arquitetura e decisões, Decisões de produto, Decisões técnicas, Pendências, Visão geral
 
 ### Community 301 - "record_action.dart"
 Cohesion: 0.20
 Nodes (11): ChannelDetailCubit, Roll, RollDetailCubit, PrinterDetail, PrinterDetailCubit, act, ActionResult, _busy (+3 more)
 
+### Community 302 - "5. Requisitos funcionais"
+Cohesion: 0.40
+Nodes (5): 5. Requisitos funcionais, Comparação de canais, Preenchimento, Resultado, Salvar e consultar
+
+### Community 304 - "package:flutter/widgets.dart"
+Cohesion: 0.29
+Nodes (3): appLocale, appLocalizationsDelegates, printerStatus
+
+### Community 305 - "Índice de specs"
+Cohesion: 0.50
+Nodes (4): Arquivadas, Ativas, na ordem de implementação, Vocabulário de status, Índice de specs
+
+### Community 306 - "3. Requisitos funcionais"
+Cohesion: 0.50
+Nodes (4): 3. Requisitos funcionais, Ambientes, Base comum, Projeto
+
+### Community 307 - "Índice das specs"
+Cohesion: 0.50
+Nodes (4): Arquivadas, Ativas, Vocabulário de status, Índice das specs
+
 ### Community 309 - "material_type_list.dart"
-Cohesion: 0.09
-Nodes (17): _count, materialTypeValues, readDecimal, toMaterialType, toMaterialTypeSummary, build, close, count (+9 more)
+Cohesion: 0.08
+Nodes (20): build, close, count, createState, _cubit, deps, dispose, MaterialTypeList (+12 more)
 
 ## Knowledge Gaps
-- **2472 isolated node(s):** `ChannelRoutes`, `list`, `create`, `channel`, `edit` (+2467 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3908 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2527 isolated node(s):** `_table`, `_columns`, `_client`, `find`, `patch` (+2522 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3970 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `_`, `package:flutter/services.dart`, `connection_status_cubit.dart`, `more_page.dart`, `local_data.dart`, `material_type_contract_test.dart`, `dart:io`, `connection_cubit.dart`, `health_connection_repository.dart`, `package:controla_fluxo_3d/core/records.dart`, `auth_datasource.dart`, `start_supabase_test.dart`, `package:http/http.dart`, `open_forms.dart`, `materials_fakes.dart`, `printer_form_test.dart`, `auth_repository_impl.dart`, `auth_fakes.dart`, `auth_app.dart`, `records.dart`, `roll_contract_test.dart`, `package:controla_fluxo_3d/core/errors/app_error.dart`, `auth_repository_test.dart`, `file_draft_store.dart`, `contract_client.dart`, `check_access.dart`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `ChannelRoutes`, `list`, `create` to the rest of the system?**
-  _2472 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `_` connect `_` to `_`, `package:flutter/services.dart`, `static const`, `material_type_contract_test.dart`, `dart:io`, `health_connection_repository.dart`, `package:controla_fluxo_3d/core/records.dart`, `connection_fakes.dart`, `start_supabase_test.dart`, `package:http/http.dart`, `open_forms.dart`, `materials_fakes.dart`, `printer_form_test.dart`, `auth_repository_impl.dart`, `change_password_cubit.dart`, `auth_fakes.dart`, `auth_app.dart`, `session_expired_sheet.dart`, `_`, `roll_contract_test.dart`, `package:supabase_flutter/supabase_flutter.dart`, `auth_repository.dart`, `file_draft_store.dart`, `login_gate.dart`, `settings_repository_impl.dart`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **What connects `_table`, `_columns`, `_client` to the rest of the system?**
+  _2527 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app_colors.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected._
-- **Why does `AppLog` connect `health_connection_repository.dart` to `_`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `SessionCubit` connect `session_expired_sheet.dart` to `session_cubit.dart`, `more_page.dart`, `_`, `start.dart`, `StatelessWidget`, `change_password_cubit.dart`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `app_dimens.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected._
-- **Why does `SessionCubit` connect `more_page.dart` to `connection_status_cubit.dart`, `session_cubit.dart`, `login_page.dart`, `StatelessWidget`, `session_expired_sheet.dart`, `_`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Why does `ConnectionRepository` connect `login_gate.dart` to `_`, `connection_cubit.dart`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Should `cf_field.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.05555555555555555 - nodes in this community are weakly interconnected._

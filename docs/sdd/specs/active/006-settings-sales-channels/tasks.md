@@ -39,9 +39,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `presentation/detail/` e `channel_detail_test.dart`. Acrescentado, como no detalhe da impressora: aviso com "Configurar canal" no canal não configurado. `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture`: 55 verdes.
 
 ## T006 — Domínio e dados dos parâmetros
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-006-01, 02, 09, 10, 11, CA-M006-01, CA-M006-03, CA-M006-05 · **Plano:** §2 a §4
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-006-01, 02, 09, 10, 11, CA-M006-01, CA-M006-03, CA-M006-05 · **Plano:** §2 a §4
 - **Pronto quando:** os casos de `settingsRules.test.ts` do web passam, e o contrato prova que cada categoria grava só as próprias colunas, que a segunda gravação com versão antiga é conflito e que trocar o modo mantém os valores do outro.
 - **Commit:** `feat(settings): lê e grava parâmetros gerais [T006]`
+- **Registro (28/12/2026):** `lib/features/settings/{domain,data}/`, `settings_rules_test.dart` e `settings_contract_test.dart`. `flutter analyze` sem avisos; `flutter test test/features/settings test/architecture`: 47 verdes; contrato no Supabase local: 4 verdes.
 
 ## T007 — Formulários de categoria
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M006-03, RF-M006-04, CA-M006-01, 05, 07 · **Plano:** §5
