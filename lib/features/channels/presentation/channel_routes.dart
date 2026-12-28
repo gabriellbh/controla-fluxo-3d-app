@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/area_routes.dart';
 import '../../../core/open_forms.dart';
 import '../../../core/records.dart';
 import '../domain/channel_repository.dart';
+import 'form/channel_form_page.dart';
 
 typedef ChannelsDeps = ({
   ChannelRepository channels,
@@ -23,4 +25,27 @@ abstract final class ChannelRoutes {
 List<RouteBase> channelRoutes(
   ChannelsDeps deps,
   GlobalKey<NavigatorState> root,
-) => [];
+) => [
+  formRoute(
+    root,
+    path: 'new',
+    builder: (context, state) => ChannelFormPage(deps: deps),
+  ),
+  recordRoute(
+    missingTitle: 'Este canal não existe mais',
+    backLabel: 'Ver os canais',
+    listPath: ChannelRoutes.list,
+    builder: (context, id) => const SizedBox.shrink(),
+    routes: [
+      formRoute(
+        root,
+        path: 'edit',
+        builder: (context, state) => ChannelFormPage(
+          deps: deps,
+          id: state.pathParameters['id'],
+          focus: state.uri.queryParameters['focus'],
+        ),
+      ),
+    ],
+  ),
+];

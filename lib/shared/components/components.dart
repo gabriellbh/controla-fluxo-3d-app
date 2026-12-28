@@ -7,6 +7,7 @@ export 'cf_field.dart';
 export 'cf_list_row.dart';
 export 'cf_nav_bar.dart';
 export 'cf_overlays.dart';
+export 'cf_percent_bar.dart';
 export 'cf_price_ruler.dart';
 export 'cf_profit_ledger.dart';
 export 'cf_screen.dart';

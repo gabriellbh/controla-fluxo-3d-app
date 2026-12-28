@@ -26,10 +26,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `lib/features/channels/presentation/` (rotas, lista, filtro, textos), fakes e `channel_list_test.dart`. `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture`: 37 verdes.
 
 ## T004 — Formulário do canal
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M006-06, CA-M006-02, CA-M006-10 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M006-06, CA-M006-02, CA-M006-10 · **Plano:** §5
 - Inclui `CfPercentBar` e, se preciso, `CfOptionCard`, com exemplos na galeria.
 - **Pronto quando:** a soma muda a cada tecla, `?focus=commission` leva ao campo, e cada mensagem da §6 da spec aparece no lugar certo.
 - **Commit:** `feat(channels): cria formulário do canal [T004]`
+- **Registro (28/12/2026):** `presentation/form/`, `CfPercentBar`, `CfOptionCard`, galeria e `channel_form_test.dart`. Desvio: no iOS os percentuais ficam em duas colunas e a margem abaixo, porque o botão "Avançar" (RF-M003-17) não cabe em um terço de 360 px. `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture test/app test/shared`: 209 verdes.
 
 ## T005 — Detalhe e ações do canal
 **Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RF-M006-07, CA-M006-09 · **Plano:** §4, §5

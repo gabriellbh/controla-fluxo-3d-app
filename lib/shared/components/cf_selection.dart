@@ -171,3 +171,83 @@ class CfSegmented<T> extends StatelessWidget {
     );
   }
 }
+
+/// Uma de poucas opções que pedem explicação. Selecionada: borda, fundo e
+/// marca.
+class CfOptionCard extends StatelessWidget {
+  const CfOptionCard({
+    required this.title,
+    required this.description,
+    required this.selected,
+    required this.onTap,
+    this.focusNode,
+    super.key,
+  });
+
+  final String title;
+  final String description;
+  final bool selected;
+  final VoidCallback? onTap;
+  final FocusNode? focusNode;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        inMutuallyExclusiveGroup: true,
+        child: Material(
+          color: c.background,
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.medium,
+            side: BorderSide(
+              color: selected ? c.highlight : c.borderField,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            focusNode: focusNode,
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppSizes.touch),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  spacing: AppSpacing.md,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: AppText.bodyStrong.copyWith(color: c.text),
+                          ),
+                          Text(
+                            description,
+                            style: AppText.support.copyWith(
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (selected)
+                      Icon(
+                        AppIcons.check,
+                        size: AppSizes.iconSmall,
+                        color: c.highlight,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
