@@ -5,9 +5,14 @@
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
 
 ## T001 — Sessão no armazenamento seguro
-**Situação:** Pendente · **Depende de:** 001 · **Cobre:** RN-M002-01, RN-M002-04 · **Plano:** §1, §4
+**Situação:** Concluída · **Depende de:** 001 · **Cobre:** RN-M002-01, RN-M002-04 · **Plano:** §1, §4
 - `SecureSessionStorage` e `InstallGuard`, ligados ao início do Supabase.
 - **Pronto quando:** os testes cobrem primeira abertura com sessão antiga, abertura seguinte e leitura que falha; nada da sessão aparece em `shared_preferences`.
+
+**Registro:**
+- Arquivos: `lib/infrastructure/session/{secure_session_storage,install_guard}.dart`, `lib/infrastructure/supabase/supabase_module.dart` (`startSupabase`), `lib/app/injection.dart` (e `.config.dart`), `lib/main.dart`, `pubspec.yaml`, `pubspec.lock`, `test/infrastructure/session/`.
+- `tool/gen.sh`, `dart format lib test tool`, `tool/check.sh`: 238 testes verdes, análise sem avisos.
+- Branch `feat/002-auth` criada a partir de `main`, porque `develop` ainda não tem a 001.
 
 ## T002 — Domínio e regras de senha
 **Situação:** Pendente · **Depende de:** 001 · **Cobre:** RF-M002-02, RF-M002-06, RN-M002-02 · **Plano:** §3

@@ -7,6 +7,7 @@ import '../core/log.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
 import '../infrastructure/http/timeout_client.dart';
+import '../infrastructure/session/secure_session_storage.dart';
 import '../infrastructure/supabase/supabase_module.dart';
 import 'env.dart';
 import 'injection.config.dart';
@@ -14,9 +15,9 @@ import 'injection.config.dart';
 final getIt = GetIt.instance;
 
 @InjectableInit(ignoreUnregisteredTypes: [AppEnv])
-void configureDependencies(AppEnv env) {
+Future<void> configureDependencies(AppEnv env) async {
   getIt.registerSingleton<AppEnv>(env);
-  getIt.init();
+  await getIt.init();
 }
 
 @module
@@ -28,12 +29,20 @@ abstract class AppModule {
   AppLog log(AppEnv env) => AppLog(verbose: !env.isProduction);
 
   @lazySingleton
-  SupabaseClient supabase(AppEnv env, http.Client client) =>
-      buildSupabaseClient(
-        url: env.supabaseUrl,
-        publishableKey: env.publishableKey,
-        httpClient: client,
-      );
+  SecureSessionStorage sessionStorage() => SecureSessionStorage();
+
+  @preResolve
+  @lazySingleton
+  Future<SupabaseClient> supabase(
+    AppEnv env,
+    http.Client client,
+    SecureSessionStorage storage,
+  ) => startSupabase(
+    url: env.supabaseUrl,
+    publishableKey: env.publishableKey,
+    httpClient: client,
+    storage: storage,
+  );
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

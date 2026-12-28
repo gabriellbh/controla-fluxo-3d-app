@@ -7,7 +7,8 @@ import 'app/injection.dart';
 import 'app/router.dart';
 import 'features/connection/presentation/invalid_config_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   final AppEnv env;
   try {
     env = AppEnv.parse(
@@ -20,6 +21,6 @@ void main() {
     runApp(InvalidConfigApp(home: InvalidConfigPage(variable: error.variable)));
     return;
   }
-  configureDependencies(env);
+  await configureDependencies(env);
   runApp(App(router: buildRouter()));
 }
