@@ -72,9 +72,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Desvio:** usa `SupabaseClient` direto, sem `Supabase.initialize`, que guardaria a sessão fora do armazenamento seguro. A sessão fica em memória até a 002.
 
 ## T007 — Provar o decimal exato
-**Situação:** Pendente · **Depende de:** T004, T006 · **Cobre:** CA-M001-02, PM1 · **Plano:** §10
+**Situação:** Concluída · **Depende de:** T004, T006 · **Cobre:** CA-M001-02, PM1 · **Plano:** §10
 - `test/contract/`, com a marca `contract`, e as instruções para criar a conta de teste no Supabase local.
 - **Pronto quando:** os valores voltam idênticos por tabela e por função. O resultado é registrado em `architecture.md`. **Se falhar, parar e avisar**: as demais specs dependem disto.
+
+**Registro (27/12/2026)**
+- Arquivos: `test/contract/decimal_contract_test.dart`, `test/contract/create_test_user.sh`, `architecture.md` (PM1).
+- `test/contract/create_test_user.sh` e `flutter test --tags contract`: código 0, 4 testes verdes contra o Supabase local. Nenhum registro `contract-%` sobrou em materiais, impressoras, produtos, canais e vendas. A conta de teste fica no banco local.
+- **Desvios do plano §10:** a venda é criada concluída (o relatório só soma concluída), depois cancelada e excluída, sem precisar de `db:reset`. A conta é criada pela API local, e não pelo CLI do web, porque o `.env` do web aponta para o Supabase hospedado.
 
 ## T008 — Tela de conexão
 **Situação:** Bloqueada · **Depende de:** T006 · **Cobre:** RF-M001-06, 09, 10 · **Plano:** §8

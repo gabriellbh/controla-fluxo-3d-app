@@ -54,7 +54,7 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 
 | ID | Verificar | Spec |
 | --- | --- | --- |
-| PM1 | Decimal exato no `supabase_flutter`, em `select` e em `rpc`, com ordem, intervalo e contagem | 001 |
+| PM1 | **Resolvida (27/12/2026):** com `::text`, o decimal volta idêntico em `select` e em `rpc`, com ordem, intervalo e contagem; a gravação envia texto. `test/contract/decimal_contract_test.dart` | 001 |
 | PM2 | `current_password` na troca de senha | 002 |
 | PM3 | Sessão segura após fechar e após reinstalar no iOS | 002 |
 | PM7 | Contagem de rolos por tipo, na mesma consulta | 005 |

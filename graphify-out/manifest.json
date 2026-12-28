@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
-    "mtime": 1798419366.8334727,
-    "seen": 1798420267.345164,
-    "ast_hash": "9173ae5f30a0b8e833a5e19c58b16bfa",
+    "mtime": 1798424669.1626263,
+    "seen": 1798424670.588851,
+    "ast_hash": "3f92e452b4e5a74b73446420dcff0a39",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/001-foundation/plan.md": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/001-foundation/tasks.md": {
-    "mtime": 1798420431.9245262,
-    "seen": 1798424567.394022,
-    "ast_hash": "188e73f383be46e1bf6fb7fdce8c8e59",
+    "mtime": 1798424669.162861,
+    "seen": 1798424670.588856,
+    "ast_hash": "7f8a49e83d3f53656a9e8974398c692f",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/002-auth/plan.md": {
@@ -2133,6 +2133,18 @@
     "mtime": 1798423730.5335662,
     "seen": 1798424567.3943172,
     "ast_hash": "503309256d9180293176e3bce4eee8e6",
+    "semantic_hash": ""
+  },
+  "test/contract/create_test_user.sh": {
+    "mtime": 1798424641.080182,
+    "seen": 1798424670.58865,
+    "ast_hash": "3f8ab7acc934747faf84cd44679a62b6",
+    "semantic_hash": ""
+  },
+  "test/contract/decimal_contract_test.dart": {
+    "mtime": 1798424641.0863237,
+    "seen": 1798424670.588651,
+    "ast_hash": "791b5e41f77393d228eb367f66611213",
     "semantic_hash": ""
   }
 }
