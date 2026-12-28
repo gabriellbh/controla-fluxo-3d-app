@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/open_forms.dart';
 import '../features/auth/domain/auth_repository.dart';
 import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/login/login_cubit.dart';
@@ -18,6 +19,7 @@ abstract final class Routes {
   static const splash = '/splash';
   static const login = '/login';
   static const more = '/more';
+  static const password = '/account/password';
 }
 
 /// Para onde o estado da sessão manda quem está em [location].
@@ -36,6 +38,7 @@ String? _redirect(SessionState state, String location) => switch (state) {
 GoRouter buildRouter({
   required SessionCubit session,
   required AuthRepository auth,
+  required OpenForms forms,
   required ConnectionRepository connection,
   required bool isProduction,
   required String serverUrl,
@@ -66,7 +69,9 @@ GoRouter buildRouter({
     ),
     GoRoute(
       path: Routes.more,
-      builder: (context, state) => const _PerAccount(child: MorePage()),
+      builder: (context, state) => _PerAccount(
+        child: MorePage(forms: forms, passwordRoute: Routes.password),
+      ),
     ),
   ],
 );

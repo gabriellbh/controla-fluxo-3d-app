@@ -61,8 +61,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Sem conferir o perfil depois do login (rede caiu), o aplicativo sai e mostra a falha de conexão, como o web.
 
 ## T006 — Mais, provisória, e saída
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M002-05, RF-M002-08 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M002-05, RF-M002-08 · **Plano:** §2
 - **Pronto quando:** nome e e-mail aparecem, sair leva ao login, e voltar não mostra tela anterior (CA-M002-06).
+
+**Registro:**
+- Arquivos: `lib/app/more/more_page.dart`, `lib/app/{router,start}.dart`, `test/features/auth/{more_test,auth_app}.dart`.
+- `tool/check.sh`: verde.
+- A faixa "Sem conexão. Os dados podem estar desatualizados." (texto da 003) aparece em "Mais" quando o perfil não pôde ser conferido.
+- A confirmação de saída só aparece com formulário alterado; o texto de rascunho do design entra na 003.
+- "Trocar senha" leva a uma rota criada na T007.
 
 ## T007 — Trocar senha
 **Situação:** Pendente · **Depende de:** T003, T006 · **Cobre:** RF-M002-06 · **Plano:** §7, §8

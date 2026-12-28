@@ -17,6 +17,7 @@ Future<GoRouter> pumpApp(
   final router = buildRouter(
     session: h.cubit,
     auth: h.repository,
+    forms: h.forms,
     connection: FakeConnectionRepository(connection),
     isProduction: false,
     serverUrl: 'http://127.0.0.1:54321',

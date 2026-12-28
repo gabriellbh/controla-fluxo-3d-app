@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/002-auth/tasks.md": {
-    "mtime": 1798462540.24746,
-    "seen": 1798462541.8862772,
-    "ast_hash": "f3bc5d63f0a15839a612e893e7d821bf",
+    "mtime": 1798462607.2403126,
+    "seen": 1798462608.819485,
+    "ast_hash": "c6c2e4be25a5a285bb2efe76ca0f1d8a",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/003-app-shell-ui/plan.md": {
@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "lib/app/router.dart": {
-    "mtime": 1798462483.703784,
-    "seen": 1798462541.8861508,
-    "ast_hash": "eb3fa70e341e02b1d1e0f74dcfb87a45",
+    "mtime": 1798462563.526789,
+    "seen": 1798462608.819367,
+    "ast_hash": "a4306f25bc7d2ca80360317a94d200ff",
     "semantic_hash": ""
   },
   "lib/core/page_result.dart": {
@@ -2268,15 +2268,15 @@
     "semantic_hash": ""
   },
   "lib/app/more/more_page.dart": {
-    "mtime": 1798462363.900992,
-    "seen": 1798462432.452178,
-    "ast_hash": "967a0199a73a09fc3c3f427c7901032d",
+    "mtime": 1798462563.7178092,
+    "seen": 1798462608.819366,
+    "ast_hash": "20660cd5fffbac6aadd1345478b74bfe",
     "semantic_hash": ""
   },
   "lib/app/start.dart": {
-    "mtime": 1798462483.7045035,
-    "seen": 1798462541.886152,
-    "ast_hash": "72946b0997b4da7f043aa66a2b19f6cc",
+    "mtime": 1798462563.526931,
+    "seen": 1798462608.819368,
+    "ast_hash": "c2507651c5f42bf8beec2e2da847a135",
     "semantic_hash": ""
   },
   "lib/core/open_forms.dart": {
@@ -2316,9 +2316,9 @@
     "semantic_hash": ""
   },
   "test/features/auth/auth_app.dart": {
-    "mtime": 1798462483.704611,
-    "seen": 1798462541.88621,
-    "ast_hash": "2485cb46bbed849f4954362be5f26a30",
+    "mtime": 1798462563.5270898,
+    "seen": 1798462608.819423,
+    "ast_hash": "290720b3dfe919c6911dcc5d4f8d6b3c",
     "semantic_hash": ""
   },
   "test/features/auth/session_cubit_test.dart": {
@@ -2355,6 +2355,12 @@
     "mtime": 1798462483.9264915,
     "seen": 1798462541.886215,
     "ast_hash": "59ebe384f5f11dd4c4d44cf0513d7486",
+    "semantic_hash": ""
+  },
+  "test/features/auth/more_test.dart": {
+    "mtime": 1798462592.9355567,
+    "seen": 1798462608.8194292,
+    "ast_hash": "a1fbe169473092d48863d99bf60683af",
     "semantic_hash": ""
   }
 }
