@@ -131,3 +131,13 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 
 **Conclusão (28/12/2026)**
 - Verificação manual **informada pelo usuário** em 28/12/2026 ("testes realizado"); aparelho e sistema não informados. Cobre a abertura do aplicativo (CA-M001-01). T001 a T009 concluídas.
+
+## Fecho — `completed` em 28/12/2026
+
+Conferido no arquivamento, em `57766de`:
+
+- `tool/check.sh`: código 0, 231 testes verdes, análise sem avisos.
+- `flutter test --tags contract --dart-define-from-file=config/contract.json`: código 0, 4 testes verdes no Supabase local (CA-M001-02).
+- `tool/check_env.dart` recusou uma chave `sb_secret_` fictícia (código 1). Nos pacotes já gerados (sem novo build), a busca achou só a constante de prefixo do pacote `supabase`, sem chave e sem conexão do banco (CA-M001-03).
+- GitHub Actions: execução 52214402800 com sucesso em `check`; `ios` ignorado, ainda nunca executado. A execução 52213873733 reprovou em "Testes", como esperado.
+- CA-M001-01 e CA-M001-04: verificação manual **informada pelo usuário**, que confirmou Android e iOS em 28/12/2026. Modelo e versão dos aparelhos não informados.

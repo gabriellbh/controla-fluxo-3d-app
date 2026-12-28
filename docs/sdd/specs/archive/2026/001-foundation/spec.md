@@ -1,6 +1,6 @@
 # 001 — Fundação e ambientes
 
-**Status:** `planned` · **Depende de:** nenhuma · **Entrada:** [M001](../../../../prompts/001-foundation.md) · **Web:** 001
+**Status:** `planned` · **Depende de:** nenhuma · **Entrada:** [M001](../../../../../prompts/001-foundation.md) · **Web:** 001
 
 ## 1. Objetivo
 
@@ -78,8 +78,8 @@ Provisórias no visual: o tema chega na 003. Os textos são os do design.
 | --- | --- |
 | Verificando | "Controla Fluxo 3D" e andamento |
 | Conectado | "Conectado", o ambiente e, no desenvolvimento, o endereço do servidor |
-| [Banco fora do ar](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/BancoIndisponivel.png) | "Não foi possível conectar ao banco de dados"; "Se continuar, peça ao administrador para verificar se o projeto do Supabase está pausado."; "Tentar novamente" |
-| [Banco desatualizado](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/AtualizarBanco.png) | "O banco de dados precisa ser atualizado"; "Fale com o administrador. As outras áreas do aplicativo continuam funcionando."; "Tentar novamente" e "Voltar" |
+| [Banco fora do ar](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/BancoIndisponivel.png) | "Não foi possível conectar ao banco de dados"; "Se continuar, peça ao administrador para verificar se o projeto do Supabase está pausado."; "Tentar novamente" |
+| [Banco desatualizado](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/AtualizarBanco.png) | "O banco de dados precisa ser atualizado"; "Fale com o administrador. As outras áreas do aplicativo continuam funcionando."; "Tentar novamente" e "Voltar" |
 | Configuração inválida | "Este aplicativo foi gerado com a configuração errada." e o nome do valor, sem mostrar o conteúdo |
 
 ## 7. Critérios de aceite

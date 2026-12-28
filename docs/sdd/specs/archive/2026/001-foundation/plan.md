@@ -1,6 +1,6 @@
 # 001 — Plano técnico
 
-[Spec](spec.md) · [Tarefas](tasks.md) · Decisões em [architecture.md](../../../project/architecture.md)
+[Spec](spec.md) · [Tarefas](tasks.md) · Decisões em [architecture.md](../../../../project/architecture.md)
 
 ## 1. Situação atual
 
