@@ -1,0 +1,43 @@
+# 005 — Tarefas
+
+[Spec](spec.md) · [Plano](plan.md) · Branch `feat/005-materials` · Um commit por tarefa
+
+Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
+
+## T001 — Domínio e contas
+**Situação:** Pendente · **Depende de:** 003 · **Cobre:** RN-M005-01, RN-M005-02, CA-M005-02 · **Plano:** §2
+- **Pronto quando:** os casos de `rollRules.test.ts` do web passam, 750 g devolvem exatamente 100, e título e identificação têm teste com partes vazias.
+
+## T002 — Dados dos tipos
+**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M005-06, PM7 · **Plano:** §3, §4
+- **Pronto quando:** o contrato cobre listar com contagem, criar, renomear sem mudar a data do custo, nome repetido e exclusão recusada. O resultado da PM7 está em `architecture.md`.
+
+## T003 — Dados dos rolos
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M005-02, CA-M005-03, CA-M005-05 · **Plano:** §3, §4
+- **Pronto quando:** o contrato cobre cada filtro e ordem, sem data no fim, conflito, tipo inexistente, rolo em uso e a cópia `133.333333`.
+
+## T004 — Tipos: lista, detalhe e formulário
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M005-01, RF-M005-06, RF-M005-09 · **Plano:** §5
+- Entrada "Materiais" em `appAreas`.
+- **Pronto quando:** há teste de widget para lista, detalhe, vazio, nome repetido, equivalência por grama e exclusão recusada.
+
+## T005 — Lista de rolos e filtros
+**Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RF-M005-01, RF-M005-02 · **Plano:** §5
+- **Pronto quando:** os testes cobrem busca, contagem de filtros, limpar, filtro de tipo indisponível, arquivado e as duas formas da data.
+
+## T006 — Formulário do rolo
+**Situação:** Pendente · **Depende de:** T003, T005 · **Cobre:** RF-M005-03, RF-M005-08, CA-M005-01, 06, 07 · **Plano:** §5
+- **Pronto quando:** os três custos mudam a cada tecla, cada mensagem da §6 da spec aparece no campo certo, e duplicar abre sem data.
+
+## T007 — Escolher e criar tipo no rolo
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M005-04, CA-M005-04 · **Plano:** §4, §5
+- **Pronto quando:** o tipo criado já vem escolhido, e o tipo excluído por outra pessoa mostra a mensagem e mantém todo o digitado.
+
+## T008 — Detalhe do rolo e ações
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M005-05, RF-M005-07, CA-M005-05 · **Plano:** §4, §5
+- **Pronto quando:** os testes cobrem arquivar, reativar, excluir, recusa com e sem "Arquivar rolo", custo padrão com e sem valor atual, já igual e com conflito.
+
+## T009 — Validação
+**Situação:** Pendente · **Depende de:** T001 a T008 · **Cobre:** CA-M005-08, CA-M003-03, 04, 06, 07
+- Nos dois sistemas, com o web aberto no mesmo banco local: conferência cruzada, conflito nas duas ordens, modo avião, cadastro só com o leitor de tela e 360 px com fonte em 200%.
+- **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, a tabela da §10 da spec 003 foi atualizada, se ela ainda estiver ativa, e o índice está em `in_validation`.

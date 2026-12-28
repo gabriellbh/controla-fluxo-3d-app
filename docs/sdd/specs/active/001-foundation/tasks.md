@@ -1,0 +1,56 @@
+# 001 — Tarefas
+
+[Spec](spec.md) · [Plano](plan.md) · Branch `feat/001-foundation` · Um commit por tarefa
+
+Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
+
+## T001 — Criar o projeto
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RF-M001-01 · **Plano:** §1 a §3
+- `flutter create` na raiz, organização `br.com`, só Android e iOS, sem apagar `docs/` e `.claude/`. Trocar o `.gitignore`.
+- Pacotes da §2, versão do Flutter no `pubspec.yaml`, `analysis_options.yaml` rígido, Android API 26, iOS 15 e só retrato.
+- **Pronto quando:** `pubspec.lock` está versionado, `flutter analyze` não acusa nada e o aplicativo vazio abre nos dois sistemas.
+
+## T002 — Comandos e regras de arquitetura
+**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M001-02, RN-M001-02 · **Plano:** §3, §6
+- `tool/check.sh` (formato, análise e testes), `gen.sh`; `test/architecture/` com `double` e fronteiras de importação.
+- **Pronto quando:** um `double` ou uma importação proibida, postos de propósito, reprovam o teste.
+
+## T003 — Ambientes
+**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M001-04 a 07, RN-M001-01 · **Plano:** §4
+- `AppEnv.parse` com testes; `check_env.dart`, `run.sh`, `build.sh`, `config/example.json`; flavors, schemes, nomes e ícones.
+- **Pronto quando:** os testes cobrem valor ausente, chave `sb_secret_`, HTTP em produção e ambiente trocado; os dois aplicativos ficam instalados lado a lado; `run.sh dev` abre o aplicativo (CA-M001-01).
+
+## T004 — Decimais
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RN-M001-02 · **Plano:** §6
+- `decimal.dart` e `decimal_math.dart`, com os casos de `decimal.test.ts` e `decimalMath.test.ts` do web.
+- **Pronto quando:** todos os casos do web passam, inclusive `1.234`, `1234.56`, `-R$ 1,00` e divisão por zero.
+
+## T005 — Erros, tempo limite e repetição
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M001-08, RN-M001-03 a 05 · **Plano:** §5
+- `AppError`, `mapError`, `TimeoutClient`, `retryRead` e `log.dart`.
+- **Pronto quando:** há um teste por linha da §5 da spec (CA-M001-05); gravação com tempo esgotado chega uma só vez ao servidor falso e vira `unknownResult`; `toString()` não traz o texto original.
+
+## T006 — Cliente Supabase e paginação
+**Situação:** Pendente · **Depende de:** T003, T005 · **Cobre:** RF-M001-11 · **Plano:** §7
+- `supabase_module.dart`, `page.dart` e injeção.
+- **Pronto quando:** os casos de `page.test.ts` do web passam, inclusive página além do fim, total que muda e item repetido.
+
+## T007 — Provar o decimal exato
+**Situação:** Pendente · **Depende de:** T004, T006 · **Cobre:** CA-M001-02, PM1 · **Plano:** §10
+- `test/contract/`, com a marca `contract`, e as instruções para criar a conta de teste no Supabase local.
+- **Pronto quando:** os valores voltam idênticos por tabela e por função. O resultado é registrado em `architecture.md`. **Se falhar, parar e avisar**: as demais specs dependem disto.
+
+## T008 — Tela de conexão
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M001-06, 09, 10 · **Plano:** §8
+- `features/connection/`, rota `/` e tela de configuração inválida.
+- **Pronto quando:** há teste de widget para cada situação da §6 da spec e, com o Supabase local parado e religado, "Tentar novamente" reconecta (CA-M001-04). Pedir autorização antes de parar os contêineres.
+
+## T009 — GitHub Actions
+**Situação:** Pendente · **Depende de:** T002, T003 · **Cobre:** RF-M001-03 · **Plano:** §9
+- **Pronto quando:** o `check.yml` passa em um envio real, e um teste quebrado de propósito em branch o reprova. O envio exige autorização do usuário.
+
+## T010 — Validação e documentação
+**Situação:** Pendente · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
+- `README.md` com preparo, comandos, endereços locais e testes de contrato; `CLAUDE.md` do projeto, apontando para a constituição.
+- Buscar `sb_secret_` e a conexão do banco nos pacotes gerados, dos dois sistemas.
+- **Pronto quando:** um clone limpo abre o aplicativo seguindo só o README, a busca não encontra nada, e o índice está em `in_validation`.

@@ -1,0 +1,36 @@
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+/// Único arquivo que conhece o pacote de ícones. Trocar o pacote muda só aqui.
+abstract final class AppIcons {
+  static const IconData home = LucideIcons.house;
+  static const IconData simulations = LucideIcons.calculator;
+  static const IconData sales = LucideIcons.receiptText;
+  static const IconData products = LucideIcons.package;
+  static const IconData more = LucideIcons.menu;
+
+  static const IconData back = LucideIcons.arrowLeft;
+  static const IconData close = LucideIcons.x;
+  static const IconData add = LucideIcons.plus;
+  static const IconData remove = LucideIcons.minus;
+  static const IconData search = LucideIcons.search;
+  static const IconData filters = LucideIcons.slidersHorizontal;
+  static const IconData chevronDown = LucideIcons.chevronDown;
+  static const IconData chevronUp = LucideIcons.chevronUp;
+  static const IconData chevronRight = LucideIcons.chevronRight;
+  static const IconData check = LucideIcons.check;
+  static const IconData calendar = LucideIcons.calendar;
+
+  static const IconData done = LucideIcons.circleCheck;
+  static const IconData waiting = LucideIcons.clock;
+  static const IconData cancelled = LucideIcons.circleX;
+  static const IconData incomplete = LucideIcons.triangleAlert;
+  static const IconData error = LucideIcons.circleAlert;
+  static const IconData info = LucideIcons.info;
+  static const IconData offline = LucideIcons.wifiOff;
+  static const IconData archived = LucideIcons.archive;
+  static const IconData inactive = LucideIcons.circleMinus;
+  static const IconData adjusted = LucideIcons.pencil;
+  static const IconData favorite = LucideIcons.star;
+  static const IconData todo = LucideIcons.circle;
+}
