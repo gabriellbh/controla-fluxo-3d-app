@@ -109,3 +109,4 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
   - A rodada foi interrompida porque o Supabase local reiniciou (banco e Auth recém-subidos).
   - **Não verificados:** CA-M002-03, CA-M002-05 no aparelho, CA-M002-06 no aparelho, gerenciador de senha e reabertura em modo avião.
 
+- 28/12/2026: o usuário tocou com o dedo em "Trocar senha", e o campo e "Mostrar" responderam. A falha anterior era da automação por `adb`; a T007 não é reaberta. O restante da T009 será conferido à mão pelo usuário.
