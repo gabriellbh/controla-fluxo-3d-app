@@ -1428,8 +1428,8 @@
     "semantic_hash": ""
   },
   "lib/core/decimal_math.dart": {
-    "mtime": 1798487032.6788905,
-    "seen": 1798487241.613229,
+    "mtime": 1798490899.95715,
+    "seen": 1798490962.978137,
     "ast_hash": "6e06bc1c69ab3a9c783451c61e74168a",
     "semantic_hash": ""
   },
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/tasks.md": {
-    "mtime": 1798488363.6416452,
-    "seen": 1798488381.296793,
-    "ast_hash": "92b028d5833c7d2e07be5f9eb3e4e101",
+    "mtime": 1798490958.8945029,
+    "seen": 1798490962.978459,
+    "ast_hash": "02fb64e9e4b6fa8186dfed6c63c04fd6",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/plan.md": {
@@ -3438,8 +3438,8 @@
     "semantic_hash": ""
   },
   "lib/features/pricing/domain/precision.dart": {
-    "mtime": 1798487870.2537794,
-    "seen": 1798487911.3349519,
+    "mtime": 1798490934.1928155,
+    "seen": 1798490962.97821,
     "ast_hash": "ec59162a301420d82f4ea986fc37250b",
     "semantic_hash": ""
   },
@@ -3525,6 +3525,18 @@
     "mtime": 1798488041.869721,
     "seen": 1798488381.294636,
     "ast_hash": "c7c178be7f355936e8f60abf1456d7df",
+    "semantic_hash": ""
+  },
+  "test/features/pricing/vectors.dart": {
+    "mtime": 1798490860.8179288,
+    "seen": 1798490962.978369,
+    "ast_hash": "b946145acb30e5bc7778deff6c41937a",
+    "semantic_hash": ""
+  },
+  "test/features/pricing/vectors_test.dart": {
+    "mtime": 1798490886.2037761,
+    "seen": 1798490962.97837,
+    "ast_hash": "e50f39ac42414a67aa8ff4568c02fb4f",
     "semantic_hash": ""
   }
 }

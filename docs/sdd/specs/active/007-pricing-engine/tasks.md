@@ -7,9 +7,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Branch de origem:** `main`, depois que a 006 entrar nela, decidido pelo usuário em 28/12/2026.
 
 ## W001 — Gerador de vetores, no repositório web
-**Situação:** Pendente · **Responsável:** usuário, em `../controla-fluxo-3d` · **Cobre:** RF-M007-03 · **Spec:** §6, §7 · **Plano:** §3
+**Situação:** Concluída · **Responsável:** usuário, em `../controla-fluxo-3d` · **Cobre:** RF-M007-03 · **Spec:** §6, §7 · **Plano:** §3
 - **Pronto quando:** os sete arquivos `.jsonl` são gerados duas vezes com o mesmo conteúdo, o cabeçalho traz o commit e a versão das regras, os testes do web continuam verdes e o motor não mudou.
 - Não é commit deste repositório.
+- **Registro (28/12/2026):** feito pelo agente com autorização do usuário. `../controla-fluxo-3d/scripts/pricing-vectors.ts`, **ainda não commitado no web**. Duas gerações iguais byte a byte; 6.325 casos, 4 MB; cabeçalho com o commit `63f28d0` e a versão 1. Recusa conferida com um arquivo temporário em `src/core/`. Web: `vitest run src/core src/features/pricing`, 341 verdes; motor sem alteração.
+
 
 ## T001 — Aritmética com 60 dígitos
 **Situação:** Concluída · **Depende de:** — · **Cobre:** RN-M007-02, RN-M007-03, CA-M007-07 · **Plano:** §2
@@ -42,10 +44,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `allocate.dart`, `sale.dart`, `allocate_test.dart` e `sale_test.dart`, com os casos de `allocate.test.ts` e `sale.test.ts`; empate com 40 itens fica com os 10 primeiros. Ficaram de fora os casos `not_integer` e `not_a_number`. Testes escritos antes e falhando. `tool/check.sh`: formato e análise limpos, 813 testes verdes.
 
 ## T006 — Vetores de paridade
-**Situação:** Pendente · **Depende de:** W001, T003, T004, T005 · **Cobre:** RF-M007-03, RN-M007-04, CA-M007-01, 04, 06, 08 · **Plano:** §3, §6
+**Situação:** Concluída · **Depende de:** W001, T003, T004, T005 · **Cobre:** RF-M007-03, RN-M007-04, CA-M007-01, 04, 06, 08 · **Plano:** §3, §6
 - Se houver diferença, corrigir o Dart. **Nunca** editar o vetor nem aceitar tolerância; suspeita de defeito no web vira pendência para o usuário.
 - **Pronto quando:** todos passam; arquivo cortado e versão diferente falham; e o registro mostra qual teste falhou ao mudar 60, 40, 20 e 12.
 - **Commit:** `test(pricing): confere o motor com os vetores do web [T006]`
+- **Registro (28/12/2026):** `test/fixtures/pricing/` (sete arquivos), `test/features/pricing/vectors.dart` e `vectors_test.dart`. Os 6.325 vetores passaram na primeira execução, sem mudar o motor. Arquivo cortado e versão diferente falham. Mutações, uma por vez, com o grupo que falhou: 60→59/61, `arithmetic` e `precision`; 40→39/41, `precision`; 20→19/21, `precision`, `batch`, `price`, `sale`, `support` e `random`; 12→11/13, `precision`. O CA-M007-04 confere os imports do motor: só `dart:async` e `package:decimal`.
 
 ## T007 — Desempenho e validação
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** CA-M007-05 e todos os outros · **Plano:** §6
