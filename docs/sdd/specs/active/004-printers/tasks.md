@@ -23,8 +23,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `printers/presentation/` (área, lista, filtros, contagem em "Mais"), injeção e `appAreas`, testes em `test/features/printers/`. `tool/check.sh`: 597 verdes.
 
 ## T004 — Formulário
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M004-03, RF-M004-04, CA-M004-02, CA-M004-04 · **Plano:** §4, §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M004-03, RF-M004-04, CA-M004-02, CA-M004-04 · **Plano:** §4, §5
 - **Pronto quando:** a depreciação muda a cada tecla, e cada mensagem de campo da §6 da spec aparece no lugar certo.
+
+**Registro:** arquivos: `printers/presentation/form/`, rotas de `/printers`, `RecordFormCubit.setError` (máxima conferida a cada potência depois do primeiro erro). `tool/check.sh` verde.
 
 ## T005 — Tipo excluído durante o cadastro
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** CA-M004-08, RF-005-11 · **Plano:** §4

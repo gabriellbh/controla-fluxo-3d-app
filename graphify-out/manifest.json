@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/tasks.md": {
-    "mtime": 1798480421.7189615,
-    "seen": 1798480425.1775842,
-    "ast_hash": "f0984af4e7f88f2b3112f4147d954a5e",
+    "mtime": 1798480582.718609,
+    "seen": 1798480588.636299,
+    "ast_hash": "4a6e900b01f94f6200e5fc72d6512b7f",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/plan.md": {
@@ -2772,9 +2772,9 @@
     "semantic_hash": ""
   },
   "lib/shared/forms/record_form_cubit.dart": {
-    "mtime": 1798478598.3972523,
-    "seen": 1798478656.006448,
-    "ast_hash": "f9d475e1ac22b1f767736c45b8a323b1",
+    "mtime": 1798480493.3168664,
+    "seen": 1798480588.636075,
+    "ast_hash": "88bf42fb0d126c5f33ac55237c4eebaf",
     "semantic_hash": ""
   },
   "lib/shared/forms/record_form_scaffold.dart": {
@@ -3234,9 +3234,9 @@
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/printers_area.dart": {
-    "mtime": 1798480368.1999314,
-    "seen": 1798480425.17731,
-    "ast_hash": "ca9d3966fd8d2d50bdc482ec8a2209f2",
+    "mtime": 1798480493.3172815,
+    "seen": 1798480588.635975,
+    "ast_hash": "0f9b0acd3cd91b3bde9e7bb23a47c0b9",
     "semantic_hash": ""
   },
   "test/features/printers/printer_list_test.dart": {
@@ -3255,6 +3255,36 @@
     "mtime": 1798480378.5298848,
     "seen": 1798480425.177479,
     "ast_hash": "e2eecf50ff016b4bc5ad3555b7231c76",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/detail/printer_detail_page.dart": {
+    "mtime": 1798480493.3211308,
+    "seen": 1798480588.635956,
+    "ast_hash": "ca6e12f557c3867fb6879f2f6bb7eacc",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/form/depreciation_box.dart": {
+    "mtime": 1798480493.3326323,
+    "seen": 1798480588.6359591,
+    "ast_hash": "9ac177b77082a4ba740f128949e7ede1",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/form/printer_form_page.dart": {
+    "mtime": 1798480515.81563,
+    "seen": 1798480588.635961,
+    "ast_hash": "2f70bfdb7f6f112d2b91590f3dee0caa",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/form/printer_form_values.dart": {
+    "mtime": 1798480493.728976,
+    "seen": 1798480588.635962,
+    "ast_hash": "abb6c9314f716a376268dea562bf090d",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_form_test.dart": {
+    "mtime": 1798480494.1228292,
+    "seen": 1798480588.636172,
+    "ast_hash": "ee55cf1ee6d60d31c10326257595a404",
     "semantic_hash": ""
   }
 }
