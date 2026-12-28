@@ -112,6 +112,10 @@ class SessionCubit extends Cubit<SessionState> {
         },
       ),
       _signals.onExpired.listen((_) => _ended()),
+      // Fechado o formulário, não há o que segurar (RF-M002-09).
+      _forms.onAllClosed.listen((_) {
+        if (state is SessionExpiredState) _leave(SessionNotice.expired);
+      }),
     ]);
     return _check();
   }
@@ -124,6 +128,9 @@ class SessionCubit extends Cubit<SessionState> {
 
   /// Login conferido.
   void enter(Account account) => _move(SessionSignedIn(account));
+
+  /// Conta desativada, descoberta fora daqui.
+  Future<void> revoke() => _revoke();
 
   /// Também é o "Usar outra conta": o que estava na tela é descartado.
   Future<void> signOut() => _leave();

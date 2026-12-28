@@ -15,6 +15,7 @@ Future<Widget> buildApp(AppEnv env) async {
   unawaited(session.start());
   return App(
     session: session,
+    auth: getIt(),
     router: buildRouter(
       session: session,
       auth: getIt(),

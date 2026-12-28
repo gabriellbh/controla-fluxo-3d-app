@@ -82,8 +82,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Enviando, a tela não fecha. Nova senha e repetição são conferidas no envio.
 
 ## T008 — Sessão expirada sobre o formulário
-**Situação:** Pendente · **Depende de:** T007 · **Cobre:** RF-M002-07, CA-M002-08 · **Plano:** §5, §6, §8
+**Situação:** Concluída · **Depende de:** T007 · **Cobre:** RF-M002-07, CA-M002-08 · **Plano:** §5, §6, §8
 - **Pronto quando:** com o formulário de senha aberto, o teste cobre entrar e continuar, usar outra conta e fechar a folha, com o digitado mantido no primeiro e no terceiro.
+
+**Registro:**
+- Arquivos: `lib/features/auth/presentation/session_expired/{reauth_cubit,session_expired_sheet}.dart`, `session_cubit.dart`, `lib/core/open_forms.dart`, `lib/app/{app,start}.dart`, `test/features/auth/`.
+- `tool/check.sh`: 329 verdes, com a folha em 360 px e fonte em 200%.
+- Caso não previsto no plano: fechar a folha e depois o formulário deixava a pessoa em "Mais" sem sessão. Agora o último formulário fechado nesse estado leva ao login com "Sua sessão expirou. Entre novamente." (RF-M002-09).
+- A folha não fecha por arrasto, e não fecha enquanto envia.
 
 ## T009 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 07, PM3

@@ -23,7 +23,9 @@ Future<GoRouter> pumpApp(
     serverUrl: 'http://127.0.0.1:54321',
   );
   addTearDown(router.dispose);
-  await tester.pumpWidget(App(router: router, session: h.cubit));
+  await tester.pumpWidget(
+    App(router: router, session: h.cubit, auth: h.repository),
+  );
   if (start) {
     await h.cubit.start();
     await tester.pumpAndSettle();
