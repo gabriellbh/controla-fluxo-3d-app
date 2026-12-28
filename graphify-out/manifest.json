@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/tasks.md": {
-    "mtime": 1798478759.6896915,
-    "seen": 1798478762.037524,
-    "ast_hash": "27b76dd8db904e25feaafa1b1b71ea51",
+    "mtime": 1798478886.8992414,
+    "seen": 1798478889.3299341,
+    "ast_hash": "338be7d1b78b5279cd053461e5c1813e",
     "semantic_hash": ""
   },
   "docs/web/sdd/constitution.md": {
@@ -2952,9 +2952,9 @@
     "semantic_hash": ""
   },
   "test/contract/contract_client.dart": {
-    "mtime": 1798478716.1728785,
-    "seen": 1798478762.0374248,
-    "ast_hash": "f77bed27f0c1ba4d4523e14cc9641317",
+    "mtime": 1798478817.2121294,
+    "seen": 1798478889.329835,
+    "ast_hash": "4cf58130161d8be99f332d86dffddbfc",
     "semantic_hash": ""
   },
   "test/contract/material_type_contract_test.dart": {
@@ -2967,6 +2967,30 @@
     "mtime": 1798478728.8442516,
     "seen": 1798478762.03745,
     "ast_hash": "c3afd7e0a6f4130e6fe172923a814cbd",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/data/roll_datasource.dart": {
+    "mtime": 1798478805.9959533,
+    "seen": 1798478889.32976,
+    "ast_hash": "9c78d7ea1427a0d3a27779fa38c873e5",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/data/roll_dto.dart": {
+    "mtime": 1798478805.6853094,
+    "seen": 1798478889.329761,
+    "ast_hash": "7ad0f1645349d46185b6bcac2bf00c34",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/data/roll_repository_impl.dart": {
+    "mtime": 1798478805.6896913,
+    "seen": 1798478889.329762,
+    "ast_hash": "bfc20d98c53179944dd6a6afa217ee4c",
+    "semantic_hash": ""
+  },
+  "test/contract/roll_contract_test.dart": {
+    "mtime": 1798478806.134122,
+    "seen": 1798478889.3298402,
+    "ast_hash": "1796b287848dabf4ee521f0f03cbbcef",
     "semantic_hash": ""
   }
 }

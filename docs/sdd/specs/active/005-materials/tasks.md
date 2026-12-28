@@ -17,8 +17,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `materials/data/material_type_*`, `infrastructure/supabase/record_access.dart` (tradução de erros, sessão expirada e conferência de zero linhas, comum aos cadastros), `test/contract/contract_client.dart` e `material_type_contract_test.dart`. Contrato: 6 verdes no Supabase local. PM7 resolvida.
 
 ## T003 — Dados dos rolos
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M005-02, CA-M005-03, CA-M005-05 · **Plano:** §3, §4
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M005-02, CA-M005-03, CA-M005-05 · **Plano:** §3, §4
 - **Pronto quando:** o contrato cobre cada filtro e ordem, sem data no fim, conflito, tipo inexistente, rolo em uso e a cópia `133.333333`.
+
+**Registro:** arquivos: `materials/data/roll_*`, `test/contract/roll_contract_test.dart`, `contract_client.dart` (`createSimulation`, para o caso em uso). `flutter test --tags contract`: 23 verdes no Supabase local, com todos os filtros e ordens, conflito, inexistente, tipo inexistente, em uso e `133.333333`.
 
 ## T004 — Tipos: lista, detalhe e formulário
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M005-01, RF-M005-06, RF-M005-09 · **Plano:** §5
