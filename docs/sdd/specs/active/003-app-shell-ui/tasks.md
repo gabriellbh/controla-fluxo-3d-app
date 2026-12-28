@@ -5,9 +5,16 @@
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
 
 ## T001 — Tema e componentes do design
-**Situação:** Pendente · **Depende de:** 002 · **Cobre:** RF-M003-07, RF-M003-08 · **Plano:** §2
+**Situação:** Concluída (28/12/2026) · **Depende de:** 002 · **Cobre:** RF-M003-07, RF-M003-08 · **Plano:** §2
 - Copiar tema, componentes e galeria, com os ajustes da tabela, menos os campos.
 - **Pronto quando:** a análise não acusa nada, um teste reprova cor ou tamanho escrito fora do tema, e os valores conferem com `tokens.json`.
+
+**Registro**
+- Arquivos: `lib/app/theme/`, `lib/app/gallery/`, `lib/shared/components/`, `lib/app/app.dart` (tema aplicado), `pubspec.yaml` (`lucide_icons_flutter`), `test/architecture/`, `test/app/theme/tokens_test.dart`, `test/shared/components/`.
+- `tool/check.sh`: 350 testes verdes, análise sem avisos.
+- Alcance do teste de estilo: cor é recusada fora de `app/theme/`; tamanho, fora de `app/theme/`, `app/gallery/` e `shared/components/`, onde as medidas são a geometria do design.
+- Temporário: `pendingStyle`, em `test/architecture/rules.dart`, lista as oito telas da 001 e da 002 com medidas escritas. A T005 e a T010 a esvaziam.
+- Branch criada a partir de `feat/002-auth`, e não de `develop`, que está no commit inicial.
 
 ## T002 — Componentes novos e galeria
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M003-09, RNF-M003-01, CA-M003-07 · **Plano:** §2

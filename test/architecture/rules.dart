@@ -77,3 +77,38 @@ Iterable<String> importViolations(Map<String, String> sources) {
   }
   return violations;
 }
+
+/// Telas da 001 e da 002 que ainda têm medidas escritas à mão. A lista só
+/// encolhe: a T005 e a T010 da spec 003 a esvaziam.
+const pendingStyle = [
+  'lib/app/more/more_page.dart',
+  'lib/features/auth/presentation/auth_widgets.dart',
+  'lib/features/auth/presentation/login/login_page.dart',
+  'lib/features/auth/presentation/password/change_password_page.dart',
+  'lib/features/auth/presentation/session_expired/session_expired_sheet.dart',
+  'lib/features/auth/presentation/splash_page.dart',
+  'lib/features/connection/presentation/connection_page.dart',
+  'lib/features/connection/presentation/status_layout.dart',
+];
+
+final _literalColor = RegExp(
+  r'\bColor(\.from\w+)?\(|\b(Cupertino)?Colors\.(?!transparent\b)',
+);
+
+final _literalSize = RegExp(
+  r'\b(fontSize|size|width|height|dimension|spacing|runSpacing|radius|'
+  r'(min|max)(Width|Height))\s*:\s*(?!0\b)\d'
+  r'|\bEdgeInsets(Directional)?\.\w+\([^)]*(?<![\w.])(?!0\b)\d'
+  r'|\bRadius\.circular\(\s*(?!0\b)\d',
+);
+
+/// Cor só existe no tema. Tamanho, no tema e no código do design: as telas usam
+/// os tokens (RF-M003-07).
+Iterable<String> styleViolations(Map<String, String> sources) => [
+  for (final MapEntry(key: path, value: source) in sources.entries)
+    if (!path.startsWith('lib/app/theme/') &&
+        (_literalColor.hasMatch(_code(source)) ||
+            (!_visual.any(path.startsWith) &&
+                _literalSize.hasMatch(_code(source)))))
+      path,
+];

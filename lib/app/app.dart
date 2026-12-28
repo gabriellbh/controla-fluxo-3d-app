@@ -7,10 +7,10 @@ import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/auth/presentation/session_expired/reauth_cubit.dart';
 import '../features/auth/presentation/session_expired/session_expired_sheet.dart';
+import 'theme/app_theme.dart';
 
 const _title = 'Controla Fluxo 3D';
 
-/// Tema provisório (padrão do Material): o do design chega na spec 003.
 class App extends StatefulWidget {
   const App({
     required this.router,
@@ -69,7 +69,11 @@ class _AppState extends State<App> {
       listener: (context, state) {
         if (state is SessionExpiredState) _askPassword(state);
       },
-      child: MaterialApp.router(title: _title, routerConfig: widget.router),
+      child: MaterialApp.router(
+        title: _title,
+        theme: buildAppTheme(),
+        routerConfig: widget.router,
+      ),
     ),
   );
 }
@@ -81,5 +85,6 @@ class InvalidConfigApp extends StatelessWidget {
   final Widget home;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(title: _title, home: home);
+  Widget build(BuildContext context) =>
+      MaterialApp(title: _title, theme: buildAppTheme(), home: home);
 }

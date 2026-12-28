@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+
+import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_dimens.dart';
+import '../../app/theme/app_icons.dart';
+import '../../app/theme/app_typography.dart';
+
+/// Filtro, ordenação e opção em folha. Selecionado: fundo, cor e marca.
+class CfChip extends StatelessWidget {
+  const CfChip({
+    required this.label,
+    required this.onTap,
+    this.selected = false,
+    this.icon,
+    this.trailingIcon,
+    super.key,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final bool selected;
+
+  /// Sem ícone próprio, o selecionado mostra a marca.
+  final IconData? icon;
+  final IconData? trailingIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final color = selected ? c.highlight : c.text;
+    final leading = icon ?? (selected ? AppIcons.check : null);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? c.highlightSoft : c.background,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.medium,
+          side: BorderSide(color: selected ? c.highlight : c.borderField),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppSizes.touch,
+              minWidth: AppSizes.touch,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 6,
+                children: [
+                  if (leading != null) Icon(leading, size: 18, color: color),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: AppText.label.copyWith(
+                        color: color,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  if (trailingIcon != null)
+                    Icon(trailingIcon, size: 16, color: color),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Alternância entre poucas opções, como Margem e Markup ou Gráfico e Tabela.
+class CfSegmented<T> extends StatelessWidget {
+  const CfSegmented({
+    required this.options,
+    required this.value,
+    required this.onChanged,
+    super.key,
+  });
+
+  final Map<T, String> options;
+  final T value;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final entries = options.entries.toList();
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.medium,
+        border: Border.all(color: c.borderField),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < entries.length; i++) ...[
+              if (i > 0) VerticalDivider(width: 1, color: c.borderField),
+              Expanded(
+                child: _segment(context, entries[i], entries[i].key == value),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _segment(
+    BuildContext context,
+    MapEntry<T, String> entry,
+    bool selected,
+  ) {
+    final c = context.colors;
+    final color = selected ? c.highlight : c.text;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? c.highlightSoft : c.background,
+        child: InkWell(
+          onTap: () => onChanged(entry.key),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppSizes.touch),
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 6,
+                children: [
+                  if (selected) Icon(AppIcons.check, size: 16, color: color),
+                  Flexible(
+                    child: Text(
+                      entry.value,
+                      textAlign: TextAlign.center,
+                      style: AppText.label.copyWith(
+                        color: color,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
