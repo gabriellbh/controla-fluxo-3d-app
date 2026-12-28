@@ -28,6 +28,19 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appName"] = "Controla Fluxo Dev"
+        }
+        create("prod") {
+            dimension = "env"
+            manifestPlaceholders["appName"] = "Controla Fluxo 3D"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

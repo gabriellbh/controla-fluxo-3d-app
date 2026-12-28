@@ -1,0 +1,6 @@
+{
+  "_ajuda": "Copie para dev.json ou prod.json (fora do Git). APP_ENV: dev ou prod. SUPABASE_URL: no dev, o Supabase local do web — simulador iOS http://127.0.0.1:54321, emulador Android http://10.0.2.2:54321, aparelho real http://IP-DA-MAQUINA:54321; no prod, https://SEU-PROJETO.supabase.co. SUPABASE_PUBLISHABLE_KEY: só a chave pública (sb_publishable_), nunca a secreta.",
+  "APP_ENV": "dev",
+  "SUPABASE_URL": "http://127.0.0.1:54321",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_..."
+}

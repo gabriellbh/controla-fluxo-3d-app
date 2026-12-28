@@ -15,6 +15,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `flutter analyze`: sem avisos. `pubspec.lock` versionado.
 - **Bloqueio:** disco cheio. `flutter build apk --debug` e `flutter build ios --simulator --debug` falharam com `No space left on device`; o emulador Android pede 7,4 GB livres. Falta provar que o aplicativo abre nos dois sistemas.
 
+**Atualização (27/12/2026)**
+- Disco liberado. APK e build de simulador iOS compilam. O app vazio abriu no simulador iOS (iPhone Duo, iOS 27.2).
+- **Falta:** abrir no Android. Por decisão do usuário, a verificação em aparelho fica para depois, no aparelho físico.
+
 ## T002 — Comandos e regras de arquitetura
 **Situação:** Concluída · **Depende de:** T001 · **Cobre:** RF-M001-02, RN-M001-02 · **Plano:** §3, §6
 - `tool/check.sh` (formato, análise e testes), `gen.sh`; `test/architecture/` com `double` e fronteiras de importação.
@@ -26,9 +30,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `gen.sh` é exercitado na T006, quando há código a gerar.
 
 ## T003 — Ambientes
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M001-04 a 07, RN-M001-01 · **Plano:** §4
+**Situação:** Bloqueada · **Depende de:** T001 · **Cobre:** RF-M001-04 a 07, RN-M001-01 · **Plano:** §4
 - `AppEnv.parse` com testes; `check_env.dart`, `run.sh`, `build.sh`, `config/example.json`; flavors, schemes, nomes e ícones.
 - **Pronto quando:** os testes cobrem valor ausente, chave `sb_secret_`, HTTP em produção e ambiente trocado; os dois aplicativos ficam instalados lado a lado; `run.sh dev` abre o aplicativo (CA-M001-01).
+
+**Registro (27/12/2026)**
+- Arquivos: `lib/app/env.dart`, `tool/check_env.dart`, `run.sh`, `build.sh`, `config/example.json`, flavors no Android, schemes `dev`/`prod` e `Info-dev.plist` no iOS, ícones provisórios em `assets/icons/`.
+- Testes de `AppEnv.parse`: valor ausente, chave `sb_secret_`, HTTP em produção, ambiente trocado. `tool/build.sh` gerou `dev` e `prod` para APK e simulador iOS (os quatro, código 0).
+- **Pendente (manual, no aparelho físico):** instalar os dois lado a lado e `tool/run.sh dev` abrir o app (CA-M001-01).
+- No emulador Android o endereço é `10.0.2.2`: `tool/run.sh dev --dart-define=SUPABASE_URL=http://10.0.2.2:54321` (a confirmar no aparelho).
 
 ## T004 — Decimais
 **Situação:** Concluída · **Depende de:** T002 · **Cobre:** RN-M001-02 · **Plano:** §6
