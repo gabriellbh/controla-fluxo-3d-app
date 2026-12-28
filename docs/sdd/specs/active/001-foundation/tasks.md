@@ -5,10 +5,15 @@
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
 
 ## T001 — Criar o projeto
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RF-M001-01 · **Plano:** §1 a §3
+**Situação:** Bloqueada · **Depende de:** — · **Cobre:** RF-M001-01 · **Plano:** §1 a §3
 - `flutter create` na raiz, organização `br.com`, só Android e iOS, sem apagar `docs/` e `.claude/`. Trocar o `.gitignore`.
 - Pacotes da §2, versão do Flutter no `pubspec.yaml`, `analysis_options.yaml` rígido, Android API 26, iOS 15 e só retrato.
 - **Pronto quando:** `pubspec.lock` está versionado, `flutter analyze` não acusa nada e o aplicativo vazio abre nos dois sistemas.
+
+**Registro (27/12/2026)**
+- Feito: `flutter create`, `.gitignore`, pacotes da §2, Flutter 3.47.8 no `pubspec.yaml`, `analysis_options.yaml`, `applicationId`/bundle `br.com.controle3d`, API 26, iOS 15, só retrato.
+- `flutter analyze`: sem avisos. `pubspec.lock` versionado.
+- **Bloqueio:** disco cheio. `flutter build apk --debug` e `flutter build ios --simulator --debug` falharam com `No space left on device`; o emulador Android pede 7,4 GB livres. Falta provar que o aplicativo abre nos dois sistemas.
 
 ## T002 — Comandos e regras de arquitetura
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M001-02, RN-M001-02 · **Plano:** §3, §6
