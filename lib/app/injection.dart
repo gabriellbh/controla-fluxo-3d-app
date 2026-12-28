@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/draft_store.dart';
 import '../core/log.dart';
 import '../core/network_signals.dart';
 import '../core/open_forms.dart';
@@ -16,6 +17,7 @@ import '../features/auth/presentation/session_cubit.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
 import '../infrastructure/connection/network_interface.dart';
+import '../infrastructure/drafts/file_draft_store.dart';
 import '../infrastructure/http/reachability_client.dart';
 import '../infrastructure/http/timeout_client.dart';
 import '../infrastructure/session/local_data.dart';
@@ -88,6 +90,13 @@ abstract class AppModule {
 
   @lazySingleton
   LocalData localData() => LocalData(temporaryDirectory: getTemporaryDirectory);
+
+  @lazySingleton
+  DraftStore drafts(LocalData localData) {
+    final store = FileDraftStore(directory: getApplicationSupportDirectory);
+    localData.register(store.clear);
+    return store;
+  }
 
   @lazySingleton
   CheckAccess checkAccess(AuthRepository auth) => CheckAccess(auth);

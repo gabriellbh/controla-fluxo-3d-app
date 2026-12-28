@@ -98,8 +98,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh` verde: os dois textos, 29 s e 30 s, tela escondida e formulário intocado. Modo avião em aparelho fica para a T011.
 
 ## T009 — Guarda de rascunho
-**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RN-M003-06, CA-M003-05 · **Plano:** §9
+**Situação:** Concluída (28/12/2026) · **Depende de:** T005 · **Cobre:** RN-M003-06, CA-M003-05 · **Plano:** §9
 - **Pronto quando:** o rascunho sobrevive a um novo início, uma conta não lê o da outra, arquivo corrompido não impede a abertura, e sair avisa e apaga.
+
+**Registro**
+- Arquivos: `lib/core/draft_store.dart`, `lib/infrastructure/drafts/file_draft_store.dart`, injeção (registrado em `LocalData`), `more_page.dart`, `router.dart`, `start.dart`, `test/infrastructure/drafts/`, `test/app/shell/sign_out_draft_test.dart`.
+- Arquivo em `<suporte>/drafts/<conta>/<tipo>.json`. As operações são feitas em fila, para a gravação automática da M008 não se atropelar.
+- `tool/check.sh` verde. A ligação de `clear()` com `LocalData` está na injeção e não tem teste próprio.
+- **Para a M008:** a limpeza de `LocalData` também roda quando a sessão expira sem formulário aberto (RN-M002-03), e leva o rascunho junto.
 
 ## T010 — Telas da 002 no tema
 **Situação:** Pendente · **Depende de:** T004, T005, T007 · **Cobre:** RNF-M002-01, RN-M003-05

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/draft_store.dart';
 import '../core/open_forms.dart';
 import '../features/auth/domain/auth_repository.dart';
 import '../features/auth/domain/check_access.dart';
@@ -48,6 +49,7 @@ GoRouter buildRouter({
   required bool isProduction,
   required String serverUrl,
   List<AppArea> areas = const [],
+  DraftStore? drafts,
 }) {
   final root = GlobalKey<NavigatorState>();
   final tabAreas = areas.where((a) => a.place == AreaPlace.tab).toList();
@@ -128,7 +130,8 @@ GoRouter buildRouter({
           branch(tabs.length - 1, [
             tabRoot(
               tabs.length - 1,
-              (context) => MorePage(forms: forms, areas: moreAreas),
+              (context) =>
+                  MorePage(forms: forms, areas: moreAreas, drafts: drafts),
             ),
             for (final area in moreAreas)
               pageRoute(

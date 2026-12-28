@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/draft_store.dart';
 import '../../core/open_forms.dart';
 import '../../features/auth/presentation/session_cubit.dart';
 import '../../shared/components/components.dart';
@@ -15,15 +16,76 @@ import '../theme/app_typography.dart';
 
 /// Áreas fora da barra e a conta (RF-M003-01).
 class MorePage extends StatelessWidget {
-  const MorePage({required this.forms, required this.areas, super.key});
+  const MorePage({
+    required this.forms,
+    required this.areas,
+    this.drafts,
+    super.key,
+  });
 
   final OpenForms forms;
   final List<AppArea> areas;
+  final DraftStore? drafts;
 
-  /// Só pergunta se houver algo a perder (RF-M002-05).
+  /// Falha ao consultar não prende a pessoa na conta.
+  Future<List<DraftKind>> _saved(String? account) async {
+    final store = drafts;
+    if (store == null || account == null) return const [];
+    try {
+      return [
+        for (final kind in DraftKind.values)
+          if (await store.exists(account, kind)) kind,
+      ];
+    } on Object {
+      return const [];
+    }
+  }
+
+  Future<bool> _leaveDrafts(BuildContext context, List<DraftKind> kinds) async {
+    final names = [
+      for (final kind in kinds)
+        switch (kind) {
+          DraftKind.simulation => 'de simulação',
+          DraftKind.sale => 'de venda',
+        },
+    ].join(' e ');
+    final one = kinds.length == 1;
+    final leave = await showCfDialog<bool>(
+      context,
+      title: 'Sair da conta?',
+      content: Text(
+        one
+            ? 'Você tem um rascunho $names. Ele é apagado deste aparelho ao '
+                  'sair.'
+            : 'Você tem rascunhos $names. Eles são apagados deste aparelho ao '
+                  'sair.',
+      ),
+      actions: (dialog) => [
+        CfButton(
+          label: one
+              ? 'Sair e apagar o rascunho'
+              : 'Sair e apagar os rascunhos',
+          variant: CfButtonVariant.danger,
+          onPressed: () => Navigator.pop(dialog, true),
+        ),
+        CfButton(
+          label: 'Continuar na conta',
+          variant: CfButtonVariant.secondary,
+          onPressed: () => Navigator.pop(dialog, false),
+        ),
+      ],
+    );
+    return leave ?? false;
+  }
+
+  /// Só pergunta se houver algo a perder (RF-M002-05, RN-M003-06).
   Future<void> _signOut(BuildContext context) async {
     final session = context.read<SessionCubit>();
-    if (forms.hasDirty) {
+    final saved = await _saved(session.state.account?.id);
+    if (!context.mounted) return;
+    if (saved.isNotEmpty) {
+      if (!await _leaveDrafts(context, saved)) return;
+    } else if (forms.hasDirty) {
       final leave = await showCfConfirm(
         context,
         title: 'Sair da conta?',

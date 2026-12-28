@@ -12,6 +12,7 @@
 
 import 'package:controla_fluxo_3d/app/env.dart' as _i574;
 import 'package:controla_fluxo_3d/app/injection.dart' as _i369;
+import 'package:controla_fluxo_3d/core/draft_store.dart' as _i170;
 import 'package:controla_fluxo_3d/core/log.dart' as _i246;
 import 'package:controla_fluxo_3d/core/network_signals.dart' as _i295;
 import 'package:controla_fluxo_3d/core/open_forms.dart' as _i984;
@@ -52,6 +53,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i507.SessionSignals>(() => appModule.sessionSignals());
     gh.lazySingleton<_i984.OpenForms>(() => appModule.openForms());
     gh.lazySingleton<_i1042.LocalData>(() => appModule.localData());
+    gh.lazySingleton<_i170.DraftStore>(
+      () => appModule.drafts(gh<_i1042.LocalData>()),
+    );
     gh.lazySingleton<_i246.AppLog>(() => appModule.log(gh<_i574.AppEnv>()));
     gh.lazySingleton<_i519.Client>(
       () => appModule.httpClient(gh<_i295.NetworkSignals>()),

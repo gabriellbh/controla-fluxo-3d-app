@@ -26,6 +26,7 @@ Future<Widget> buildApp(AppEnv env) async {
       isProduction: env.isProduction,
       serverUrl: env.supabaseUrl,
       areas: appAreas(getIt()),
+      drafts: getIt(),
     ),
   );
 }
