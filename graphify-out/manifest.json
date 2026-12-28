@@ -12,8 +12,8 @@
     "semantic_hash": ""
   },
   "android/app/build.gradle.kts": {
-    "mtime": 1798486815.9001083,
-    "seen": 1798487241.613125,
+    "mtime": 1798491575.413292,
+    "seen": 1798491895.812235,
     "ast_hash": "52f3f32aa0dd7160af60ccc9613ac507",
     "semantic_hash": ""
   },
@@ -402,15 +402,15 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798488363.7141252,
-    "seen": 1798488381.2967591,
-    "ast_hash": "c1082269caecf570eb1a8464ebfe0323",
+    "mtime": 1798491892.3063493,
+    "seen": 1798491895.812618,
+    "ast_hash": "54df20d2a5ae04235aab1893e3c5a5af",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
-    "mtime": 1798486815.9687564,
-    "seen": 1798487241.613881,
-    "ast_hash": "5931bcd9514eaa36d9184954cb599425",
+    "mtime": 1798491892.3054807,
+    "seen": 1798491895.812619,
+    "ast_hash": "58d6fd37331deb4d772b5478d8d207bf",
     "semantic_hash": ""
   },
   "docs/web/sdd/constitution.md": {
@@ -1428,9 +1428,9 @@
     "semantic_hash": ""
   },
   "lib/core/decimal_math.dart": {
-    "mtime": 1798490899.95715,
-    "seen": 1798490962.978137,
-    "ast_hash": "6e06bc1c69ab3a9c783451c61e74168a",
+    "mtime": 1798491444.6763334,
+    "seen": 1798491895.81231,
+    "ast_hash": "7e83cf5e379b13a53e254e99a32a8b34",
     "semantic_hash": ""
   },
   "test/core/decimal_math_test.dart": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/tasks.md": {
-    "mtime": 1798490958.8945029,
-    "seen": 1798490962.978459,
-    "ast_hash": "02fb64e9e4b6fa8186dfed6c63c04fd6",
+    "mtime": 1798491892.3059447,
+    "seen": 1798491895.812626,
+    "ast_hash": "517328481f01a55448d373af58cde7c7",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/plan.md": {
@@ -3438,8 +3438,8 @@
     "semantic_hash": ""
   },
   "lib/features/pricing/domain/precision.dart": {
-    "mtime": 1798490934.1928155,
-    "seen": 1798490962.97821,
+    "mtime": 1798491464.0680168,
+    "seen": 1798491895.812383,
     "ast_hash": "ec59162a301420d82f4ea986fc37250b",
     "semantic_hash": ""
   },
@@ -3534,9 +3534,15 @@
     "semantic_hash": ""
   },
   "test/features/pricing/vectors_test.dart": {
-    "mtime": 1798490886.2037761,
-    "seen": 1798490962.97837,
-    "ast_hash": "e50f39ac42414a67aa8ff4568c02fb4f",
+    "mtime": 1798491431.8057792,
+    "seen": 1798491895.812541,
+    "ast_hash": "221adcb3b1a98c76f9f58bc8fb38283e",
+    "semantic_hash": ""
+  },
+  "tool/pricing_benchmark.dart": {
+    "mtime": 1798491002.8282785,
+    "seen": 1798491895.812584,
+    "ast_hash": "f6085cad8a664b17f5f4ebba4bbe1b8e",
     "semantic_hash": ""
   }
 }

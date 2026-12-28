@@ -7,7 +7,7 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 | ID | Nome | Status | Localização | Arquivada em | Observação |
 | --- | --- | --- | --- | --- | --- |
 | 006 | Configurações e canais de venda | `planned` | [`specs/active/006-settings-sales-channels/`](specs/active/006-settings-sales-channels/) | — | M006. Aprovada em 28/12/2026. CA-M006-06 se completa na M008 |
-| 007 | Motor de cálculo em Dart | `in_progress` | [`specs/active/007-pricing-engine/`](specs/active/007-pricing-engine/) | — | M007. Aprovada em 28/12/2026. T001 a T005 concluídas. A T006 depende do gerador de vetores (W001) no repositório web; paridade ainda não verificada |
+| 007 | Motor de cálculo em Dart | `in_progress` | [`specs/active/007-pricing-engine/`](specs/active/007-pricing-engine/) | — | M007. Aprovada em 28/12/2026. T001 a T006 concluídas; vetores verdes. T007 bloqueada: falta medir o CA-M007-05 no aparelho |
 | 008 | Nova simulação e resultado | `planned` | [`specs/active/008-simulation/`](specs/active/008-simulation/) | — | M008. Aprovada em 28/12/2026. Só começa com a 006 concluída e os vetores da 007 verdes |
 | 009 | Histórico e comparação de simulações | `planned` | [`specs/active/009-simulation-history/`](specs/active/009-simulation-history/) | — | M009. Aprovada em 28/12/2026. Só começa com a 008 concluída |
 | 010 | Catálogo de produtos | `planned` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. Só começa com a 009 concluída; a T001 (protótipo da foto) pode ser adiantada |

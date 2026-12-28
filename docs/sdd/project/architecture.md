@@ -52,6 +52,7 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | DA17 | Rascunho guarda o texto digitado e tem versão própria. | Um campo pela metade também volta, e o formato muda sem quebrar a abertura. |
 | DA18 | Tela que recalcula um registro salvo confere a versão das regras no próprio destino. | Um atalho ou endereço direto não pode contornar o bloqueio do botão. |
 | DA19 | Foto é lida e desenhada pelo Flutter e gravada em JPG pelo pacote `image`, sem plugin nativo de compressão ou recorte. Depende da PM9. | O arquivo sai sem metadados por construção, e o recorte segue o design e a acessibilidade do aplicativo. |
+| DA20 | `core/decimal_math.dart` calcula com `BigInt` e escala, sem o pacote `decimal`. | Com o pacote, a simulação mais 20 canais levava 78 ms no aparelho (limite: 16). Os vetores do web provam o resultado. |
 
 ## Dependência entre specs
 
@@ -66,12 +67,12 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | PM3 | Sessão segura após fechar e após reinstalar no iOS. **Adiada pelo usuário em 28/12/2026, não verificada**; inclui o CA-M002-07 | M015 (era da 002) |
 | PM7 | **Resolvida (28/12/2026):** `active:filament_rolls(count), archived:filament_rolls(count)`, com `is_archived` filtrado em cada apelido, devolve as duas contagens na consulta da lista. `test/contract/material_type_contract_test.dart` | 005 |
 | PM8 | Formulário de uma aba aberto por cima do formulário de outra volta ao primeiro com o estado intacto | 008 |
-| PM4 | O motor em Dart reproduz todos os vetores, dígito a dígito | 007 |
+| PM4 | **Resolvida (28/12/2026):** os 6.325 vetores do web passam, texto com texto. `test/features/pricing/vectors_test.dart` | 007 |
 | PM5 | Códigos de erro do Storage no cliente Dart | 010 |
 | PM9 | Foto HEIC de 12 MP em aparelho: leitura, orientação, memória, tempo e metadados; câmera sem declarar `CAMERA` no Android | 010 |
 
 ## Pendências para o repositório web
 
-- **Gerador de vetores de paridade** (W001 da [007](../specs/active/007-pricing-engine/tasks.md)), a executar pelo usuário. Bloqueia a T006 da 007 e o início da 008.
+- **Gerador de vetores de paridade** (W001 da [007](../specs/active/007-pricing-engine/tasks.md)): `scripts/pricing-vectors.ts` criado em 28/12/2026, **ainda sem commit no web**.
 - Antes de mudar coluna, função ou parâmetro, conferir o [contrato](../../prompts/supabase-contract.md#compatibilidade).
 - A M015 vai precisar de uma função que informe a versão mínima do aplicativo.

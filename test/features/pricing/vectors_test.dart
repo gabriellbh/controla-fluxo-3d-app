@@ -66,6 +66,6 @@ void main() {
       }
     }
     // `dart:async` é Dart puro, usado pela paginação de `core/`.
-    expect(external, {'dart:async', 'package:decimal/decimal.dart'});
+    expect(external, {'dart:async'});
   });
 }

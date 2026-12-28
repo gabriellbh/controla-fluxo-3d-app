@@ -51,10 +51,27 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `test/fixtures/pricing/` (sete arquivos), `test/features/pricing/vectors.dart` e `vectors_test.dart`. Os 6.325 vetores passaram na primeira execução, sem mudar o motor. Arquivo cortado e versão diferente falham. Mutações, uma por vez, com o grupo que falhou: 60→59/61, `arithmetic` e `precision`; 40→39/41, `precision`; 20→19/21, `precision`, `batch`, `price`, `sale`, `support` e `random`; 12→11/13, `precision`. O CA-M007-04 confere os imports do motor: só `dart:async` e `package:decimal`.
 
 ## T007 — Desempenho e validação
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** CA-M007-05 e todos os outros · **Plano:** §6
+**Situação:** Bloqueada · **Depende de:** T006 · **Cobre:** CA-M007-05 e todos os outros · **Plano:** §6
 - `tool/check.sh`, `graphify update .` e a medição em aparelho, em modo profile, com 200 repetições depois do aquecimento.
 - **Pronto quando:** o registro traz aparelho, mediana e percentil 95; cada critério tem evidência ou está como **não verificado**; PM4 está resolvida em `architecture.md`; e o índice está em `in_validation`.
 - **Commit:** `docs(sdd): registra validação da 007 [T007]`
+- **Registro (28/12/2026), parcial.** Falta medir no aparelho a versão otimizada.
+  - **Medição antes da otimização** (POCO X8 Pro, Android 17, profile, 200 repetições após 50 de aquecimento, 1 simulação + 20 canais): mediana 78,3 ms, p95 85,5 ms; segunda execução, 78,5 e 88,3 ms. **Reprovado.** Feita com id temporário `br.com.controle3d.bench`, depois desinstalado.
+  - **Otimização** (plano §8): `decimal_math` passou a `BigInt` com escala (DA20). No Mac, compilado em AOT, a mediana caiu de 32 ms para 3,9 ms. Os testes atuais, os vetores, as mutações (mesmo resultado da T006) e 113.055 comparações com o `decimal.js` passaram.
+  - **Bloqueio:** a instalação da versão otimizada foi cancelada no aparelho (`INSTALL_FAILED_USER_RESTRICTED`).
+  - `tool/check.sh`: formato e análise limpos, 824 testes verdes. `graphify update .` executado.
+
+| Critério | Evidência |
+| --- | --- |
+| CA-M007-01 | `vectors_test.dart`, os sete grupos |
+| CA-M007-02 | `price_test.dart`, `batch_cost_test.dart`, `reference_example_test.dart` |
+| CA-M007-03 | `sale_test.dart` |
+| CA-M007-04 | `vectors_test.dart`, conferência dos imports |
+| CA-M007-05 | **Não verificado** na versão atual |
+| CA-M007-06 | Mutações registradas na T006, repetidas depois da otimização |
+| CA-M007-07 | `decimal_math_test.dart` e os testes da 004 e da 005, sem alteração, verdes |
+| CA-M007-08 | `vectors_test.dart`, versão diferente |
+
 
 ## Cobertura
 
