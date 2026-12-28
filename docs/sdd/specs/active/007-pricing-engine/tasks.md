@@ -30,9 +30,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `batch_cost.dart` e `batch_cost_test.dart`, com os casos de `batchCost.test.ts`; o exemplo da 007 dá `10.20210526315789473684`. O teste de imutabilidade do web não foi portado (entradas são `final`). `flutter test test/features/pricing`: 79 verdes; análise limpa.
 
 ## T004 — Preço
-**Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M007-01, CA-M007-02 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T003 · **Cobre:** RF-M007-01, CA-M007-02 · **Plano:** §5
 - **Pronto quando:** os casos de `price.test.ts` e `referenceExample.test.ts` passam, nos quatro cenários de preço.
 - **Commit:** `feat(pricing): calcula preço mínimo e sugerido [T004]`
+- **Registro (28/12/2026):** `price.dart`, `price_test.dart` e `reference_example_test.dart`, com os casos de `price.test.ts` e `referenceExample.test.ts`. O web confere texto formatado; aqui se comparam os números arredondados. Testes escritos antes e falhando. `flutter test test/features/pricing`: 134 verdes; análise limpa.
 
 ## T005 — Venda e rateio
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M007-01, RN-M007-07, CA-M007-03 · **Plano:** §5
