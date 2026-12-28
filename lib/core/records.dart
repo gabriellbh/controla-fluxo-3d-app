@@ -5,6 +5,30 @@ import 'dart:async';
 
 typedef RecordChange = ({String entity, String id});
 
+/// `id` e versão do registro como estavam ao abrir (RN-M003-02).
+typedef RecordTarget = ({String id, int version});
+
+/// Versão e autoria de um registro aberto. Instantes como o banco os envia.
+final class RecordInfo {
+  const RecordInfo({
+    required this.id,
+    required this.version,
+    required this.createdAt,
+    required this.updatedAt,
+    this.createdBy,
+    this.updatedBy,
+  });
+
+  final String id;
+  final int version;
+  final String createdAt;
+  final String updatedAt;
+  final String? createdBy;
+  final String? updatedBy;
+
+  RecordTarget get target => (id: id, version: version);
+}
+
 /// Quem grava publica aqui depois da confirmação; listas e detalhes abertos
 /// escutam e releem (DA7).
 final class RecordChanges {

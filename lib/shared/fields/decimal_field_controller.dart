@@ -8,11 +8,20 @@ class DecimalFieldController extends TextEditingController {
   DecimalFieldController({
     required this.decimals,
     this.allowNegative = false,
+    int? minDecimals,
     Decimal? value,
-  }) : super(text: value == null ? '' : formatFieldNumber(value, decimals));
+  }) : minDecimals = minDecimals ?? decimals,
+       super(
+         text: value == null
+             ? ''
+             : formatFieldNumber(value, minDecimals ?? decimals),
+       );
 
   final int decimals;
   final bool allowNegative;
+
+  /// Casas sempre mostradas, quando menos que [decimals], como no custo.
+  final int minDecimals;
 
   ParseResult get parsed =>
       parseDecimal(text, decimals: decimals, allowNegative: allowNegative);
@@ -24,7 +33,7 @@ class DecimalFieldController extends TextEditingController {
   };
 
   set decimal(Decimal? value) =>
-      text = value == null ? '' : formatFieldNumber(value, decimals);
+      text = value == null ? '' : formatFieldNumber(value, minDecimals);
 
   /// Ao entrar, sem milhar; ao sair, com milhar e casas. Texto inválido fica
   /// como está.
@@ -32,7 +41,7 @@ class DecimalFieldController extends TextEditingController {
     final value = decimal;
     if (value == null) return;
     text = focused
-        ? toInputText(value, decimals)
-        : formatFieldNumber(value, decimals);
+        ? toInputText(value, minDecimals)
+        : formatFieldNumber(value, minDecimals);
   }
 }

@@ -6,15 +6,7 @@ import '../../core/errors/app_error.dart';
 import '../../core/page_result.dart';
 import '../../core/records.dart';
 
-/// Filtros de uma lista. A ordenação pode vir junto, sem contar como ativa.
-abstract interface class ListFilters {
-  int get activeCount;
-
-  /// Como "Aprovada, na Shopee".
-  String get summary;
-}
-
-typedef ListQuery<F> = ({int page, int size, String search, F filters});
+export '../../core/page_result.dart' show ListFilters, ListQuery;
 
 typedef PageLoader<T, F> = Future<PageResult<T>> Function(ListQuery<F> query);
 

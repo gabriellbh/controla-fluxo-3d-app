@@ -25,7 +25,15 @@ Future<Widget> buildApp(AppEnv env) async {
       connection: getIt(),
       isProduction: env.isProduction,
       serverUrl: env.supabaseUrl,
-      areas: appAreas(getIt()),
+      areas: appAreas(
+        getIt(),
+        materials: (
+          types: getIt(),
+          rolls: getIt(),
+          changes: getIt(),
+          forms: getIt(),
+        ),
+      ),
       drafts: getIt(),
     ),
   );

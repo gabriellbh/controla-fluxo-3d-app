@@ -12,6 +12,12 @@ abstract final class AppIcons {
   static const IconData back = LucideIcons.arrowLeft;
   static const IconData close = LucideIcons.x;
   static const IconData add = LucideIcons.plus;
+  static const IconData materials = LucideIcons.layers;
+  static const IconData printers = LucideIcons.printer;
+  static const IconData delete = LucideIcons.trash2;
+  static const IconData duplicate = LucideIcons.copy;
+  static const IconData unarchive = LucideIcons.archiveRestore;
+  static const IconData actions = LucideIcons.ellipsisVertical;
   static const IconData remove = LucideIcons.minus;
   static const IconData search = LucideIcons.search;
   static const IconData filters = LucideIcons.slidersHorizontal;

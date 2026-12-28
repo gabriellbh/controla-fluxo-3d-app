@@ -32,6 +32,7 @@ class CfSummaryBar extends StatelessWidget {
     this.onExpand,
     this.missingCount = 0,
     this.compact = false,
+    this.note,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class CfSummaryBar extends StatelessWidget {
 
   /// Teclado aberto.
   final bool compact;
+
+  /// Por que os valores estão vazios, como "Informe o peso e o preço."
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +78,20 @@ class CfSummaryBar extends StatelessWidget {
                     Expanded(
                       child: missingCount > 0
                           ? _missing(context)
-                          : _values(context, small),
+                          : note == null
+                          ? _values(context, small)
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _values(context, small),
+                                Text(
+                                  note!,
+                                  style: AppText.support.copyWith(
+                                    color: c.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
                     ),
                     if (onExpand != null)
                       Icon(

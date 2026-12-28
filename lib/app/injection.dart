@@ -8,6 +8,7 @@ import '../core/draft_store.dart';
 import '../core/log.dart';
 import '../core/network_signals.dart';
 import '../core/open_forms.dart';
+import '../core/records.dart';
 import '../core/session_signals.dart';
 import '../features/auth/data/auth_datasource.dart';
 import '../features/auth/data/auth_repository_impl.dart';
@@ -16,6 +17,12 @@ import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
+import '../features/materials/data/material_type_datasource.dart';
+import '../features/materials/data/material_type_repository_impl.dart';
+import '../features/materials/data/roll_datasource.dart';
+import '../features/materials/data/roll_repository_impl.dart';
+import '../features/materials/domain/material_type_repository.dart';
+import '../features/materials/domain/roll_repository.dart';
 import '../infrastructure/connection/network_interface.dart';
 import '../infrastructure/drafts/file_draft_store.dart';
 import '../infrastructure/http/reachability_client.dart';
@@ -115,6 +122,27 @@ abstract class AppModule {
     forms: forms,
     clearLocalData: localData.clear,
   );
+
+  @lazySingleton
+  RecordChanges recordChanges() => RecordChanges();
+
+  @lazySingleton
+  MaterialTypeRepository materialTypes(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => MaterialTypeRepositoryImpl(
+    MaterialTypeDatasource(client),
+    changes,
+    signals,
+  );
+
+  @lazySingleton
+  RollRepository rolls(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => RollRepositoryImpl(RollDatasource(client), changes, signals);
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

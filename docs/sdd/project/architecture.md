@@ -57,7 +57,7 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | PM1 | **Resolvida (27/12/2026):** com `::text`, o decimal volta idêntico em `select` e em `rpc`, com ordem, intervalo e contagem; a gravação envia texto. `test/contract/decimal_contract_test.dart` | 001 |
 | PM2 | **Resolvida (28/12/2026):** `UserAttributes.currentPassword` do `updateUser` serve; o servidor local recusa a troca sem a senha atual ou com ela errada. `test/contract/auth_contract_test.dart`. Em produção, depende de `require_current_password` ligado no projeto hospedado | 002 |
 | PM3 | Sessão segura após fechar e após reinstalar no iOS. **Adiada pelo usuário em 28/12/2026, não verificada**; inclui o CA-M002-07 | M015 (era da 002) |
-| PM7 | Contagem de rolos por tipo, na mesma consulta | 005 |
+| PM7 | **Resolvida (28/12/2026):** `active:filament_rolls(count), archived:filament_rolls(count)`, com `is_archived` filtrado em cada apelido, devolve as duas contagens na consulta da lista. `test/contract/material_type_contract_test.dart` | 005 |
 
 ## Pendências para o repositório web
 

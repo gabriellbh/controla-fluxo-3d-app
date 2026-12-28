@@ -14,6 +14,7 @@ Future<F?> showFilterSheet<F>(
     ValueChanged<F> update,
   )
   builder,
+  String applyLabel = 'Aplicar',
 }) {
   var draft = current;
   return showCfSheet<F>(
@@ -32,7 +33,7 @@ Future<F?> showFilterSheet<F>(
             onPressed: () => Navigator.of(context).pop(cleared),
           ),
           CfButton(
-            label: 'Aplicar',
+            label: applyLabel,
             onPressed: () => Navigator.of(context).pop(draft),
           ),
         ],

@@ -1,6 +1,6 @@
 # 005 — Materiais e filamentos
 
-**Status:** `planned` · **Depende de:** 003 · **Entrada:** [M005](../../../../prompts/005-materials.md) · **Web:** [005](../../../../web/sdd/specs/archive/2026/005-materials/spec.md)
+**Status:** `completed` · **Arquivada em:** 28/12/2026 · **Depende de:** 003 · **Entrada:** [M005](../../../../../prompts/005-materials.md) · **Web:** [005](../../../../../web/sdd/specs/archive/2026/005-materials/spec.md)
 
 ## 1. Objetivo
 
@@ -63,12 +63,12 @@ Texto perde os espaços das pontas; só espaços é vazio.
 
 | Tela | Rota | Design |
 | --- | --- | --- |
-| Rolos | `/materials` | [Rolos](../../../../design-controla-fluxo-3d/telas/6-cadastros/Rolos.png) |
-| Novo rolo; duplicar | `/materials/new`, `?from=<id>` | [RoloNovo](../../../../design-controla-fluxo-3d/telas/6-cadastros/RoloNovo.png) |
-| Detalhe do rolo | `/materials/:id` | [RoloDetalhe](../../../../design-controla-fluxo-3d/telas/6-cadastros/RoloDetalhe.png), [RoloMenu](../../../../design-controla-fluxo-3d/telas/6-cadastros/RoloMenu.png) |
+| Rolos | `/materials` | [Rolos](../../../../../design-controla-fluxo-3d/telas/6-cadastros/Rolos.png) |
+| Novo rolo; duplicar | `/materials/new`, `?from=<id>` | [RoloNovo](../../../../../design-controla-fluxo-3d/telas/6-cadastros/RoloNovo.png) |
+| Detalhe do rolo | `/materials/:id` | [RoloDetalhe](../../../../../design-controla-fluxo-3d/telas/6-cadastros/RoloDetalhe.png), [RoloMenu](../../../../../design-controla-fluxo-3d/telas/6-cadastros/RoloMenu.png) |
 | Editar rolo | `/materials/:id/edit` | mesma de Novo rolo |
-| Tipos | `/materials/types` | [TiposMaterial](../../../../design-controla-fluxo-3d/telas/6-cadastros/TiposMaterial.png) |
-| Novo e editar tipo | `/materials/types/new`, `/materials/types/:id/edit` | [TipoNovo](../../../../design-controla-fluxo-3d/telas/6-cadastros/TipoNovo.png) |
+| Tipos | `/materials/types` | [TiposMaterial](../../../../../design-controla-fluxo-3d/telas/6-cadastros/TiposMaterial.png) |
+| Novo e editar tipo | `/materials/types/new`, `/materials/types/:id/edit` | [TipoNovo](../../../../../design-controla-fluxo-3d/telas/6-cadastros/TipoNovo.png) |
 | Detalhe do tipo | `/materials/types/:id` | **sem desenho**: valor principal, `CfKeyValue` e lista de rolos, como o detalhe do rolo |
 | Escolher ou criar tipo | folha | **sem desenho**: lista com "Criar tipo" no fim, que troca a folha para o campo do nome |
 | Filtros | folha | **sem desenho**: `CfChip` por grupo e rodapé com "Limpar" e "Ver rolos" |
