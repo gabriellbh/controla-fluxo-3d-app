@@ -4,9 +4,15 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 
 ## Ativas, na ordem de implementação
 
-Nenhuma spec ativa.
+| ID | Nome | Status | Localização | Arquivada em | Observação |
+| --- | --- | --- | --- | --- | --- |
+| 006 | Configurações e canais de venda | `planned` | [`specs/active/006-settings-sales-channels/`](specs/active/006-settings-sales-channels/) | — | M006. Aprovada em 28/12/2026. CA-M006-06 se completa na M008 |
+| 007 | Motor de cálculo em Dart | `planned` | [`specs/active/007-pricing-engine/`](specs/active/007-pricing-engine/) | — | M007. Aprovada em 28/12/2026. A T006 depende do gerador de vetores no repositório web |
+| 008 | Nova simulação e resultado | `planned` | [`specs/active/008-simulation/`](specs/active/008-simulation/) | — | M008. Aprovada em 28/12/2026. Só começa com a 006 concluída e os vetores da 007 verdes |
+| 009 | Histórico e comparação de simulações | `planned` | [`specs/active/009-simulation-history/`](specs/active/009-simulation-history/) | — | M009. Aprovada em 28/12/2026. Só começa com a 008 concluída |
+| 010 | Catálogo de produtos | `planned` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. Só começa com a 009 concluída; a T001 (protótipo da foto) pode ser adiantada |
 
-As próximas, M006 a M015, estão descritas em [`docs/prompts/`](../prompts/README.md#lista-e-ordem) e ainda não foram planejadas.
+As próximas, M011 a M015, estão descritas em [`docs/prompts/`](../prompts/README.md#lista-e-ordem) e ainda não foram planejadas.
 
 ## Arquivadas
 

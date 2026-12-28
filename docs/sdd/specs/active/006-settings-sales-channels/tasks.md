@@ -1,0 +1,75 @@
+# 006 — Tarefas
+
+[Spec](spec.md) · [Plano](plan.md) · Branch `feat/006-settings-sales-channels` · Um commit por tarefa
+
+Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
+
+**Branch de origem:** `main`, decidido pelo usuário em 28/12/2026 só para esta spec. A constituição manda `develop`, que está em um commit diferente da `main`, onde entraram a 004 e a 005.
+
+## T001 — Domínio dos canais
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-006-03, CA-M006-02 · **Plano:** §2
+- Entidades, filtros, regras e interface do repositório.
+- **Pronto quando:** os casos de `channelRules.test.ts` do web passam, e `domain/` não importa Flutter nem Supabase.
+- **Commit:** `feat(channels): cria domínio dos canais [T001]`
+
+## T002 — Dados dos canais
+**Situação:** Pendente · **Depende de:** T001 · **Cobre:** CA-M006-04, CA-M006-09, CA-M006-10 · **Plano:** §3, §4
+- **Pronto quando:** o contrato cobre criar, editar, busca, filtros, conflito, inexistente, padrão único, arquivar o padrão, nome repetido ao salvar e ao reativar, taxas zero que configuram, forma ausente recusada, contagens e em uso.
+- **Commit:** `feat(channels): lê e grava canais [T002]`
+
+## T003 — Lista de canais
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M006-05 · **Plano:** §5
+- **Pronto quando:** os testes cobrem configurado, sem taxas, não configurado, padrão, arquivado, vazia, busca, filtro e erro.
+- **Commit:** `feat(channels): lista canais [T003]`
+
+## T004 — Formulário do canal
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M006-06, CA-M006-02, CA-M006-10 · **Plano:** §5
+- Inclui `CfPercentBar` e, se preciso, `CfOptionCard`, com exemplos na galeria.
+- **Pronto quando:** a soma muda a cada tecla, `?focus=commission` leva ao campo, e cada mensagem da §6 da spec aparece no lugar certo.
+- **Commit:** `feat(channels): cria formulário do canal [T004]`
+
+## T005 — Detalhe e ações do canal
+**Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RF-M006-07, CA-M006-09 · **Plano:** §4, §5
+- **Pronto quando:** os testes cobrem definir padrão, arquivar e excluir com o aviso do padrão, reativar com nome repetido, recusa por uso com e sem "Arquivar canal" e "Definir como padrão" ausente quando não se aplica.
+- **Commit:** `feat(channels): cria detalhe e ações do canal [T005]`
+
+## T006 — Domínio e dados dos parâmetros
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-006-01, 02, 09, 10, 11, CA-M006-01, CA-M006-03, CA-M006-05 · **Plano:** §2 a §4
+- **Pronto quando:** os casos de `settingsRules.test.ts` do web passam, e o contrato prova que cada categoria grava só as próprias colunas, que a segunda gravação com versão antiga é conflito e que trocar o modo mantém os valores do outro.
+- **Commit:** `feat(settings): lê e grava parâmetros gerais [T006]`
+
+## T007 — Formulários de categoria
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M006-03, RF-M006-04, CA-M006-01, 05, 07 · **Plano:** §5
+- **Pronto quando:** os testes cobrem as quatro transições da data sugerida, trocar o modo duas vezes sem perder o digitado, o par orçamento e horas, o conflito com "Recarregar" e o foco inicial.
+- **Commit:** `feat(settings): cria formulários dos parâmetros [T007]`
+
+## T008 — Resumo, pendências e "Mais"
+**Situação:** Pendente · **Depende de:** T003, T005, T007 · **Cobre:** RF-M006-01, 02, 09, 10, RN-M006-02, CA-M006-06 (parte), CA-M006-11 · **Plano:** §1, §5
+- Inclui `PrinterRepository.findDefault`, a pendência montada em `app/`, a injeção e `appAreas`.
+- **Pronto quando:** cada item da tabela de pendências aparece e leva ao campo certo; o bloco some sem pendência; a falha de uma verificação afeta só o item dela; e salvar um atalho volta ao resumo já atualizado.
+- **Commit:** `feat(settings): mostra resumo e pendências [T008]`
+
+## T009 — Manutenção geral na impressora
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M006-08, RN-M006-01, CA-M006-08 · **Plano:** §5
+- **Pronto quando:** os testes cobrem valor próprio, geral, geral não configurada, falha na leitura e atualização quando o valor geral muda; os testes da 004 continuam verdes.
+- **Commit:** `feat(printers): mostra manutenção geral no detalhe [T009]`
+
+## T010 — Validação
+**Situação:** Pendente · **Depende de:** T001 a T009 · **Cobre:** todos os critérios
+- `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
+- Em aparelho, com o web aberto no mesmo banco local: CA-M006-03 e CA-M006-04 nos dois sistemas, leitor de tela e 360 px com fonte em 200%.
+- **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
+- **Commit:** `docs(sdd): registra validação da 006 [T010]`
+
+## Cobertura
+
+| Requisito | Tarefas |
+| --- | --- |
+| RF-M006-01, 02, 09, 10 | T008 |
+| RF-M006-03, 04 | T006, T007 |
+| RF-M006-05 | T003 |
+| RF-M006-06 | T004 |
+| RF-M006-07 | T005 |
+| RF-M006-08 | T009 |
+| CA-M006-06, na volta à simulação | M008 |
+| CA-M006-12 | T003 a T010 |

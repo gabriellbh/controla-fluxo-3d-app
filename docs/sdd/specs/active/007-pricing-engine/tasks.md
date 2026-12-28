@@ -1,0 +1,60 @@
+# 007 — Tarefas
+
+[Spec](spec.md) · [Plano](plan.md) · Branch `feat/007-pricing-engine` · Um commit por tarefa
+
+Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
+
+**Branch de origem:** `main`, depois que a 006 entrar nela, decidido pelo usuário em 28/12/2026.
+
+## W001 — Gerador de vetores, no repositório web
+**Situação:** Pendente · **Responsável:** usuário, em `../controla-fluxo-3d` · **Cobre:** RF-M007-03 · **Spec:** §6, §7 · **Plano:** §3
+- **Pronto quando:** os sete arquivos `.jsonl` são gerados duas vezes com o mesmo conteúdo, o cabeçalho traz o commit e a versão das regras, os testes do web continuam verdes e o motor não mudou.
+- Não é commit deste repositório.
+
+## T001 — Aritmética com 60 dígitos
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-M007-02, RN-M007-03, CA-M007-07 · **Plano:** §2
+- **Pronto quando:** há testes para mais de 60 dígitos em cada operação, para a divisão em que os dois arredondamentos mudam o resultado e para negativos; e os testes atuais passam sem alteração.
+- **Commit:** `feat(core): iguala a precisão decimal ao web [T001]`
+
+## T002 — Tipos, precisão e validação
+**Situação:** Pendente · **Depende de:** T001 e T001 da 006 · **Cobre:** RF-M007-02, RF-M007-04, RF-M007-05, RN-M007-06 · **Plano:** §4, §5
+- **Pronto quando:** os casos de `validation.test.ts` do web passam, menos os dois motivos da §5 da spec, com a lista de erros na mesma ordem.
+- **Commit:** `feat(pricing): cria tipos e validação do motor [T002]`
+
+## T003 — Custo do lote
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M007-01, CA-M007-02 (custo) · **Plano:** §5
+- **Pronto quando:** os casos de `batchCost.test.ts` passam, e o exemplo da 007 dá `10.20210526315789473684`.
+- **Commit:** `feat(pricing): calcula custo do lote [T003]`
+
+## T004 — Preço
+**Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M007-01, CA-M007-02 · **Plano:** §5
+- **Pronto quando:** os casos de `price.test.ts` e `referenceExample.test.ts` passam, nos quatro cenários de preço.
+- **Commit:** `feat(pricing): calcula preço mínimo e sugerido [T004]`
+
+## T005 — Venda e rateio
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M007-01, RN-M007-07, CA-M007-03 · **Plano:** §5
+- **Pronto quando:** os casos de `sale.test.ts` e `allocate.test.ts` passam, e um empate com mais de 32 itens fica com os primeiros.
+- **Commit:** `feat(pricing): calcula venda e rateio [T005]`
+
+## T006 — Vetores de paridade
+**Situação:** Pendente · **Depende de:** W001, T003, T004, T005 · **Cobre:** RF-M007-03, RN-M007-04, CA-M007-01, 04, 06, 08 · **Plano:** §3, §6
+- Se houver diferença, corrigir o Dart. **Nunca** editar o vetor nem aceitar tolerância; suspeita de defeito no web vira pendência para o usuário.
+- **Pronto quando:** todos passam; arquivo cortado e versão diferente falham; e o registro mostra qual teste falhou ao mudar 60, 40, 20 e 12.
+- **Commit:** `test(pricing): confere o motor com os vetores do web [T006]`
+
+## T007 — Desempenho e validação
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** CA-M007-05 e todos os outros · **Plano:** §6
+- `tool/check.sh`, `graphify update .` e a medição em aparelho, em modo profile, com 200 repetições depois do aquecimento.
+- **Pronto quando:** o registro traz aparelho, mediana e percentil 95; cada critério tem evidência ou está como **não verificado**; PM4 está resolvida em `architecture.md`; e o índice está em `in_validation`.
+- **Commit:** `docs(sdd): registra validação da 007 [T007]`
+
+## Cobertura
+
+| Requisito | Tarefas |
+| --- | --- |
+| RF-M007-01 | T003, T004, T005 |
+| RF-M007-02 | T002 |
+| RF-M007-03 | W001, T006 |
+| RF-M007-04, 05 | T002 |
+| RN-M007-05 | revisão nas specs M008 a M013 |
+| RN-M007-06, na tela | M009, M010 |

@@ -1,0 +1,88 @@
+# 010 — Tarefas
+
+[Spec](spec.md) · [Plano](plan.md) · Branch `feat/010-products` · Um commit por tarefa
+
+Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
+
+**Branch de origem:** `main`, depois que a 009 entrar nela, decidido pelo usuário em 28/12/2026.
+
+**Só começa** com a 009 concluída. A T001 não depende dela e pode ser adiantada.
+
+## T001 — Protótipo da foto (PM9)
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RF-M010-08, 09 (risco) · **Plano:** §4, §7
+- Tela descartável, em aparelho real nos dois sistemas. Precisa do usuário para fotografar em HEIC.
+- **Pronto quando:** tempo, memória, orientação, metadados e permissão estão registrados por aparelho; os pacotes estão fixados; e PM9 está resolvida em `architecture.md`.
+- **Commit:** `build(products): define pacotes de foto [T001]`
+
+## T002 — Domínio
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-010-06 a 16, RN-M010-01, CA-M010-08, 10 · **Plano:** §2
+- **Pronto quando:** os casos do web passam, o mínimo tem teste próprio e os testes de `simulations` continuam verdes, sem mudança de verificação.
+- **Commit:** `feat(products): cria domínio de produtos [T002]`
+
+## T003 — Dados
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** CA-M010-01, 04, 13 · **Plano:** §3
+- **Pronto quando:** o contrato cobre cada linha da §3 do plano, a busca com caracteres especiais e o custo igual ao da simulação.
+- **Commit:** `feat(products): grava e lê produtos [T003]`
+
+## T004 — Lista e aba
+**Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M010-01 · **Plano:** §5
+- Sem foto ainda: ícone neutro.
+- **Pronto quando:** busca, filtros, ordem e estados têm teste, e a barra mostra Simulações, Produtos e Mais.
+- **Commit:** `feat(products): lista produtos [T004]`
+
+## T005 — Detalhe e ações
+**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M010-02, 03, 05, RN-M010-07, CA-M010-13 · **Plano:** §5
+- **Pronto quando:** os testes cobrem produto com e sem composição, prejuízo, histórico, inativar, exclusão recusada com inativação e regras mais novas.
+- **Commit:** `feat(products): cria detalhe do produto [T005]`
+
+## T006 — Formulário manual, edição e cópia
+**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M010-04, 05, 10, RN-M010-08, CA-M010-04, 10, 14 · **Plano:** §5
+- **Pronto quando:** dados técnicos opcionais, troca de canal, taxas alteradas, SKU repetido, conflito, prejuízo e saída têm teste.
+- **Commit:** `feat(products): cadastra e edita produto [T006]`
+
+## T007 — Categorias
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M010-07 · **Plano:** §3, §5
+- **Pronto quando:** criar dentro do cadastro já a escolhe, nome repetido aparece no campo e excluir em uso informa a contagem.
+- **Commit:** `feat(products): gerencia categorias [T007]`
+
+## T008 — Produto a partir de simulação
+**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M010-04, 11, RN-M010-09, CA-M010-01, 09 · **Plano:** §1, §5
+- **Pronto quando:** criar, aprovar e criar, desistir, simulação alterada, já usada e aviso de exclusão têm teste, e `simulations` não importa `products`.
+- **Commit:** `feat(products): cria produto da simulação [T008]`
+
+## T009 — Recalcular e informar custo
+**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M010-06, CA-M010-05, 08, 11 · **Plano:** §2, §5
+- **Pronto quando:** substituto, sem valor atual, pendência, sem diferença, opção de preço, primeira vez e descarte da composição têm teste.
+- **Commit:** `feat(products): recalcula e informa custo [T009]`
+
+## T010 — Exibição das fotos
+**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RN-M010-04, CA-M010-07, 15 · **Plano:** §3, §4
+- Inclui o contrato dos códigos do Storage (PM5).
+- **Pronto quando:** cache, limite, falha de uma foto e limpeza ao sair têm teste, e PM5 está resolvida em `architecture.md`.
+- **Commit:** `feat(products): exibe fotos [T010]`
+
+## T011 — Foto no cadastro
+**Situação:** Pendente · **Depende de:** T001, T006, T010 · **Cobre:** RF-M010-08, 09, RN-M010-02, 03, 05, 06, CA-M010-03, 06, 12, 15 · **Plano:** §4
+- **Pronto quando:** cada linha da tabela de falhas tem teste, o JPG não tem metadados, o arquivo temporário é apagado, a cópia envia arquivo próprio e o recorte funciona sem gesto.
+- **Commit:** `feat(products): adiciona foto ao produto [T011]`
+
+## T012 — Validação
+**Situação:** Pendente · **Depende de:** T001 a T011 · **Cobre:** todos os critérios
+- `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
+- Em aparelho, com o web no mesmo banco: CA-M010-01, 02, 03, 06, 07, 13, 14, 15 e 16.
+- **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
+- **Commit:** `docs(sdd): registra validação da 010 [T012]`
+
+## Cobertura
+
+| Requisito | Tarefas |
+| --- | --- |
+| RF-M010-01 | T003, T004 |
+| RF-M010-02, 03, 05 | T005, T006 |
+| RF-M010-04 | T006, T008 |
+| RF-M010-06 | T009 |
+| RF-M010-07 | T007 |
+| RF-M010-08, 09 | T001, T011 |
+| RF-M010-10 | T006 |
+| RF-M010-11 | T008 |
+| CA-M010-02, 16 | T001, T011, T012 |

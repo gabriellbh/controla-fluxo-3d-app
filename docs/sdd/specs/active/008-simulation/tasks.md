@@ -1,0 +1,98 @@
+# 008 — Tarefas
+
+[Spec](spec.md) · [Plano](plan.md) · Branch `feat/008-simulation` · Um commit por tarefa
+
+Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
+
+**Branch de origem:** `main`, depois que a 006 e a 007 entrarem nela, decidido pelo usuário em 28/12/2026.
+
+**Só começa** com a 006 concluída e a T006 da 007 (vetores) verde.
+
+## T001 — Protótipo dos atalhos (PM8)
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RF-M008-06 (risco) · **Plano:** §5
+- Teste de widget com um formulário de aba aberto e outro, de "Mais", por cima.
+- **Pronto quando:** o teste prova que o primeiro volta com o estado intacto, ou a alternativa do plano está adotada; PM8 fica registrada em `architecture.md`.
+- **Commit:** `test(app): verifica formulários empilhados entre abas [T001]`
+
+## T002 — Domínio
+**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-008-01 a RN-008-17, CA-M008-01, 04, 11, 12, 13 · **Plano:** §2
+- **Pronto quando:** os casos dos testes do web para `simulate`, `compareChannels`, `snapshot` e `suggestPower` passam, menos os de valores salvos, que são da M009.
+- **Commit:** `feat(simulations): cria domínio da simulação [T002]`
+
+## T003 — Consultas para escolha
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M008-03 · **Plano:** §3
+- **Pronto quando:** o contrato prova que arquivados não vêm, que decimais chegam exatos e que a leitura em blocos não perde nem repete itens; e `rollLabel` é igual ao do web.
+- **Commit:** `feat(simulations): lê cadastros para a simulação [T003]`
+
+## T004 — Dados das simulações
+**Situação:** Pendente · **Depende de:** T002 · **Cobre:** CA-M008-02 (parte), RN-M008-07 · **Plano:** §3
+- **Pronto quando:** o contrato grava o exemplo da 007 com as colunas da fixture do web e cobre item inexistente, aprovar, conflito, última simulação e cadastro em uso.
+- **Commit:** `feat(simulations): grava e lê simulações [T004]`
+
+## T005 — Lista e aba
+**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M008-16 · **Plano:** §7
+- **Pronto quando:** a barra aparece com Simulações e Mais, `/` leva a Simulações, os estados da lista têm teste e os testes da casca continuam verdes.
+- **Commit:** `feat(simulations): lista simulações [T005]`
+
+## T006 — Detalhe e aprovação
+**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M008-13, RF-M008-17, RN-M008-02 · **Plano:** §7
+- Cria os blocos de `result/`, usados também na T009.
+- **Pronto quando:** ajustes, composição, autoria e margem não aplicável têm teste, e aprovar trata conflito e excluída.
+- **Commit:** `feat(simulations): cria detalhe e aprovação [T006]`
+
+## T007 — Estado do formulário
+**Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RN-M008-01, RN-M008-04, CA-M008-06, CA-M008-14 · **Plano:** §4
+- Inclui os três pontos novos de `RecordFormScaffold`.
+- **Pronto quando:** os testes cobrem ajuste e volta, sugestão que muda com e sem ajuste, desfazer, releitura com falha e envio do retrato do toque; os formulários anteriores passam sem mudança.
+- **Commit:** `feat(simulations): cria estado do formulário [T007]`
+
+## T008 — Seções e campos
+**Situação:** Pendente · **Depende de:** T007 · **Cobre:** RF-M008-01 a 05, 15 · **Plano:** §4
+- **Pronto quando:** as cinco seções, a folha de material e a marca "Ajustado" têm teste; focar sem digitar não cria ajuste; e levar a um campo abre a seção fechada.
+- **Commit:** `feat(simulations): cria campos da simulação [T008]`
+
+## T009 — Resumo, resultado e pendências
+**Situação:** Pendente · **Depende de:** T006, T008 · **Cobre:** RF-M008-07 a 09, RN-M008-03, CA-M008-01, 04 · **Plano:** §4, §7
+- **Pronto quando:** o exemplo da 007 mostra os seis valores, cada pendência tem texto e destino, erro só no preço mantém o custo e o anúncio espera a pausa.
+- **Commit:** `feat(simulations): mostra resultado e pendências [T009]`
+
+## T010 — Atalhos de cadastro
+**Situação:** Pendente · **Depende de:** T001, T009 · **Cobre:** RF-M008-06, CA-M008-05, CA-M008-10, CA-M006-06 · **Plano:** §5
+- **Pronto quando:** cada linha da §5 do plano abre o formulário no campo certo, e a volta recalcula com o digitado intacto.
+- **Commit:** `feat(simulations): abre cadastros a partir da simulação [T010]`
+
+## T011 — Testar preço e comparar canais
+**Situação:** Pendente · **Depende de:** T009 · **Cobre:** RF-M008-10, RF-M008-11, CA-M008-13 · **Plano:** §7
+- **Pronto quando:** o teste não altera o formulário, o prejuízo é avisado, os não configurados são contados e escolher um canal descarta ajustes com desfazer.
+- **Commit:** `feat(simulations): testa preço e compara canais [T011]`
+
+## T012 — Salvar
+**Situação:** Pendente · **Depende de:** T009 · **Cobre:** RF-M008-12, RF-M008-13 · **Plano:** §4
+- **Pronto quando:** os testes cobrem as duas situações, sem nome, pendência, fonte acima de 140%, item inexistente, falha, resultado desconhecido e sessão expirada.
+- **Commit:** `feat(simulations): salva simulação [T012]`
+
+## T013 — Rascunho
+**Situação:** Pendente · **Depende de:** T012 · **Cobre:** RF-M008-14, RN-M008-05, 06, CA-M008-15 · **Plano:** §6
+- **Pronto quando:** os testes cobrem texto inválido que volta igual, item arquivado na retomada, versão desconhecida, falha ao gravar, segundo plano e gravação atrasada depois de salvar.
+- **Commit:** `feat(simulations): guarda e retoma rascunho [T013]`
+
+## T014 — Validação
+**Situação:** Pendente · **Depende de:** T001 a T013 · **Cobre:** todos os critérios
+- `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
+- Em aparelho, com o web no mesmo banco: CA-M008-02, 07, 08, 09 e 10, VoiceOver e TalkBack.
+- **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
+- **Commit:** `docs(sdd): registra validação da 008 [T014]`
+
+## Cobertura
+
+| Requisito | Tarefas |
+| --- | --- |
+| RF-M008-01 a 05, 15 | T008 |
+| RF-M008-06 | T001, T010 |
+| RF-M008-07 a 09 | T009 |
+| RF-M008-10, 11 | T011 |
+| RF-M008-12, 13 | T006, T012 |
+| RF-M008-14 | T013 |
+| RF-M008-16, 17 | T005, T006 |
+| CA-M008-03 | T004, T008, T014 |
+| CA-M008-08 | T005 a T014 |

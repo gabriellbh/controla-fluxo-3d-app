@@ -45,10 +45,17 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | DA10 | Android a partir do 8.0 (API 26); iOS a partir do 15. | Mesma base do `dot-beauty-app` no Android. Se um pacote exigir mais, vale a exigência dele, com registro aqui. |
 | DA11 | Rascunho em arquivo JSON na área privada, por conta e tipo, atrás da interface `DraftStore`. | Um registro por vez não justifica banco local. |
 | DA12 | `allowBackup="false"` no Android; no iOS, sessão com acesso só neste aparelho. | A sessão não vai para o backup (RN-M002-01). |
+| DA13 | Pendência que depende de outra feature chega pronta, montada em `app/`. | `printers` depende de `settings` (006); o contrário fecharia um ciclo. |
+| DA14 | Informação de apoio vinda de outra feature nunca impede a tela de abrir. | O detalhe da impressora funciona sem o valor geral de manutenção. |
+| DA15 | A aritmética de `core/` guarda 60 dígitos significativos, como o `decimal.js` do web. | Os dois sistemas gravam o mesmo número; ser mais exato também seria divergir. |
+| DA16 | Lista para escolha lê em blocos até acabar. | O limite de linhas do PostgREST cortaria em silêncio. |
+| DA17 | Rascunho guarda o texto digitado e tem versão própria. | Um campo pela metade também volta, e o formato muda sem quebrar a abertura. |
+| DA18 | Tela que recalcula um registro salvo confere a versão das regras no próprio destino. | Um atalho ou endereço direto não pode contornar o bloqueio do botão. |
+| DA19 | Foto é lida e desenhada pelo Flutter e gravada em JPG pelo pacote `image`, sem plugin nativo de compressão ou recorte. Depende da PM9. | O arquivo sai sem metadados por construção, e o recorte segue o design e a acessibilidade do aplicativo. |
 
 ## Dependência entre specs
 
-`001 → 002 → 003 → 005 → 004`. O número segue o do web; a ordem de implementação põe materiais antes de impressoras, porque a potência por material usa os tipos.
+`001 → 002 → 003 → 005 → 004 → 006 → 007 → 008 → 009 → 010`. O número segue o do web; a ordem de implementação põe materiais antes de impressoras, porque a potência por material usa os tipos.
 
 ## Pendências técnicas
 
@@ -58,8 +65,13 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | PM2 | **Resolvida (28/12/2026):** `UserAttributes.currentPassword` do `updateUser` serve; o servidor local recusa a troca sem a senha atual ou com ela errada. `test/contract/auth_contract_test.dart`. Em produção, depende de `require_current_password` ligado no projeto hospedado | 002 |
 | PM3 | Sessão segura após fechar e após reinstalar no iOS. **Adiada pelo usuário em 28/12/2026, não verificada**; inclui o CA-M002-07 | M015 (era da 002) |
 | PM7 | **Resolvida (28/12/2026):** `active:filament_rolls(count), archived:filament_rolls(count)`, com `is_archived` filtrado em cada apelido, devolve as duas contagens na consulta da lista. `test/contract/material_type_contract_test.dart` | 005 |
+| PM8 | Formulário de uma aba aberto por cima do formulário de outra volta ao primeiro com o estado intacto | 008 |
+| PM4 | O motor em Dart reproduz todos os vetores, dígito a dígito | 007 |
+| PM5 | Códigos de erro do Storage no cliente Dart | 010 |
+| PM9 | Foto HEIC de 12 MP em aparelho: leitura, orientação, memória, tempo e metadados; câmera sem declarar `CAMERA` no Android | 010 |
 
 ## Pendências para o repositório web
 
+- **Gerador de vetores de paridade** (W001 da [007](../specs/active/007-pricing-engine/tasks.md)), a executar pelo usuário. Bloqueia a T006 da 007 e o início da 008.
 - Antes de mudar coluna, função ou parâmetro, conferir o [contrato](../../prompts/supabase-contract.md#compatibilidade).
 - A M015 vai precisar de uma função que informe a versão mínima do aplicativo.
