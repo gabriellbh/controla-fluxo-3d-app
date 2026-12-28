@@ -5,7 +5,9 @@ import '../../../app/theme/app_dimens.dart';
 import '../../../app/theme/app_icons.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../shared/components/components.dart';
+import '../domain/roll.dart';
 import 'materials_area.dart';
+import 'rolls/roll_list.dart';
 import 'types/material_type_list.dart';
 
 enum MaterialsView { rolls, types }
@@ -29,15 +31,23 @@ class _MaterialsPageState extends State<MaterialsPage> {
   final _idle = [ScrollController(), ScrollController()];
   final _built = <MaterialsView>{};
 
+  /// Pedido por "Ver todos os rolos" de um tipo.
+  RollFilters? _request;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final uri = GoRouter.of(context).routeInformationProvider.value.uri;
+    final uri = GoRouterState.of(context).uri;
     if (uri.path != MaterialRoutes.rolls || '$uri' == _address) return;
     _address = '$uri';
     _view = uri.queryParameters['view'] == 'types'
         ? MaterialsView.types
         : MaterialsView.rolls;
+    final type = uri.queryParameters['type'];
+    final name = uri.queryParameters['name'];
+    _request = type == null || name == null
+        ? null
+        : RollFilters(type: (id: type, name: name), status: RollStatus.all);
   }
 
   @override
@@ -60,12 +70,13 @@ class _MaterialsPageState extends State<MaterialsPage> {
           child: Text('Materiais'),
         ),
         actions: [
-          if (types)
-            IconButton(
-              onPressed: () => context.push(MaterialRoutes.newType),
-              tooltip: 'Novo tipo',
-              icon: const Icon(AppIcons.add),
+          IconButton(
+            onPressed: () => context.push(
+              types ? MaterialRoutes.newType : MaterialRoutes.newRoll,
             ),
+            tooltip: types ? 'Novo tipo' : 'Novo rolo',
+            icon: const Icon(AppIcons.add),
+          ),
         ],
       ),
       body: Column(
@@ -109,7 +120,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
   }
 
   Widget _content(MaterialsView view) => switch (view) {
-    MaterialsView.rolls => const SizedBox.shrink(),
+    MaterialsView.rolls => RollList(deps: widget.deps, request: _request),
     MaterialsView.types => MaterialTypeList(deps: widget.deps),
   };
 }

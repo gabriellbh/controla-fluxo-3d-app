@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/tasks.md": {
-    "mtime": 1798479179.9894395,
-    "seen": 1798479191.7379682,
-    "ast_hash": "284d1eee8dc4a1f05f4e13713f05394a",
+    "mtime": 1798479288.9219537,
+    "seen": 1798479294.241121,
+    "ast_hash": "4c767424d33c50cc2bd0edee6e1d4511",
     "semantic_hash": ""
   },
   "docs/web/sdd/constitution.md": {
@@ -2694,9 +2694,9 @@
     "semantic_hash": ""
   },
   "lib/shared/lists/filter_sheet.dart": {
-    "mtime": 1798467007.2463965,
-    "seen": 1798467168.714428,
-    "ast_hash": "2c62dfbc46e4ef88c854508d921976e3",
+    "mtime": 1798479241.3266842,
+    "seen": 1798479294.240879,
+    "ast_hash": "c642ba8877340cba2419cd5c25a18b9f",
     "semantic_hash": ""
   },
   "lib/shared/lists/list_search_field.dart": {
@@ -2994,15 +2994,15 @@
     "semantic_hash": ""
   },
   "lib/features/materials/presentation/materials_area.dart": {
-    "mtime": 1798479018.42882,
-    "seen": 1798479191.7371368,
-    "ast_hash": "ec2dcc14b9086c7569a06a081dc9462f",
+    "mtime": 1798479241.327786,
+    "seen": 1798479294.2407491,
+    "ast_hash": "54e29f719ce6bab910f97aed26c46f90",
     "semantic_hash": ""
   },
   "lib/features/materials/presentation/materials_page.dart": {
-    "mtime": 1798479017.9762225,
-    "seen": 1798479191.73714,
-    "ast_hash": "1645f5af19f5de4b5e015f2def2a465c",
+    "mtime": 1798479241.3274844,
+    "seen": 1798479294.240753,
+    "ast_hash": "51ad536f3a4beb77d976e8bedc1f2628",
     "semantic_hash": ""
   },
   "lib/features/materials/presentation/rolls/roll_row.dart": {
@@ -3012,9 +3012,9 @@
     "semantic_hash": ""
   },
   "lib/features/materials/presentation/types/material_type_detail_page.dart": {
-    "mtime": 1798479028.5800345,
-    "seen": 1798479191.7371478,
-    "ast_hash": "0ca2ada5d5e2f464fd4f8bee75884e57",
+    "mtime": 1798479241.6725686,
+    "seen": 1798479294.240763,
+    "ast_hash": "533ba91533c6fa93910100e991ec8d39",
     "semantic_hash": ""
   },
   "lib/features/materials/presentation/types/material_type_form_page.dart": {
@@ -3057,6 +3057,24 @@
     "mtime": 1798479018.6533813,
     "seen": 1798479191.7376451,
     "ast_hash": "950706b33aa0df65ec1d72c8974223de",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/presentation/rolls/roll_filter_sheet.dart": {
+    "mtime": 1798479241.6663642,
+    "seen": 1798479294.240756,
+    "ast_hash": "6bdc79b6fddadd30ae2f1c32b98323a1",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/presentation/rolls/roll_list.dart": {
+    "mtime": 1798479241.667619,
+    "seen": 1798479294.240758,
+    "ast_hash": "afe5ce812362780d91c6d24f586c12ca",
+    "semantic_hash": ""
+  },
+  "test/features/materials/roll_list_test.dart": {
+    "mtime": 1798479241.8675804,
+    "seen": 1798479294.24097,
+    "ast_hash": "339692c1cbc9ee03127888ef07936a2a",
     "semantic_hash": ""
   }
 }

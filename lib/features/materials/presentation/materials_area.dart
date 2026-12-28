@@ -22,6 +22,17 @@ abstract final class MaterialRoutes {
   static const rolls = '/materials';
   static const types = '/materials?view=types';
   static const newType = '/materials/types/new';
+  static const newRoll = '/materials/new';
+
+  /// Os rolos de um tipo. [n] distingue um pedido repetido do anterior.
+  static String rollsOfType(String id, String name) => Uri(
+    path: rolls,
+    queryParameters: {
+      'type': id,
+      'name': name,
+      'n': '${DateTime.now().microsecondsSinceEpoch}',
+    },
+  ).toString();
   static String type(String id) => '/materials/types/$id';
   static String editType(String id) => '/materials/types/$id/edit';
   static String roll(String id) => '/materials/$id';

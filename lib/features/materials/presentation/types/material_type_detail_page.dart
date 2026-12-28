@@ -176,12 +176,8 @@ class _MaterialTypeDetailPageState extends State<MaterialTypeDetailPage> {
             label: 'Ver todos os rolos',
             variant: CfButtonVariant.text,
             compact: true,
-            onPressed: () => context.go(
-              Uri(
-                path: MaterialRoutes.rolls,
-                queryParameters: {'type': type.info.id, 'name': type.name},
-              ).toString(),
-            ),
+            onPressed: () =>
+                context.go(MaterialRoutes.rollsOfType(type.info.id, type.name)),
           ),
         ],
         const SizedBox(height: AppSpacing.lg),

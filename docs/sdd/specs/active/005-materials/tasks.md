@@ -30,8 +30,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `materials/presentation/` (área, página das duas visões, lista, formulário e detalhe de tipo, linha de rolo), `shared/forms/form_loader.dart`, `shared/format/authorship.dart`, `DecimalFieldController.minDecimals`, injeção e `appAreas`. `tool/check.sh`: 530 verdes. Desvio: a visão Tipos fica no endereço `/materials?view=types` (`/materials/types` redireciona), para alternar sem empilhar e sem perder o estado; as telas de um tipo continuam em `/materials/types/…`. A visão Rolos entra na T005.
 
 ## T005 — Lista de rolos e filtros
-**Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RF-M005-01, RF-M005-02 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T003, T004 · **Cobre:** RF-M005-01, RF-M005-02 · **Plano:** §5
 - **Pronto quando:** os testes cobrem busca, contagem de filtros, limpar, filtro de tipo indisponível, arquivado e as duas formas da data.
+
+**Registro:** arquivos: `presentation/rolls/roll_list.dart`, `roll_filter_sheet.dart`, `materials_page.dart`, `filter_sheet.dart` (rótulo "Ver rolos"). `tool/check.sh` verde. "Ver todos os rolos" abre a lista com o tipo e situação "Todos", como os rolos recentes do detalhe.
 
 ## T006 — Formulário do rolo
 **Situação:** Pendente · **Depende de:** T003, T005 · **Cobre:** RF-M005-03, RF-M005-08, CA-M005-01, 06, 07 · **Plano:** §5
