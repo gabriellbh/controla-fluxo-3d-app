@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/002-auth/tasks.md": {
-    "mtime": 1798462025.054361,
-    "seen": 1798462028.082031,
-    "ast_hash": "a61d6c1151f764a786d13fc25e4289f1",
+    "mtime": 1798462090.0225346,
+    "seen": 1798462091.459483,
+    "ast_hash": "de93d40dd475d249778efbb5d3f2bdf4",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/003-app-shell-ui/plan.md": {
@@ -2187,6 +2187,48 @@
     "mtime": 1798461347.7036078,
     "seen": 1798462028.082044,
     "ast_hash": "3f39a3908d6cab515d40b57b0fd51c62",
+    "semantic_hash": ""
+  },
+  "lib/features/auth/domain/account.dart": {
+    "mtime": 1798462067.3374417,
+    "seen": 1798462091.459397,
+    "ast_hash": "faed39fb04148b5d966fcdcaa43af0ce",
+    "semantic_hash": ""
+  },
+  "lib/features/auth/domain/auth_repository.dart": {
+    "mtime": 1798462067.3395085,
+    "seen": 1798462091.459399,
+    "ast_hash": "6678d06e12f92fc6e3124b0dc9e4ae94",
+    "semantic_hash": ""
+  },
+  "lib/features/auth/domain/check_access.dart": {
+    "mtime": 1798462067.341681,
+    "seen": 1798462091.4594,
+    "ast_hash": "df2177971b22f58f786e630ddf5e6b6b",
+    "semantic_hash": ""
+  },
+  "lib/features/auth/domain/password_rules.dart": {
+    "mtime": 1798462067.3435893,
+    "seen": 1798462091.459401,
+    "ast_hash": "c11f35741c15be8338ba6b8475e78e42",
+    "semantic_hash": ""
+  },
+  "test/features/auth/auth_fakes.dart": {
+    "mtime": 1798462067.333115,
+    "seen": 1798462091.459427,
+    "ast_hash": "e57d05546cb1de6a11612ad1508fb31e",
+    "semantic_hash": ""
+  },
+  "test/features/auth/check_access_test.dart": {
+    "mtime": 1798462067.5890348,
+    "seen": 1798462091.459428,
+    "ast_hash": "ba22175322dc9753e1cab8e477a1e424",
+    "semantic_hash": ""
+  },
+  "test/features/auth/password_rules_test.dart": {
+    "mtime": 1798462067.5896971,
+    "seen": 1798462091.459429,
+    "ast_hash": "32d165ad171d3e44ccfc524fe95758d5",
     "semantic_hash": ""
   }
 }

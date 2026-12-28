@@ -15,9 +15,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Branch `feat/002-auth` criada a partir de `main`, porque `develop` ainda não tem a 001.
 
 ## T002 — Domínio e regras de senha
-**Situação:** Pendente · **Depende de:** 001 · **Cobre:** RF-M002-02, RF-M002-06, RN-M002-02 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** 001 · **Cobre:** RF-M002-02, RF-M002-06, RN-M002-02 · **Plano:** §3
 - `Account`, `AuthRepository`, `CheckAccess` e `password_rules.dart`.
 - **Pronto quando:** há teste para cada linha da validação, com senha de acentos passando de 72 bytes, e para os quatro resultados de `CheckAccess`.
+
+**Registro:**
+- Arquivos: `lib/features/auth/domain/{account,auth_repository,check_access,password_rules}.dart`, `test/features/auth/`.
+- `tool/check.sh`: verde.
+- Como no web, a nova senha conta caracteres por code point. Senha atual vazia usa a mensagem da spec ("A senha atual está incorreta."), e não a do web.
+- `CheckAccess` repassa `sessionExpired`; o `SessionCubit` trata.
 
 ## T003 — Dados e contrato
 **Situação:** Pendente · **Depende de:** T001, T002 · **Cobre:** CA-M002-01, 02, 05, PM2 · **Plano:** §7
