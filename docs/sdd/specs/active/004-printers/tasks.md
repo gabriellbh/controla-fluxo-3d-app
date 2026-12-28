@@ -41,8 +41,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `printers/presentation/detail/`, `printer_detail_test.dart`. Com um só dado faltando, o aviso diz "Sem esse dado" (a spec só traz o plural). `tool/check.sh` verde.
 
 ## T007 — Ações
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M004-02, CA-M004-03, CA-M004-06 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M004-02, CA-M004-03, CA-M004-06 · **Plano:** §4
 - **Pronto quando:** os testes cobrem definir padrão, arquivar e excluir com o aviso da padrão, reativar com nome repetido, recusa com e sem "Arquivar impressora" e "Definir como padrão" ausente quando não se aplica.
+
+**Registro:** arquivos: `printer_detail_page.dart`, `printer_detail_cubit.dart`, `printer_actions_test.dart`. `tool/check.sh`: 622 verdes.
 
 ## T008 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T007 · **Cobre:** CA-M004-01, CA-M004-05, CA-M003-07

@@ -3,17 +3,26 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_dimens.dart';
+import '../../../../app/theme/app_icons.dart';
 import '../../../../app/theme/app_typography.dart';
+import '../../../../core/errors/app_error.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/format/authorship.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/format/spoken.dart';
+import '../../../../shared/forms/in_use_dialog.dart';
+import '../../../../shared/forms/record_action.dart';
 import '../../../../shared/forms/record_detail_scaffold.dart';
+import '../../domain/printer.dart';
 import '../../domain/printer_rules.dart';
 import '../printer_status.dart';
 import '../printer_texts.dart';
 import '../printers_area.dart';
 import 'printer_detail_cubit.dart';
+
+enum _Action { edit, setDefault, archive, reactivate, remove }
+
+const _noDefault = 'O sistema fica sem impressora padrão.';
 
 class PrinterDetailPage extends StatefulWidget {
   const PrinterDetailPage({required this.deps, required this.id, super.key});
@@ -33,10 +42,161 @@ class _PrinterDetailPageState extends State<PrinterDetailPage> {
     changes: widget.deps.changes,
   )..refresh();
 
+  /// Fica na tela até a próxima ação (RN-M003-04).
+  String? _error;
+
   @override
   void dispose() {
     _cubit.close();
     super.dispose();
+  }
+
+  void _toast(String message) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+
+  void _leave(String message) {
+    _toast(message);
+    context.go(PrinterRoutes.list);
+  }
+
+  /// Executa e trata o que é comum: excluída, conflito e falha.
+  Future<void> _run(
+    Future<ActionResult?> Function() action, {
+    required String done,
+    String? duplicate,
+  }) async {
+    setState(() => _error = null);
+    final result = await action();
+    if (result == null || !mounted) return;
+    switch (result.error) {
+      case null:
+        _toast(done);
+      case AppErrorCode.notFound:
+        _leave('Este registro foi excluído.');
+      case final code:
+        setState(
+          () => _error = code == AppErrorCode.duplicate
+              ? duplicate ?? code.message
+              : code.message,
+        );
+        if (code == AppErrorCode.conflict) await _cubit.refresh();
+    }
+  }
+
+  Future<void> _archive(Printer printer) async {
+    final confirmed = await showCfConfirm(
+      context,
+      title: 'Arquivar ${printer.name}?',
+      message: [
+        'Ela deixa de aparecer em novas simulações.',
+        if (printer.isDefault) _noDefault,
+      ].join(' '),
+      confirmLabel: 'Arquivar impressora',
+      cancelLabel: 'Cancelar',
+    );
+    if (!confirmed || !mounted) return;
+    await _run(() => _cubit.archive(printer), done: 'Impressora arquivada.');
+  }
+
+  Future<void> _remove(Printer printer) async {
+    final confirmed = await showCfConfirm(
+      context,
+      title: 'Excluir ${printer.name}?',
+      message: [
+        'A impressora não pode ser recuperada.',
+        if (printer.isDefault) _noDefault,
+      ].join(' '),
+      confirmLabel: 'Excluir impressora',
+      cancelLabel: 'Cancelar',
+      kind: CfConfirmKind.destructive,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _error = null);
+    final result = await _cubit.remove(printer);
+    if (result == null || !mounted) return;
+    switch (result.error) {
+      case null || AppErrorCode.notFound:
+        _leave('Impressora excluída.');
+      case AppErrorCode.inUse:
+        final archive = await showInUseDialog(
+          context,
+          title: '${printer.name} não pode ser excluída',
+          message:
+              'Ela está em uso. Você pode arquivá-la: ela sai das escolhas e '
+              'o histórico continua.',
+          archiveLabel: printer.isArchived ? null : 'Arquivar impressora',
+        );
+        if (archive && mounted) {
+          await _run(
+            () => _cubit.archive(printer),
+            done: 'Impressora arquivada.',
+          );
+        }
+      case final code:
+        setState(() => _error = code.message);
+    }
+  }
+
+  Future<void> _actions() async {
+    final printer = _cubit.state.record?.printer;
+    if (printer == null) return;
+    final action = await showCfActionSheet<_Action>(
+      context,
+      title: printer.name,
+      actions: [
+        const CfAction(
+          value: _Action.edit,
+          label: 'Editar',
+          icon: AppIcons.adjusted,
+        ),
+        if (!printer.isDefault && !printer.isArchived)
+          const CfAction(
+            value: _Action.setDefault,
+            label: 'Definir como padrão',
+            icon: AppIcons.favorite,
+          ),
+        printer.isArchived
+            ? const CfAction(
+                value: _Action.reactivate,
+                label: 'Reativar',
+                icon: AppIcons.unarchive,
+              )
+            : const CfAction(
+                value: _Action.archive,
+                label: 'Arquivar',
+                icon: AppIcons.archived,
+              ),
+        const CfAction(
+          value: _Action.remove,
+          label: 'Excluir',
+          icon: AppIcons.delete,
+          danger: true,
+        ),
+      ],
+    );
+    if (action == null || !mounted) return;
+    switch (action) {
+      case _Action.edit:
+        await context.push(PrinterRoutes.edit(printer.info.id));
+      case _Action.setDefault:
+        await _run(
+          () => _cubit.setDefault(printer),
+          done: 'Impressora padrão definida.',
+        );
+      case _Action.archive:
+        await _archive(printer);
+      case _Action.reactivate:
+        await _run(
+          () => _cubit.reactivate(printer),
+          done: 'Impressora reativada.',
+          duplicate:
+              'Já existe uma impressora ativa com este nome. Renomeie uma '
+              'delas antes de reativar.',
+        );
+      case _Action.remove:
+        await _remove(printer);
+    }
   }
 
   Widget _value(String label, String formatted) => CfKeyValue(
@@ -57,6 +217,7 @@ class _PrinterDetailPageState extends State<PrinterDetailPage> {
         item.materialTypeId: item.power,
     };
     return [
+      if (_error != null) CfNote(kind: CfNoteKind.error, message: _error!),
       Wrap(
         spacing: AppSpacing.md,
         children: [
@@ -133,6 +294,13 @@ class _PrinterDetailPageState extends State<PrinterDetailPage> {
     cubit: _cubit,
     title: 'Impressora',
     titleOf: (detail) => detail.printer.name,
+    actions: [
+      IconButton(
+        onPressed: _actions,
+        tooltip: 'Ações da impressora',
+        icon: const Icon(AppIcons.actions),
+      ),
+    ],
     errorTitle: 'Não foi possível carregar a impressora',
     missingTitle: 'Esta impressora não existe mais',
     backLabel: 'Ver as impressoras',
