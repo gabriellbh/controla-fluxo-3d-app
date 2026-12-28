@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/decimal.dart';
 import '../../shared/components/components.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimens.dart';
@@ -275,6 +276,33 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
               runSpacing: AppSpacing.sm,
               children: [
                 for (final kind in CfStatusKind.values) CfStatus(kind),
+              ],
+            ),
+          ),
+          CfSection(
+            title: 'CfPercentBar e CfOptionCard',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.sm,
+              children: [
+                CfPercentBar(
+                  label: 'Soma dos três',
+                  value: '50,00%',
+                  percent: Decimal('50'),
+                  help: 'Precisa ficar abaixo de 100%.',
+                ),
+                CfOptionCard(
+                  title: 'Por unidade',
+                  description: '3 peças pagam 3 taxas.',
+                  selected: false,
+                  onTap: () {},
+                ),
+                CfOptionCard(
+                  title: 'Por pedido',
+                  description: '3 peças no mesmo pedido pagam 1 taxa.',
+                  selected: true,
+                  onTap: () {},
+                ),
               ],
             ),
           ),

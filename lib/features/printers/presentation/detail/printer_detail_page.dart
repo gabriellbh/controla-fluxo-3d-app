@@ -5,6 +5,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_dimens.dart';
 import '../../../../app/theme/app_icons.dart';
 import '../../../../app/theme/app_typography.dart';
+import '../../../../core/decimal.dart';
 import '../../../../core/errors/app_error.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/format/authorship.dart';
@@ -13,6 +14,8 @@ import '../../../../shared/format/spoken.dart';
 import '../../../../shared/forms/in_use_dialog.dart';
 import '../../../../shared/forms/record_action.dart';
 import '../../../../shared/forms/record_detail_scaffold.dart';
+import '../../../settings/domain/settings.dart';
+import '../../../settings/domain/settings_rules.dart';
 import '../../domain/printer.dart';
 import '../../domain/printer_rules.dart';
 import '../printer_status.dart';
@@ -39,6 +42,7 @@ class _PrinterDetailPageState extends State<PrinterDetailPage> {
     id: widget.id,
     printers: widget.deps.printers,
     types: widget.deps.types,
+    settings: widget.deps.settings,
     changes: widget.deps.changes,
   )..refresh();
 
@@ -205,8 +209,18 @@ class _PrinterDetailPageState extends State<PrinterDetailPage> {
     valueSemantics: spokenText(formatted),
   );
 
+  /// A própria, ou a geral como apoio (RF-M006-08).
+  String _maintenanceText(Decimal? own, MaintenanceInput? general) {
+    if (own != null) return formatCostPerHour(own);
+    if (general == null) return 'Usa o valor geral de manutenção.';
+    final resolved = resolveMaintenance(own, general);
+    return resolved == null
+        ? 'Geral, não configurada'
+        : 'Geral, ${formatCostPerHour(resolved.costPerHour)}';
+  }
+
   List<Widget> _content(BuildContext context, PrinterDetail detail) {
-    final (:printer, :types) = detail;
+    final (:printer, :types, :maintenance) = detail;
     final missing = missingForSimulation(
       purchasePrice: printer.purchasePrice,
       lifespanHours: printer.lifespanHours,
@@ -272,9 +286,7 @@ class _PrinterDetailPageState extends State<PrinterDetailPage> {
       _value('Potência em standby', formatPower(printer.standbyPower)),
       _value(
         'Manutenção',
-        printer.maintenanceCostPerHour == null
-            ? 'Usa o valor geral de manutenção.'
-            : formatCostPerHour(printer.maintenanceCostPerHour),
+        _maintenanceText(printer.maintenanceCostPerHour, maintenance),
       ),
       if (printer.notes != null)
         CfKeyValue(label: 'Observações', value: printer.notes),

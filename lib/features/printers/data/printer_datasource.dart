@@ -73,6 +73,12 @@ class PrinterDatasource {
   Future<Map<String, dynamic>?> find(String id) =>
       _client.from(_table).select(_detail).eq('id', id).maybeSingle();
 
+  Future<Map<String, dynamic>?> findDefault() => _client
+      .from(_table)
+      .select(_summary)
+      .eq('is_default', true)
+      .maybeSingle();
+
   Future<int> countIncomplete() => _client
       .from(_table)
       .count(CountOption.exact)

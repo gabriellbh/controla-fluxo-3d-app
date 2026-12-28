@@ -65,6 +65,9 @@ Iterable<String> importViolations(Map<String, String> sources) {
               RegExp(r'^package:(supabase|postgrest|gotrue)')
                   .hasMatch(target)) ||
           (feature == 'materials' && resolved.contains('features/printers/')) ||
+          (feature == 'channels' &&
+              RegExp('features/(settings|printers)/').hasMatch(resolved)) ||
+          (feature == 'settings' && resolved.contains('features/printers/')) ||
           (target.startsWith('package:decimal/') &&
               path != 'lib/core/decimal_math.dart');
       if (forbidden) violations.add('$path: $target');

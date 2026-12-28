@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import 'app.dart';
 import 'areas.dart';
+import 'default_printer_pending.dart';
 import 'env.dart';
 import 'injection.dart';
 import 'router.dart';
@@ -30,6 +31,7 @@ Future<Widget> buildApp(AppEnv env) async {
         printers: (
           printers: getIt(),
           types: getIt(),
+          settings: getIt(),
           changes: getIt(),
           forms: getIt(),
         ),
@@ -38,6 +40,13 @@ Future<Widget> buildApp(AppEnv env) async {
           rolls: getIt(),
           changes: getIt(),
           forms: getIt(),
+        ),
+        settings: (
+          settings: getIt(),
+          channels: getIt(),
+          changes: getIt(),
+          forms: getIt(),
+          defaultPrinter: defaultPrinterPending(getIt()),
         ),
       ),
       drafts: getIt(),

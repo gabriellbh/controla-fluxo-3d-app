@@ -15,6 +15,9 @@ import '../features/auth/data/auth_repository_impl.dart';
 import '../features/auth/domain/auth_repository.dart';
 import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/session_cubit.dart';
+import '../features/channels/data/channel_datasource.dart';
+import '../features/channels/data/channel_repository_impl.dart';
+import '../features/channels/domain/channel_repository.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
 import '../features/materials/data/material_type_datasource.dart';
@@ -26,6 +29,9 @@ import '../features/materials/domain/roll_repository.dart';
 import '../features/printers/data/printer_datasource.dart';
 import '../features/printers/data/printer_repository_impl.dart';
 import '../features/printers/domain/printer_repository.dart';
+import '../features/settings/data/settings_datasource.dart';
+import '../features/settings/data/settings_repository_impl.dart';
+import '../features/settings/domain/settings_repository.dart';
 import '../infrastructure/connection/network_interface.dart';
 import '../infrastructure/drafts/file_draft_store.dart';
 import '../infrastructure/http/reachability_client.dart';
@@ -153,6 +159,20 @@ abstract class AppModule {
     RecordChanges changes,
     SessionSignals signals,
   ) => PrinterRepositoryImpl(PrinterDatasource(client), changes, signals);
+
+  @lazySingleton
+  ChannelRepository channels(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => ChannelRepositoryImpl(ChannelDatasource(client), changes, signals);
+
+  @lazySingleton
+  SettingsRepository settings(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => SettingsRepositoryImpl(SettingsDatasource(client), changes, signals);
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

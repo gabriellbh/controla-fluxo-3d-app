@@ -14,6 +14,7 @@ abstract final class AppIcons {
   static const IconData add = LucideIcons.plus;
   static const IconData materials = LucideIcons.layers;
   static const IconData printers = LucideIcons.printer;
+  static const IconData settings = LucideIcons.settings;
   static const IconData delete = LucideIcons.trash2;
   static const IconData duplicate = LucideIcons.copy;
   static const IconData unarchive = LucideIcons.archiveRestore;

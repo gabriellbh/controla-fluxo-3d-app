@@ -6,6 +6,9 @@ import 'printer.dart';
 abstract interface class PrinterRepository {
   Future<PageResult<PrinterSummary>> list(ListQuery<PrinterFilters> query);
 
+  /// `null` quando não há impressora padrão.
+  Future<PrinterSummary?> findDefault();
+
   /// `notFound` quando não existe.
   Future<Printer> find(String id);
 
