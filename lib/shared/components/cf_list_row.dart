@@ -21,6 +21,7 @@ class CfListRow extends StatelessWidget {
     this.cancelled = false,
     this.dimmed = false,
     this.showChevron = false,
+    this.danger = false,
     super.key,
   });
 
@@ -45,11 +46,14 @@ class CfListRow extends StatelessWidget {
   final bool dimmed;
   final bool showChevron;
 
+  /// Ação que encerra ou apaga, como "Sair".
+  final bool danger;
+
   Widget _title(AppColors c) {
     final text = Text(
       title,
       style: AppText.bodyStrong.copyWith(
-        color: dimmed ? c.textSecondary : c.text,
+        color: danger ? c.loss : (dimmed ? c.textSecondary : c.text),
       ),
     );
     if (titleStatus == null) return text;

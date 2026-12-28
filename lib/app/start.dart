@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../features/auth/presentation/session_cubit.dart';
 import 'app.dart';
+import 'areas.dart';
 import 'env.dart';
 import 'injection.dart';
 import 'router.dart';
@@ -23,6 +24,7 @@ Future<Widget> buildApp(AppEnv env) async {
       connection: getIt(),
       isProduction: env.isProduction,
       serverUrl: env.supabaseUrl,
+      areas: appAreas,
     ),
   );
 }

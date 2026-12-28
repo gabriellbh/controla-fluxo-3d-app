@@ -50,8 +50,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh` verde, inclusive as três colagens, o ponto digitado e o aparelho em inglês.
 
 ## T005 — Casca, abas e "Mais"
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M003-01, 02, 05, 06, CA-M003-01 · **Plano:** §3
+**Situação:** Concluída (28/12/2026) · **Depende de:** T002 · **Cobre:** RF-M003-01, 02, 05, 06, CA-M003-01 · **Plano:** §3
 - **Pronto quando:** com áreas falsas, os testes provam ordem, pilha e rolagem por aba, toque na aba atual, barra ausente com uma aba e telas de endereço desconhecido.
+
+**Registro**
+- Arquivos: `lib/app/` (`areas.dart`, `area_routes.dart`, `per_account.dart`, `shell/app_shell.dart`, `not_found_page.dart`, `more/more_page.dart`, `router.dart`, `start.dart`), `lib/core/records.dart`, `lib/shared/forms/missing_record.dart`, `cf_list_row.dart` (`danger`), `app_icons.dart`, `test/app/shell/`.
+- Área nova: entra em `appAreas`; sub-rotas com `pageRoute`, `recordRoute` e `formRoute`, que já isolam por conta (RN-M002-03).
+- A galeria virou área de "Mais", só no desenvolvimento. `appAreas` de produção está vazia.
+- Formulário abre como `MaterialPage` em tela cheia, com a transição do sistema (token `motion.screen`).
+- `more_page.dart` saiu de `pendingStyle`.
+- `tool/check.sh` verde: 432 testes, com as oito áreas falsas.
 
 ## T006 — Base de lista
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M003-10 a 14, RN-M003-01, RNF-M003-03 · **Plano:** §6

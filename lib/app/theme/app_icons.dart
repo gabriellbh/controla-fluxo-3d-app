@@ -33,4 +33,8 @@ abstract final class AppIcons {
   static const IconData adjusted = LucideIcons.pencil;
   static const IconData favorite = LucideIcons.star;
   static const IconData todo = LucideIcons.circle;
+
+  static const IconData missing = LucideIcons.fileX;
+  static const IconData password = LucideIcons.keyRound;
+  static const IconData signOut = LucideIcons.logOut;
 }

@@ -1,4 +1,5 @@
 import 'package:controla_fluxo_3d/app/app.dart';
+import 'package:controla_fluxo_3d/app/areas.dart';
 import 'package:controla_fluxo_3d/app/router.dart';
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ Future<GoRouter> pumpApp(
   SessionHarness h, {
   bool start = true,
   List<AppErrorCode?> connection = const [null],
+  List<AppArea> areas = const [],
 }) async {
   final router = buildRouter(
     session: h.cubit,
@@ -21,6 +23,7 @@ Future<GoRouter> pumpApp(
     connection: FakeConnectionRepository(connection),
     isProduction: false,
     serverUrl: 'http://127.0.0.1:54321',
+    areas: areas,
   );
   addTearDown(router.dispose);
   await tester.pumpWidget(

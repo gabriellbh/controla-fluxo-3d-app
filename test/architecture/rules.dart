@@ -81,7 +81,6 @@ Iterable<String> importViolations(Map<String, String> sources) {
 /// Telas da 001 e da 002 que ainda têm medidas escritas à mão. A lista só
 /// encolhe: a T005 e a T010 da spec 003 a esvaziam.
 const pendingStyle = [
-  'lib/app/more/more_page.dart',
   'lib/features/auth/presentation/auth_widgets.dart',
   'lib/features/auth/presentation/login/login_page.dart',
   'lib/features/auth/presentation/password/change_password_page.dart',

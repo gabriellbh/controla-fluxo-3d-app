@@ -4,111 +4,126 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/open_forms.dart';
 import '../../features/auth/presentation/session_cubit.dart';
+import '../../shared/components/components.dart';
+import '../area_routes.dart';
+import '../areas.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_dimens.dart';
+import '../theme/app_icons.dart';
+import '../theme/app_typography.dart';
 
-/// "Mais", só com a conta: as áreas chegam na spec 003.
+/// Áreas fora da barra e a conta (RF-M003-01).
 class MorePage extends StatelessWidget {
-  const MorePage({required this.forms, required this.passwordRoute, super.key});
+  const MorePage({required this.forms, required this.areas, super.key});
 
   final OpenForms forms;
-  final String passwordRoute;
+  final List<AppArea> areas;
 
   /// Só pergunta se houver algo a perder (RF-M002-05).
   Future<void> _signOut(BuildContext context) async {
     final session = context.read<SessionCubit>();
     if (forms.hasDirty) {
-      final leave = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          scrollable: true,
-          title: const Text('Sair da conta?'),
-          content: const Text('O que você digitou será perdido.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Continuar na conta'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Sair e descartar'),
-            ),
-          ],
-        ),
+      final leave = await showCfConfirm(
+        context,
+        title: 'Sair da conta?',
+        message: 'O que você digitou será perdido.',
+        confirmLabel: 'Sair e descartar',
+        cancelLabel: 'Continuar na conta',
+        kind: CfConfirmKind.discard,
       );
-      if (leave != true) return;
+      if (!leave) return;
     }
     await session.signOut();
   }
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final danger = Theme.of(context).colorScheme.error;
+    final c = context.colors;
     final session = context.watch<SessionCubit>().state;
     final account = session.account;
     final offline = session is SessionSignedIn && !session.verified;
 
+    Widget icon(IconData data, [Color? color]) =>
+        Icon(data, size: AppSizes.icon, color: color ?? c.text);
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: const EdgeInsets.only(bottom: AppSpacing.xl),
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text('Mais', style: text.headlineSmall),
-            ),
-            const SizedBox(height: 16),
-            if (offline) const _OfflineBanner(),
-            if (account != null)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (account.name case final name?)
-                      Text(name, style: text.titleMedium),
-                    Text(account.email, style: text.bodyMedium),
-                  ],
-                ),
+            const CfTabHeader(title: 'Mais'),
+            if (offline)
+              const CfNote(
+                kind: CfNoteKind.offline,
+                title: 'Sem conexão.',
+                message: 'Os dados podem estar desatualizados.',
+                fullWidth: true,
               ),
-            ListTile(
-              leading: const Icon(Icons.key_outlined),
-              title: const Text('Trocar senha'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(passwordRoute),
-            ),
-            const Divider(),
-            ListTile(
-              leading: Icon(Icons.logout, color: danger),
-              title: Text('Sair', style: TextStyle(color: danger)),
-              onTap: () => _signOut(context),
+            Padding(
+              padding: AppSpacing.screen,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final area in areas)
+                    CfListRow(
+                      title: area.label,
+                      leading: icon(area.icon),
+                      details: area.summary == null
+                          ? null
+                          : DefaultTextStyle.merge(
+                              style: AppText.support.copyWith(
+                                color: c.textSecondary,
+                              ),
+                              child: Builder(builder: area.summary!),
+                            ),
+                      showChevron: true,
+                      onTap: () => context.push(area.path),
+                    ),
+                  if (account != null)
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: AppSpacing.xl,
+                        bottom: AppSpacing.sm,
+                      ),
+                      child: MergeSemantics(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (account.name case final name?)
+                              Text(
+                                name,
+                                style: AppText.bodyStrong.copyWith(
+                                  color: c.text,
+                                ),
+                              ),
+                            Text(
+                              account.email,
+                              style: AppText.support.copyWith(
+                                color: c.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  CfListRow(
+                    title: 'Trocar senha',
+                    leading: icon(AppIcons.password),
+                    showChevron: true,
+                    onTap: () => context.push(Routes.password),
+                  ),
+                  CfListRow(
+                    title: 'Sair',
+                    leading: icon(AppIcons.signOut, c.loss),
+                    danger: true,
+                    onTap: () => _signOut(context),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-class _OfflineBanner extends StatelessWidget {
-  const _OfflineBanner();
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: ColoredBox(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: const Padding(
-        padding: EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Icon(Icons.wifi_off),
-            SizedBox(width: 12),
-            Expanded(
-              child: Text('Sem conexão. Os dados podem estar desatualizados.'),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 }
