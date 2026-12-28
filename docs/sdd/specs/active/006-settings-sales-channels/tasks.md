@@ -20,9 +20,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `lib/features/channels/data/` (3 arquivos), `test/contract/channel_contract_test.dart`; `createSimulation` aceita o canal. `flutter analyze` sem avisos; `flutter test --tags contract test/contract/channel_contract_test.dart` no Supabase local: 9 verdes.
 
 ## T003 — Lista de canais
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M006-05 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M006-05 · **Plano:** §5
 - **Pronto quando:** os testes cobrem configurado, sem taxas, não configurado, padrão, arquivado, vazia, busca, filtro e erro.
 - **Commit:** `feat(channels): lista canais [T003]`
+- **Registro (28/12/2026):** `lib/features/channels/presentation/` (rotas, lista, filtro, textos), fakes e `channel_list_test.dart`. `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture`: 37 verdes.
 
 ## T004 — Formulário do canal
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M006-06, CA-M006-02, CA-M006-10 · **Plano:** §5

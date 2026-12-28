@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798487277.8932168,
-    "seen": 1798487280.788552,
-    "ast_hash": "b37833f654227396ab97572d90d852a3",
+    "mtime": 1798487369.7408168,
+    "seen": 1798487373.534702,
+    "ast_hash": "79a930f8691f87fadd0b3aa1131cccb1",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3453,6 +3453,54 @@
     "mtime": 1798487227.5719998,
     "seen": 1798487280.788411,
     "ast_hash": "fcda381cc48e35b0e5b4535a3c032542",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/channel_routes.dart": {
+    "mtime": 1798487332.9503648,
+    "seen": 1798487373.5342221,
+    "ast_hash": "9cacc1f76a4f240e5fd19129dbe9a5ff",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/channel_status.dart": {
+    "mtime": 1798487332.95379,
+    "seen": 1798487373.534223,
+    "ast_hash": "85c532a8e7f6e48d3dc240e259fd72f2",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/channel_texts.dart": {
+    "mtime": 1798487332.9560354,
+    "seen": 1798487373.5342238,
+    "ast_hash": "e20db020a3b10af94b2a92b157867078",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/list/channel_filter_sheet.dart": {
+    "mtime": 1798487332.9586117,
+    "seen": 1798487373.534225,
+    "ast_hash": "c9af1ea6826ef169bc652c911fa1bce2",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/list/channel_list_page.dart": {
+    "mtime": 1798487332.9605353,
+    "seen": 1798487373.534226,
+    "ast_hash": "18d374cf3e4772280c1053343dca130d",
+    "semantic_hash": ""
+  },
+  "test/features/channels/channel_list_test.dart": {
+    "mtime": 1798487349.1147835,
+    "seen": 1798487373.5345762,
+    "ast_hash": "865f4876cb3c3e7d9a76cf182cf06058",
+    "semantic_hash": ""
+  },
+  "test/features/channels/channels_app.dart": {
+    "mtime": 1798487332.9647458,
+    "seen": 1798487373.53458,
+    "ast_hash": "140110df329f4ae62913cb7594d80f86",
+    "semantic_hash": ""
+  },
+  "test/features/channels/channels_fakes.dart": {
+    "mtime": 1798487333.1798186,
+    "seen": 1798487373.534581,
+    "ast_hash": "859d562aaddfa4fbe0c35774d45400a8",
     "semantic_hash": ""
   }
 }
