@@ -1,0 +1,720 @@
+# Graph Report - controla-fluxo-3d-app  (2026-12-27)
+
+## Corpus Check
+- 173 files · ~386,233 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 32 file(s) not represented in the graph (top: .xml 9, .plist 5, (none) 4)
+
+## Summary
+- 2017 nodes · 2227 edges · 147 communities (128 shown, 19 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `ecc0be98`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
+## Community Hubs (Navigation)
+- app_colors.dart
+- app_dimens.dart
+- 002 — Plano técnico
+- cf_field.dart
+- Plano técnico — 002
+- Plano técnico — 003
+- dependencies
+- app_icons.dart
+- StatelessWidget
+- 009 — Histórico e comparação de simulações
+- 010 — Catálogo de produtos
+- rules
+- AppDelegate
+- spec-flutter-builder.md
+- component_gallery_page.dart
+- Plano técnico — 004
+- 006 — Configurações e canais de venda
+- Plano técnico — 010
+- 011 — Vendas
+- injection.dart
+- cf_list_row.dart
+- Plano técnico — 005
+- 008 — Nova simulação e resultado
+- Tarefas — 010
+- cf_profit_ledger.dart
+- spec-flutter-archive.md
+- spec-flutter-planner.md
+- Tarefas — 005
+- 007 — Motor de cálculo
+- Plano técnico — 008
+- Plano técnico — 011
+- Tarefas — 001
+- Plano técnico — 006
+- Tarefas — 006
+- 013 — Relatórios e CSV
+- Tarefas — 008
+- Tarefas — 009
+- cf_selection.dart
+- 003 — Navegação, interface e padrões comuns
+- Plano técnico — 014
+- _
+- Tarefas — 011
+- cf_screen.dart
+- cf_button.dart
+- cf_summary_bar.dart
+- prompts/README.md
+- Tarefas — 002
+- Tarefas — 003
+- Tarefas — 004
+- 005 — Materiais e filamentos
+- Plano técnico — 013
+- M003 — Navegação, interface e padrões comuns
+- 001 — Tarefas
+- connection_fakes.dart
+- StatelessWidget
+- error_mapper_test.dart
+- Plano técnico — 001
+- 004 — Impressoras
+- Plano técnico — 009
+- 012 — Dashboard
+- decimal_math.dart
+- cf_accordion_section.dart
+- M008 — Nova simulação e resultado
+- Specs — Aplicativo mobile do Controla Fluxo 3D
+- decimal_contract_test.dart
+- Constituição — controla-fluxo-3d
+- 5. Requisitos funcionais
+- Plano técnico — 012
+- Tarefas — 013
+- cf_cost_bars.dart
+- M001 — Fundação e ambientes
+- M007 — Motor de cálculo em Dart
+- M010 — Catálogo de produtos
+- M011 — Vendas
+- Constituição — controla-fluxo-3d-app
+- 004 — Impressoras
+- 005 — Materiais e filamentos
+- 005 — Tarefas
+- Arquitetura e decisões
+- 001 — Fundação, Docker e Supabase Cloud
+- Plano técnico — 007
+- Tarefas — 012
+- Mapa de telas
+- M006 — Configurações e canais de venda
+- M014 — Backup
+- Contrato com o Supabase
+- 004 — Tarefas
+- with
+- ../../app/theme/app_typography.dart
+- M005 — Materiais e filamentos
+- M013 — Relatórios e CSV
+- M015 — Distribuição por teste interno
+- 004 — Plano técnico
+- 005 — Plano técnico
+- app_theme.dart
+- connection_cubit.dart
+- M004 — Impressoras
+- M009 — Histórico e comparação de simulações
+- Arquitetura
+- Tarefas — 007
+- ComponentGalleryPage
+- M012 — Início
+- error_mapper.dart
+- status_layout.dart
+- design-controla-fluxo-3d/README.md
+- health_connection_repository.dart
+- page.dart
+- page_test.dart
+- Índice de specs
+- Índice das specs
+- 3. Banco
+- MainActivity.kt
+- tags
+- 7. Telas
+- 7. Telas
+- ../../core/errors/app_error.dart
+- graphify-only.sh
+- LaunchImage.imageset/README.md
+- 001 — Plano técnico
+- check.sh
+- gen.sh
+- 003 — Plano técnico
+- timeout_client.dart
+- 003 — Tarefas
+- 001 — Fundação e ambientes
+- connection_fakes.dart
+- rules.dart
+- Decisões sem estar no pedido
+- check_env.dart
+- Tokens
+- Componentes
+- flutter_launcher_icons
+- flutter_launcher_icons
+- main.dart
+- create_test_user.sh
+- build.sh
+- run.sh
+- Controla Fluxo 3D — aplicativo
+
+## God Nodes (most connected - your core abstractions)
+1. `_` - 30 edges
+2. `Tarefas — 010` - 18 edges
+3. `_` - 17 edges
+4. `Tarefas — 005` - 16 edges
+5. `Tarefas — 001` - 15 edges
+6. `Tarefas — 006` - 15 edges
+7. `Tarefas — 009` - 15 edges
+8. `Tarefas — 008` - 14 edges
+9. `Tarefas — 011` - 14 edges
+10. `Plano técnico — 003` - 14 edges
+
+## Surprising Connections (you probably didn't know these)
+- `FakeConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
+  test/features/connection/connection_fakes.dart → lib/features/connection/domain/connection_repository.dart
+- `_` --references--> `AppEnv`  [EXTRACTED]
+  lib/app/injection.config.dart → lib/app/env.dart
+- `_` --references--> `AppLog`  [EXTRACTED]
+  lib/app/injection.config.dart → lib/core/log.dart
+- `HealthConnectionRepository` --implements--> `ConnectionRepository`  [EXTRACTED]
+  lib/features/connection/data/health_connection_repository.dart → lib/features/connection/domain/connection_repository.dart
+- `build` --references--> `ConnectionCubit`  [EXTRACTED]
+  lib/features/connection/presentation/connection_page.dart → lib/features/connection/presentation/connection_cubit.dart
+
+## Import Cycles
+- None detected.
+
+## Communities (147 total, 19 thin omitted)
+
+### Community 0 - "app_colors.dart"
+Cohesion: 0.04
+Nodes (42): action, AppColors, AppColorsContext, background, border, borderField, chart1, chart2 (+34 more)
+
+### Community 1 - "app_dimens.dart"
+Cohesion: 0.04
+Nodes (44): AppMotion, AppRadius, AppSizes, AppSpacing, control, curve, dialog, header (+36 more)
+
+### Community 2 - "002 — Plano técnico"
+Cohesion: 0.05
+Nodes (40): Critérios de aceite, Escopo, M002 — Login e sessão, Objetivo, Pontos confirmados em 27/12/2026, Regras, Regras do web que valem, Requisitos funcionais (+32 more)
+
+### Community 3 - "cf_field.dart"
+Cohesion: 0.05
+Nodes (34): build, controller, createState, decimal, didUpdateWidget, dispose, enabled, error (+26 more)
+
+### Community 4 - "Plano técnico — 002"
+Cohesion: 0.06
+Nodes (34): 10. Pendências técnicas, 11. Referências, 1. Estrutura, 2. Banco, 3. CLI, 4. Domínio e dados do web, 5. Sessão no web, 6. Apresentação (+26 more)
+
+### Community 5 - "Plano técnico — 003"
+Cohesion: 0.06
+Nodes (33): 10. Pendências técnicas, 11. Decisões, 12. Riscos, 13. Referências, 1. Estrutura, 2. Banco, 3. Domínio e dados, 4. TanStack Query (+25 more)
+
+### Community 6 - "dependencies"
+Cohesion: 0.06
+Nodes (32): dependencies, decimal, flutter, flutter_bloc, freezed_annotation, get_it, go_router, http (+24 more)
+
+### Community 7 - "app_icons.dart"
+Cohesion: 0.06
+Nodes (29): add, adjusted, AppIcons, archived, back, calendar, cancelled, check (+21 more)
+
+### Community 8 - "StatelessWidget"
+Cohesion: 0.13
+Nodes (14): actionLabel, actions, build, CfEmptyState, CfNote, CfNoteKind, fullWidth, height (+6 more)
+
+### Community 9 - "009 — Histórico e comparação de simulações"
+Cohesion: 0.09
+Nodes (22): 009 — Histórico e comparação de simulações, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, aprovados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Requisitos funcionais (+14 more)
+
+### Community 10 - "010 — Catálogo de produtos"
+Cohesion: 0.09
+Nodes (22): 010 — Catálogo de produtos, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, aprovados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Dados (+14 more)
+
+### Community 11 - "rules"
+Cohesion: 0.10
+Nodes (19): analyzer, exclude, language, include, strict-casts, strict-inference, strict-raw-types, linter (+11 more)
+
+### Community 12 - "AppDelegate"
+Cohesion: 0.11
+Nodes (6): Flutter, AppDelegate, SceneDelegate, RunnerTests, UIKit, XCTest
+
+### Community 13 - "spec-flutter-builder.md"
+Cohesion: 0.10
+Nodes (19): 10. Limites de atuação, 1. Papel e objetivo, 2. Fontes da verdade, 3. Convenções, 4. Stack e arquitetura, 5. Política de uso eficiente do contexto e do terminal, 6. Fluxo de implementação, 7. Tratamento de bloqueios (+11 more)
+
+### Community 14 - "component_gallery_page.dart"
+Cohesion: 0.10
+Nodes (15): build, createState, dispose, _ledger, _margin, _open, _openDialog, _openSheet (+7 more)
+
+### Community 15 - "Plano técnico — 004"
+Cohesion: 0.10
+Nodes (19): 10. Decisões, 11. Riscos, 12. Referências, 1. Estrutura, 2.1 `create_material_types`, 2.2 `create_printers`, 2.3 Funções, 2.4 Permissões (+11 more)
+
+### Community 16 - "006 — Configurações e canais de venda"
+Cohesion: 0.10
+Nodes (19): 006 — Configurações e canais de venda, 10. Decisões confirmadas em 23/12/2026, 11. Premissas aprovadas em 23/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Dados, 5. Requisitos funcionais (+11 more)
+
+### Community 17 - "Plano técnico — 010"
+Cohesion: 0.10
+Nodes (20): 10. Decisões e verificações, 11. Riscos, 12. Referências, 1. Ideia central, 2. Estrutura, 3.1 Tabelas, 3.2 Histórico de custos, 3.3 Funções (+12 more)
+
+### Community 18 - "011 — Vendas"
+Cohesion: 0.10
+Nodes (20): 011 — Vendas, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, a confirmar na revisão, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Dados (+12 more)
+
+### Community 19 - "injection.dart"
+Cohesion: 0.10
+Nodes (9): AppEnv, AppModule, configureDependencies, connection, getIt, httpClient, log, supabase (+1 more)
+
+### Community 20 - "cf_list_row.dart"
+Cohesion: 0.11
+Nodes (17): build, cancelled, details, dimmed, end, label, leading, onTap (+9 more)
+
+### Community 21 - "Plano técnico — 005"
+Cohesion: 0.11
+Nodes (17): 10. Decisões, 11. Riscos, 12. Referências, 1. Estrutura, 2.1 `extend_material_types`, 2.2 `create_filament_rolls`, 2.3 Permissões, 2.4 Obrigação da 008 (+9 more)
+
+### Community 22 - "008 — Nova simulação e resultado"
+Cohesion: 0.15
+Nodes (13): 008 — Nova simulação e resultado, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, a conferir na aprovação, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Dados, 6. Regras (+5 more)
+
+### Community 23 - "Tarefas — 010"
+Cohesion: 0.11
+Nodes (18): Ajuste posterior, Cobertura, T001 — Cria as tabelas e funções de produtos, T002 — Cria o bucket de fotos, T003 — Extrai o retrato de custo das simulações, T004 — Calcula margem, taxas e recálculo, T005 — Acessa produtos, categorias e fotos no Supabase, T006 — Gerencia categorias (+10 more)
+
+### Community 24 - "cf_profit_ledger.dart"
+Cohesion: 0.15
+Nodes (12): build, CfLedgerKind, CfProfitLedger, end, entries, entry, kind, label (+4 more)
+
+### Community 25 - "spec-flutter-archive.md"
+Cohesion: 0.12
+Nodes (16): 10. Política de uso eficiente do contexto e do terminal, 11. Tratamento de bloqueios, 12. Comunicação, 1. Papel e objetivo, 2. Restrições Críticas (NUNCA), 3. Fontes da verdade, 4. Estrutura SDD, 5. Pré-condições obrigatórias para arquivar (+8 more)
+
+### Community 26 - "spec-flutter-planner.md"
+Cohesion: 0.12
+Nodes (16): 1. Restrições Críticas (NUNCA), 2. Stack & Convenções Padrão, 3. Política de uso eficiente do contexto e do terminal, 4. Fluxo de Trabalho, 5. Estrutura de Arquivos, 6. Comunicação, 7. Mensagem de Conclusão (Handoff), Fase 0 — Contexto SDD (obrigatória) (+8 more)
+
+### Community 27 - "Tarefas — 005"
+Cohesion: 0.12
+Nodes (16): Rastreabilidade, T001 — Prepara cálculo, datas e campos comuns, T002 — Compartilha as peças das telas de cadastro, T003 — Acrescenta o custo padrão aos tipos, T004 — Cria os rolos no banco, T005 — Define as regras de custo do rolo, T006 — Acessa tipos e rolos no Supabase, T007 — Lista e cadastra tipos de material (+8 more)
+
+### Community 28 - "007 — Motor de cálculo"
+Cohesion: 0.12
+Nodes (16): 007 — Motor de cálculo, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes aprovados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Requisitos funcionais, 5. Entradas (+8 more)
+
+### Community 29 - "Plano técnico — 008"
+Cohesion: 0.12
+Nodes (16): 10. Riscos, 11. Referências, 1. Estrutura, 2.1 Tabelas, 2.2 Função, 2.3 Permissões, 2.4 Obrigação das próximas specs, 2. Banco (+8 more)
+
+### Community 30 - "Plano técnico — 011"
+Cohesion: 0.12
+Nodes (17): 10. Decisões e verificações, 11. Riscos, 1. Ideia central, 2. Estrutura, 3.1 Tabelas, 3.2 Proteção da situação, 3.3 Funções, 3.4 Permissões (+9 more)
+
+### Community 31 - "Tarefas — 001"
+Cohesion: 0.12
+Nodes (15): Rastreabilidade, T001 — Cria o projeto base, T002 — Valida e entrega a configuração em tempo de execução, T003 — Cria client Supabase e mapeamento de erros, T004 — Cria a tela de conexão, T005 — Configura o Supabase local e protege os privilégios padrão, T006 — Cria a base do CLI, T007 — Implementa a atualização do banco (+7 more)
+
+### Community 32 - "Plano técnico — 006"
+Cohesion: 0.12
+Nodes (15): 10. Riscos, 1. Estrutura, 2.1 `create_app_settings`, 2.2 `create_sales_channels`, 2.3 Permissões, 2.4 Obrigação das próximas specs, 2. Banco, 3. Domínio (+7 more)
+
+### Community 33 - "Tarefas — 006"
+Cohesion: 0.12
+Nodes (15): Rastreabilidade, T001 — Compartilha a paginação e as abas, T002 — Cria os parâmetros gerais no banco, T003 — Cria os canais de venda no banco, T004 — Define as regras de parâmetros e canais, T005 — Acessa parâmetros e canais no Supabase, T006 — Lista os canais, T007 — Cadastra canais (+7 more)
+
+### Community 34 - "013 — Relatórios e CSV"
+Cohesion: 0.12
+Nodes (16): 013 — Relatórios e CSV, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, confirmados em 25/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Requisitos funcionais (+8 more)
+
+### Community 36 - "Tarefas — 008"
+Cohesion: 0.13
+Nodes (14): Cobertura, T001 — Consulta os cadastros para escolha, T002 — Cria as simulações no banco, T003 — Calcula a simulação, T004 — Compara canais e monta o retrato, T005 — Acessa as simulações no Supabase, T006 — Mostra a lista e o detalhe, T007 — Lê e explica o formulário (+6 more)
+
+### Community 37 - "Tarefas — 009"
+Cohesion: 0.13
+Nodes (15): Cobertura, T001 — Libera edição e exclusão no banco, T002 — Consulta e altera simulações no Supabase, T003 — Calcula com os valores salvos, T004 — Mantém o resultado sem mudança no cálculo, T005 — Planeja a atualização de parâmetros, T006 — Filtra e ordena a lista, T007 — Muda a situação e exclui (+7 more)
+
+### Community 38 - "cf_selection.dart"
+Cohesion: 0.14
+Nodes (12): build, CfChip, CfSegmented, icon, label, onChanged, onTap, options (+4 more)
+
+### Community 39 - "003 — Navegação, interface e padrões comuns"
+Cohesion: 0.14
+Nodes (14): 003 — Navegação, interface e padrões comuns, 10. Critérios de aceite, 11. Pontos confirmados, 1. Objetivo, 2. Escopo, 3. Navegação, 4. Aparência, 5. Listas (+6 more)
+
+### Community 40 - "Plano técnico — 014"
+Cohesion: 0.04
+Nodes (45): 10. Decisões e verificações, 11. Riscos, 1. Ideia central, 2. Estrutura, 3.1 Tabelas, 3.2 Tabelas do backup, 3.3 Funções, 3.4 Exportação (+37 more)
+
+### Community 41 - "_"
+Cohesion: 0.07
+Nodes (26): _, allowNegative, _canonical, const, digits, fraction, hashCode, integer (+18 more)
+
+### Community 42 - "Tarefas — 011"
+Cohesion: 0.14
+Nodes (14): Cobertura, T001 — Cria as tabelas e funções de vendas, T002 — Calcula a venda e o rateio, T003 — Define o retrato da venda, T004 — Acessa vendas no Supabase, T005 — Lista as vendas com filtros e totais, T006 — Mostra o detalhe da venda, T007 — Registra e edita vendas (+6 more)
+
+### Community 43 - "cf_screen.dart"
+Cohesion: 0.15
+Nodes (11): actionLabel, build, CfHeroValue, CfSection, child, color, label, onAction (+3 more)
+
+### Community 44 - "cf_button.dart"
+Cohesion: 0.17
+Nodes (11): build, CfButton, CfButtonVariant, CfFooterActions, children, compact, icon, label (+3 more)
+
+### Community 45 - "cf_summary_bar.dart"
+Cohesion: 0.15
+Nodes (12): build, CfSummaryBar, color, compact, emphasis, icon, label, _missing (+4 more)
+
+### Community 47 - "Tarefas — 002"
+Cohesion: 0.15
+Nodes (12): Rastreabilidade, T001 — Cria perfis e a regra de acesso no banco, T002 — Amplia as opções do CLI e a leitura de senha, T003 — Implementa criação e listagem de contas, T004 — Implementa bloqueio, liberação e exclusão, T005 — Implementa a redefinição de senha, T006 — Cria o domínio e os dados de autenticação, T007 — Cria o login e protege as rotas (+4 more)
+
+### Community 48 - "Tarefas — 003"
+Cohesion: 0.15
+Nodes (12): Rastreabilidade, T001 — Controla autoria e versão no banco, T002 — Cria leitura e formatos de valores, T003 — Trata conflito, registro ausente e falta de rede, T004 — Ajusta o tema e as peças básicas, T005 — Cria o shell, o menu e o cabeçalho, T006 — Cria as áreas e a página não encontrada, T007 — Cria os campos com máscara (+4 more)
+
+### Community 49 - "Tarefas — 004"
+Cohesion: 0.15
+Nodes (12): Rastreabilidade, T001 — Prepara cálculo decimal, limites e formatos, T002 — Cria os tipos de material, T003 — Cria as impressoras no banco, T004 — Define as regras de impressora, T005 — Acessa as impressoras no Supabase, T006 — Lista as impressoras, T007 — Cadastra impressoras (+4 more)
+
+### Community 50 - "005 — Materiais e filamentos"
+Cohesion: 0.15
+Nodes (13): 005 — Materiais e filamentos, 10. Decisões confirmadas em 23/12/2026, 11. Premissas aprovadas em 23/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Dados, 5. Requisitos funcionais (+5 more)
+
+### Community 51 - "Plano técnico — 013"
+Cohesion: 0.15
+Nodes (13): 10. Riscos, 1. Ideia central, 2. Estrutura, 3.1 Recorte comum, 3.2 Funções públicas, 3. Banco, 4. Domínio, 5. Dados (+5 more)
+
+### Community 52 - "M003 — Navegação, interface e padrões comuns"
+Cohesion: 0.17
+Nodes (12): Acessibilidade, Aparência, Conexão e dados, Critérios de aceite, Formulários, Listas, M003 — Navegação, interface e padrões comuns, Navegação (+4 more)
+
+### Community 53 - "001 — Tarefas"
+Cohesion: 0.15
+Nodes (11): 001 — Tarefas, T001 — Criar o projeto, T002 — Comandos e regras de arquitetura, T003 — Ambientes, T004 — Decimais, T005 — Erros, tempo limite e repetição, T006 — Cliente Supabase e paginação, T007 — Provar o decimal exato (+3 more)
+
+### Community 54 - "connection_fakes.dart"
+Cohesion: 0.10
+Nodes (11): _, GetItInjectableX, init, HealthConnectionRepository, check, ConnectionRepository, answers, calls (+3 more)
+
+### Community 55 - "StatelessWidget"
+Cohesion: 0.12
+Nodes (13): CfSkeleton, CfSearchField, CfSelectField, CfStepper, CfKeyValue, CfListRow, CfPairWrap, App (+5 more)
+
+### Community 56 - "error_mapper_test.dart"
+Cohesion: 0.08
+Nodes (14): _httpStatus, mapSupabaseError, _neutral, buildSupabaseClient, _auth, cases, _code, _db (+6 more)
+
+### Community 57 - "Plano técnico — 001"
+Cohesion: 0.17
+Nodes (11): 10. Referências, 1. Estrutura, 2. Domínio e dados, 3. Apresentação, 4. Configuração em tempo de execução, 5. Docker, 6. CLI, 7. Banco (+3 more)
+
+### Community 58 - "004 — Impressoras"
+Cohesion: 0.17
+Nodes (12): 004 — Impressoras, 10. Decisões confirmadas em 23/12/2026, 11. Premissas aprovadas em 23/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Dados, 5. Requisitos funcionais (+4 more)
+
+### Community 59 - "Plano técnico — 009"
+Cohesion: 0.17
+Nodes (12): 10. Decisões e verificações, 11. Riscos, 12. Referências, 1. Ideia central, 2. Estrutura, 4. Domínio, 5. Dados, 6. TanStack Query (+4 more)
+
+### Community 60 - "012 — Dashboard"
+Cohesion: 0.17
+Nodes (12): 012 — Dashboard, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, confirmados em 24/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Indicadores, 5. Requisitos funcionais (+4 more)
+
+### Community 61 - "decimal_math.dart"
+Cohesion: 0.08
+Nodes (23): addDecimals, ceilDecimal, compareDecimals, digits, divideDecimals, dividend, divideWithRemainder, divisor (+15 more)
+
+### Community 62 - "cf_accordion_section.dart"
+Cohesion: 0.20
+Nodes (8): build, CfAccordionSection, child, hasError, onToggle, open, summary, title
+
+### Community 63 - "M008 — Nova simulação e resultado"
+Cohesion: 0.18
+Nodes (10): Critérios de aceite, M008 — Nova simulação e resultado, Objetivo, Pontos a confirmar, Preenchimento, Regras, Regras do web que valem, Requisitos funcionais (+2 more)
+
+### Community 64 - "Specs — Aplicativo mobile do Controla Fluxo 3D"
+Cohesion: 0.18
+Nodes (11): Como usar, Convenções, Decisões, Estrutura, Fontes e precedência, Fora do escopo, Lista e ordem, Pontos técnicos a verificar (+3 more)
+
+### Community 65 - "decimal_contract_test.dart"
+Cohesion: 0.17
+Nodes (9): cleanup, client, _config, insert, _large, main, name, _small (+1 more)
+
+### Community 66 - "Constituição — controla-fluxo-3d"
+Cohesion: 0.18
+Nodes (11): 1. Produto, 2. Stack, 3. Arquitetura, 4. Configuração e segredos, 5. Banco e segurança, 6. Interface, 7. Testes, 8. Convenções (+3 more)
+
+### Community 67 - "5. Requisitos funcionais"
+Cohesion: 0.40
+Nodes (5): 5. Requisitos funcionais, Comparação de canais, Preenchimento, Resultado, Salvar e consultar
+
+### Community 68 - "Plano técnico — 012"
+Cohesion: 0.18
+Nodes (11): 10. Riscos, 1. Ideia central, 2. Estrutura, 3. Banco, 4. Domínio, 5. Dados e consultas, 6. Rota e tela, 7. Tratamento de erro (+3 more)
+
+### Community 69 - "Tarefas — 013"
+Cohesion: 0.18
+Nodes (11): Cobertura, T001 — Corrige filtros escolhidos em sequência, T002 — Cria as funções dos relatórios, T003 — Define período, evolução e comparação, T004 — Prepara as peças compartilhadas, T005 — Acessa os relatórios no Supabase, T006 — Mostra filtros, resumo e evolução, T007 — Mostra produtos, canais e preços (+3 more)
+
+### Community 70 - "cf_cost_bars.dart"
+Cohesion: 0.15
+Nodes (10): build, CfCostBar, CfCostBars, fraction, items, label, share, value (+2 more)
+
+### Community 71 - "M001 — Fundação e ambientes"
+Cohesion: 0.20
+Nodes (10): Ambientes, Base comum, Critérios de aceite, Escopo, M001 — Fundação e ambientes, Objetivo, Pontos confirmados em 27/12/2026, Projeto (+2 more)
+
+### Community 72 - "M007 — Motor de cálculo em Dart"
+Cohesion: 0.20
+Nodes (9): Conteúdo dos vetores, Critérios de aceite, M007 — Motor de cálculo em Dart, Objetivo, Pontos a confirmar, Referência, Regras, Requisitos funcionais (+1 more)
+
+### Community 73 - "M010 — Catálogo de produtos"
+Cohesion: 0.20
+Nodes (10): Consultar, Criar e alterar, Critérios de aceite, Foto, M010 — Catálogo de produtos, Objetivo, Pontos a confirmar, Regras (+2 more)
+
+### Community 74 - "M011 — Vendas"
+Cohesion: 0.20
+Nodes (9): Consultar e alterar, Critérios de aceite, M011 — Vendas, Objetivo, Pontos a confirmar, Registrar, Regras, Regras do web que valem (+1 more)
+
+### Community 75 - "Constituição — controla-fluxo-3d-app"
+Cohesion: 0.20
+Nodes (10): 1. Produto, 2. Fontes, em ordem, 3. Arquitetura, 4. Banco, 5. Números e datas, 6. Segurança, 7. Interface, 8. Testes (+2 more)
+
+### Community 76 - "004 — Impressoras"
+Cohesion: 0.20
+Nodes (10): 004 — Impressoras, 1. Objetivo, 2. Escopo, 3. Dados, 4. Requisitos funcionais, 5. Regras, 6. Telas, 7. Critérios de aceite (+2 more)
+
+### Community 77 - "005 — Materiais e filamentos"
+Cohesion: 0.20
+Nodes (10): 005 — Materiais e filamentos, 1. Objetivo, 2. Escopo, 3. Dados, 4. Requisitos funcionais, 5. Regras, 6. Telas, 7. Critérios de aceite (+2 more)
+
+### Community 78 - "005 — Tarefas"
+Cohesion: 0.20
+Nodes (10): 005 — Tarefas, T001 — Domínio e contas, T002 — Dados dos tipos, T003 — Dados dos rolos, T004 — Tipos: lista, detalhe e formulário, T005 — Lista de rolos e filtros, T006 — Formulário do rolo, T007 — Escolher e criar tipo no rolo (+2 more)
+
+### Community 79 - "Arquitetura e decisões"
+Cohesion: 0.40
+Nodes (5): Arquitetura e decisões, Decisões de produto, Decisões técnicas, Pendências, Visão geral
+
+### Community 80 - "001 — Fundação, Docker e Supabase Cloud"
+Cohesion: 0.12
+Nodes (16): 001 — Fundação, Docker e Supabase Cloud, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Requisitos funcionais, 5. Requisitos não funcionais, 6. Regras, 7. Tela provisória de conexão (+8 more)
+
+### Community 81 - "Plano técnico — 007"
+Cohesion: 0.20
+Nodes (9): 1. Estrutura, 2. Aritmética, 3. Tipos, 4. Funções, 5. Validação, 6. Testes, 7. Decisões, 8. Riscos (+1 more)
+
+### Community 82 - "Tarefas — 012"
+Cohesion: 0.20
+Nodes (10): Cobertura, T001 — Cria as funções de leitura, T002 — Define as regras do dashboard, T003 — Acessa os totais no Supabase, T004 — Mostra os indicadores e os lucros, T005 — Lista os registros recentes e os mais vendidos, T006 — Resume as configurações e guia a instalação nova, T007 — Troca o painel provisório (+2 more)
+
+### Community 83 - "Mapa de telas"
+Cohesion: 0.22
+Nodes (8): Acesso e estados, Mais e cadastros, Mapa de telas, Produtos, Relatórios, Simulações, Telas principais, Vendas
+
+### Community 84 - "M006 — Configurações e canais de venda"
+Cohesion: 0.22
+Nodes (8): Canais, Critérios de aceite, M006 — Configurações e canais de venda, Objetivo, Parâmetros gerais, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
+
+### Community 85 - "M014 — Backup"
+Cohesion: 0.22
+Nodes (8): Critérios de aceite, Escopo, M014 — Backup, Objetivo, Pontos a confirmar, Regras, Regras do web que valem, Requisitos funcionais
+
+### Community 86 - "Contrato com o Supabase"
+Cohesion: 0.22
+Nodes (9): Acesso, Compatibilidade, Contrato com o Supabase, Erros, Fotos, Funções de leitura, Regras de gravação, Regras de leitura (+1 more)
+
+### Community 87 - "004 — Tarefas"
+Cohesion: 0.22
+Nodes (9): 004 — Tarefas, T001 — Domínio, T002 — Dados, T003 — Lista, filtros e "Mais", T004 — Formulário, T005 — Tipo excluído durante o cadastro, T006 — Detalhe, T007 — Ações (+1 more)
+
+### Community 89 - "with"
+Cohesion: 0.10
+Nodes (23): runs-on, steps, if, runs-on, steps, jobs, check, ios (+15 more)
+
+### Community 90 - "../../app/theme/app_typography.dart"
+Cohesion: 0.09
+Nodes (16): build, CfNavBar, currentIndex, _item, _items, onSelected, build, _CfSheet (+8 more)
+
+### Community 91 - "M005 — Materiais e filamentos"
+Cohesion: 0.25
+Nodes (8): Critérios de aceite, Diferenças em relação ao design, M005 — Materiais e filamentos, Objetivo, Pontos confirmados em 27/12/2026, Regras, Regras do web que valem, Requisitos funcionais
+
+### Community 92 - "M013 — Relatórios e CSV"
+Cohesion: 0.25
+Nodes (7): Critérios de aceite, M013 — Relatórios e CSV, Objetivo, Pontos a confirmar, Regras, Regras do web que valem, Requisitos funcionais
+
+### Community 93 - "M015 — Distribuição por teste interno"
+Cohesion: 0.25
+Nodes (7): Critérios de aceite, Escopo, M015 — Distribuição por teste interno, Objetivo, Pontos a confirmar, Regras, Requisitos funcionais
+
+### Community 94 - "004 — Plano técnico"
+Cohesion: 0.25
+Nodes (8): 004 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Consultas, 4. Gravação, 5. Telas, 6. Testes, 7. Riscos
+
+### Community 95 - "005 — Plano técnico"
+Cohesion: 0.25
+Nodes (8): 005 — Plano técnico, 1. Estrutura, 2. Domínio, 3. Consultas, 4. Gravação, 5. Telas, 6. Testes, 7. Riscos
+
+### Community 96 - "app_theme.dart"
+Cohesion: 0.17
+Nodes (6): buildAppTheme, c, scheme, build, InvalidConfigPage, variable
+
+### Community 97 - "connection_cubit.dart"
+Cohesion: 0.16
+Nodes (9): check, ConnectionCubit, ConnectionStatus, _repository, _running, build, ConnectionPage, isProduction (+1 more)
+
+### Community 98 - "M004 — Impressoras"
+Cohesion: 0.29
+Nodes (7): Critérios de aceite, Diferenças em relação ao design, M004 — Impressoras, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
+
+### Community 99 - "M009 — Histórico e comparação de simulações"
+Cohesion: 0.29
+Nodes (6): Critérios de aceite, M009 — Histórico e comparação de simulações, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
+
+### Community 100 - "Arquitetura"
+Cohesion: 0.29
+Nodes (7): Ambientes, Arquitetura, Decisões técnicas, Dependência entre specs, Pendências para o repositório web, Pendências técnicas, Visão geral
+
+### Community 101 - "Tarefas — 007"
+Cohesion: 0.29
+Nodes (6): Rastreabilidade, T001 — Completa a aritmética decimal, T002 — Calcula o custo do lote, T003 — Calcula e avalia preços, T004 — Valida o motor com o exemplo de referência, Tarefas — 007
+
+### Community 103 - "ComponentGalleryPage"
+Cohesion: 0.40
+Nodes (4): ComponentGalleryPage, _ComponentGalleryPageState, CfField, _CfFieldState
+
+### Community 104 - "M012 — Início"
+Cohesion: 0.33
+Nodes (6): Critérios de aceite, M012 — Início, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
+
+### Community 105 - "error_mapper.dart"
+Cohesion: 0.11
+Nodes (17): byCode, cause, code, contains, mapError, message, _network, NetworkFailure (+9 more)
+
+### Community 106 - "status_layout.dart"
+Cohesion: 0.13
+Nodes (11): items, PageResult, pageSize, total, actions, build, busy, icon (+3 more)
+
+### Community 107 - "design-controla-fluxo-3d/README.md"
+Cohesion: 0.25
+Nodes (4): Design do aplicativo, Levar para o aplicativo, Limites do protótipo, Regras dos componentes
+
+### Community 108 - "health_connection_repository.dart"
+Cohesion: 0.13
+Nodes (8): AppLog, failure, verbose, check, _http, _key, _log, _uri
+
+### Community 111 - "page.dart"
+Cohesion: 0.14
+Nodes (10): _block, escapeSearch, _fail, from, items, keys, _outOfRange, Rows (+2 more)
+
+### Community 112 - "page_test.dart"
+Cohesion: 0.06
+Nodes (27): _, EnvError, hint, isProduction, name, parse, publishableKey, supabaseUrl (+19 more)
+
+### Community 113 - "Índice de specs"
+Cohesion: 0.50
+Nodes (4): Arquivadas, Ativas, na ordem de implementação, Vocabulário de status, Índice de specs
+
+### Community 114 - "Índice das specs"
+Cohesion: 0.50
+Nodes (4): Arquivadas, Ativas, Vocabulário de status, Índice das specs
+
+### Community 115 - "3. Banco"
+Cohesion: 0.50
+Nodes (4): 3.1 Permissões, 3.2 Função, 3.3 Obrigação das próximas specs, 3. Banco
+
+### Community 117 - "tags"
+Cohesion: 0.50
+Nodes (3): tags, contract, golden
+
+### Community 118 - "7. Telas"
+Cohesion: 0.67
+Nodes (3): 7. Telas, Formatos novos, Situações
+
+### Community 119 - "7. Telas"
+Cohesion: 0.67
+Nodes (3): 7. Telas, Formatos, Situações
+
+### Community 124 - "001 — Plano técnico"
+Cohesion: 0.17
+Nodes (12): 001 — Plano técnico, 10. Testes, 11. Riscos, 1. Situação atual, 2. Pacotes, 3. Estrutura criada, 4. Ambientes, 5. Rede e erros (+4 more)
+
+### Community 130 - "003 — Plano técnico"
+Cohesion: 0.17
+Nodes (12): 003 — Plano técnico, 10. Testes, 11. Riscos, 1. Pacotes novos, 2. Código do design, 3. Casca e rotas, 4. Formatos, 5. Campos (+4 more)
+
+### Community 131 - "timeout_client.dart"
+Cohesion: 0.22
+Nodes (5): close, _inner, send, timeout, TimeoutClient
+
+### Community 132 - "003 — Tarefas"
+Cohesion: 0.17
+Nodes (12): 003 — Tarefas, T001 — Tema e componentes do design, T002 — Componentes novos e galeria, T003 — Formatos, T004 — Campos, T005 — Casca, abas e "Mais", T006 — Base de lista, T007 — Base de formulário e detalhe (+4 more)
+
+### Community 133 - "001 — Fundação e ambientes"
+Cohesion: 0.17
+Nodes (12): 001 — Fundação e ambientes, 1. Objetivo, 2. Escopo, 3. Requisitos funcionais, 4. Regras, 5. Erros, 6. Telas e estados, 7. Critérios de aceite (+4 more)
+
+### Community 134 - "connection_fakes.dart"
+Cohesion: 0.10
+Nodes (12): d, main, table, main, _ok, dir, load, _loadFonts (+4 more)
+
+### Community 135 - "rules.dart"
+Cohesion: 0.17
+Nodes (10): _code, _comments, _directive, doubleViolations, importViolations, _interpolation, isGenerated, _strings (+2 more)
+
+### Community 136 - "Decisões sem estar no pedido"
+Cohesion: 0.40
+Nodes (5): Aprovadas, Dados inventados, Decisões sem estar no pedido, O que foi conferido, Requisitos das specs ainda sem desenho
+
+### Community 137 - "check_env.dart"
+Cohesion: 0.10
+Nodes (13): _key, main, _parse, _rejects, _libSources, main, environment, _fail (+5 more)
+
+### Community 138 - "Tokens"
+Cohesion: 0.40
+Nodes (5): Cores, Elevação e movimento, Espaçamento, raios e tamanhos, Tipografia, Tokens
+
+### Community 139 - "Componentes"
+Cohesion: 0.50
+Nodes (3): Componentes, Diferenças entre o código e o design, Sem componente próprio
+
+### Community 140 - "flutter_launcher_icons"
+Cohesion: 0.33
+Nodes (5): flutter_launcher_icons, android, image_path, ios, remove_alpha_ios
+
+### Community 141 - "flutter_launcher_icons"
+Cohesion: 0.33
+Nodes (5): flutter_launcher_icons, android, image_path, ios, remove_alpha_ios
+
+### Community 143 - "create_test_user.sh"
+Cohesion: 0.83
+Nodes (3): call(), create_test_user.sh script, value()
+
+### Community 146 - "Controla Fluxo 3D — aplicativo"
+Cohesion: 0.33
+Nodes (6): Comandos, Controla Fluxo 3D — aplicativo, Executar, Goldens, Preparo, Testes de contrato
+
+## Knowledge Gaps
+- **462 isolated node(s):** `action`, `background`, `border`, `borderField`, `chart1` (+457 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1575 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+
+## Suggested Questions
+_Questions this graph is uniquely positioned to answer:_
+
+- **Why does `AppEnv` connect `injection.dart` to `page_test.dart`, `main.dart`, `connection_fakes.dart`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **What connects `action`, `background`, `border` to the rest of the system?**
+  _462 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `app_colors.dart` be split into smaller, more focused modules?**
+  _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
+- **Why does `003 — Tarefas` connect `003 — Tarefas` to `design-controla-fluxo-3d/README.md`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Should `app_dimens.dart` be split into smaller, more focused modules?**
+  _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
+- **Why does `005 — Tarefas` connect `005 — Tarefas` to `active/005-materials/spec.md`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Should `002 — Plano técnico` be split into smaller, more focused modules?**
+  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
