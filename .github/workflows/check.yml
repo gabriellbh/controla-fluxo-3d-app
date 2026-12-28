@@ -1,9 +1,9 @@
 name: check
 
+# Só por pull request com destino à develop ou à main.
 on:
-  push:
   pull_request:
-  workflow_dispatch:
+    branches: [develop, main]
 
 permissions:
   contents: read
@@ -42,8 +42,8 @@ jobs:
           ./tool/build.sh dev apk --debug
 
   ios:
-    # A máquina macOS custa mais: só em PR para main ou por acionamento manual.
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.base_ref == 'main')
+    # A máquina macOS custa mais: só em PR para main.
+    if: github.base_ref == 'main'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
