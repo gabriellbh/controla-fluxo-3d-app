@@ -126,16 +126,16 @@ Horas e minutos vazios são "não informado"; um só vazio vale zero.
 
 ## 10. Critérios de aceite
 
-| ID | Critério | Provado aqui | Por inteiro |
-| --- | --- | --- | --- |
-| CA-M003-01 | As oito áreas do web em até dois toques a partir do Início | lista de áreas com áreas falsas | M013 |
-| CA-M003-02 | Digitar `1234,5` mostra `R$ 1.234,50` e grava 1234,50, também com o aparelho em inglês | sim | aqui |
-| CA-M003-03 | Conflito entre web e aplicativo, nas duas ordens | formulário de amostra | 005 |
-| CA-M003-04 | Em modo avião, salvar não mostra sucesso e mantém o digitado | formulário de amostra | 005 |
-| CA-M003-05 | O sistema encerra o aplicativo, e o rascunho é oferecido na volta | gravação e leitura do rascunho | M008 |
-| CA-M003-06 | Cadastro concluído só com leitor de tela | formulário de amostra | 005 |
-| CA-M003-07 | Em 360 px e fonte em 200%, nenhum valor cortado | todos os componentes | cada spec |
-| CA-M003-08 | Formatos iguais aos do web para a mesma lista | sim | aqui |
+| ID | Critério | Provado aqui | Por inteiro | Resultado em 28/12/2026 |
+| --- | --- | --- | --- | --- |
+| CA-M003-01 | As oito áreas do web em até dois toques a partir do Início | lista de áreas com áreas falsas | M013 | Automatizado, com áreas falsas (`shell_test`). Não visto em aparelho |
+| CA-M003-02 | Digitar `1234,5` mostra `R$ 1.234,50` e grava 1234,50, também com o aparelho em inglês | sim | aqui | Automatizado com o aparelho em `en_US` (`fields_test`). Digitação em aparelho: **não verificada** |
+| CA-M003-03 | Conflito entre web e aplicativo, nas duas ordens | formulário de amostra | 005 | Automatizado no formulário de amostra (`record_form_test`). Contra o web real: 005 |
+| CA-M003-04 | Em modo avião, salvar não mostra sucesso e mantém o digitado | formulário de amostra | 005 | Automatizado com falha simulada (`record_form_test`). Modo avião em aparelho: **não verificado** |
+| CA-M003-05 | O sistema encerra o aplicativo, e o rascunho é oferecido na volta | gravação e leitura do rascunho | M008 | Gravação e leitura automatizadas (`file_draft_store_test`). Oferta na volta: M008 |
+| CA-M003-06 | Cadastro concluído só com leitor de tela | formulário de amostra | 005 | **Parcial**: rótulos, alvos, contraste e cadastro só por ações de acessibilidade (`record_form_test`). TalkBack e VoiceOver: **não verificados** |
+| CA-M003-07 | Em 360 px e fonte em 200%, nenhum valor cortado | todos os componentes | cada spec | Automatizado em 360 px e 200% (`gallery_test`, `record_form_test`). Não visto em aparelho |
+| CA-M003-08 | Formatos iguais aos do web para a mesma lista | sim | aqui | Automatizado contra vetores do `format.ts` do web (`formats_test`) |
 
 ## 11. Pontos confirmados
 

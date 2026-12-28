@@ -121,6 +121,23 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh` verde.
 
 ## T011 — Validação
-**Situação:** Pendente · **Depende de:** T001 a T010 · **Cobre:** RNF-M003-02, CA-M003-02, 04, 06, 07
+**Situação:** Concluída (28/12/2026) · **Depende de:** T001 a T010 · **Cobre:** RNF-M003-02, CA-M003-02, 04, 06, 07
 - Nos dois sistemas: leitor de tela no formulário de amostra, aparelho em inglês, modo avião, gesto de voltar e reduzir movimento.
 - **Pronto quando:** cada item tem evidência com data e aparelho ou está como **não verificado**, a tabela da §10 da spec está preenchida, e o índice está em `in_validation`.
+
+**Registro**
+| Item | Android | iOS |
+| --- | --- | --- |
+| Leitor de tela no formulário de amostra | **Não verificado** com TalkBack | **Não verificado** com VoiceOver |
+| Aparelho em inglês | Parcial: 28/12/2026, emulador Android 16 em `en-US`, login exibido em pt-BR. Formulário e números **não verificados** | **Não verificado** |
+| Modo avião | **Não verificado** | **Não verificado** |
+| Gesto de voltar | **Não verificado** | **Não verificado** |
+| Reduzir movimento | **Não verificado** | **Não verificado** |
+
+- **A conferir primeiro:** no emulador, `adb shell input text` deixou só o primeiro caractere no e-mail e na senha. O emulador estava com carga acima de 30 e chegou a mostrar "não está respondendo", e a revisão do `CfField` não achou causa no código. Não ficou provado que é só o emulador: digitar à mão em aparelho antes de aprovar.
+- Ainda no emulador, a árvore de acessibilidade do login mostrou rótulo em todos os controles e "Mostrar" com cerca de 50 × 48 dp.
+- A validação parou porque a máquina (8 GB) não sustentou o emulador.
+- Pacotes, em 28/12/2026: APK `prod` release sem a galeria e sem a amostra; APK `dev` e build de simulador iOS compilam. Nada foi executado no iOS.
+- Testes de contrato contra o Supabase local: 11 verdes em 28/12/2026.
+- Também falta ver em aparelho iOS o botão "Avançar"/"Concluir" do teclado numérico (decisão da T004).
+- Teste novo: `CA-M003-06` em `test/shared/forms/record_form_test.dart`.

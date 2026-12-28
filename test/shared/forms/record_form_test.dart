@@ -235,4 +235,31 @@ void main() {
     // O campo perdeu o foco para a folha e ganhou as casas.
     expect(find.widgetWithText(TextField, '100,00'), findsOneWidget);
   });
+
+  testWidgets('CA-M003-06: cadastro feito só com ações do leitor de tela', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await open(tester, button: 'Novo');
+    Future<void> act(Pattern label) async {
+      tester.semantics.tap(find.semantics.byLabel(label).first);
+      await tester.pumpAndSettle();
+    }
+
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+    await act('Salvar registro');
+    expect(find.semantics.byLabel('Preencha este campo.'), findsAtLeast(1));
+
+    await tester.enterText(field('Nome'), 'PETG azul');
+    await fillPrice(tester);
+    await act('Salvar registro');
+
+    expect(find.text('Registro salvo.'), findsOneWidget);
+    expect(repository.saves, 1);
+    semantics.dispose();
+  });
 }
