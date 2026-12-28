@@ -47,6 +47,20 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `printer_detail_page.dart`, `printer_detail_cubit.dart`, `printer_actions_test.dart`. `tool/check.sh`: 622 verdes.
 
 ## T008 — Validação
-**Situação:** Pendente · **Depende de:** T001 a T007 · **Cobre:** CA-M004-01, CA-M004-05, CA-M003-07
+**Situação:** Concluída · **Depende de:** T001 a T007 · **Cobre:** CA-M004-01, CA-M004-05, CA-M003-07
 - Nos dois sistemas, com o web aberto no mesmo banco local: conferência cruzada, A1 Mini completada, leitor de tela e 360 px com fonte em 200%.
 - **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
+
+**Registro (28/12/2026):** validação automatizada feita; as verificações em aparelho **não foram feitas** (nenhum aparelho ou emulador conectado). `tool/check.sh` (623 testes) e `flutter test --tags contract` (31, Supabase local) verdes. `tool/build.sh dev apk --debug` gera o APK; iOS não foi compilado.
+
+| Critério | Evidência | Situação |
+| --- | --- | --- |
+| CA-M004-01 | `printer_contract_test.dart`, `printer_dto_test.dart` | gravação e leitura verificadas; conferência com o web aberto **não verificada** |
+| CA-M004-02 | `printer_rules_test.dart`, `printer_form_test.dart` | verificado por teste |
+| CA-M004-03 | `printer_actions_test.dart`, `printer_contract_test.dart` | verificado por teste |
+| CA-M004-04 | `printer_form_test.dart` | verificado por teste |
+| CA-M004-05 | `printer_detail_test.dart` (sobre impressora igual à A1 Mini, em memória) | verificado por teste; a A1 Mini do banco **não foi completada** |
+| CA-M004-06 | `printer_actions_test.dart`, `printer_contract_test.dart` | verificado por teste |
+| CA-M004-07 | `printer_contract_test.dart` | verificado no banco local |
+| CA-M004-08 | `printer_form_test.dart`, `printer_contract_test.dart` | verificado por teste |
+| CA-M003-07 | telas em 360 px com fonte em 200%, `printers_accessibility_test.dart` | diretrizes verificadas; VoiceOver e TalkBack **não verificados** |

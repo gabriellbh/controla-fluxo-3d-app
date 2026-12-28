@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798480159.2940786,
-    "seen": 1798480165.546418,
-    "ast_hash": "131361144e5b498ea5bc6ba367b63243",
+    "mtime": 1798481170.5472257,
+    "seen": 1798481173.534302,
+    "ast_hash": "3a518b3c3ca09dd10652583b90bb7e4e",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/tasks.md": {
-    "mtime": 1798480942.195437,
-    "seen": 1798480944.972691,
-    "ast_hash": "08999edc665f4344cee0df7a696745c6",
+    "mtime": 1798481170.5468578,
+    "seen": 1798481173.5343082,
+    "ast_hash": "980440250652d16de3017763739f6138",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/plan.md": {
@@ -3303,6 +3303,12 @@
     "mtime": 1798480873.2922676,
     "seen": 1798480944.972599,
     "ast_hash": "433b448b9e580a81fc2ee01663a8278e",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printers_accessibility_test.dart": {
+    "mtime": 1798481089.5725813,
+    "seen": 1798481173.5342212,
+    "ast_hash": "c0a8afc5830dea1f89c3ebf841d6e789",
     "semantic_hash": ""
   }
 }
