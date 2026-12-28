@@ -23,9 +23,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `materials/data/roll_*`, `test/contract/roll_contract_test.dart`, `contract_client.dart` (`createSimulation`, para o caso em uso). `flutter test --tags contract`: 23 verdes no Supabase local, com todos os filtros e ordens, conflito, inexistente, tipo inexistente, em uso e `133.333333`.
 
 ## T004 — Tipos: lista, detalhe e formulário
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M005-01, RF-M005-06, RF-M005-09 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M005-01, RF-M005-06, RF-M005-09 · **Plano:** §5
 - Entrada "Materiais" em `appAreas`.
 - **Pronto quando:** há teste de widget para lista, detalhe, vazio, nome repetido, equivalência por grama e exclusão recusada.
+
+**Registro:** arquivos: `materials/presentation/` (área, página das duas visões, lista, formulário e detalhe de tipo, linha de rolo), `shared/forms/form_loader.dart`, `shared/format/authorship.dart`, `DecimalFieldController.minDecimals`, injeção e `appAreas`. `tool/check.sh`: 530 verdes. Desvio: a visão Tipos fica no endereço `/materials?view=types` (`/materials/types` redireciona), para alternar sem empilhar e sem perder o estado; as telas de um tipo continuam em `/materials/types/…`. A visão Rolos entra na T005.
 
 ## T005 — Lista de rolos e filtros
 **Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RF-M005-01, RF-M005-02 · **Plano:** §5

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/open_forms.dart';
+import '../features/materials/presentation/materials_area.dart';
 import 'area_routes.dart';
 import 'dev_tools.dart';
 import 'gallery/component_gallery_page.dart';
@@ -38,7 +39,8 @@ class AppArea {
 }
 
 /// Na ordem da barra inferior e de "Mais" (RF-M003-01).
-List<AppArea> appAreas(OpenForms forms) => [
+List<AppArea> appAreas(OpenForms forms, {required MaterialsDeps materials}) => [
+  materialsArea(materials),
   if (devTools)
     AppArea(
       path: Routes.gallery,

@@ -16,6 +16,7 @@ import 'package:controla_fluxo_3d/core/draft_store.dart' as _i170;
 import 'package:controla_fluxo_3d/core/log.dart' as _i246;
 import 'package:controla_fluxo_3d/core/network_signals.dart' as _i295;
 import 'package:controla_fluxo_3d/core/open_forms.dart' as _i984;
+import 'package:controla_fluxo_3d/core/records.dart' as _i884;
 import 'package:controla_fluxo_3d/core/session_signals.dart' as _i507;
 import 'package:controla_fluxo_3d/features/auth/domain/auth_repository.dart'
     as _i447;
@@ -25,6 +26,10 @@ import 'package:controla_fluxo_3d/features/auth/presentation/session_cubit.dart'
     as _i1030;
 import 'package:controla_fluxo_3d/features/connection/domain/connection_repository.dart'
     as _i156;
+import 'package:controla_fluxo_3d/features/materials/domain/material_type_repository.dart'
+    as _i386;
+import 'package:controla_fluxo_3d/features/materials/domain/roll_repository.dart'
+    as _i270;
 import 'package:controla_fluxo_3d/infrastructure/session/local_data.dart'
     as _i1042;
 import 'package:controla_fluxo_3d/infrastructure/session/secure_session_storage.dart'
@@ -53,6 +58,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i507.SessionSignals>(() => appModule.sessionSignals());
     gh.lazySingleton<_i984.OpenForms>(() => appModule.openForms());
     gh.lazySingleton<_i1042.LocalData>(() => appModule.localData());
+    gh.lazySingleton<_i884.RecordChanges>(() => appModule.recordChanges());
     gh.lazySingleton<_i170.DraftStore>(
       () => appModule.drafts(gh<_i1042.LocalData>()),
     );
@@ -85,6 +91,20 @@ extension GetItInjectableX on _i174.GetIt {
       () => appModule.auth(
         gh<_i454.SupabaseClient>(),
         gh<_i50.RevocationDetector>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i386.MaterialTypeRepository>(
+      () => appModule.materialTypes(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i270.RollRepository>(
+      () => appModule.rolls(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
         gh<_i507.SessionSignals>(),
       ),
     );
