@@ -6,7 +6,7 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 
 | ID | Nome | Status | Localização | Arquivada em | Observação |
 | --- | --- | --- | --- | --- | --- |
-| 005 | Materiais e filamentos | `planned` | [`specs/active/005-materials/`](specs/active/005-materials/) | — | M005. Depende da 003 |
+| 005 | Materiais e filamentos | `in_progress` | [`specs/active/005-materials/`](specs/active/005-materials/) | — | M005. Depende da 003 |
 | 004 | Impressoras | `planned` | [`specs/active/004-printers/`](specs/active/004-printers/) | — | M004. Depende da 005 |
 
 `planned` quer dizer que plano e tarefas estão escritos. A implementação de cada spec começa só depois da aprovação do usuário.

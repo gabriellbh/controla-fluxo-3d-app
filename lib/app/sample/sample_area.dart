@@ -1,6 +1,5 @@
 import '../../core/open_forms.dart';
 import '../../core/records.dart';
-import '../../shared/forms/record_form_cubit.dart';
 import '../area_routes.dart';
 import '../areas.dart';
 import '../theme/app_icons.dart';

@@ -1,7 +1,6 @@
 import '../../core/decimal.dart';
 import '../../core/errors/app_error.dart';
 import '../../core/records.dart';
-import '../../shared/forms/record_form_cubit.dart';
 
 /// Registro de amostra: um campo de cada tipo.
 typedef SampleValues = ({

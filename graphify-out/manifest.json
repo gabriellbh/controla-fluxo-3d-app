@@ -402,33 +402,15 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798474017.1617324,
-    "seen": 1798474097.0225291,
-    "ast_hash": "49a5af4e0decc64272c6e32800ebf646",
+    "mtime": 1798478653.5511448,
+    "seen": 1798478656.0065532,
+    "ast_hash": "576f6b4a70fac75edf7505dc1751e701",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
     "mtime": 1798465756.5794148,
     "seen": 1798466079.254209,
     "ast_hash": "4971296e9f24ffc4015c64b7c6bcacd8",
-    "semantic_hash": ""
-  },
-  "docs/sdd/specs/active/003-app-shell-ui/plan.md": {
-    "mtime": 1798461347.701724,
-    "seen": 1798462028.082033,
-    "ast_hash": "749ba05bc5989016690b0f8603c5dfc7",
-    "semantic_hash": ""
-  },
-  "docs/sdd/specs/active/003-app-shell-ui/spec.md": {
-    "mtime": 1798474017.1614783,
-    "seen": 1798474097.022534,
-    "ast_hash": "333e18307f0a4a5a4d83c8669a7c92b8",
-    "semantic_hash": ""
-  },
-  "docs/sdd/specs/active/003-app-shell-ui/tasks.md": {
-    "mtime": 1798474017.194421,
-    "seen": 1798474097.0225348,
-    "ast_hash": "03041de1683dcae5a5e3181e9ede40c3",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/plan.md": {
@@ -462,9 +444,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/tasks.md": {
-    "mtime": 1798461347.7025528,
-    "seen": 1798462028.082041,
-    "ast_hash": "8717071f7b5daff3644f3e53a05a1dd4",
+    "mtime": 1798478653.5458581,
+    "seen": 1798478656.006561,
+    "ast_hash": "9ab670742759d763f8ca1978ec729290",
     "semantic_hash": ""
   },
   "docs/web/sdd/constitution.md": {
@@ -1608,9 +1590,9 @@
     "semantic_hash": ""
   },
   "lib/core/page_result.dart": {
-    "mtime": 1798461347.739145,
-    "seen": 1798462028.0819561,
-    "ast_hash": "315f9e74ec7d78be36af50d1b4375dff",
+    "mtime": 1798478598.399653,
+    "seen": 1798478656.0063639,
+    "ast_hash": "ef2763e54f4572280fadc877d9c971ff",
     "semantic_hash": ""
   },
   "lib/features/connection/data/health_connection_repository.dart": {
@@ -2694,9 +2676,9 @@
     "semantic_hash": ""
   },
   "lib/core/records.dart": {
-    "mtime": 1798467007.2455378,
-    "seen": 1798467168.7143428,
-    "ast_hash": "bdd85556085dabe2743099dfbc7df68d",
+    "mtime": 1798478598.3965335,
+    "seen": 1798478656.0063648,
+    "ast_hash": "0e9cbae6a704749b4d890fed44ed594b",
     "semantic_hash": ""
   },
   "lib/shared/forms/missing_record.dart": {
@@ -2724,9 +2706,9 @@
     "semantic_hash": ""
   },
   "lib/shared/lists/paged_list_cubit.dart": {
-    "mtime": 1798467604.9820313,
-    "seen": 1798467736.092088,
-    "ast_hash": "18d42a553826d4b5009d4dd7036042d0",
+    "mtime": 1798478598.3983169,
+    "seen": 1798478656.006452,
+    "ast_hash": "57d8c6ec21b25c5687f50416fee6474e",
     "semantic_hash": ""
   },
   "lib/shared/lists/paged_list_view.dart": {
@@ -2754,9 +2736,9 @@
     "semantic_hash": ""
   },
   "lib/app/sample/sample_area.dart": {
-    "mtime": 1798467298.0208254,
-    "seen": 1798467536.069054,
-    "ast_hash": "13b58c110d2e4ca5671725ef7a2a1e10",
+    "mtime": 1798478610.1671267,
+    "seen": 1798478656.006342,
+    "ast_hash": "ecbac56fecc9d2d729a173d016c0afe1",
     "semantic_hash": ""
   },
   "lib/app/sample/sample_form_page.dart": {
@@ -2772,9 +2754,9 @@
     "semantic_hash": ""
   },
   "lib/app/sample/sample_repository.dart": {
-    "mtime": 1798467298.012232,
-    "seen": 1798467536.0690591,
-    "ast_hash": "10bd340af05d7a2f7aa72cfb75405fd9",
+    "mtime": 1798478610.178734,
+    "seen": 1798478656.006346,
+    "ast_hash": "92dce6cf6395c4e5b8bd6fac19955cce",
     "semantic_hash": ""
   },
   "lib/shared/forms/record_detail_cubit.dart": {
@@ -2790,9 +2772,9 @@
     "semantic_hash": ""
   },
   "lib/shared/forms/record_form_cubit.dart": {
-    "mtime": 1798467298.4497087,
-    "seen": 1798467536.0692108,
-    "ast_hash": "056f63d13ae3e7e89a9d1ef8a9850d9d",
+    "mtime": 1798478598.3972523,
+    "seen": 1798478656.006448,
+    "ast_hash": "f9d475e1ac22b1f767736c45b8a323b1",
     "semantic_hash": ""
   },
   "lib/shared/forms/record_form_scaffold.dart": {
@@ -2889,6 +2871,60 @@
     "mtime": 1798467798.0356333,
     "seen": 1798467892.619675,
     "ast_hash": "73b198d8969a7cf0f1ed0f461419c009",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/domain/material_type.dart": {
+    "mtime": 1798478598.4081082,
+    "seen": 1798478656.0063932,
+    "ast_hash": "1539917e18dbd6fe4add7fd80a500198",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/domain/material_type_repository.dart": {
+    "mtime": 1798478598.4165177,
+    "seen": 1798478656.0063949,
+    "ast_hash": "f839c36fc0d23a014e6cfe67cb3d23e0",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/domain/roll.dart": {
+    "mtime": 1798478598.4102533,
+    "seen": 1798478656.0063958,
+    "ast_hash": "c76c43a5354c274276cd5ac6c60af0bc",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/domain/roll_repository.dart": {
+    "mtime": 1798478598.4143713,
+    "seen": 1798478656.006397,
+    "ast_hash": "56332b836ffb61d6458841ce6f2f78d1",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/domain/roll_rules.dart": {
+    "mtime": 1798478598.4123266,
+    "seen": 1798478656.006398,
+    "ast_hash": "b9d14f56b29f957ae558b70908fda668",
+    "semantic_hash": ""
+  },
+  "test/features/materials/roll_rules_test.dart": {
+    "mtime": 1798478598.920733,
+    "seen": 1798478656.0064871,
+    "ast_hash": "e2aec34e3ed056fd6ba0198b8d3ee8e8",
+    "semantic_hash": ""
+  },
+  "docs/sdd/specs/archive/2026/003-app-shell-ui/plan.md": {
+    "mtime": 1798478337.4741666,
+    "seen": 1798478656.006569,
+    "ast_hash": "749ba05bc5989016690b0f8603c5dfc7",
+    "semantic_hash": ""
+  },
+  "docs/sdd/specs/archive/2026/003-app-shell-ui/spec.md": {
+    "mtime": 1798478337.4737217,
+    "seen": 1798478656.00657,
+    "ast_hash": "4dc14394a57b8d4852c401104b257600",
+    "semantic_hash": ""
+  },
+  "docs/sdd/specs/archive/2026/003-app-shell-ui/tasks.md": {
+    "mtime": 1798478337.4745128,
+    "seen": 1798478656.006571,
+    "ast_hash": "4c88cc5ed2538656f4adc9ded24ad256",
     "semantic_hash": ""
   }
 }

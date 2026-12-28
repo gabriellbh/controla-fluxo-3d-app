@@ -5,8 +5,10 @@
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
 
 ## T001 — Domínio e contas
-**Situação:** Pendente · **Depende de:** 003 · **Cobre:** RN-M005-01, RN-M005-02, CA-M005-02 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** 003 · **Cobre:** RN-M005-01, RN-M005-02, CA-M005-02 · **Plano:** §2
 - **Pronto quando:** os casos de `rollRules.test.ts` do web passam, 750 g devolvem exatamente 100, e título e identificação têm teste com partes vazias.
+
+**Registro:** arquivos: `lib/features/materials/domain/`, `core/records.dart` (`RecordInfo` e `RecordTarget`; o plano citava `RecordInfo` como já existente), `core/page_result.dart` (`ListFilters` e `ListQuery`, para o domínio não depender de `shared/`), `test/features/materials/roll_rules_test.dart`. `tool/check.sh`: 517 testes verdes, análise limpa. Desvio: a branch `feat/005-materials` partiu de `feat/003-app-shell-ui`, porque `develop` ainda não tem as specs 002 e 003.
 
 ## T002 — Dados dos tipos
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M005-06, PM7 · **Plano:** §3, §4

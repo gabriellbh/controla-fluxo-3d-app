@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/errors/app_error.dart';
+import '../../core/records.dart';
 
-/// `id` e versão do registro como estavam ao abrir (RN-M003-02).
-typedef RecordTarget = ({String id, int version});
+export '../../core/records.dart' show RecordTarget;
 
 enum FormOutcome {
   editing,
