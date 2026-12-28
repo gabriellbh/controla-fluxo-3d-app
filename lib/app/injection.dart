@@ -23,6 +23,9 @@ import '../features/materials/data/roll_datasource.dart';
 import '../features/materials/data/roll_repository_impl.dart';
 import '../features/materials/domain/material_type_repository.dart';
 import '../features/materials/domain/roll_repository.dart';
+import '../features/printers/data/printer_datasource.dart';
+import '../features/printers/data/printer_repository_impl.dart';
+import '../features/printers/domain/printer_repository.dart';
 import '../infrastructure/connection/network_interface.dart';
 import '../infrastructure/drafts/file_draft_store.dart';
 import '../infrastructure/http/reachability_client.dart';
@@ -143,6 +146,13 @@ abstract class AppModule {
     RecordChanges changes,
     SessionSignals signals,
   ) => RollRepositoryImpl(RollDatasource(client), changes, signals);
+
+  @lazySingleton
+  PrinterRepository printers(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => PrinterRepositoryImpl(PrinterDatasource(client), changes, signals);
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

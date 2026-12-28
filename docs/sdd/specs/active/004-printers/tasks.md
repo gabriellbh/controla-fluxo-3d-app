@@ -17,8 +17,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `printers/data/`, `test/contract/printer_contract_test.dart`, `printer_dto_test.dart`; `RecordChanges.publishAll` (troca de padrão avisa sem `id`) e `RecordDetailCubit`. `flutter test --tags contract`: 31 verdes no Supabase local, com a padrão anterior restaurada no fim.
 
 ## T003 — Lista, filtros e "Mais"
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M004-01, RF-M004-07 · **Plano:** §3, §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M004-01, RF-M004-07 · **Plano:** §3, §5
 - **Pronto quando:** os testes cobrem completa, incompleta com o que falta, padrão, arquivada, vazia, contagem no singular e no plural e contagem que falha.
+
+**Registro:** arquivos: `printers/presentation/` (área, lista, filtros, contagem em "Mais"), injeção e `appAreas`, testes em `test/features/printers/`. `tool/check.sh`: 597 verdes.
 
 ## T004 — Formulário
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M004-03, RF-M004-04, CA-M004-02, CA-M004-04 · **Plano:** §4, §5

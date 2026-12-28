@@ -27,6 +27,12 @@ Future<Widget> buildApp(AppEnv env) async {
       serverUrl: env.supabaseUrl,
       areas: appAreas(
         getIt(),
+        printers: (
+          printers: getIt(),
+          types: getIt(),
+          changes: getIt(),
+          forms: getIt(),
+        ),
         materials: (
           types: getIt(),
           rolls: getIt(),
