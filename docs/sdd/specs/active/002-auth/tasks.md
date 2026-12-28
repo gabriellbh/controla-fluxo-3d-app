@@ -92,6 +92,13 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - A folha não fecha por arrasto, e não fecha enquanto envia.
 
 ## T009 — Validação
-**Situação:** Pendente · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 07, PM3
+**Situação:** Em andamento · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 07, PM3
 - Em aparelho ou simulador dos dois sistemas: `user disable` com o aplicativo aberto, reabertura em modo avião, gerenciador de senha e reinstalação no iOS.
 - **Pronto quando:** cada critério tem evidência com data e aparelho, o que não pôde ser conferido está escrito como **não verificado**, e o índice está em `in_validation`.
+
+**Registro:**
+- 28/12/2026, decisão do usuário: validar **somente no Android**, em aparelho físico (a máquina não sustenta emulador e simulador). Tudo o que é do iOS fica **não verificado**: CA-M002-07, PM3, gerenciador de senha e reabertura no iOS.
+- 28/12/2026: `tool/check.sh` com 329 testes verdes; contrato com 11 verdes no Supabase local; APK `dev` e pacote do simulador iOS compilam.
+- Aparelho: POCO X8 Pro, Android 17. A instalação por USB foi recusada (`INSTALL_FAILED_USER_RESTRICTED`); falta liberar no aparelho. Nenhum critério foi conferido nele ainda.
+- O contrato rodou numa cópia do projeto, porque o `config/dev.json` passou a apontar para um projeto hospedado; o arquivo não foi usado nem alterado.
+
