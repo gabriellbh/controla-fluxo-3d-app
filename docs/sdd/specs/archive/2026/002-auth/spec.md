@@ -1,6 +1,6 @@
 # 002 — Login e sessão
 
-**Status:** `planned` · **Depende de:** 001 · **Entrada:** [M002](../../../../prompts/002-auth.md) · **Web:** [002](../../../../web/sdd/specs/archive/2026/002-auth-user-cli/spec.md)
+**Status:** `completed` · **Arquivada em:** 28/12/2026 · **Depende de:** 001 · **Entrada:** [M002](../../../../../prompts/002-auth.md) · **Web:** [002](../../../../../web/sdd/specs/archive/2026/002-auth-user-cli/spec.md)
 
 ## 1. Objetivo
 
@@ -63,11 +63,11 @@ A senha nunca é alterada: espaços nas pontas contam. "Faltam 5" diz quantos ca
 
 | Tela | Rota | Design |
 | --- | --- | --- |
-| Abertura | — | [Abertura](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Abertura.png), sem o link "Continuar no protótipo" |
-| Login | `/login` | [Login](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Login.png) |
-| Mais, provisória | `/more` | bloco da conta em [Mais](../../../../design-controla-fluxo-3d/telas/6-cadastros/Mais.png) |
-| Trocar senha | `/account/password` | [TrocarSenha](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/TrocarSenha.png) |
-| Sessão expirada | folha | [SessaoExpirada](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/SessaoExpirada.png) |
+| Abertura | — | [Abertura](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Abertura.png), sem o link "Continuar no protótipo" |
+| Login | `/login` | [Login](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Login.png) |
+| Mais, provisória | `/more` | bloco da conta em [Mais](../../../../../design-controla-fluxo-3d/telas/6-cadastros/Mais.png) |
+| Trocar senha | `/account/password` | [TrocarSenha](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/TrocarSenha.png) |
+| Sessão expirada | folha | [SessaoExpirada](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/SessaoExpirada.png) |
 
 | Situação | Conteúdo |
 | --- | --- |
@@ -78,7 +78,7 @@ A senha nunca é alterada: espaços nas pontas contam. "Faltam 5" diz quantos ca
 | Sem rede no login | "Não foi possível conectar ao banco de dados." e o digitado mantido |
 | Sem rede na abertura, com sessão | Entra, com a faixa de aviso de conexão |
 | Senha trocada | Volta a "Mais" com "Senha trocada." A pessoa continua conectada |
-| Sair com rascunho | [Diálogo do design](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Sair.png). O rascunho só existe a partir da 003 |
+| Sair com rascunho | [Diálogo do design](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Sair.png). O rascunho só existe a partir da 003 |
 
 ## 7. Requisitos não funcionais
 
@@ -93,9 +93,16 @@ A senha nunca é alterada: espaços nas pontas contam. "Faltam 5" diz quantos ca
 - **CA-M002-04** — Fechar e reabrir em modo avião mantém a sessão e mostra o aviso de conexão, não o login.
 - **CA-M002-05** — Troca de senha com a atual errada é recusada; com a certa, a nova funciona nos dois sistemas (PM2).
 - **CA-M002-06** — Depois de sair, nenhuma tela anterior é acessível, e outra conta não vê dado da primeira.
-- **CA-M002-07** — Reinstalar no iOS pede login (PM3).
 - **CA-M002-08** — Sessão expirada com o formulário de senha aberto mostra a folha e mantém o digitado; fechá-la também mantém.
+
+### Adiado, fora desta entrega
+
+- **CA-M002-07** — Reinstalar no iOS pede login (PM3). **Não verificado.** Adiado por decisão do usuário em 28/12/2026, porque não foi testado no iPhone. O número não é reaproveitado.
+
+A RN-M002-04 continua valendo e está implementada, com testes automatizados. O que falta é a prova em iPhone real.
 
 ## 9. Pontos confirmados
 
-Sem biometria (DM17). Comportamento de fechar a folha e de sair sem confirmação, no plano aprovado em 27/12/2026. Não há pendência de requisito.
+Sem biometria (DM17). Comportamento de fechar a folha e de sair sem confirmação, no plano aprovado em 27/12/2026.
+
+**Decidido pelo usuário em 28/12/2026:** o CA-M002-07 e a PM3 serão cobrados na [M015](../../../../../prompts/015-release.md#herdado-da-002).

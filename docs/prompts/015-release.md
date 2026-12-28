@@ -36,6 +36,12 @@ Entregar o aplicativo às pessoas que usam o sistema e atualizá-lo com seguran�
 - **CA-M015-04** — Os fluxos de login, simulação, produto com foto e venda passam em um iPhone e em um Android reais, instalados pelo teste interno.
 - **CA-M015-05** — O pacote de produção não contém a galeria de componentes nem endereço de desenvolvimento.
 
+## Herdado da 002
+
+Adiado pelo usuário em 28/12/2026 e **não verificado**. Entra nesta spec quando ela for planejada:
+
+- **CA-M002-07** — Reinstalar no iOS pede login, conferido em um iPhone real (PM3, com a sessão segura após fechar e após reinstalar). A regra é a RN-M002-04.
+
 ## Pontos a confirmar
 
 - **Contas pagas:** o TestFlight exige o Apple Developer Program, e o canal interno, uma conta no Google Play Console. Confirmar qual conta será a dona do aplicativo.

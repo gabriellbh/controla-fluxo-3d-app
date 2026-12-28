@@ -88,7 +88,8 @@ O teste de contrato confere que a senha atual errada é **recusada pelo servidor
 | `SessionCubit`: todos os caminhos, inclusive rede que falha | bloc |
 | Telas, redirecionamento, folha com digitado mantido, nada acessível após sair | widget |
 | Login, recusa igual nos três casos, perfil ausente, troca de senha | contrato |
-| Reabrir em modo avião, reinstalar no iOS, gerenciador de senha | manual, nos dois sistemas |
+| Reabrir em modo avião, gerenciador de senha | manual, no Android; no iOS, não verificado |
+| Reinstalar no iOS (CA-M002-07, PM3) | adiado em 28/12/2026, fora desta entrega ([spec §8](spec.md#8-critérios-de-aceite)) |
 
 ## 10. Riscos
 
@@ -96,4 +97,4 @@ O teste de contrato confere que a senha atual errada é **recusada pelo servidor
 | --- | --- |
 | Conta desativada recebe lista vazia, sem erro | O perfil é a fonte; nenhuma tela trata lista vazia como perda de acesso. |
 | Conta desativada volta a parecer ativa por falha de rede | `unverified` não mostra dado novo, e a próxima conferência decide. |
-| O simulador não reproduz o armazenamento do iPhone | PM3 é conferida em aparelho real. Sem um disponível, fica registrada como não verificada. |
+| O simulador não reproduz o armazenamento do iPhone | PM3 só vale conferida em aparelho real. Adiada pelo usuário em 28/12/2026, sem verificação; será cobrada na M015 (spec §9). |

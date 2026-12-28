@@ -13,8 +13,22 @@
 import 'package:controla_fluxo_3d/app/env.dart' as _i574;
 import 'package:controla_fluxo_3d/app/injection.dart' as _i369;
 import 'package:controla_fluxo_3d/core/log.dart' as _i246;
+import 'package:controla_fluxo_3d/core/open_forms.dart' as _i984;
+import 'package:controla_fluxo_3d/core/session_signals.dart' as _i507;
+import 'package:controla_fluxo_3d/features/auth/domain/auth_repository.dart'
+    as _i447;
+import 'package:controla_fluxo_3d/features/auth/domain/check_access.dart'
+    as _i401;
+import 'package:controla_fluxo_3d/features/auth/presentation/session_cubit.dart'
+    as _i1030;
 import 'package:controla_fluxo_3d/features/connection/domain/connection_repository.dart'
     as _i156;
+import 'package:controla_fluxo_3d/infrastructure/session/local_data.dart'
+    as _i1042;
+import 'package:controla_fluxo_3d/infrastructure/session/secure_session_storage.dart'
+    as _i124;
+import 'package:controla_fluxo_3d/infrastructure/supabase/revocation_detector.dart'
+    as _i50;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
@@ -22,13 +36,19 @@ import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
+  }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
     gh.lazySingleton<_i519.Client>(() => appModule.httpClient());
+    gh.lazySingleton<_i124.SecureSessionStorage>(
+      () => appModule.sessionStorage(),
+    );
+    gh.lazySingleton<_i507.SessionSignals>(() => appModule.sessionSignals());
+    gh.lazySingleton<_i984.OpenForms>(() => appModule.openForms());
+    gh.lazySingleton<_i1042.LocalData>(() => appModule.localData());
     gh.lazySingleton<_i246.AppLog>(() => appModule.log(gh<_i574.AppEnv>()));
     gh.lazySingleton<_i156.ConnectionRepository>(
       () => appModule.connection(
@@ -37,8 +57,35 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i246.AppLog>(),
       ),
     );
-    gh.lazySingleton<_i454.SupabaseClient>(
-      () => appModule.supabase(gh<_i574.AppEnv>(), gh<_i519.Client>()),
+    gh.lazySingleton<_i50.RevocationDetector>(
+      () => appModule.revocation(gh<_i519.Client>()),
+    );
+    await gh.lazySingletonAsync<_i454.SupabaseClient>(
+      () => appModule.supabase(
+        gh<_i574.AppEnv>(),
+        gh<_i50.RevocationDetector>(),
+        gh<_i124.SecureSessionStorage>(),
+      ),
+      preResolve: true,
+    );
+    gh.lazySingleton<_i447.AuthRepository>(
+      () => appModule.auth(
+        gh<_i454.SupabaseClient>(),
+        gh<_i50.RevocationDetector>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i401.CheckAccess>(
+      () => appModule.checkAccess(gh<_i447.AuthRepository>()),
+    );
+    gh.lazySingleton<_i1030.SessionCubit>(
+      () => appModule.session(
+        gh<_i447.AuthRepository>(),
+        gh<_i401.CheckAccess>(),
+        gh<_i507.SessionSignals>(),
+        gh<_i984.OpenForms>(),
+        gh<_i1042.LocalData>(),
+      ),
     );
     return this;
   }

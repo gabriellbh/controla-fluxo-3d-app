@@ -1,12 +1,23 @@
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/log.dart';
+import '../core/open_forms.dart';
+import '../core/session_signals.dart';
+import '../features/auth/data/auth_datasource.dart';
+import '../features/auth/data/auth_repository_impl.dart';
+import '../features/auth/domain/auth_repository.dart';
+import '../features/auth/domain/check_access.dart';
+import '../features/auth/presentation/session_cubit.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
 import '../infrastructure/http/timeout_client.dart';
+import '../infrastructure/session/local_data.dart';
+import '../infrastructure/session/secure_session_storage.dart';
+import '../infrastructure/supabase/revocation_detector.dart';
 import '../infrastructure/supabase/supabase_module.dart';
 import 'env.dart';
 import 'injection.config.dart';
@@ -14,9 +25,9 @@ import 'injection.config.dart';
 final getIt = GetIt.instance;
 
 @InjectableInit(ignoreUnregisteredTypes: [AppEnv])
-void configureDependencies(AppEnv env) {
+Future<void> configureDependencies(AppEnv env) async {
   getIt.registerSingleton<AppEnv>(env);
-  getIt.init();
+  await getIt.init();
 }
 
 @module
@@ -28,12 +39,58 @@ abstract class AppModule {
   AppLog log(AppEnv env) => AppLog(verbose: !env.isProduction);
 
   @lazySingleton
-  SupabaseClient supabase(AppEnv env, http.Client client) =>
-      buildSupabaseClient(
-        url: env.supabaseUrl,
-        publishableKey: env.publishableKey,
-        httpClient: client,
-      );
+  SecureSessionStorage sessionStorage() => SecureSessionStorage();
+
+  @lazySingleton
+  RevocationDetector revocation(http.Client client) =>
+      RevocationDetector(client);
+
+  @preResolve
+  @lazySingleton
+  Future<SupabaseClient> supabase(
+    AppEnv env,
+    RevocationDetector client,
+    SecureSessionStorage storage,
+  ) => startSupabase(
+    url: env.supabaseUrl,
+    publishableKey: env.publishableKey,
+    httpClient: client,
+    storage: storage,
+  );
+
+  @lazySingleton
+  AuthRepository auth(
+    SupabaseClient client,
+    RevocationDetector revocation,
+    SessionSignals signals,
+  ) => AuthRepositoryImpl(AuthDatasource(client), revocation, signals);
+
+  @lazySingleton
+  SessionSignals sessionSignals() => SessionSignals();
+
+  @lazySingleton
+  OpenForms openForms() => OpenForms();
+
+  @lazySingleton
+  LocalData localData() => LocalData(temporaryDirectory: getTemporaryDirectory);
+
+  @lazySingleton
+  CheckAccess checkAccess(AuthRepository auth) => CheckAccess(auth);
+
+  @lazySingleton
+  SessionCubit session(
+    AuthRepository auth,
+    CheckAccess checkAccess,
+    SessionSignals signals,
+    OpenForms forms,
+    LocalData localData,
+  ) => SessionCubit(
+    repository: auth,
+    checkAccess: checkAccess,
+    signals: signals,
+    forms: forms,
+    clearLocalData: localData.clear,
+  );
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

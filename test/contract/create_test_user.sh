@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cria a conta dos testes de contrato no Supabase LOCAL do repositório web e
+# Cria as contas dos testes de contrato no Supabase LOCAL do repositório web e
 # grava o acesso em config/contract.json (fora do Git).
 # Uso: test/contract/create_test_user.sh [caminho do repositório web]
 #
@@ -19,7 +19,7 @@ case "$url" in
 esac
 [ -n "$secret" ] || { echo "Supabase local parado?" >&2; exit 1; }
 
-email="contract-$(date +%s)@example.test"
+stamp=$(date +%s)
 password=$(openssl rand -hex 16)
 
 # Os cabeçalhos vão pela entrada padrão, para a chave não aparecer no `ps`.
@@ -28,12 +28,37 @@ call() {
     curl -sSf -H @- -H 'Content-Type: application/json' -d "$2" "$url$1"
 }
 
-id=$(call /auth/v1/admin/users \
-  "{\"email\":\"$email\",\"password\":\"$password\",\"email_confirm\":true}" |
-  sed -n 's/^{"id":"\([^"]*\)".*/\1/p')
-[ -n "$id" ] || { echo "Não foi possível criar a conta." >&2; exit 1; }
-call /rest/v1/profiles "{\"id\":\"$id\",\"name\":\"Contract Test\"}" >/dev/null
+# create <email> <status do perfil> [duração do banimento]
+create() {
+  ban=${3:+,\"ban_duration\":\"$3\"}
+  id=$(call /auth/v1/admin/users \
+    "{\"email\":\"$1\",\"password\":\"$password\",\"email_confirm\":true$ban}" |
+    sed -n 's/^{"id":"\([^"]*\)".*/\1/p')
+  [ -n "$id" ] || { echo "Não foi possível criar a conta $1." >&2; exit 1; }
+  call /rest/v1/profiles \
+    "{\"id\":\"$id\",\"name\":\"Contract Test\",\"status\":\"$2\"}" >/dev/null
+  echo "Conta $1 criada no Supabase local."
+}
+
+email="contract-$stamp@example.test"
+password_email="contract-password-$stamp@example.test"
+disabled_email="contract-disabled-$stamp@example.test"
+revoked_email="contract-revoked-$stamp@example.test"
+
+create "$email" active
+create "$password_email" active
+# Como o `user disable` do web: perfil desativado e usuário banido.
+create "$disabled_email" disabled 876000h
+# Só o perfil desativado: o login passa e o acesso é negado pelo perfil.
+create "$revoked_email" disabled
 
 mkdir -p config
-printf '{\n  "email": "%s",\n  "password": "%s"\n}\n' "$email" "$password" > config/contract.json
-echo "Conta $email criada no Supabase local."
+cat > config/contract.json <<JSON
+{
+  "email": "$email",
+  "password": "$password",
+  "passwordEmail": "$password_email",
+  "disabledEmail": "$disabled_email",
+  "revokedEmail": "$revoked_email"
+}
+JSON

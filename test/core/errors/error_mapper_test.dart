@@ -144,7 +144,7 @@ void main() {
         'missingReference': 'Um item escolhido não existe mais.',
         'forbidden': 'Você não tem permissão para esta ação.',
         'sessionExpired': 'Sua sessão expirou. Entre novamente.',
-        'invalidCredentials': 'E-mail ou senha inválidos',
+        'invalidCredentials': 'E-mail ou senha inválidos.',
         'wrongCurrentPassword': 'A senha atual está incorreta.',
         'weakPassword': 'A senha é fraca demais. Use uma senha mais longa.',
         'samePassword': 'A nova senha deve ser diferente da atual.',

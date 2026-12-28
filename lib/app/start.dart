@@ -1,0 +1,28 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+
+import '../features/auth/presentation/session_cubit.dart';
+import 'app.dart';
+import 'env.dart';
+import 'injection.dart';
+import 'router.dart';
+
+/// Monta as dependências e devolve o aplicativo, já conferindo a sessão.
+Future<Widget> buildApp(AppEnv env) async {
+  await configureDependencies(env);
+  final session = getIt<SessionCubit>();
+  unawaited(session.start());
+  return App(
+    session: session,
+    auth: getIt(),
+    router: buildRouter(
+      session: session,
+      auth: getIt(),
+      forms: getIt(),
+      connection: getIt(),
+      isProduction: env.isProduction,
+      serverUrl: env.supabaseUrl,
+    ),
+  );
+}
