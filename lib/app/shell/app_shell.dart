@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../shared/components/cf_nav_bar.dart';
+import '../../shared/connection/resume_refresher.dart';
 import '../theme/app_dimens.dart';
 
 /// Uma aba: onde começa e como se apresenta.
@@ -37,7 +38,7 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: shell,
+    body: ResumeRefresher(child: shell),
     bottomNavigationBar: tabs.length < 2
         ? null
         : CfNavBar(

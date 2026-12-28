@@ -5,6 +5,8 @@ import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_icons.dart';
 import '../../app/theme/app_typography.dart';
 import '../components/components.dart';
+import '../connection/connection_banner.dart';
+import '../connection/resume_refresher.dart';
 import 'missing_record.dart';
 import 'record_detail_cubit.dart';
 
@@ -47,55 +49,68 @@ class RecordDetailScaffold<T> extends StatelessWidget {
         );
       }
       final record = state.record;
-      return Scaffold(
-        appBar: AppBar(
-          title: AppMaxTextScale(max: AppTextScale.header, child: Text(title)),
-          actions: record == null ? null : actions,
-        ),
-        body: RefreshIndicator(
-          onRefresh: cubit.refresh,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(AppSpacing.lg),
+      return RefreshOnResume(
+        onRefresh: cubit.refresh,
+        child: Scaffold(
+          appBar: AppBar(
+            title: AppMaxTextScale(
+              max: AppTextScale.header,
+              child: Text(title),
+            ),
+            actions: record == null ? null : actions,
+          ),
+          body: Column(
             children: [
-              if (record != null) ...[
-                if (state.status == DetailStatus.failed)
-                  CfNote(
-                    kind: CfNoteKind.error,
-                    message: '$errorTitle.',
-                    actionLabel: 'Tentar novamente',
-                    onAction: cubit.refresh,
-                  ),
-                ...builder(context, record),
-              ] else if (state.status == DetailStatus.failed)
-                CfEmptyState(
-                  icon: AppIcons.error,
-                  title: errorTitle,
-                  message: 'Verifique sua conexão e tente de novo.',
-                  actions: [
-                    CfButton(
-                      label: 'Tentar novamente',
-                      onPressed: cubit.refresh,
-                    ),
-                  ],
-                )
-              else
-                Semantics(
-                  label: 'Carregando',
-                  child: const Column(
-                    spacing: AppSpacing.md,
-                    children: [
-                      CfSkeleton(widthFactor: 0.4),
-                      CfSkeleton(widthFactor: 0.7, height: AppSizes.control),
-                      CfSkeleton(),
-                      CfSkeleton(),
-                    ],
-                  ),
-                ),
+              const ConnectionBanner(),
+              Expanded(child: _content(context, state)),
             ],
           ),
         ),
       );
     },
   );
+
+  Widget _content(BuildContext context, RecordDetailState<T> state) {
+    final record = state.record;
+    return RefreshIndicator(
+      onRefresh: cubit.refresh,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          if (record != null) ...[
+            if (state.status == DetailStatus.failed)
+              CfNote(
+                kind: CfNoteKind.error,
+                message: '$errorTitle.',
+                actionLabel: 'Tentar novamente',
+                onAction: cubit.refresh,
+              ),
+            ...builder(context, record),
+          ] else if (state.status == DetailStatus.failed)
+            CfEmptyState(
+              icon: AppIcons.error,
+              title: errorTitle,
+              message: 'Verifique sua conexão e tente de novo.',
+              actions: [
+                CfButton(label: 'Tentar novamente', onPressed: cubit.refresh),
+              ],
+            )
+          else
+            Semantics(
+              label: 'Carregando',
+              child: const Column(
+                spacing: AppSpacing.md,
+                children: [
+                  CfSkeleton(widthFactor: 0.4),
+                  CfSkeleton(widthFactor: 0.7, height: AppSizes.control),
+                  CfSkeleton(),
+                  CfSkeleton(),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

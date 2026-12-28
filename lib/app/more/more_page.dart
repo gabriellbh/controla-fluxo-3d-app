@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/open_forms.dart';
 import '../../features/auth/presentation/session_cubit.dart';
 import '../../shared/components/components.dart';
+import '../../shared/connection/connection_banner.dart';
 import '../area_routes.dart';
 import '../areas.dart';
 import '../theme/app_colors.dart';
@@ -52,13 +53,7 @@ class MorePage extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.xl),
           children: [
             const CfTabHeader(title: 'Mais'),
-            if (offline)
-              const CfNote(
-                kind: CfNoteKind.offline,
-                title: 'Sem conexão.',
-                message: 'Os dados podem estar desatualizados.',
-                fullWidth: true,
-              ),
+            ConnectionBanner(offline: offline),
             Padding(
               padding: AppSpacing.screen,
               child: Column(

@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_icons.dart';
 import '../components/components.dart';
+import '../connection/connection_banner.dart';
+import '../connection/resume_refresher.dart';
 import 'paged_list_cubit.dart';
 
 /// Desenha cada situação da lista (§5 da spec 003), com puxar para atualizar.
@@ -63,61 +65,72 @@ class PagedListView<T, F extends ListFilters> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocBuilder(
     bloc: cubit,
-    builder: (context, PagedListState<T, F> state) => RefreshIndicator(
-      onRefresh: cubit.refresh,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          if (header != null)
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.sm,
-                AppSpacing.lg,
-                AppSpacing.sm,
-              ),
-              sliver: SliverToBoxAdapter(child: header),
-            ),
-          if (state.stale)
-            SliverToBoxAdapter(
-              child: CfNote(
-                kind: CfNoteKind.info,
-                message: 'Há mudanças nesta lista.',
-                actionLabel: 'Atualizar',
-                onAction: cubit.refresh,
-                fullWidth: true,
-              ),
-            ),
-          // Falha ao atualizar com itens na tela: eles ficam.
-          if (state.status == ListStatus.failed && state.items.isNotEmpty)
-            SliverToBoxAdapter(
-              child: CfNote(
-                kind: CfNoteKind.error,
-                message: '$errorTitle.',
-                actionLabel: 'Tentar novamente',
-                onAction: cubit.refresh,
-                fullWidth: true,
-              ),
-            ),
-          if (state.items.isNotEmpty)
-            SliverPadding(
-              padding: AppSpacing.screen,
-              sliver: SliverList.builder(
-                itemCount: state.items.length + 1,
-                itemBuilder: (context, index) => index < state.items.length
-                    ? _row(itemBuilder(context, state.items[index]))
-                    : _more(state),
-              ),
-            )
-          else ...[
-            SliverToBoxAdapter(child: _placeholder(state)),
-            if (state.status != ListStatus.loading)
-              SliverToBoxAdapter(child: _refreshButton()),
-          ],
+    builder: (context, PagedListState<T, F> state) => RefreshOnResume(
+      onRefresh: cubit.reload,
+      child: Column(
+        children: [
+          const ConnectionBanner(),
+          Expanded(child: _list(context, state)),
         ],
       ),
     ),
   );
+
+  Widget _list(BuildContext context, PagedListState<T, F> state) =>
+      RefreshIndicator(
+        onRefresh: cubit.refresh,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            if (header != null)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.sm,
+                  AppSpacing.lg,
+                  AppSpacing.sm,
+                ),
+                sliver: SliverToBoxAdapter(child: header),
+              ),
+            if (state.stale)
+              SliverToBoxAdapter(
+                child: CfNote(
+                  kind: CfNoteKind.info,
+                  message: 'Há mudanças nesta lista.',
+                  actionLabel: 'Atualizar',
+                  onAction: cubit.refresh,
+                  fullWidth: true,
+                ),
+              ),
+            // Falha ao atualizar com itens na tela: eles ficam.
+            if (state.status == ListStatus.failed && state.items.isNotEmpty)
+              SliverToBoxAdapter(
+                child: CfNote(
+                  kind: CfNoteKind.error,
+                  message: '$errorTitle.',
+                  actionLabel: 'Tentar novamente',
+                  onAction: cubit.refresh,
+                  fullWidth: true,
+                ),
+              ),
+            if (state.items.isNotEmpty)
+              SliverPadding(
+                padding: AppSpacing.screen,
+                sliver: SliverList.builder(
+                  itemCount: state.items.length + 1,
+                  itemBuilder: (context, index) => index < state.items.length
+                      ? _row(itemBuilder(context, state.items[index]))
+                      : _more(state),
+                ),
+              )
+            else ...[
+              SliverToBoxAdapter(child: _placeholder(state)),
+              if (state.status != ListStatus.loading)
+                SliverToBoxAdapter(child: _refreshButton()),
+            ],
+          ],
+        ),
+      );
 
   Widget _placeholder(PagedListState<T, F> state) => switch (state.status) {
     ListStatus.loading || ListStatus.refreshing => const _Skeleton(),

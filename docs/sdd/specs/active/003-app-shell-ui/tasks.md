@@ -86,8 +86,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh` verde, com cada situação da §6 sobre a amostra.
 
 ## T008 — Conexão e retorno do segundo plano
-**Situação:** Pendente · **Depende de:** T006, T007 · **Cobre:** RF-M003-19, RF-M003-20, CA-M003-04 · **Plano:** §8
+**Situação:** Concluída (28/12/2026) · **Depende de:** T006, T007 · **Cobre:** RF-M003-19, RF-M003-20, CA-M003-04 · **Plano:** §8
 - **Pronto quando:** os testes cobrem os dois textos da faixa, volta antes e depois de 30 s, e formulário intocado.
+
+**Registro**
+- Arquivos: `lib/shared/connection/` (`connection_status_cubit.dart`, `connection_banner.dart`, `resume_refresher.dart`), `lib/core/network_signals.dart`, `lib/infrastructure/http/reachability_client.dart`, `lib/infrastructure/connection/network_interface.dart`, injeção, casca, "Mais" e as bases de lista, detalhe e formulário; `test/shared/connection/`.
+- A faixa entra sozinha nas bases: a tela de cada spec não precisa incluí-la.
+- O estado "sem resposta" vem do cliente HTTP (`ReachabilityClient`): erro de rede ou resposta 5xx liga, qualquer outra resposta desliga.
+- No retorno, a lista relê até o ponto carregado, para manter a rolagem; o detalhe relê o registro.
+- Pacote: `connectivity_plus` 7.3.2.
+- `tool/check.sh` verde: os dois textos, 29 s e 30 s, tela escondida e formulário intocado. Modo avião em aparelho fica para a T011.
 
 ## T009 — Guarda de rascunho
 **Situação:** Pendente · **Depende de:** T005 · **Cobre:** RN-M003-06, CA-M003-05 · **Plano:** §9

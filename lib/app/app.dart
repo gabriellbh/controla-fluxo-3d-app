@@ -7,6 +7,7 @@ import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/auth/presentation/session_expired/reauth_cubit.dart';
 import '../features/auth/presentation/session_expired/session_expired_sheet.dart';
+import '../shared/connection/connection_status_cubit.dart';
 import 'localization.dart';
 import 'theme/app_theme.dart';
 
@@ -17,12 +18,16 @@ class App extends StatefulWidget {
     required this.router,
     required this.session,
     required this.auth,
+    this.connectionStatus,
     super.key,
   });
 
   final GoRouter router;
   final SessionCubit session;
   final AuthRepository auth;
+
+  /// Ausente nos testes que não tratam de conexão.
+  final ConnectionStatusCubit? connectionStatus;
 
   @override
   State<App> createState() => _AppState();
@@ -64,22 +69,28 @@ class _AppState extends State<App> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider.value(
-    value: widget.session,
-    child: BlocListener<SessionCubit, SessionState>(
-      listener: (context, state) {
-        if (state is SessionExpiredState) _askPassword(state);
-      },
-      child: MaterialApp.router(
-        title: _title,
-        theme: buildAppTheme(),
-        locale: appLocale,
-        supportedLocales: const [appLocale],
-        localizationsDelegates: appLocalizationsDelegates,
-        routerConfig: widget.router,
+  Widget build(BuildContext context) {
+    final app = BlocProvider.value(
+      value: widget.session,
+      child: BlocListener<SessionCubit, SessionState>(
+        listener: (context, state) {
+          if (state is SessionExpiredState) _askPassword(state);
+        },
+        child: MaterialApp.router(
+          title: _title,
+          theme: buildAppTheme(),
+          locale: appLocale,
+          supportedLocales: const [appLocale],
+          localizationsDelegates: appLocalizationsDelegates,
+          routerConfig: widget.router,
+        ),
       ),
-    ),
-  );
+    );
+    final connection = widget.connectionStatus;
+    return connection == null
+        ? app
+        : BlocProvider.value(value: connection, child: app);
+  }
 }
 
 /// Aplicativo gerado com a configuração errada: não conecta a nada.

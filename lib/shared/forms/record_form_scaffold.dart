@@ -9,6 +9,7 @@ import '../../app/theme/app_typography.dart';
 import '../../core/errors/app_error.dart';
 import '../../core/open_forms.dart';
 import '../components/components.dart';
+import '../connection/connection_banner.dart';
 import 'record_form_cubit.dart';
 
 /// Textos de um formulário, que mudam com o nome do registro.
@@ -39,7 +40,6 @@ class RecordFormScaffold<V> extends StatefulWidget {
     required this.onViewList,
     this.onReload,
     this.focusNodes = const {},
-    this.banner,
     super.key,
   });
 
@@ -59,9 +59,6 @@ class RecordFormScaffold<V> extends StatefulWidget {
 
   /// Por nome de campo, para o foco ir ao primeiro erro (RF-M003-22).
   final Map<String, FocusNode> focusNodes;
-
-  /// Faixa abaixo do cabeçalho.
-  final Widget? banner;
 
   @override
   State<RecordFormScaffold<V>> createState() => _RecordFormScaffoldState<V>();
@@ -204,7 +201,7 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
         ),
         body: Column(
           children: [
-            ?widget.banner,
+            const ConnectionBanner(form: true),
             Expanded(
               child: SingleChildScrollView(
                 controller: _scroll,

@@ -84,7 +84,7 @@ class PagedListCubit<T, F extends ListFilters>
   }) : _initialFilters = filters,
        super(PagedListState(filters: filters)) {
     if (changes != null && entity != null) {
-      _changes = changes.of(entity).listen((_) => unawaited(_reloadLoaded()));
+      _changes = changes.of(entity).listen((_) => unawaited(reload()));
     }
   }
 
@@ -178,7 +178,7 @@ class PagedListCubit<T, F extends ListFilters>
 
   /// Relê em segundo plano até o ponto carregado, para manter a rolagem. Se
   /// falhar, a lista fica como está.
-  Future<void> _reloadLoaded() async {
+  Future<void> reload() async {
     final size = (_pages == 0 ? 1 : _pages) * pageSize;
     if (size > _reloadLimit) return emit(state.copyWith(stale: true));
     final request = ++_request;

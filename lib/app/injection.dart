@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/log.dart';
+import '../core/network_signals.dart';
 import '../core/open_forms.dart';
 import '../core/session_signals.dart';
 import '../features/auth/data/auth_datasource.dart';
@@ -14,11 +15,14 @@ import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
+import '../infrastructure/connection/network_interface.dart';
+import '../infrastructure/http/reachability_client.dart';
 import '../infrastructure/http/timeout_client.dart';
 import '../infrastructure/session/local_data.dart';
 import '../infrastructure/session/secure_session_storage.dart';
 import '../infrastructure/supabase/revocation_detector.dart';
 import '../infrastructure/supabase/supabase_module.dart';
+import '../shared/connection/connection_status_cubit.dart';
 import 'env.dart';
 import 'injection.config.dart';
 
@@ -33,7 +37,18 @@ Future<void> configureDependencies(AppEnv env) async {
 @module
 abstract class AppModule {
   @lazySingleton
-  http.Client httpClient() => TimeoutClient(http.Client());
+  http.Client httpClient(NetworkSignals signals) =>
+      ReachabilityClient(TimeoutClient(http.Client()), signals);
+
+  @lazySingleton
+  NetworkSignals networkSignals() => NetworkSignals();
+
+  @lazySingleton
+  ConnectionStatusCubit connectionStatus(NetworkSignals signals) =>
+      ConnectionStatusCubit(
+        interface: watchNetworkInterface(),
+        reached: signals.reached,
+      );
 
   @lazySingleton
   AppLog log(AppEnv env) => AppLog(verbose: !env.isProduction);
