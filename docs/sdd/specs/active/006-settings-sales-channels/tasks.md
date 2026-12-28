@@ -7,10 +7,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Branch de origem:** `main`, decidido pelo usuário em 28/12/2026 só para esta spec. A constituição manda `develop`, que está em um commit diferente da `main`, onde entraram a 004 e a 005.
 
 ## T001 — Domínio dos canais
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-006-03, CA-M006-02 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-006-03, CA-M006-02 · **Plano:** §2
 - Entidades, filtros, regras e interface do repositório.
 - **Pronto quando:** os casos de `channelRules.test.ts` do web passam, e `domain/` não importa Flutter nem Supabase.
 - **Commit:** `feat(channels): cria domínio dos canais [T001]`
+- **Registro (28/12/2026):** `lib/features/channels/domain/` (3 arquivos) e `test/features/channels/channel_rules_test.dart`. `dart format`, `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture`: 33 verdes.
 
 ## T002 — Dados dos canais
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** CA-M006-04, CA-M006-09, CA-M006-10 · **Plano:** §3, §4
