@@ -45,9 +45,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `lib/features/settings/{domain,data}/`, `settings_rules_test.dart` e `settings_contract_test.dart`. `flutter analyze` sem avisos; `flutter test test/features/settings test/architecture`: 47 verdes; contrato no Supabase local: 4 verdes.
 
 ## T007 — Formulários de categoria
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M006-03, RF-M006-04, CA-M006-01, 05, 07 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M006-03, RF-M006-04, CA-M006-01, 05, 07 · **Plano:** §5
 - **Pronto quando:** os testes cobrem as quatro transições da data sugerida, trocar o modo duas vezes sem perder o digitado, o par orçamento e horas, o conflito com "Recarregar" e o foco inicial.
 - **Commit:** `feat(settings): cria formulários dos parâmetros [T007]`
+- **Registro (28/12/2026):** `settings_area.dart` (rotas), `category_form.dart`, quatro formulários, fakes e `category_forms_test.dart`; `DateField` ganhou `clearable`. `flutter analyze` sem avisos; `flutter test test/features/settings test/architecture test/shared`: 179 verdes.
 
 ## T008 — Resumo, pendências e "Mais"
 **Situação:** Pendente · **Depende de:** T003, T005, T007 · **Cobre:** RF-M006-01, 02, 09, 10, RN-M006-02, CA-M006-06 (parte), CA-M006-11 · **Plano:** §1, §5

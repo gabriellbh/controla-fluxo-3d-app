@@ -2562,9 +2562,9 @@
     "semantic_hash": ""
   },
   "lib/shared/fields/date_field.dart": {
-    "mtime": 1798486790.9754965,
-    "seen": 1798487176.5679731,
-    "ast_hash": "681f62c8d2d5492c4ba591b0999ef1c8",
+    "mtime": 1798487771.4788334,
+    "seen": 1798487871.217327,
+    "ast_hash": "9cd34db6e8e3df9f89645a73f64cae12",
     "semantic_hash": ""
   },
   "lib/shared/fields/decimal_field.dart": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798487668.5873628,
-    "seen": 1798487671.707801,
-    "ast_hash": "c8621d2fd20b5bbd1a1d0fb22ee3e9f0",
+    "mtime": 1798487865.5478115,
+    "seen": 1798487871.217497,
+    "ast_hash": "ced9f6c5ef9456186582adccd92f420b",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3591,6 +3591,54 @@
     "mtime": 1798487647.749242,
     "seen": 1798487671.7077272,
     "ast_hash": "164901a930f802dd9c7b57f277fdffdb",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/category_form.dart": {
+    "mtime": 1798487771.4852788,
+    "seen": 1798487871.217278,
+    "ast_hash": "1ee5888907be654fb6c5830ffd6c6c1d",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/energy/energy_form_page.dart": {
+    "mtime": 1798487771.9707608,
+    "seen": 1798487871.21728,
+    "ast_hash": "bc01ec7fec5baec3450cdb72c95500e8",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/labor/labor_form_page.dart": {
+    "mtime": 1798487771.9736826,
+    "seen": 1798487871.217281,
+    "ast_hash": "baef6f23516d25871340d083242d8fe5",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/maintenance/maintenance_form_page.dart": {
+    "mtime": 1798487771.9790962,
+    "seen": 1798487871.217282,
+    "ast_hash": "92f45080b706ec67c16717353646e6a0",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/production/production_form_page.dart": {
+    "mtime": 1798487771.9825609,
+    "seen": 1798487871.217283,
+    "ast_hash": "ac14046d2422ec8bf45d7e1e269379d8",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/settings_area.dart": {
+    "mtime": 1798487771.983238,
+    "seen": 1798487871.2172842,
+    "ast_hash": "c39def1e4c1148b989cb5cb975a74c9b",
+    "semantic_hash": ""
+  },
+  "test/features/settings/category_forms_test.dart": {
+    "mtime": 1798487837.1008246,
+    "seen": 1798487871.2174249,
+    "ast_hash": "3bd2d1bfb8ea863c09c470db654e764d",
+    "semantic_hash": ""
+  },
+  "test/features/settings/settings_fakes.dart": {
+    "mtime": 1798487772.195292,
+    "seen": 1798487871.2174258,
+    "ast_hash": "af569265067f9a18b3050481c3e6647a",
     "semantic_hash": ""
   }
 }
