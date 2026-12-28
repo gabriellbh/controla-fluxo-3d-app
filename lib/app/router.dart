@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/domain/auth_repository.dart';
+import '../features/auth/domain/check_access.dart';
+import '../features/auth/presentation/login/login_cubit.dart';
 import '../features/auth/presentation/login/login_page.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/auth/presentation/splash_page.dart';
@@ -32,6 +35,7 @@ String? _redirect(SessionState state, String location) => switch (state) {
 
 GoRouter buildRouter({
   required SessionCubit session,
+  required AuthRepository auth,
   required ConnectionRepository connection,
   required bool isProduction,
   required String serverUrl,
@@ -50,7 +54,14 @@ GoRouter buildRouter({
         repository: connection,
         isProduction: isProduction,
         serverUrl: serverUrl,
-        child: const LoginPage(),
+        child: BlocProvider(
+          create: (_) => LoginCubit(
+            repository: auth,
+            checkAccess: CheckAccess(auth),
+            onEntered: session.enter,
+          ),
+          child: const LoginPage(),
+        ),
       ),
     ),
     GoRoute(

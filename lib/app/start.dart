@@ -17,6 +17,7 @@ Future<Widget> buildApp(AppEnv env) async {
     session: session,
     router: buildRouter(
       session: session,
+      auth: getIt(),
       connection: getIt(),
       isProduction: env.isProduction,
       serverUrl: env.supabaseUrl,

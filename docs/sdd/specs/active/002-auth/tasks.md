@@ -51,8 +51,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Para as próximas specs:** depois que o cliente apaga a sessão, consultas e gravações em tabelas saem anônimas e podem voltar `42501`, e não sessão expirada. Quem gravar deve conferir a sessão e publicar em `SessionSignals`.
 
 ## T005 — Tela de login
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M002-01, RF-M002-02 · **Plano:** §8
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M002-01, RF-M002-02 · **Plano:** §8
 - **Pronto quando:** há teste de widget para as situações da §6 da spec, o e-mail é mantido após a recusa e o envio duplo é impossível.
+
+**Registro:**
+- Arquivos: `lib/features/auth/presentation/{auth_widgets.dart,login/login_cubit.dart,login/login_page.dart}`, `lib/app/{router,start}.dart`, `lib/core/errors/app_error.dart`, `test/features/auth/`, `test/core/errors/error_mapper_test.dart`.
+- `tool/check.sh`: 302 verdes, com 360 px e fonte em 200%.
+- Divergência: a mensagem de login recusado ganhou o ponto final da §6 desta spec e do design. A tabela da spec 001 (arquivada, não editada) mostra sem ponto.
+- Sem conferir o perfil depois do login (rede caiu), o aplicativo sai e mostra a falha de conexão, como o web.
 
 ## T006 — Mais, provisória, e saída
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M002-05, RF-M002-08 · **Plano:** §2
