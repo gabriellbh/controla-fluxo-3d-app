@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/001-foundation/tasks.md": {
-    "mtime": 1798420207.638558,
-    "seen": 1798420267.3451672,
-    "ast_hash": "90292ca09c76c8d162966905c61c7faf",
+    "mtime": 1798420267.445879,
+    "seen": 1798420318.849668,
+    "ast_hash": "7a74394580f858e1cbf377b35f665b93",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/002-auth/plan.md": {
@@ -1635,6 +1635,30 @@
     "mtime": 1760702251.9715195,
     "seen": 1798420267.345438,
     "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
+    "semantic_hash": ""
+  },
+  "lib/core/decimal.dart": {
+    "mtime": 1798420301.4880054,
+    "seen": 1798420318.849608,
+    "ast_hash": "6710a499b5781cd44fe77621328254cb",
+    "semantic_hash": ""
+  },
+  "lib/core/decimal_math.dart": {
+    "mtime": 1798420301.4904456,
+    "seen": 1798420318.849609,
+    "ast_hash": "da87da5844898df6375d08e9ccdcffd0",
+    "semantic_hash": ""
+  },
+  "test/core/decimal_math_test.dart": {
+    "mtime": 1798420301.485805,
+    "seen": 1798420318.849615,
+    "ast_hash": "f65f29c31d5177d1103a3499896784d4",
+    "semantic_hash": ""
+  },
+  "test/core/decimal_test.dart": {
+    "mtime": 1798420301.6592379,
+    "seen": 1798420318.8496158,
+    "ast_hash": "5275acb810a818ca3a4842b493afbc3c",
     "semantic_hash": ""
   }
 }

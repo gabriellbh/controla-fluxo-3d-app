@@ -31,9 +31,13 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Pronto quando:** os testes cobrem valor ausente, chave `sb_secret_`, HTTP em produção e ambiente trocado; os dois aplicativos ficam instalados lado a lado; `run.sh dev` abre o aplicativo (CA-M001-01).
 
 ## T004 — Decimais
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RN-M001-02 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RN-M001-02 · **Plano:** §6
 - `decimal.dart` e `decimal_math.dart`, com os casos de `decimal.test.ts` e `decimalMath.test.ts` do web.
 - **Pronto quando:** todos os casos do web passam, inclusive `1.234`, `1234.56`, `-R$ 1,00` e divisão por zero.
+
+**Registro (27/12/2026)**
+- Arquivos: `lib/core/decimal.dart`, `lib/core/decimal_math.dart`, `test/core/decimal_test.dart`, `test/core/decimal_math_test.dart`.
+- `tool/check.sh`: código 0, 124 testes verdes, com os casos de `decimal.test.ts` e `decimalMath.test.ts` do web (commit `791d956` de lá) e alguns a mais (sinal na divisão e no resto).
 
 ## T005 — Erros, tempo limite e repetição
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M001-08, RN-M001-03 a 05 · **Plano:** §5
