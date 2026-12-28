@@ -65,7 +65,7 @@ A pasta `001-foundation` planeja a M001, e assim por diante. Os IDs de requisito
 | Regra, mapper, formato | unitário |
 | BLoC e Cubit | `bloc_test` com `mocktail` |
 | Tela | teste de widget, inclusive em 360 px com fonte em 200% |
-| Consulta e gravação | teste de contrato no Supabase local, marcado `contract` |
+| Consulta e gravação | teste de contrato no Supabase local (no CI, num projeto hospedado só de teste), marcado `contract` |
 | Fluxo crítico | `integration_test` |
 
 - O nome do teste traz o ID do critério ou requisito que prova.
