@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798486790.9162216,
-    "seen": 1798487176.5684,
-    "ast_hash": "6d627ac860a13189a4f75ebd70a5648e",
+    "mtime": 1798488936.297503,
+    "seen": 1798488939.461789,
+    "ast_hash": "ce24de07f9b164023b7e77f399a1cd63",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -3312,15 +3312,15 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/spec.md": {
-    "mtime": 1798486790.9179666,
-    "seen": 1798487176.568406,
-    "ast_hash": "4577e4233bad7d5df057320b2504f1fd",
+    "mtime": 1798488936.297833,
+    "seen": 1798488939.461792,
+    "ast_hash": "9909fd84767f07bcdc914976b7380771",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798488727.1300168,
-    "seen": 1798488730.990898,
-    "ast_hash": "c5cd1e35ce3444f96ae3a6681985969a",
+    "mtime": 1798488936.297081,
+    "seen": 1798488939.461793,
+    "ast_hash": "51c677d41355b1df516b72a216569f35",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3681,6 +3681,12 @@
     "mtime": 1798488699.0218394,
     "seen": 1798488730.990792,
     "ast_hash": "5e6f425418c0b6ddb07dac102b67fc54",
+    "semantic_hash": ""
+  },
+  "test/features/settings/settings_accessibility_test.dart": {
+    "mtime": 1798488743.0284576,
+    "seen": 1798488939.46172,
+    "ast_hash": "ddb559afa81010ef9cd1df9bf6c5fbf7",
     "semantic_hash": ""
   }
 }

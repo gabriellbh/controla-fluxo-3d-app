@@ -1,6 +1,6 @@
 # 006 — Configurações e canais de venda
 
-**Status:** `planned` · **Aprovada em:** 28/12/2026 · **Depende de:** 003 e 004 · **Entrada:** [M006](../../../../prompts/006-settings-sales-channels.md) · **Web:** [006](../../../../web/sdd/specs/archive/2026/006-settings-sales-channels/spec.md)
+**Status:** `in_validation` · **Aprovada em:** 28/12/2026 · **Depende de:** 003 e 004 · **Entrada:** [M006](../../../../prompts/006-settings-sales-channels.md) · **Web:** [006](../../../../web/sdd/specs/archive/2026/006-settings-sales-channels/spec.md)
 
 ## 1. Objetivo
 
