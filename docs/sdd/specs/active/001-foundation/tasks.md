@@ -40,9 +40,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh`: código 0, 124 testes verdes, com os casos de `decimal.test.ts` e `decimalMath.test.ts` do web (commit `791d956` de lá) e alguns a mais (sinal na divisão e no resto).
 
 ## T005 — Erros, tempo limite e repetição
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M001-08, RN-M001-03 a 05 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M001-08, RN-M001-03 a 05 · **Plano:** §5
 - `AppError`, `mapError`, `TimeoutClient`, `retryRead` e `log.dart`.
 - **Pronto quando:** há um teste por linha da §5 da spec (CA-M001-05); gravação com tempo esgotado chega uma só vez ao servidor falso e vira `unknownResult`; `toString()` não traz o texto original.
+
+**Registro (27/12/2026)**
+- Arquivos: `lib/core/errors/`, `lib/core/log.dart`, `lib/infrastructure/http/`, `lib/infrastructure/supabase/supabase_errors.dart`, `test/core/errors/`, `test/infrastructure/network_test.dart`.
+- `tool/check.sh`: código 0, 182 testes verdes.
+- **Desvio do plano §5:** `mapError` fica em `core/` sem depender do Supabase; a tradução das exceções do pacote é `mapSupabaseError`, em `infrastructure/supabase/`, porque a constituição §3 restringe o cliente a `data/` e `infrastructure/`.
+- Acréscimos à classificação: `PGRST000` a `002` são `unavailable`; `PGRST003` segue a regra do `504`; sucesso com corpo ilegível em gravação é `unknownResult`.
+- A repetição do cliente é desligada na T006 (`retryEnabled: false`).
 
 ## T006 — Cliente Supabase e paginação
 **Situação:** Pendente · **Depende de:** T003, T005 · **Cobre:** RF-M001-11 · **Plano:** §7

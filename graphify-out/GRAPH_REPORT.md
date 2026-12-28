@@ -1,17 +1,17 @@
 # Graph Report - controla-fluxo-3d-app  (2026-12-27)
 
 ## Corpus Check
-- 134 files · ~379,317 words
+- 142 files · ~381,154 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: .xml 7, (none) 4, .plist 4)
 
 ## Summary
-- 1705 nodes · 1818 edges · 129 communities (109 shown, 20 thin omitted)
+- 1780 nodes · 1901 edges · 138 communities (119 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a6b8f40a`
+- Built from commit: `c3f8f785`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -55,7 +55,7 @@
 - Tarefas — 009
 - cf_selection.dart
 - 003 — Navegação, interface e padrões comuns
-- Plano técnico — 014
+- 014 — Backup e importação JSON
 - _
 - Tarefas — 011
 - cf_screen.dart
@@ -93,7 +93,7 @@
 - 004 — Impressoras
 - 005 — Materiais e filamentos
 - 005 — Tarefas
-- Arquitetura e decisões
+- web/sdd/project/architecture.md
 - 001 — Fundação, Docker e Supabase Cloud
 - Plano técnico — 007
 - Tarefas — 012
@@ -116,6 +116,8 @@
 - Tarefas — 007
 - ComponentGalleryPage
 - M012 — Início
+- error_mapper.dart
+- Tarefas — 014
 - Decisões sem estar no pedido
 - Tokens
 - Componentes
@@ -127,12 +129,20 @@
 - tags
 - 7. Telas
 - 7. Telas
-- package:flutter/material.dart
+- supabase_errors.dart
 - graphify-only.sh
 - LaunchImage.imageset/README.md
 - README.md
 - check.sh
 - gen.sh
+- Plano técnico — 014
+- timeout_client.dart
+- app_error.dart
+- error_mapper_test.dart
+- network_test.dart
+- log.dart
+- 3. Banco
+- 4. Requisitos funcionais
 
 ## God Nodes (most connected - your core abstractions)
 1. `_` - 30 edges
@@ -148,20 +158,20 @@
 
 ## Surprising Connections (you probably didn't know these)
 - `AppColors` --configures--> `@immutable`  [EXTRACTED]
-  docs/design-controla-fluxo-3d/flutter/lib/app/theme/app_colors.dart → None  _Bridges community 0 → community 24_
+  docs/design-controla-fluxo-3d/flutter/lib/app/theme/app_colors.dart → None  _Bridges community 0 → community 70_
 - `CfPriceRuler` --inherits--> `StatelessWidget`  [EXTRACTED]
   docs/design-controla-fluxo-3d/flutter/lib/shared/components/cf_price_ruler.dart → None  _Bridges community 0 → community 8_
 - `CfNavBar` --inherits--> `StatelessWidget`  [EXTRACTED]
   docs/design-controla-fluxo-3d/flutter/lib/shared/components/cf_nav_bar.dart → None  _Bridges community 19 → community 8_
+- `_CfSheet` --inherits--> `StatelessWidget`  [EXTRACTED]
+  docs/design-controla-fluxo-3d/flutter/lib/shared/components/cf_overlays.dart → None  _Bridges community 62 → community 8_
 - `CfProfitLedger` --inherits--> `StatelessWidget`  [EXTRACTED]
   docs/design-controla-fluxo-3d/flutter/lib/shared/components/cf_profit_ledger.dart → None  _Bridges community 24 → community 8_
-- `CfChip` --inherits--> `StatelessWidget`  [EXTRACTED]
-  docs/design-controla-fluxo-3d/flutter/lib/shared/components/cf_selection.dart → None  _Bridges community 38 → community 8_
 
 ## Import Cycles
 - None detected.
 
-## Communities (129 total, 20 thin omitted)
+## Communities (138 total, 19 thin omitted)
 
 ### Community 0 - "app_colors.dart"
 Cohesion: 0.04
@@ -240,8 +250,8 @@ Cohesion: 0.10
 Nodes (20): 011 — Vendas, 10. Decisões confirmadas em 24/12/2026, 11. Detalhes incluídos ao escrever, a confirmar na revisão, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Termos, 5. Dados (+12 more)
 
 ### Community 19 - "../../app/theme/app_typography.dart"
-Cohesion: 0.12
-Nodes (11): build, CfNavBar, currentIndex, _item, _items, onSelected, build, _CfSheet (+3 more)
+Cohesion: 0.15
+Nodes (7): build, CfNavBar, currentIndex, _item, _items, onSelected, main
 
 ### Community 20 - "cf_list_row.dart"
 Cohesion: 0.11
@@ -260,8 +270,8 @@ Cohesion: 0.11
 Nodes (18): Ajuste posterior, Cobertura, T001 — Cria as tabelas e funções de produtos, T002 — Cria o bucket de fotos, T003 — Extrai o retrato de custo das simulações, T004 — Calcula margem, taxas e recálculo, T005 — Acessa produtos, categorias e fotos no Supabase, T006 — Gerencia categorias (+10 more)
 
 ### Community 24 - "cf_profit_ledger.dart"
-Cohesion: 0.12
-Nodes (15): CfCostBar, build, CfLedgerEntry, CfLedgerKind, CfProfitLedger, end, entries, entry (+7 more)
+Cohesion: 0.15
+Nodes (12): build, CfLedgerKind, CfProfitLedger, end, entries, entry, kind, label (+4 more)
 
 ### Community 25 - "spec-flutter-archive.md"
 Cohesion: 0.12
@@ -319,9 +329,9 @@ Nodes (12): build, CfChip, CfSegmented, icon, label, onChanged, onTap, options (
 Cohesion: 0.14
 Nodes (14): 003 — Navegação, interface e padrões comuns, 10. Critérios de aceite, 11. Pontos confirmados, 1. Objetivo, 2. Escopo, 3. Navegação, 4. Aparência, 5. Listas (+6 more)
 
-### Community 40 - "Plano técnico — 014"
-Cohesion: 0.04
-Nodes (45): 10. Decisões e verificações, 11. Riscos, 1. Ideia central, 2. Estrutura, 3.1 Tabelas, 3.2 Tabelas do backup, 3.3 Funções, 3.4 Exportação (+37 more)
+### Community 40 - "014 — Backup e importação JSON"
+Cohesion: 0.14
+Nodes (14): 014 — Backup e importação JSON, 10. Detalhes incluídos ao escrever, confirmados em 25/12/2026, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Requisitos funcionais, 5. Tela, 6. Regras (+6 more)
 
 ### Community 41 - "_"
 Cohesion: 0.07
@@ -340,7 +350,7 @@ Cohesion: 0.15
 Nodes (11): build, CfButton, CfButtonVariant, CfFooterActions, children, compact, icon, label (+3 more)
 
 ### Community 45 - "cf_summary_bar.dart"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (12): build, CfSummaryBar, color, compact, emphasis, icon, label, _missing (+4 more)
 
 ### Community 47 - "Tarefas — 002"
@@ -404,8 +414,8 @@ Cohesion: 0.05
 Nodes (33): addDecimals, ceilDecimal, compareDecimals, digits, divideDecimals, dividend, divideWithRemainder, divisor (+25 more)
 
 ### Community 62 - "cf_accordion_section.dart"
-Cohesion: 0.18
-Nodes (8): build, CfAccordionSection, child, hasError, onToggle, open, summary, title
+Cohesion: 0.12
+Nodes (13): build, CfAccordionSection, child, hasError, onToggle, open, summary, title (+5 more)
 
 ### Community 63 - "M008 — Nova simulação e resultado"
 Cohesion: 0.18
@@ -416,7 +426,7 @@ Cohesion: 0.18
 Nodes (11): Como usar, Convenções, Decisões, Estrutura, Fontes e precedência, Fora do escopo, Lista e ordem, Pontos técnicos a verificar (+3 more)
 
 ### Community 65 - "001 — Tarefas"
-Cohesion: 0.18
+Cohesion: 0.15
 Nodes (11): 001 — Tarefas, T001 — Criar o projeto, T002 — Comandos e regras de arquitetura, T003 — Ambientes, T004 — Decimais, T005 — Erros, tempo limite e repetição, T006 — Cliente Supabase e paginação, T007 — Provar o decimal exato (+3 more)
 
 ### Community 66 - "Constituição — controla-fluxo-3d"
@@ -436,8 +446,8 @@ Cohesion: 0.18
 Nodes (11): Cobertura, T001 — Corrige filtros escolhidos em sequência, T002 — Cria as funções dos relatórios, T003 — Define período, evolução e comparação, T004 — Prepara as peças compartilhadas, T005 — Acessa os relatórios no Supabase, T006 — Mostra filtros, resumo e evolução, T007 — Mostra produtos, canais e preços (+3 more)
 
 ### Community 70 - "cf_cost_bars.dart"
-Cohesion: 0.20
-Nodes (7): build, CfCostBars, fraction, items, label, share, value
+Cohesion: 0.15
+Nodes (10): build, CfCostBar, CfCostBars, fraction, items, label, share, value (+2 more)
 
 ### Community 71 - "M001 — Fundação e ambientes"
 Cohesion: 0.20
@@ -471,13 +481,13 @@ Nodes (10): 005 — Materiais e filamentos, 1. Objetivo, 2. Escopo, 3. Dados, 4.
 Cohesion: 0.20
 Nodes (10): 005 — Tarefas, T001 — Domínio e contas, T002 — Dados dos tipos, T003 — Dados dos rolos, T004 — Tipos: lista, detalhe e formulário, T005 — Lista de rolos e filtros, T006 — Formulário do rolo, T007 — Escolher e criar tipo no rolo (+2 more)
 
-### Community 79 - "Arquitetura e decisões"
-Cohesion: 0.40
+### Community 79 - "web/sdd/project/architecture.md"
+Cohesion: 0.22
 Nodes (5): Arquitetura e decisões, Decisões de produto, Decisões técnicas, Pendências, Visão geral
 
 ### Community 80 - "001 — Fundação, Docker e Supabase Cloud"
-Cohesion: 0.12
-Nodes (16): 001 — Fundação, Docker e Supabase Cloud, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 4. Requisitos funcionais, 5. Requisitos não funcionais, 6. Regras, 7. Tela provisória de conexão (+8 more)
+Cohesion: 0.20
+Nodes (10): 001 — Fundação, Docker e Supabase Cloud, 1. Objetivo, 2. Escopo, 3. Pessoas e permissões, 5. Requisitos não funcionais, 6. Regras, 7. Tela provisória de conexão, 8. Critérios de aceite (+2 more)
 
 ### Community 81 - "Plano técnico — 007"
 Cohesion: 0.20
@@ -563,6 +573,14 @@ Nodes (4): ComponentGalleryPage, _ComponentGalleryPageState, CfField, _CfFieldSt
 Cohesion: 0.33
 Nodes (6): Critérios de aceite, M012 — Início, Objetivo, Pontos a confirmar, Regras do web que valem, Requisitos funcionais
 
+### Community 105 - "error_mapper.dart"
+Cohesion: 0.10
+Nodes (17): byCode, cause, code, contains, mapError, message, _network, NetworkFailure (+9 more)
+
+### Community 106 - "Tarefas — 014"
+Cohesion: 0.14
+Nodes (14): Cobertura, Correção do versionamento (T004 a T008), Limitações conhecidas, Roteiro da P33 (pelo usuário), T001 — Cria a área de transferência e a exportação, T002 — Restaura o backup no banco, T003 — Aponta os problemas do conteúdo, T004 — Define formato, conversão e validação (+6 more)
+
 ### Community 107 - "Decisões sem estar no pedido"
 Cohesion: 0.40
 Nodes (5): Aprovadas, Dados inventados, Decisões sem estar no pedido, O que foi conferido, Requisitos das specs ainda sem desenho
@@ -599,25 +617,57 @@ Nodes (3): 7. Telas, Formatos novos, Situações
 Cohesion: 0.67
 Nodes (3): 7. Telas, Formatos, Situações
 
+### Community 120 - "supabase_errors.dart"
+Cohesion: 0.18
+Nodes (4): _delays, _httpStatus, mapSupabaseError, _neutral
+
+### Community 130 - "Plano técnico — 014"
+Cohesion: 0.18
+Nodes (11): 10. Decisões e verificações, 11. Riscos, 1. Ideia central, 2. Estrutura, 4. Domínio, 5. Dados e erros, 6. TanStack Query, 7. Rota e telas (+3 more)
+
+### Community 131 - "timeout_client.dart"
+Cohesion: 0.20
+Nodes (5): close, _inner, send, timeout, TimeoutClient
+
+### Community 132 - "app_error.dart"
+Cohesion: 0.20
+Nodes (6): AppError, AppErrorCode, cause, code, message, toString
+
+### Community 133 - "error_mapper_test.dart"
+Cohesion: 0.20
+Nodes (7): _auth, cases, _code, _db, main, _secret, _storage
+
+### Community 135 - "log.dart"
+Cohesion: 0.33
+Nodes (3): AppLog, failure, verbose
+
+### Community 136 - "3. Banco"
+Cohesion: 0.33
+Nodes (6): 3.1 Tabelas, 3.2 Tabelas do backup, 3.3 Funções, 3.4 Exportação, 3.5 Importação, 3. Banco
+
+### Community 137 - "4. Requisitos funcionais"
+Cohesion: 0.33
+Nodes (6): 4. Requisitos funcionais, Banco, Configuração, Docker, Documentação e indisponibilidade, Projeto
+
 ## Knowledge Gaps
-- **330 isolated node(s):** `const`, `ParseFailure`, `_canonical`, `value`, `operator` (+325 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1371 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **371 isolated node(s):** `AppErrorCode`, `message`, `code`, `cause`, `toString` (+366 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1429 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `const`, `ParseFailure`, `_canonical` to the rest of the system?**
-  _330 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `005 — Materiais e filamentos` connect `005 — Materiais e filamentos` to `active/005-materials/spec.md`, `7. Telas`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **What connects `AppErrorCode`, `message`, `code` to the rest of the system?**
+  _371 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app_colors.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.04081632653061224 - nodes in this community are weakly interconnected._
+- **Why does `004 — Impressoras` connect `004 — Impressoras` to `active/004-printers/spec.md`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Should `app_dimens.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.041666666666666664 - nodes in this community are weakly interconnected._
 - **Should `002 — Plano técnico` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
 - **Should `cf_field.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
-- **Should `Plano técnico — 002` be split into smaller, more focused modules?**
-  _Cohesion score 0.05555555555555555 - nodes in this community are weakly interconnected._
-- **Should `Plano técnico — 003` be split into smaller, more focused modules?**
-  _Cohesion score 0.05714285714285714 - nodes in this community are weakly interconnected._
