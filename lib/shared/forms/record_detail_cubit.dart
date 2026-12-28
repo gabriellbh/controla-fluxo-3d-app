@@ -30,7 +30,7 @@ class RecordDetailCubit<T> extends Cubit<RecordDetailState<T>> {
     if (changes != null && entity != null) {
       _changes = changes
           .of(entity)
-          .where((change) => change.id == id)
+          .where((change) => change.id == id || change.id.isEmpty)
           .listen((_) => unawaited(refresh()));
     }
   }

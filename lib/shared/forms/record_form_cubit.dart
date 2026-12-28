@@ -103,6 +103,13 @@ class RecordFormCubit<V> extends Cubit<RecordFormState<V>> {
     ),
   );
 
+  /// Regra que cruza campos: atualiza o erro de um quando outro muda.
+  void setError(String field, String? message) {
+    final errors = {...state.errors}..remove(field);
+    if (message != null) errors[field] = message;
+    emit(state.copyWith(errors: errors));
+  }
+
   Future<void> submit() async {
     // Envio duplo não acontece (RN-M003-03).
     if (state.outcome == FormOutcome.saving ||

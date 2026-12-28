@@ -39,6 +39,9 @@ final class RecordChanges {
 
   void publish(String entity, String id) =>
       _changes.add((entity: entity, id: id));
+
+  /// Mudança em mais de um registro: quem mostra qualquer um relê.
+  void publishAll(String entity) => publish(entity, '');
 }
 
 final _uuid = RegExp(

@@ -30,6 +30,8 @@ import 'package:controla_fluxo_3d/features/materials/domain/material_type_reposi
     as _i386;
 import 'package:controla_fluxo_3d/features/materials/domain/roll_repository.dart'
     as _i270;
+import 'package:controla_fluxo_3d/features/printers/domain/printer_repository.dart'
+    as _i871;
 import 'package:controla_fluxo_3d/infrastructure/session/local_data.dart'
     as _i1042;
 import 'package:controla_fluxo_3d/infrastructure/session/secure_session_storage.dart'
@@ -103,6 +105,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i270.RollRepository>(
       () => appModule.rolls(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i871.PrinterRepository>(
+      () => appModule.printers(
         gh<_i454.SupabaseClient>(),
         gh<_i884.RecordChanges>(),
         gh<_i507.SessionSignals>(),

@@ -1,6 +1,6 @@
 # 004 — Impressoras
 
-**Status:** `planned` · **Depende de:** 003 e 005 · **Entrada:** [M004](../../../../prompts/004-printers.md) · **Web:** [004](../../../../web/sdd/specs/archive/2026/004-printers/spec.md)
+**Status:** `completed` · **Arquivada em:** 28/12/2026 · **Depende de:** 003 e 005 · **Entrada:** [M004](../../../../../prompts/004-printers.md) · **Web:** [004](../../../../../web/sdd/specs/archive/2026/004-printers/spec.md)
 
 ## 1. Objetivo
 
@@ -58,10 +58,10 @@ Do web, sem mudança: RN-004-01 a RN-004-09. As centrais:
 
 | Tela | Rota | Design |
 | --- | --- | --- |
-| Lista | `/printers` | [Impressoras](../../../../design-controla-fluxo-3d/telas/6-cadastros/Impressoras.png), com busca e filtro como em Rolos |
-| Detalhe | `/printers/:id` | [ImpressoraDetalhe](../../../../design-controla-fluxo-3d/telas/6-cadastros/ImpressoraDetalhe.png), [ImpressoraMenu](../../../../design-controla-fluxo-3d/telas/6-cadastros/ImpressoraMenu.png) |
+| Lista | `/printers` | [Impressoras](../../../../../design-controla-fluxo-3d/telas/6-cadastros/Impressoras.png), com busca e filtro como em Rolos |
+| Detalhe | `/printers/:id` | [ImpressoraDetalhe](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ImpressoraDetalhe.png), [ImpressoraMenu](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ImpressoraMenu.png) |
 | Nova | `/printers/new` | mesma da edição |
-| Editar | `/printers/:id/edit`, `?focus=<campo>` | [ImpressoraEditar](../../../../design-controla-fluxo-3d/telas/6-cadastros/ImpressoraEditar.png) |
+| Editar | `/printers/:id/edit`, `?focus=<campo>` | [ImpressoraEditar](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ImpressoraEditar.png) |
 
 **Acrescentado ao design**, com os componentes existentes:
 

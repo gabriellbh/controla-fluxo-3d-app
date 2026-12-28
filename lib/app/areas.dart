@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/open_forms.dart';
 import '../features/materials/presentation/materials_area.dart';
+import '../features/printers/presentation/printers_area.dart';
 import 'area_routes.dart';
 import 'dev_tools.dart';
 import 'gallery/component_gallery_page.dart';
@@ -39,7 +40,12 @@ class AppArea {
 }
 
 /// Na ordem da barra inferior e de "Mais" (RF-M003-01).
-List<AppArea> appAreas(OpenForms forms, {required MaterialsDeps materials}) => [
+List<AppArea> appAreas(
+  OpenForms forms, {
+  required PrintersDeps printers,
+  required MaterialsDeps materials,
+}) => [
+  printersArea(printers),
   materialsArea(materials),
   if (devTools)
     AppArea(

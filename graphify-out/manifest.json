@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798479968.861105,
-    "seen": 1798479974.707467,
-    "ast_hash": "be4991739b3df0809d6d75b94ea7ff3e",
+    "mtime": 1798481170.5472257,
+    "seen": 1798481173.534302,
+    "ast_hash": "3a518b3c3ca09dd10652583b90bb7e4e",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/tasks.md": {
-    "mtime": 1798461347.7022102,
-    "seen": 1798462028.082038,
-    "ast_hash": "c79d5a9a7ffb8c63530231e06b5ddc36",
+    "mtime": 1798481170.5468578,
+    "seen": 1798481173.5343082,
+    "ast_hash": "980440250652d16de3017763739f6138",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/plan.md": {
@@ -1572,15 +1572,15 @@
     "semantic_hash": ""
   },
   "lib/app/injection.config.dart": {
-    "mtime": 1798479098.0164044,
-    "seen": 1798479191.7368681,
-    "ast_hash": "3c58f842f922c53a6aa26c9d126d637c",
+    "mtime": 1798480377.969951,
+    "seen": 1798480425.177164,
+    "ast_hash": "cadae67f542c48dca9b760efdc703ed6",
     "semantic_hash": ""
   },
   "lib/app/injection.dart": {
-    "mtime": 1798479088.5746105,
-    "seen": 1798479191.736872,
-    "ast_hash": "52e8289d9c7df376ed8a1de7f6c648a2",
+    "mtime": 1798480368.2586274,
+    "seen": 1798480425.177165,
+    "ast_hash": "49f0a26c167073bd572786ae7188a1e7",
     "semantic_hash": ""
   },
   "lib/app/router.dart": {
@@ -2238,9 +2238,9 @@
     "semantic_hash": ""
   },
   "lib/app/start.dart": {
-    "mtime": 1798479088.5743535,
-    "seen": 1798479191.7369258,
-    "ast_hash": "f9a903de092dfbb8a689a569bb1bdb7c",
+    "mtime": 1798480368.2579222,
+    "seen": 1798480425.177185,
+    "ast_hash": "eda0595ef67f7b4d9b7ff7db318fda60",
     "semantic_hash": ""
   },
   "lib/core/open_forms.dart": {
@@ -2652,9 +2652,9 @@
     "semantic_hash": ""
   },
   "lib/app/areas.dart": {
-    "mtime": 1798479088.5740242,
-    "seen": 1798479191.7368488,
-    "ast_hash": "5ab90ecc4a540bb397a8163cb938b989",
+    "mtime": 1798480368.2577555,
+    "seen": 1798480425.1771562,
+    "ast_hash": "395d7aae4e9c3297c5665c141a75a716",
     "semantic_hash": ""
   },
   "lib/app/not_found_page.dart": {
@@ -2676,9 +2676,9 @@
     "semantic_hash": ""
   },
   "lib/core/records.dart": {
-    "mtime": 1798478598.3965335,
-    "seen": 1798478656.0063648,
-    "ast_hash": "0e9cbae6a704749b4d890fed44ed594b",
+    "mtime": 1798480166.6475084,
+    "seen": 1798480303.81794,
+    "ast_hash": "95b068085b4ed3fa0f5587d167e7267f",
     "semantic_hash": ""
   },
   "lib/shared/forms/missing_record.dart": {
@@ -2760,9 +2760,9 @@
     "semantic_hash": ""
   },
   "lib/shared/forms/record_detail_cubit.dart": {
-    "mtime": 1798467298.4469647,
-    "seen": 1798467536.069207,
-    "ast_hash": "914d77bb37073e73327f52bd89ab7434",
+    "mtime": 1798480166.647912,
+    "seen": 1798480303.818173,
+    "ast_hash": "5b32862fd7add56d8d9f1a15429fed58",
     "semantic_hash": ""
   },
   "lib/shared/forms/record_detail_scaffold.dart": {
@@ -2772,9 +2772,9 @@
     "semantic_hash": ""
   },
   "lib/shared/forms/record_form_cubit.dart": {
-    "mtime": 1798478598.3972523,
-    "seen": 1798478656.006448,
-    "ast_hash": "f9d475e1ac22b1f767736c45b8a323b1",
+    "mtime": 1798480493.3168664,
+    "seen": 1798480588.636075,
+    "ast_hash": "88bf42fb0d126c5f33ac55237c4eebaf",
     "semantic_hash": ""
   },
   "lib/shared/forms/record_form_scaffold.dart": {
@@ -3147,6 +3147,168 @@
     "mtime": 1798479851.3199434,
     "seen": 1798479974.707343,
     "ast_hash": "37b2727177c5b40ceb4c3d04ae6cac80",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/domain/printer.dart": {
+    "mtime": 1798480004.3876033,
+    "seen": 1798480165.5458932,
+    "ast_hash": "4e4adce911db509be5eb7a0d7cd3556c",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/domain/printer_repository.dart": {
+    "mtime": 1798480004.3915286,
+    "seen": 1798480165.545897,
+    "ast_hash": "0e4c48136ead23834ed66d5c44f19fb7",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/domain/printer_rules.dart": {
+    "mtime": 1798480062.9637978,
+    "seen": 1798480165.545901,
+    "ast_hash": "aae44330c5d5128154a39bece41cf2e7",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_rules_test.dart": {
+    "mtime": 1798480004.3850777,
+    "seen": 1798480165.546232,
+    "ast_hash": "577ecf033262898530610f026ba94848",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/data/printer_datasource.dart": {
+    "mtime": 1798480167.2726684,
+    "seen": 1798480303.818053,
+    "ast_hash": "3612baa3ac9b085d2428872d1353f58d",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/data/printer_dto.dart": {
+    "mtime": 1798480166.6542988,
+    "seen": 1798480303.8180559,
+    "ast_hash": "8d83db1666355e02685c7173efb7fcca",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/data/printer_repository_impl.dart": {
+    "mtime": 1798480167.2765272,
+    "seen": 1798480303.818058,
+    "ast_hash": "db7e6ddef9574fa66b071814c70cb630",
+    "semantic_hash": ""
+  },
+  "test/contract/printer_contract_test.dart": {
+    "mtime": 1798480167.627902,
+    "seen": 1798480303.8182201,
+    "ast_hash": "490427bf06e115e41eba4aaf6038aef3",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_dto_test.dart": {
+    "mtime": 1798480166.6649828,
+    "seen": 1798480303.8182871,
+    "ast_hash": "c63ab1a2186da4d5a465e41eb6441ab7",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/incomplete_printers.dart": {
+    "mtime": 1798480368.201876,
+    "seen": 1798480425.1773021,
+    "ast_hash": "c843836d41d0beb94746ef7405865843",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/list/printer_filter_sheet.dart": {
+    "mtime": 1798480368.2132635,
+    "seen": 1798480425.177304,
+    "ast_hash": "c59c2d75e3cf3627a79ad0c3b05c6c4a",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/list/printer_list_page.dart": {
+    "mtime": 1798480378.3475358,
+    "seen": 1798480425.177305,
+    "ast_hash": "9509a1af12aaf85f2cbd33c916d80a13",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/printer_status.dart": {
+    "mtime": 1798480368.2093146,
+    "seen": 1798480425.177307,
+    "ast_hash": "ca63609a957c120026856958ea2f9400",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/printer_texts.dart": {
+    "mtime": 1798480368.2039545,
+    "seen": 1798480425.1773078,
+    "ast_hash": "a81753070b7e72359869bd3e3b2c9b24",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/printers_area.dart": {
+    "mtime": 1798480493.3172815,
+    "seen": 1798480588.635975,
+    "ast_hash": "0f9b0acd3cd91b3bde9e7bb23a47c0b9",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_list_test.dart": {
+    "mtime": 1798480378.526414,
+    "seen": 1798480425.177475,
+    "ast_hash": "e864022f27a5fc1efdbe8c51db7fd98f",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printers_app.dart": {
+    "mtime": 1798480368.1956558,
+    "seen": 1798480425.1774778,
+    "ast_hash": "cd528d1d6bbb09bf466e26ea72162f1f",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printers_fakes.dart": {
+    "mtime": 1798480378.5298848,
+    "seen": 1798480425.177479,
+    "ast_hash": "e2eecf50ff016b4bc5ad3555b7231c76",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/detail/printer_detail_page.dart": {
+    "mtime": 1798480873.114186,
+    "seen": 1798480944.972451,
+    "ast_hash": "de3daba341de701d0320d781e16d2b8e",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/form/depreciation_box.dart": {
+    "mtime": 1798480493.3326323,
+    "seen": 1798480588.6359591,
+    "ast_hash": "9ac177b77082a4ba740f128949e7ede1",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/form/printer_form_page.dart": {
+    "mtime": 1798480625.566526,
+    "seen": 1798480758.2176352,
+    "ast_hash": "8e01dafec9622b67f4f1e258ff00f637",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/form/printer_form_values.dart": {
+    "mtime": 1798480493.728976,
+    "seen": 1798480588.635962,
+    "ast_hash": "abb6c9314f716a376268dea562bf090d",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_form_test.dart": {
+    "mtime": 1798480606.3520482,
+    "seen": 1798480758.217807,
+    "ast_hash": "ca9b8f00a727ef7d1aaf115670fbb258",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/detail/printer_detail_cubit.dart": {
+    "mtime": 1798480872.8787923,
+    "seen": 1798480944.97245,
+    "ast_hash": "335fc658541069478b71defc2edda522",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_detail_test.dart": {
+    "mtime": 1798480788.5188537,
+    "seen": 1798480845.466062,
+    "ast_hash": "357591a7e6fd6a1f9cead944d12d8293",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_actions_test.dart": {
+    "mtime": 1798480873.2922676,
+    "seen": 1798480944.972599,
+    "ast_hash": "433b448b9e580a81fc2ee01663a8278e",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printers_accessibility_test.dart": {
+    "mtime": 1798481089.5725813,
+    "seen": 1798481173.5342212,
+    "ast_hash": "c0a8afc5830dea1f89c3ebf841d6e789",
     "semantic_hash": ""
   }
 }
