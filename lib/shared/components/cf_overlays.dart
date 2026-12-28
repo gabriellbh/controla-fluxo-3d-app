@@ -4,6 +4,7 @@ import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_icons.dart';
 import '../../app/theme/app_typography.dart';
+import 'cf_button.dart';
 
 /// Folha inferior com título, fechar e rodapé opcional.
 Future<T?> showCfSheet<T>(
@@ -132,3 +133,117 @@ Future<T?> showCfDialog<T>(
     );
   },
 );
+
+@immutable
+class CfAction<T> {
+  const CfAction({
+    required this.value,
+    required this.label,
+    required this.icon,
+    this.danger = false,
+  });
+
+  final T value;
+  final String label;
+  final IconData icon;
+  final bool danger;
+}
+
+/// Menu de ações de um registro, em folha. Devolve a escolhida.
+Future<T?> showCfActionSheet<T>(
+  BuildContext context, {
+  required String title,
+  required List<CfAction<T>> actions,
+}) => showCfSheet<T>(
+  context,
+  title: title,
+  builder: (context) {
+    final c = context.colors;
+    return Column(
+      children: [
+        for (final action in actions)
+          MergeSemantics(
+            child: Semantics(
+              button: true,
+              child: InkWell(
+                onTap: () => Navigator.of(context).pop(action.value),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppSizes.control,
+                  ),
+                  child: Row(
+                    spacing: AppSpacing.md,
+                    children: [
+                      Icon(
+                        action.icon,
+                        size: AppSizes.iconSmall,
+                        color: action.danger ? c.loss : c.text,
+                      ),
+                      Expanded(
+                        child: Text(
+                          action.label,
+                          style: AppText.body.copyWith(
+                            color: action.danger ? c.loss : c.text,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  },
+);
+
+/// Como os dois botões se apresentam: o recomendado vem primeiro.
+enum CfConfirmKind {
+  neutral,
+
+  /// Perder o que foi digitado: continuar é o recomendado.
+  discard,
+
+  /// Excluir ou anular: a ação vem primeiro, em vermelho.
+  destructive,
+}
+
+/// Pergunta com duas saídas. Fechar sem escolher é o mesmo que cancelar.
+Future<bool> showCfConfirm(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String confirmLabel,
+  required String cancelLabel,
+  CfConfirmKind kind = CfConfirmKind.neutral,
+}) async {
+  final answer = await showCfDialog<bool>(
+    context,
+    title: title,
+    content: Text(message),
+    actions: (dialogContext) {
+      CfButton button(String label, bool value, CfButtonVariant variant) =>
+          CfButton(
+            label: label,
+            variant: variant,
+            onPressed: () => Navigator.of(dialogContext).pop(value),
+          );
+      return switch (kind) {
+        CfConfirmKind.neutral => [
+          button(confirmLabel, true, CfButtonVariant.primary),
+          button(cancelLabel, false, CfButtonVariant.secondary),
+        ],
+        CfConfirmKind.discard => [
+          button(cancelLabel, false, CfButtonVariant.primary),
+          button(confirmLabel, true, CfButtonVariant.danger),
+        ],
+        CfConfirmKind.destructive => [
+          button(confirmLabel, true, CfButtonVariant.dangerSolid),
+          button(cancelLabel, false, CfButtonVariant.secondary),
+        ],
+      };
+    },
+  );
+  return answer ?? false;
+}

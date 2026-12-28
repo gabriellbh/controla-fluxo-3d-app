@@ -14,6 +14,8 @@ import '../features/auth/presentation/password/change_password_page.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/auth/presentation/splash_page.dart';
 import '../features/connection/domain/connection_repository.dart';
+import 'dev_tools.dart';
+import 'gallery/component_gallery_page.dart';
 import 'login_gate.dart';
 import 'more/more_page.dart';
 
@@ -22,6 +24,7 @@ abstract final class Routes {
   static const login = '/login';
   static const more = '/more';
   static const password = '/account/password';
+  static const gallery = '/dev/gallery';
 }
 
 /// Para onde o estado da sessão manda quem está em [location].
@@ -49,6 +52,11 @@ GoRouter buildRouter({
   refreshListenable: _Changes(session.stream),
   redirect: (context, state) => _redirect(session.state, state.matchedLocation),
   routes: [
+    if (devTools)
+      GoRoute(
+        path: Routes.gallery,
+        builder: (context, state) => const ComponentGalleryPage(),
+      ),
     GoRoute(
       path: Routes.splash,
       builder: (context, state) => const SplashPage(),

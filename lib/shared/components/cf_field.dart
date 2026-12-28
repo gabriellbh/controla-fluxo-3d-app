@@ -29,6 +29,9 @@ class CfField extends StatefulWidget {
     this.textInputAction = TextInputAction.next,
     this.focusNode,
     this.trailing,
+    this.semanticLabel,
+    this.keyboardType,
+    this.inputFormatters,
     super.key,
   });
 
@@ -59,6 +62,11 @@ class CfField extends StatefulWidget {
   final TextInputAction textInputAction;
   final FocusNode? focusNode;
   final Widget? trailing;
+
+  /// Quando o rótulo visível não basta para o leitor de tela.
+  final String? semanticLabel;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<CfField> createState() => _CfFieldState();
@@ -144,7 +152,7 @@ class _CfFieldState extends State<CfField> {
               if (widget.prefix != null) Text(widget.prefix!, style: secondary),
               Expanded(
                 child: Semantics(
-                  label: widget.label,
+                  label: widget.semanticLabel ?? widget.label,
                   child: TextField(
                     controller: widget.controller,
                     focusNode: _node,
@@ -155,14 +163,24 @@ class _CfFieldState extends State<CfField> {
                     textInputAction: widget.maxLines > 1
                         ? TextInputAction.newline
                         : widget.textInputAction,
-                    keyboardType: widget.decimal
-                        ? const TextInputType.numberWithOptions(decimal: true)
-                        : (widget.maxLines > 1
-                              ? TextInputType.multiline
-                              : null),
-                    inputFormatters: widget.decimal
-                        ? [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))]
-                        : null,
+                    keyboardType:
+                        widget.keyboardType ??
+                        (widget.decimal
+                            ? const TextInputType.numberWithOptions(
+                                decimal: true,
+                              )
+                            : (widget.maxLines > 1
+                                  ? TextInputType.multiline
+                                  : null)),
+                    inputFormatters:
+                        widget.inputFormatters ??
+                        (widget.decimal
+                            ? [
+                                FilteringTextInputFormatter.allow(
+                                  RegExp('[0-9.,]'),
+                                ),
+                              ]
+                            : null),
                     cursorColor: c.highlight,
                     style: (widget.decimal ? AppText.bodyStrong : AppText.body)
                         .copyWith(color: c.text),
@@ -211,29 +229,41 @@ class _CfFieldState extends State<CfField> {
             widget.origin!,
             style: AppText.support.copyWith(color: c.textSecondary),
           ),
-        if (hasError)
-          Semantics(
-            liveRegion: true,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 6,
-              children: [
-                Icon(AppIcons.error, size: 18, color: c.loss),
-                Expanded(
-                  child: Text(
-                    widget.error!,
-                    style: AppText.support.copyWith(color: c.loss),
-                  ),
-                ),
-              ],
-            ),
-          ),
+        if (hasError) CfFieldError(widget.error!),
         if (widget.help != null)
           Text(
             widget.help!,
             style: AppText.support.copyWith(color: c.textSecondary),
           ),
       ],
+    );
+  }
+}
+
+/// Erro junto ao campo, anunciado ao aparecer.
+class CfFieldError extends StatelessWidget {
+  const CfFieldError(this.message, {super.key});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      liveRegion: true,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 6,
+        children: [
+          Icon(AppIcons.error, size: 18, color: c.loss),
+          Expanded(
+            child: Text(
+              message,
+              style: AppText.support.copyWith(color: c.loss),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -248,6 +278,9 @@ class CfSelectField extends StatelessWidget {
     this.icon,
     this.trailingIcon = AppIcons.chevronDown,
     this.help,
+    this.error,
+    this.onClear,
+    this.clearLabel = 'Limpar',
     super.key,
   });
 
@@ -258,6 +291,11 @@ class CfSelectField extends StatelessWidget {
   final IconData? icon;
   final IconData trailingIcon;
   final String? help;
+  final String? error;
+
+  /// Só em campo opcional; aparece quando há valor.
+  final VoidCallback? onClear;
+  final String clearLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -270,59 +308,105 @@ class CfSelectField extends StatelessWidget {
         ExcludeSemantics(
           child: Text(label, style: AppText.label.copyWith(color: c.text)),
         ),
-        Semantics(
-          button: true,
-          label: label,
-          value: value ?? placeholder,
-          excludeSemantics: true,
-          onTap: onTap,
-          child: Material(
-            color: c.background,
-            shape: RoundedRectangleBorder(
-              borderRadius: AppRadius.medium,
-              side: BorderSide(color: c.borderField),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: AppSizes.control),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 12, 8),
-                  child: Row(
-                    spacing: AppSpacing.sm,
-                    children: [
-                      if (icon != null)
-                        Icon(
-                          icon,
-                          size: AppSizes.iconSmall,
-                          color: c.textSecondary,
-                        ),
-                      Expanded(
-                        child: Text(
-                          value ?? placeholder,
-                          style: AppText.body.copyWith(
-                            color: value == null ? c.textSecondary : c.text,
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        trailingIcon,
-                        size: AppSizes.iconSmall,
-                        color: c.textSecondary,
-                      ),
-                    ],
-                  ),
-                ),
+        Row(
+          spacing: AppSpacing.xs,
+          children: [
+            Expanded(child: _box(c)),
+            if (onClear != null && value != null)
+              IconButton(
+                onPressed: onClear,
+                tooltip: clearLabel,
+                icon: const Icon(AppIcons.close, size: AppSizes.iconSmall),
+                color: c.textSecondary,
               ),
-            ),
-          ),
+          ],
         ),
+        if (error != null) CfFieldError(error!),
         if (help != null)
           Text(help!, style: AppText.support.copyWith(color: c.textSecondary)),
       ],
     );
   }
+
+  Widget _box(AppColors c) => Semantics(
+    button: true,
+    label: label,
+    value: value ?? placeholder,
+    excludeSemantics: true,
+    onTap: onTap,
+    child: Material(
+      color: c.background,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.medium,
+        side: BorderSide(
+          color: error == null ? c.borderField : c.loss,
+          width: error == null ? 1 : 2,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.control),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 12, 8),
+            child: Row(
+              spacing: AppSpacing.sm,
+              children: [
+                if (icon != null)
+                  Icon(icon, size: AppSizes.iconSmall, color: c.textSecondary),
+                Expanded(
+                  child: Text(
+                    value ?? placeholder,
+                    style: AppText.body.copyWith(
+                      color: value == null ? c.textSecondary : c.text,
+                    ),
+                  ),
+                ),
+                Icon(
+                  trailingIcon,
+                  size: AppSizes.iconSmall,
+                  color: c.textSecondary,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Data escolhida no calendário. Recebe o texto já formatado (RF-M003-16).
+class CfDateField extends StatelessWidget {
+  const CfDateField({
+    required this.label,
+    required this.value,
+    required this.onPick,
+    this.onClear,
+    this.error,
+    this.help,
+    super.key,
+  });
+
+  final String label;
+  final String? value;
+  final VoidCallback? onPick;
+  final VoidCallback? onClear;
+  final String? error;
+  final String? help;
+
+  @override
+  Widget build(BuildContext context) => CfSelectField(
+    label: label,
+    value: value,
+    onTap: onPick,
+    onClear: onClear,
+    clearLabel: 'Limpar data',
+    icon: AppIcons.calendar,
+    error: error,
+    help: help,
+  );
 }
 
 class CfSearchField extends StatelessWidget {
@@ -418,6 +502,8 @@ class CfStepper extends StatelessWidget {
                 decoration: const InputDecoration(
                   border: InputBorder.none,
                   isDense: true,
+                  contentPadding: EdgeInsets.symmetric(vertical: 13),
+                  constraints: BoxConstraints(minHeight: AppSizes.touch),
                 ),
               ),
             ),

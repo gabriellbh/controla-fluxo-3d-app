@@ -17,8 +17,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Branch criada a partir de `feat/002-auth`, e não de `develop`, que está no commit inicial.
 
 ## T002 — Componentes novos e galeria
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M003-09, RNF-M003-01, CA-M003-07 · **Plano:** §2
+**Situação:** Concluída (28/12/2026) · **Depende de:** T001 · **Cobre:** RF-M003-09, RNF-M003-01, CA-M003-07 · **Plano:** §2
 - **Pronto quando:** todos os componentes estão na galeria; ela passa em 360 px, com fonte em 100% e 200%, sem estouro; e o pacote de produção não contém a rota.
+
+**Registro**
+- Arquivos: `cf_tab_header.dart`, `cf_duration_field.dart` (novos); `CfFilterButton`, `CfAction`/`showCfActionSheet`, `showCfConfirm`, `CfDateField`, `CfFieldError` nos arquivos existentes; galeria; `lib/app/dev_tools.dart` e rota `/dev/gallery`.
+- Adiantado da tabela da §2, porque os componentes novos precisam: erro e limpar no `CfSelectField`; tipo de teclado, formatadores e rótulo falado no `CfField`.
+- Defeitos do código do design achados pelos testes e corrigidos: botão do `CfSummaryBar` sem rótulo para o leitor de tela; campo do `CfStepper` com 30 px de toque.
+- `tool/check.sh` verde: galeria em 360 px com fonte em 100% e 200%, toque, rótulos e contraste.
+- Pacote de produção: APKs de release arm64 de `prod` e `dev`; textos que só existem na galeria aparecem no `libapp.so` de `dev` e não no de `prod`. No iOS, não verificado.
 
 ## T003 — Formatos
 **Situação:** Pendente · **Depende de:** 001 · **Cobre:** CA-M003-08, RF-003-07 · **Plano:** §4

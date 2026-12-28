@@ -20,13 +20,23 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
   final _tax = TextEditingController(text: '86');
   final _search = TextEditingController();
   final _pieces = TextEditingController(text: '4');
+  final _hours = TextEditingController(text: '5');
+  final _minutes = TextEditingController(text: '30');
   bool _margin = true;
   bool _open = true;
   int _tab = 0;
 
   @override
   void dispose() {
-    for (final controller in [_weight, _tariff, _tax, _search, _pieces]) {
+    for (final controller in [
+      _weight,
+      _tariff,
+      _tax,
+      _search,
+      _pieces,
+      _hours,
+      _minutes,
+    ]) {
       controller.dispose();
     }
     super.dispose();
@@ -72,6 +82,31 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
       body: ListView(
         padding: const EdgeInsets.only(bottom: AppSpacing.xl),
         children: [
+          CfTabHeader(
+            title: 'CfTabHeader',
+            actions: [
+              IconButton(
+                onPressed: () {},
+                tooltip: 'Adicionar',
+                icon: const Icon(AppIcons.add),
+              ),
+            ],
+          ),
+          CfSection(
+            title: 'Folhas e diálogos',
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                for (final MapEntry(key: label, value: open) in {
+                  'Folha': _openSheet,
+                  'Diálogo': _openDialog,
+                  'Ações': _openActions,
+                  'Confirmar': _openConfirm,
+                }.entries)
+                  TextButton(onPressed: open, child: Text('Abrir: $label')),
+              ],
+            ),
+          ),
           CfSection(
             title: 'CfHeroValue',
             child: CfHeroValue(
@@ -160,6 +195,76 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                     onIncrement: () => _step(1),
                   ),
                 ),
+              ],
+            ),
+          ),
+          CfSection(
+            title: 'CfDateField e CfDurationField',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.lg,
+              children: [
+                CfDateField(
+                  label: 'Data da venda',
+                  value: '23/12/2026',
+                  onPick: () {},
+                  onClear: () {},
+                ),
+                CfDateField(
+                  label: 'Entrega (opcional)',
+                  value: null,
+                  onPick: () {},
+                  error: 'Informe uma data a partir de hoje.',
+                ),
+                CfDurationField(
+                  label: 'Tempo de impressão',
+                  hours: _hours,
+                  minutes: _minutes,
+                ),
+              ],
+            ),
+          ),
+          const CfSection(
+            title: 'CfFieldError',
+            child: CfFieldError('Use vírgula para as casas decimais.'),
+          ),
+          CfSection(
+            title: 'CfFilterButton',
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                CfFilterButton(count: 0, onTap: () {}),
+                CfFilterButton(count: 3, onTap: () {}),
+              ],
+            ),
+          ),
+          CfSection(
+            title: 'CfEmptyState',
+            child: CfEmptyState(
+              icon: AppIcons.products,
+              title: 'Nenhum produto',
+              message: 'Cadastre o primeiro produto para começar.',
+              actions: [CfButton(label: 'Novo produto', onPressed: () {})],
+            ),
+          ),
+          const CfSection(
+            title: 'CfPairWrap',
+            child: CfPairWrap(
+              start: Text('Faturamento do mês'),
+              end: Text(r'R$ 4.812,60'),
+            ),
+          ),
+          CfSection(
+            title: 'CfFooterActions',
+            child: CfFooterActions(
+              children: [
+                CfButton(
+                  label: 'Salvar em análise',
+                  variant: CfButtonVariant.secondary,
+                  onPressed: () {},
+                ),
+                CfButton(label: 'Salvar aprovada', onPressed: () {}),
               ],
             ),
           ),
@@ -298,6 +403,29 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
       ),
     );
   }
+
+  void _openActions() => showCfActionSheet<String>(
+    context,
+    title: 'Impressora',
+    actions: const [
+      CfAction(value: 'edit', label: 'Editar', icon: AppIcons.adjusted),
+      CfAction(
+        value: 'delete',
+        label: 'Excluir',
+        icon: AppIcons.cancelled,
+        danger: true,
+      ),
+    ],
+  );
+
+  void _openConfirm() => showCfConfirm(
+    context,
+    title: 'Sair sem salvar?',
+    message: 'O que você digitou será perdido.',
+    confirmLabel: 'Descartar e sair',
+    cancelLabel: 'Continuar editando',
+    kind: CfConfirmKind.discard,
+  );
 
   void _openSheet() => showCfSheet<void>(
     context,

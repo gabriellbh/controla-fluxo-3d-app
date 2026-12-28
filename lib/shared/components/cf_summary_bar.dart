@@ -50,34 +50,40 @@ class CfSummaryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final small = compact || isLargeText(context);
-    return Semantics(
-      button: onExpand != null,
-      hint: onExpand == null ? null : 'Mostra o resultado completo',
-      child: Material(
-        color: c.surfaceNav,
-        shape: Border(top: BorderSide(color: c.border)),
-        child: InkWell(
-          onTap: onExpand,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 60),
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                16,
-                compact ? 8 : 10,
-                12,
-                compact ? 8 : 10,
-              ),
-              child: Row(
-                spacing: AppSpacing.md,
-                children: [
-                  Expanded(
-                    child: missingCount > 0
-                        ? _missing(context)
-                        : _values(context, small),
-                  ),
-                  if (onExpand != null)
-                    Icon(AppIcons.chevronUp, size: 22, color: c.textSecondary),
-                ],
+    return MergeSemantics(
+      child: Semantics(
+        button: onExpand != null,
+        hint: onExpand == null ? null : 'Mostra o resultado completo',
+        child: Material(
+          color: c.surfaceNav,
+          shape: Border(top: BorderSide(color: c.border)),
+          child: InkWell(
+            onTap: onExpand,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 60),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  compact ? 8 : 10,
+                  12,
+                  compact ? 8 : 10,
+                ),
+                child: Row(
+                  spacing: AppSpacing.md,
+                  children: [
+                    Expanded(
+                      child: missingCount > 0
+                          ? _missing(context)
+                          : _values(context, small),
+                    ),
+                    if (onExpand != null)
+                      Icon(
+                        AppIcons.chevronUp,
+                        size: 22,
+                        color: c.textSecondary,
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

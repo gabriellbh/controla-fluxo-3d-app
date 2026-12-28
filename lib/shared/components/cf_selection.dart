@@ -74,6 +74,22 @@ class CfChip extends StatelessWidget {
   }
 }
 
+/// Abre os filtros da lista, dizendo quantos estão ativos (RF-M003-11).
+class CfFilterButton extends StatelessWidget {
+  const CfFilterButton({required this.count, required this.onTap, super.key});
+
+  final int count;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => CfChip(
+    label: count == 0 ? 'Filtros' : 'Filtros: $count',
+    icon: AppIcons.filters,
+    selected: count > 0,
+    onTap: onTap,
+  );
+}
+
 /// Alternância entre poucas opções, como Margem e Markup ou Gráfico e Tabela.
 class CfSegmented<T> extends StatelessWidget {
   const CfSegmented({
