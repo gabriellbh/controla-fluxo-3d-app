@@ -18,9 +18,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `lib/core/decimal_math.dart`; testes novos em `test/core/decimal_math_precision_test.dart`, com valores do `decimal.js` 10.6.0 do web. `decimal_math_test.dart` não mudou. Os 12 casos novos falharam antes da mudança. `tool/check.sh`: formato e análise limpos, 636 testes verdes. Conferência temporária, não versionada: 113.055 resultados de 20.000 pares aleatórios iguais aos do `decimal.js`.
 
 ## T002 — Tipos, precisão e validação
-**Situação:** Pendente · **Depende de:** T001 e T001 da 006 · **Cobre:** RF-M007-02, RF-M007-04, RF-M007-05, RN-M007-06 · **Plano:** §4, §5
+**Situação:** Concluída · **Depende de:** T001 e T001 da 006 · **Cobre:** RF-M007-02, RF-M007-04, RF-M007-05, RN-M007-06 · **Plano:** §4, §5
 - **Pronto quando:** os casos de `validation.test.ts` do web passam, menos os dois motivos da §5 da spec, com a lista de erros na mesma ordem.
 - **Commit:** `feat(pricing): cria tipos e validação do motor [T002]`
+- **Registro (28/12/2026):** `lib/features/pricing/domain/` (`pricing`, `precision`, `validation`, `rules_version`) e `test/features/pricing/`. Testes escritos antes e falhando. `flutter test test/features/pricing`: 57 verdes; análise limpa. A T001 da 006 entrou pelo merge do commit `98ba8b1`, decidido pelo usuário.
 
 ## T003 — Custo do lote
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M007-01, CA-M007-02 (custo) · **Plano:** §5
