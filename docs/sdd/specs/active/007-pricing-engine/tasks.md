@@ -12,9 +12,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Não é commit deste repositório.
 
 ## T001 — Aritmética com 60 dígitos
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-M007-02, RN-M007-03, CA-M007-07 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-M007-02, RN-M007-03, CA-M007-07 · **Plano:** §2
 - **Pronto quando:** há testes para mais de 60 dígitos em cada operação, para a divisão em que os dois arredondamentos mudam o resultado e para negativos; e os testes atuais passam sem alteração.
 - **Commit:** `feat(core): iguala a precisão decimal ao web [T001]`
+- **Registro (28/12/2026):** `lib/core/decimal_math.dart`; testes novos em `test/core/decimal_math_precision_test.dart`, com valores do `decimal.js` 10.6.0 do web. `decimal_math_test.dart` não mudou. Os 12 casos novos falharam antes da mudança. `tool/check.sh`: formato e análise limpos, 636 testes verdes. Conferência temporária, não versionada: 113.055 resultados de 20.000 pares aleatórios iguais aos do `decimal.js`.
 
 ## T002 — Tipos, precisão e validação
 **Situação:** Pendente · **Depende de:** T001 e T001 da 006 · **Cobre:** RF-M007-02, RF-M007-04, RF-M007-05, RN-M007-06 · **Plano:** §4, §5
