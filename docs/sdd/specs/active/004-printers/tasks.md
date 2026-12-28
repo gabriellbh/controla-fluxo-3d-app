@@ -35,8 +35,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `printer_form_page.dart`, teste em `printer_form_test.dart`. O formulário relê os tipos, cita o excluído pelo nome da abertura, rola até o aviso e tira o campo quando a potência é apagada. `tool/check.sh` verde.
 
 ## T006 — Detalhe
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M004-02, 05, 06, CA-M004-05 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M004-02, 05, 06, CA-M004-05 · **Plano:** §5
 - **Pronto quando:** todos os campos da §3 da spec aparecem, "Completar cadastro" abre com o foco certo, e o aviso de estimativas segue o banco.
+
+**Registro:** arquivos: `printers/presentation/detail/`, `printer_detail_test.dart`. Com um só dado faltando, o aviso diz "Sem esse dado" (a spec só traz o plural). `tool/check.sh` verde.
 
 ## T007 — Ações
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M004-02, CA-M004-03, CA-M004-06 · **Plano:** §4

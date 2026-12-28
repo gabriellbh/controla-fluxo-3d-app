@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/tasks.md": {
-    "mtime": 1798480753.1393173,
-    "seen": 1798480758.2179132,
-    "ast_hash": "7d99169741fe5c7d4b2a874b69c60952",
+    "mtime": 1798480841.5648348,
+    "seen": 1798480845.466194,
+    "ast_hash": "5d3d88bcf93f7c55f34dc0c70da305f9",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/plan.md": {
@@ -3258,9 +3258,9 @@
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/detail/printer_detail_page.dart": {
-    "mtime": 1798480493.3211308,
-    "seen": 1798480588.635956,
-    "ast_hash": "ca6e12f557c3867fb6879f2f6bb7eacc",
+    "mtime": 1798480799.5003583,
+    "seen": 1798480845.465846,
+    "ast_hash": "e9baebbe4cce3f4b1163dd2d55c074e6",
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/form/depreciation_box.dart": {
@@ -3285,6 +3285,18 @@
     "mtime": 1798480606.3520482,
     "seen": 1798480758.217807,
     "ast_hash": "ca9b8f00a727ef7d1aaf115670fbb258",
+    "semantic_hash": ""
+  },
+  "lib/features/printers/presentation/detail/printer_detail_cubit.dart": {
+    "mtime": 1798480788.5209672,
+    "seen": 1798480845.465843,
+    "ast_hash": "99f0ec0e46995f7d0007dfdb5cbebc66",
+    "semantic_hash": ""
+  },
+  "test/features/printers/printer_detail_test.dart": {
+    "mtime": 1798480788.5188537,
+    "seen": 1798480845.466062,
+    "ast_hash": "357591a7e6fd6a1f9cead944d12d8293",
     "semantic_hash": ""
   }
 }
