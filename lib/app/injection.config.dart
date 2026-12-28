@@ -24,6 +24,8 @@ import 'package:controla_fluxo_3d/features/auth/domain/check_access.dart'
     as _i401;
 import 'package:controla_fluxo_3d/features/auth/presentation/session_cubit.dart'
     as _i1030;
+import 'package:controla_fluxo_3d/features/channels/domain/channel_repository.dart'
+    as _i360;
 import 'package:controla_fluxo_3d/features/connection/domain/connection_repository.dart'
     as _i156;
 import 'package:controla_fluxo_3d/features/materials/domain/material_type_repository.dart'
@@ -32,6 +34,8 @@ import 'package:controla_fluxo_3d/features/materials/domain/roll_repository.dart
     as _i270;
 import 'package:controla_fluxo_3d/features/printers/domain/printer_repository.dart'
     as _i871;
+import 'package:controla_fluxo_3d/features/settings/domain/settings_repository.dart'
+    as _i802;
 import 'package:controla_fluxo_3d/infrastructure/session/local_data.dart'
     as _i1042;
 import 'package:controla_fluxo_3d/infrastructure/session/secure_session_storage.dart'
@@ -112,6 +116,20 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i871.PrinterRepository>(
       () => appModule.printers(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i360.ChannelRepository>(
+      () => appModule.channels(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i802.SettingsRepository>(
+      () => appModule.settings(
         gh<_i454.SupabaseClient>(),
         gh<_i884.RecordChanges>(),
         gh<_i507.SessionSignals>(),

@@ -186,10 +186,12 @@ void main() {
           .select('id')
           .eq('is_default', true);
       expect(defaults.map((r) => r['id']), [b]);
+      expect((await repository.findDefault())?.id, b);
 
       final current = await repository.find(b);
       await repository.archive(current.info.target);
       expect(await currentDefault(), isNull);
+      expect(await repository.findDefault(), isNull);
       final archived = await repository.find(b);
       expect((archived.isArchived, archived.isDefault), (true, false));
       await pumpEventQueue();

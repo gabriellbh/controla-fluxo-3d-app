@@ -36,6 +36,12 @@ final class PrinterRepositoryImpl implements PrinterRepository {
   });
 
   @override
+  Future<PrinterSummary?> findDefault() => guardRead(_signals, () async {
+    final row = await _source.findDefault();
+    return row == null ? null : toPrinterSummary(row);
+  });
+
+  @override
   Future<int> countIncomplete() => guardRead(_signals, _source.countIncomplete);
 
   @override

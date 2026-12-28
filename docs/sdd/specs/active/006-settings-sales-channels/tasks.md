@@ -51,10 +51,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `settings_area.dart` (rotas), `category_form.dart`, quatro formulários, fakes e `category_forms_test.dart`; `DateField` ganhou `clearable`. `flutter analyze` sem avisos; `flutter test test/features/settings test/architecture test/shared`: 179 verdes.
 
 ## T008 — Resumo, pendências e "Mais"
-**Situação:** Pendente · **Depende de:** T003, T005, T007 · **Cobre:** RF-M006-01, 02, 09, 10, RN-M006-02, CA-M006-06 (parte), CA-M006-11 · **Plano:** §1, §5
+**Situação:** Concluída · **Depende de:** T003, T005, T007 · **Cobre:** RF-M006-01, 02, 09, 10, RN-M006-02, CA-M006-06 (parte), CA-M006-11 · **Plano:** §1, §5
 - Inclui `PrinterRepository.findDefault`, a pendência montada em `app/`, a injeção e `appAreas`.
 - **Pronto quando:** cada item da tabela de pendências aparece e leva ao campo certo; o bloco some sem pendência; a falha de uma verificação afeta só o item dela; e salvar um atalho volta ao resumo já atualizado.
 - **Commit:** `feat(settings): mostra resumo e pendências [T008]`
+- **Registro (28/12/2026):** `presentation/overview/`, `app/default_printer_pending.dart`, `settingsArea`, injeção regerada (`tool/gen.sh`), `PrinterRepository.findDefault`, regras de fronteira em `test/architecture/rules.dart` e `settings_overview_test.dart` (inclui 360 px com 200%). Em `appAreas`, Configurações vem depois de Materiais, como no design. Corrigida uma corrida no `createSimulation` dos testes de contrato. `flutter analyze` sem avisos; `flutter test --exclude-tags contract`: 694 verdes; `flutter test --tags contract`: 44 verdes.
 
 ## T009 — Manutenção geral na impressora
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M006-08, RN-M006-01, CA-M006-08 · **Plano:** §5

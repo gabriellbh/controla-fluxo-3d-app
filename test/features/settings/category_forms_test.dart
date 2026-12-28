@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 
 import '../auth/auth_app.dart';
 import '../auth/auth_fakes.dart';
+import '../channels/channels_fakes.dart';
 import '../materials/materials_app.dart';
 import 'settings_fakes.dart';
 
@@ -31,7 +32,13 @@ void main() {
     tester.view.physicalSize = const Size(400, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final deps = (settings: db, changes: db.changes, forms: h.forms);
+    final deps = (
+      settings: db,
+      channels: FakeChannels(),
+      changes: db.changes,
+      forms: h.forms,
+      defaultPrinter: () async => null,
+    );
     final router = await pumpApp(
       tester,
       h,

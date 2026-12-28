@@ -43,10 +43,15 @@ Future<String> createSimulation(
   String? printer,
   String? channel,
 }) async {
+  // Sem registro pedido, o mais antigo: um de outro teste pode sumir no meio.
   final printerId =
       printer ??
-      (await client.from('printers').select('id').limit(1).single())['id'];
-  // Sem canal pedido, o mais antigo: um de outro teste pode sumir no meio.
+      (await client
+          .from('printers')
+          .select('id')
+          .order('created_at', ascending: true)
+          .limit(1)
+          .single())['id'];
   final sales = await client
       .from('sales_channels')
       .select('id, name')

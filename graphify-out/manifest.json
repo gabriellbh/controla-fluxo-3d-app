@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "test/architecture/rules.dart": {
-    "mtime": 1798486790.978003,
-    "seen": 1798487176.568031,
-    "ast_hash": "f5432f93b6775cccac8fb6b052cdf2c5",
+    "mtime": 1798487965.6839235,
+    "seen": 1798488509.138141,
+    "ast_hash": "c9957a9d1827344b6437c848b56a76a6",
     "semantic_hash": ""
   },
   "tool/check.sh": {
@@ -1536,15 +1536,15 @@
     "semantic_hash": ""
   },
   "lib/app/injection.config.dart": {
-    "mtime": 1798486790.9658043,
-    "seen": 1798487176.567683,
-    "ast_hash": "cadae67f542c48dca9b760efdc703ed6",
+    "mtime": 1798488493.6020315,
+    "seen": 1798488509.137871,
+    "ast_hash": "d73ac6b53059ee3e38c9f36d8c0b752c",
     "semantic_hash": ""
   },
   "lib/app/injection.dart": {
-    "mtime": 1798486790.965873,
-    "seen": 1798487176.5676851,
-    "ast_hash": "49f0a26c167073bd572786ae7188a1e7",
+    "mtime": 1798487965.683659,
+    "seen": 1798488509.137873,
+    "ast_hash": "31f0cb6df67d452ad63c6e4b1ad4a2a9",
     "semantic_hash": ""
   },
   "lib/app/router.dart": {
@@ -2202,9 +2202,9 @@
     "semantic_hash": ""
   },
   "lib/app/start.dart": {
-    "mtime": 1798486790.966754,
-    "seen": 1798487176.567712,
-    "ast_hash": "eda0595ef67f7b4d9b7ff7db318fda60",
+    "mtime": 1798487965.6830213,
+    "seen": 1798488509.137891,
+    "ast_hash": "d4004eafbd67691879020b2cab18a4fc",
     "semantic_hash": ""
   },
   "lib/core/open_forms.dart": {
@@ -2352,9 +2352,9 @@
     "semantic_hash": ""
   },
   "lib/app/theme/app_icons.dart": {
-    "mtime": 1798486790.9669583,
-    "seen": 1798487176.5677178,
-    "ast_hash": "4c9e961262f4ac10ee96772af16732e3",
+    "mtime": 1798487965.6823585,
+    "seen": 1798488509.1378949,
+    "ast_hash": "8fb2ab6dcefc1ababca13ad661ecab77",
     "semantic_hash": ""
   },
   "lib/app/theme/app_theme.dart": {
@@ -2616,9 +2616,9 @@
     "semantic_hash": ""
   },
   "lib/app/areas.dart": {
-    "mtime": 1798486790.9652512,
-    "seen": 1798487176.5676742,
-    "ast_hash": "395d7aae4e9c3297c5665c141a75a716",
+    "mtime": 1798487965.6827726,
+    "seen": 1798488509.137863,
+    "ast_hash": "058b99603a3bfd352e19304e4f8c1ffd",
     "semantic_hash": ""
   },
   "lib/app/not_found_page.dart": {
@@ -2916,9 +2916,9 @@
     "semantic_hash": ""
   },
   "test/contract/contract_client.dart": {
-    "mtime": 1798487226.4572797,
-    "seen": 1798487280.7884128,
-    "ast_hash": "68310c9129ebc1edea484f6b0d6bf42b",
+    "mtime": 1798488111.1323786,
+    "seen": 1798488509.1381462,
+    "ast_hash": "407db38f5530320e7761070cd60d8156",
     "semantic_hash": ""
   },
   "test/contract/material_type_contract_test.dart": {
@@ -3120,9 +3120,9 @@
     "semantic_hash": ""
   },
   "lib/features/printers/domain/printer_repository.dart": {
-    "mtime": 1798486790.9719098,
-    "seen": 1798487176.567872,
-    "ast_hash": "0e4c48136ead23834ed66d5c44f19fb7",
+    "mtime": 1798487965.6786687,
+    "seen": 1798488509.13801,
+    "ast_hash": "897262624edd327582c4d94ac3ab224f",
     "semantic_hash": ""
   },
   "lib/features/printers/domain/printer_rules.dart": {
@@ -3138,9 +3138,9 @@
     "semantic_hash": ""
   },
   "lib/features/printers/data/printer_datasource.dart": {
-    "mtime": 1798486790.9716456,
-    "seen": 1798487176.567863,
-    "ast_hash": "3612baa3ac9b085d2428872d1353f58d",
+    "mtime": 1798487966.1358566,
+    "seen": 1798488509.138005,
+    "ast_hash": "2cb87dd322b020b438d2cabffd076b5b",
     "semantic_hash": ""
   },
   "lib/features/printers/data/printer_dto.dart": {
@@ -3150,15 +3150,15 @@
     "semantic_hash": ""
   },
   "lib/features/printers/data/printer_repository_impl.dart": {
-    "mtime": 1798486790.97176,
-    "seen": 1798487176.5678668,
-    "ast_hash": "db7e6ddef9574fa66b071814c70cb630",
+    "mtime": 1798487965.6791837,
+    "seen": 1798488509.138007,
+    "ast_hash": "8dafd5e4919d5b92f5b85a7f7ff19cef",
     "semantic_hash": ""
   },
   "test/contract/printer_contract_test.dart": {
-    "mtime": 1798486790.9787464,
-    "seen": 1798487176.568044,
-    "ast_hash": "490427bf06e115e41eba4aaf6038aef3",
+    "mtime": 1798487965.680349,
+    "seen": 1798488509.138151,
+    "ast_hash": "b2c985a14453a274ed11c24453fc6aef",
     "semantic_hash": ""
   },
   "test/features/printers/printer_dto_test.dart": {
@@ -3192,9 +3192,9 @@
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/printer_texts.dart": {
-    "mtime": 1798486790.972754,
-    "seen": 1798487176.5678961,
-    "ast_hash": "a81753070b7e72359869bd3e3b2c9b24",
+    "mtime": 1798487965.6810908,
+    "seen": 1798488509.138026,
+    "ast_hash": "bf1d0c3bf92dd4be166eda1fbf2fb6c7",
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/printers_area.dart": {
@@ -3216,9 +3216,9 @@
     "semantic_hash": ""
   },
   "test/features/printers/printers_fakes.dart": {
-    "mtime": 1798486790.9844055,
-    "seen": 1798487176.568276,
-    "ast_hash": "e2eecf50ff016b4bc5ad3555b7231c76",
+    "mtime": 1798487965.679793,
+    "seen": 1798488509.138219,
+    "ast_hash": "d22d958d01e90b7160c1aecce5e2ae89",
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/detail/printer_detail_page.dart": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798487865.5478115,
-    "seen": 1798487871.217497,
-    "ast_hash": "ced9f6c5ef9456186582adccd92f420b",
+    "mtime": 1798488504.9866707,
+    "seen": 1798488509.138328,
+    "ast_hash": "ba34f94d691ab81d05292a4df79b400b",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3624,21 +3624,57 @@
     "semantic_hash": ""
   },
   "lib/features/settings/presentation/settings_area.dart": {
-    "mtime": 1798487771.983238,
-    "seen": 1798487871.2172842,
-    "ast_hash": "c39def1e4c1148b989cb5cb975a74c9b",
+    "mtime": 1798487965.6817288,
+    "seen": 1798488509.13805,
+    "ast_hash": "f4a51a637259fbde435b67e32770426a",
     "semantic_hash": ""
   },
   "test/features/settings/category_forms_test.dart": {
-    "mtime": 1798487837.1008246,
-    "seen": 1798487871.2174249,
-    "ast_hash": "3bd2d1bfb8ea863c09c470db654e764d",
+    "mtime": 1798488017.8525357,
+    "seen": 1798488509.13822,
+    "ast_hash": "d47aef9b35d375d39fd06b23659700c6",
     "semantic_hash": ""
   },
   "test/features/settings/settings_fakes.dart": {
     "mtime": 1798487772.195292,
     "seen": 1798487871.2174258,
     "ast_hash": "af569265067f9a18b3050481c3e6647a",
+    "semantic_hash": ""
+  },
+  "lib/app/default_printer_pending.dart": {
+    "mtime": 1798487965.9361436,
+    "seen": 1798488509.137865,
+    "ast_hash": "839a0c082c0bb1352f481a0010297ac9",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/overview/overview_cubits.dart": {
+    "mtime": 1798487965.6921527,
+    "seen": 1798488509.1380439,
+    "ast_hash": "c3997be7a5e8b791e944f7ee17cae7fa",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/overview/pending_section.dart": {
+    "mtime": 1798487965.694146,
+    "seen": 1798488509.1380448,
+    "ast_hash": "fdf87167159f4b814738378a73dca9bd",
+    "semantic_hash": ""
+  },
+  "lib/features/settings/presentation/overview/settings_overview_page.dart": {
+    "mtime": 1798487966.2936244,
+    "seen": 1798488509.138047,
+    "ast_hash": "8e6fb9099a6bbd037c0f248849e03304",
+    "semantic_hash": ""
+  },
+  "test/features/settings/settings_app.dart": {
+    "mtime": 1798487965.7397928,
+    "seen": 1798488509.138221,
+    "ast_hash": "9b9d927273fa8bbf901260162ca69e51",
+    "semantic_hash": ""
+  },
+  "test/features/settings/settings_overview_test.dart": {
+    "mtime": 1798487966.6262443,
+    "seen": 1798488509.1382241,
+    "ast_hash": "c52d3feaf27069b71f9595aa23811de3",
     "semantic_hash": ""
   }
 }
