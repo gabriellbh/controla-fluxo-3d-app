@@ -92,7 +92,7 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - A folha não fecha por arrasto, e não fecha enquanto envia.
 
 ## T009 — Validação
-**Situação:** Em andamento · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 07, PM3
+**Situação:** Concluída · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 07, PM3
 - Em aparelho ou simulador dos dois sistemas: `user disable` com o aplicativo aberto, reabertura em modo avião, gerenciador de senha e reinstalação no iOS.
 - **Pronto quando:** cada critério tem evidência com data e aparelho, o que não pôde ser conferido está escrito como **não verificado**, e o índice está em `in_validation`.
 
@@ -110,3 +110,18 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
   - **Não verificados:** CA-M002-03, CA-M002-05 no aparelho, CA-M002-06 no aparelho, gerenciador de senha e reabertura em modo avião.
 
 - 28/12/2026: o usuário tocou com o dedo em "Trocar senha", e o campo e "Mostrar" responderam. A falha anterior era da automação por `adb`; a T007 não é reaberta. O restante da T009 será conferido à mão pelo usuário.
+- 28/12/2026, **verificação manual relatada pelo usuário** no POCO X8 Pro (Android 17): "teste realizado no device físico e tudo ok", com a tarefa aprovada por ele. Sem detalhe por passo. As contas preparadas para o roteiro não registraram login no banco local, então não há evidência própria do que foi exercitado.
+- 28/12/2026, validação final: `tool/check.sh` com 329 verdes; `flutter test --tags contract` com 11 verdes no Supabase local.
+
+| Critério | Evidência |
+| --- | --- |
+| CA-M002-01 | contrato (dois clientes). Entrada simultânea no web e conta criada pelo CLI: **não verificadas** |
+| CA-M002-02 | contrato e widget; senha errada também no aparelho |
+| CA-M002-03 | widget e unitário; aparelho pelo relato do usuário |
+| CA-M002-04 | widget; aparelho sem servidor (automação) e relato do usuário |
+| CA-M002-05 | contrato e widget; aparelho pelo relato do usuário. No web: **não verificada** |
+| CA-M002-06 | widget; aparelho pelo relato do usuário |
+| CA-M002-07 | **não verificada** (iOS fora dos testes) |
+| CA-M002-08 | widget. Aparelho: **não verificada** (não estava no roteiro) |
+| PM3 | **não verificada** (iOS) |
+
