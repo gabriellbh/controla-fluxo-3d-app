@@ -64,3 +64,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 | CA-M004-07 | `printer_contract_test.dart` | verificado no banco local |
 | CA-M004-08 | `printer_form_test.dart`, `printer_contract_test.dart` | verificado por teste |
 | CA-M003-07 | telas em 360 px com fonte em 200%, `printers_accessibility_test.dart` | diretrizes verificadas; VoiceOver e TalkBack **não verificados** |
+
+## Encerramento
+
+**Status:** `completed` · **Arquivada em:** 28/12/2026
+
+Revalidação em 28/12/2026, no commit `832e28a`: `tool/check.sh` (formato, análise sem apontamentos, 623 testes) e `flutter test --tags contract` (31, Supabase local), todos verdes.
+
+O usuário confirmou em 28/12/2026 que fez as verificações que o registro da T008 deixava abertas, e que passaram: conferência cruzada com o web (CA-M004-01), A1 Mini do banco completada (CA-M004-05) e, no aparelho, VoiceOver, TalkBack e 360 px com fonte em 200% (CA-M003-07). Os aparelhos e as versões não foram registrados.
