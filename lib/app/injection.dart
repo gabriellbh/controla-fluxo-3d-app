@@ -4,10 +4,14 @@ import 'package:injectable/injectable.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/log.dart';
+import '../features/auth/data/auth_datasource.dart';
+import '../features/auth/data/auth_repository_impl.dart';
+import '../features/auth/domain/auth_repository.dart';
 import '../features/connection/data/health_connection_repository.dart';
 import '../features/connection/domain/connection_repository.dart';
 import '../infrastructure/http/timeout_client.dart';
 import '../infrastructure/session/secure_session_storage.dart';
+import '../infrastructure/supabase/revocation_detector.dart';
 import '../infrastructure/supabase/supabase_module.dart';
 import 'env.dart';
 import 'injection.config.dart';
@@ -31,11 +35,15 @@ abstract class AppModule {
   @lazySingleton
   SecureSessionStorage sessionStorage() => SecureSessionStorage();
 
+  @lazySingleton
+  RevocationDetector revocation(http.Client client) =>
+      RevocationDetector(client);
+
   @preResolve
   @lazySingleton
   Future<SupabaseClient> supabase(
     AppEnv env,
-    http.Client client,
+    RevocationDetector client,
     SecureSessionStorage storage,
   ) => startSupabase(
     url: env.supabaseUrl,
@@ -43,6 +51,10 @@ abstract class AppModule {
     httpClient: client,
     storage: storage,
   );
+
+  @lazySingleton
+  AuthRepository auth(SupabaseClient client, RevocationDetector revocation) =>
+      AuthRepositoryImpl(AuthDatasource(client), revocation);
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

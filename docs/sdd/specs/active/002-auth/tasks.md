@@ -26,9 +26,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `CheckAccess` repassa `sessionExpired`; o `SessionCubit` trata.
 
 ## T003 — Dados e contrato
-**Situação:** Pendente · **Depende de:** T001, T002 · **Cobre:** CA-M002-01, 02, 05, PM2 · **Plano:** §7
+**Situação:** Concluída · **Depende de:** T001, T002 · **Cobre:** CA-M002-01, 02, 05, PM2 · **Plano:** §7
 - Datasource, repositório e testes de contrato com contas do CLI: ativa, desativada e inexistente.
 - **Pronto quando:** os três casos dão o mesmo erro, a senha atual errada é recusada pelo servidor, a nova funciona, e o resultado da PM2 está em `architecture.md`.
+
+**Registro:**
+- Arquivos: `lib/features/auth/data/{auth_datasource,auth_repository_impl}.dart`, `lib/infrastructure/supabase/revocation_detector.dart`, `lib/app/injection.dart`, `test/features/auth/`, `test/contract/{auth_contract_test.dart,create_test_user.sh}`, `architecture.md`.
+- `test/contract/create_test_user.sh` (Supabase local) e `flutter test --tags contract`: 11 verdes. `tool/check.sh`: verde.
+- Desvio do plano: não há `profile_dto.dart`; o repositório lê só o `name`.
+- Acréscimo: `RevocationDetector`. O `gotrue` apaga a sessão na renovação recusada e descarta o motivo, o que mostraria "sessão expirada" para conta desativada (CA-M002-03). Conferido no Supabase local em 28/12/2026: a renovação de usuário banido responde 400 `user_banned`.
+- CA-M002-01: as contas de teste são criadas pela API de administração local, e não pelo CLI do web, cujo `.env` pode apontar para a produção. A entrada simultânea no web real **não foi verificada**.
 
 ## T004 — Estado da sessão e rotas
 **Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M002-03, 04, 08, 09, RN-M002-02, RN-M002-03 · **Plano:** §5, §6

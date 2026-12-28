@@ -13,10 +13,14 @@
 import 'package:controla_fluxo_3d/app/env.dart' as _i574;
 import 'package:controla_fluxo_3d/app/injection.dart' as _i369;
 import 'package:controla_fluxo_3d/core/log.dart' as _i246;
+import 'package:controla_fluxo_3d/features/auth/domain/auth_repository.dart'
+    as _i447;
 import 'package:controla_fluxo_3d/features/connection/domain/connection_repository.dart'
     as _i156;
 import 'package:controla_fluxo_3d/infrastructure/session/secure_session_storage.dart'
     as _i124;
+import 'package:controla_fluxo_3d/infrastructure/supabase/revocation_detector.dart'
+    as _i50;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
@@ -42,13 +46,22 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i246.AppLog>(),
       ),
     );
+    gh.lazySingleton<_i50.RevocationDetector>(
+      () => appModule.revocation(gh<_i519.Client>()),
+    );
     await gh.lazySingletonAsync<_i454.SupabaseClient>(
       () => appModule.supabase(
         gh<_i574.AppEnv>(),
-        gh<_i519.Client>(),
+        gh<_i50.RevocationDetector>(),
         gh<_i124.SecureSessionStorage>(),
       ),
       preResolve: true,
+    );
+    gh.lazySingleton<_i447.AuthRepository>(
+      () => appModule.auth(
+        gh<_i454.SupabaseClient>(),
+        gh<_i50.RevocationDetector>(),
+      ),
     );
     return this;
   }

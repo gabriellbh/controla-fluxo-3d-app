@@ -1,7 +1,13 @@
 import 'account.dart';
 
-/// A sessão acabou sem a pessoa pedir: expirou ou o servidor a recusou.
-enum AuthEvent { sessionEnded }
+/// A sessão acabou sem a pessoa pedir.
+enum AuthEvent {
+  /// Expirou ou o servidor a recusou.
+  sessionEnded,
+
+  /// A conta foi desativada.
+  accessRevoked,
+}
 
 /// Toda falha sai como `AppError`.
 abstract interface class AuthRepository {
