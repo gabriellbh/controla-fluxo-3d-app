@@ -62,9 +62,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - A repetição do cliente é desligada na T006 (`retryEnabled: false`).
 
 ## T006 — Cliente Supabase e paginação
-**Situação:** Pendente · **Depende de:** T003, T005 · **Cobre:** RF-M001-11 · **Plano:** §7
+**Situação:** Concluída · **Depende de:** T003, T005 · **Cobre:** RF-M001-11 · **Plano:** §7
 - `supabase_module.dart`, `page.dart` e injeção.
 - **Pronto quando:** os casos de `page.test.ts` do web passam, inclusive página além do fim, total que muda e item repetido.
+
+**Registro (27/12/2026)**
+- Arquivos: `lib/core/page_result.dart`, `lib/infrastructure/supabase/page.dart`, `supabase_module.dart`, `test/infrastructure/page_test.dart`.
+- `tool/check.sh`: código 0, com os casos de `page.test.ts` do web. A injeção (`lib/app/injection.dart`) entra no commit da T008.
+- **Desvio:** usa `SupabaseClient` direto, sem `Supabase.initialize`, que guardaria a sessão fora do armazenamento seguro. A sessão fica em memória até a 002.
 
 ## T007 — Provar o decimal exato
 **Situação:** Pendente · **Depende de:** T004, T006 · **Cobre:** CA-M001-02, PM1 · **Plano:** §10
