@@ -74,9 +74,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh` verde: cada situação da §5, resposta fora de ordem, repetido e rolagem ao voltar do detalhe.
 
 ## T007 — Base de formulário e detalhe
-**Situação:** Pendente · **Depende de:** T004, T005 · **Cobre:** RF-M003-03, 04, 21, RN-M003-02 a 04 · **Plano:** §7
+**Situação:** Concluída (28/12/2026) · **Depende de:** T004, T005 · **Cobre:** RF-M003-03, 04, 21, RN-M003-02 a 04 · **Plano:** §7
 - Formulário de amostra, só no desenvolvimento.
 - **Pronto quando:** há teste para cada situação da §6 da spec, os envios duplos são bloqueados, e "Continuar vendo" seguido de salvar repete o conflito.
+
+**Registro**
+- Arquivos: `lib/shared/forms/` (`record_form_cubit.dart`, `record_form_scaffold.dart`, `record_detail_cubit.dart`, `record_detail_scaffold.dart`), `lib/app/sample/`, `areas.dart` (`appAreas(forms)`), `test/shared/forms/`.
+- Contrato para as features: `V` são os valores lidos, em um record; campo numérico guarda o `ParseResult`. `save` devolve o `id` e lança `AppError`; `reload` devolve valores e versão.
+- A amostra aparece em "Mais" só no desenvolvimento, com botões que provocam sem rede, resposta perdida, nome repetido, demora, alteração e exclusão "pelo web".
+- Textos dos diálogos de conflito e de resultado desconhecido: os do design.
+- `tool/check.sh` verde, com cada situação da §6 sobre a amostra.
 
 ## T008 — Conexão e retorno do segundo plano
 **Situação:** Pendente · **Depende de:** T006, T007 · **Cobre:** RF-M003-19, RF-M003-20, CA-M003-04 · **Plano:** §8

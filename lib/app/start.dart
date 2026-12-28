@@ -24,7 +24,7 @@ Future<Widget> buildApp(AppEnv env) async {
       connection: getIt(),
       isProduction: env.isProduction,
       serverUrl: env.supabaseUrl,
-      areas: appAreas,
+      areas: appAreas(getIt()),
     ),
   );
 }

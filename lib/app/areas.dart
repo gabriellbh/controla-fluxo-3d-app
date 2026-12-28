@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/open_forms.dart';
 import 'area_routes.dart';
 import 'dev_tools.dart';
 import 'gallery/component_gallery_page.dart';
+import 'sample/sample_area.dart';
 import 'theme/app_icons.dart';
 
 enum AreaPlace { tab, more }
@@ -36,7 +38,7 @@ class AppArea {
 }
 
 /// Na ordem da barra inferior e de "Mais" (RF-M003-01).
-final appAreas = <AppArea>[
+List<AppArea> appAreas(OpenForms forms) => [
   if (devTools)
     AppArea(
       path: Routes.gallery,
@@ -45,4 +47,5 @@ final appAreas = <AppArea>[
       place: AreaPlace.more,
       builder: (context) => const ComponentGalleryPage(),
     ),
+  if (devTools) sampleArea(forms),
 ];
