@@ -11,8 +11,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `lib/features/materials/domain/`, `core/records.dart` (`RecordInfo` e `RecordTarget`; o plano citava `RecordInfo` como já existente), `core/page_result.dart` (`ListFilters` e `ListQuery`, para o domínio não depender de `shared/`), `test/features/materials/roll_rules_test.dart`. `tool/check.sh`: 517 testes verdes, análise limpa. Desvio: a branch `feat/005-materials` partiu de `feat/003-app-shell-ui`, porque `develop` ainda não tem as specs 002 e 003.
 
 ## T002 — Dados dos tipos
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M005-06, PM7 · **Plano:** §3, §4
+**Situação:** Concluída · **Depende de:** T001 · **Cobre:** RF-M005-06, PM7 · **Plano:** §3, §4
 - **Pronto quando:** o contrato cobre listar com contagem, criar, renomear sem mudar a data do custo, nome repetido e exclusão recusada. O resultado da PM7 está em `architecture.md`.
+
+**Registro:** arquivos: `materials/data/material_type_*`, `infrastructure/supabase/record_access.dart` (tradução de erros, sessão expirada e conferência de zero linhas, comum aos cadastros), `test/contract/contract_client.dart` e `material_type_contract_test.dart`. Contrato: 6 verdes no Supabase local. PM7 resolvida.
 
 ## T003 — Dados dos rolos
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M005-02, CA-M005-03, CA-M005-05 · **Plano:** §3, §4

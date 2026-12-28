@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
-    "mtime": 1798465756.5794148,
-    "seen": 1798466079.254209,
-    "ast_hash": "4971296e9f24ffc4015c64b7c6bcacd8",
+    "mtime": 1798478728.4091103,
+    "seen": 1798478762.037518,
+    "ast_hash": "f455423905f4d9f97f4027fc49c6a881",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/plan.md": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/tasks.md": {
-    "mtime": 1798478653.5458581,
-    "seen": 1798478656.006561,
-    "ast_hash": "9ab670742759d763f8ca1978ec729290",
+    "mtime": 1798478759.6896915,
+    "seen": 1798478762.037524,
+    "ast_hash": "27b76dd8db904e25feaafa1b1b71ea51",
     "semantic_hash": ""
   },
   "docs/web/sdd/constitution.md": {
@@ -2925,6 +2925,48 @@
     "mtime": 1798478337.4745128,
     "seen": 1798478656.006571,
     "ast_hash": "4c88cc5ed2538656f4adc9ded24ad256",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/data/material_type_datasource.dart": {
+    "mtime": 1798478716.0324655,
+    "seen": 1798478762.0373492,
+    "ast_hash": "36dcabb68b2ce1a1271a2b9ef04f75fd",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/data/material_type_dto.dart": {
+    "mtime": 1798478716.0331125,
+    "seen": 1798478762.03735,
+    "ast_hash": "68b37a5b02a824d4f9820387c6476492",
+    "semantic_hash": ""
+  },
+  "lib/features/materials/data/material_type_repository_impl.dart": {
+    "mtime": 1798478715.715756,
+    "seen": 1798478762.037351,
+    "ast_hash": "cd79e3a4ae31e4028559b1231cc734e5",
+    "semantic_hash": ""
+  },
+  "lib/infrastructure/supabase/record_access.dart": {
+    "mtime": 1798478716.0547957,
+    "seen": 1798478762.037368,
+    "ast_hash": "3b6df7d2096b7e298b617438be82697c",
+    "semantic_hash": ""
+  },
+  "test/contract/contract_client.dart": {
+    "mtime": 1798478716.1728785,
+    "seen": 1798478762.0374248,
+    "ast_hash": "f77bed27f0c1ba4d4523e14cc9641317",
+    "semantic_hash": ""
+  },
+  "test/contract/material_type_contract_test.dart": {
+    "mtime": 1798478728.3486657,
+    "seen": 1798478762.037429,
+    "ast_hash": "8f492d1752cf6672051f5c417c06f552",
+    "semantic_hash": ""
+  },
+  "test/features/materials/material_type_dto_test.dart": {
+    "mtime": 1798478728.8442516,
+    "seen": 1798478762.03745,
+    "ast_hash": "c3afd7e0a6f4130e6fe172923a814cbd",
     "semantic_hash": ""
   }
 }
