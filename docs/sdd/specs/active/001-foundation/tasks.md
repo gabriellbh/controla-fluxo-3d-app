@@ -16,9 +16,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Bloqueio:** disco cheio. `flutter build apk --debug` e `flutter build ios --simulator --debug` falharam com `No space left on device`; o emulador Android pede 7,4 GB livres. Falta provar que o aplicativo abre nos dois sistemas.
 
 ## T002 — Comandos e regras de arquitetura
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M001-02, RN-M001-02 · **Plano:** §3, §6
+**Situação:** Concluída · **Depende de:** T001 · **Cobre:** RF-M001-02, RN-M001-02 · **Plano:** §3, §6
 - `tool/check.sh` (formato, análise e testes), `gen.sh`; `test/architecture/` com `double` e fronteiras de importação.
 - **Pronto quando:** um `double` ou uma importação proibida, postos de propósito, reprovam o teste.
+
+**Registro (27/12/2026)**
+- Arquivos: `tool/check.sh`, `tool/gen.sh`, `dart_test.yaml`, `test/architecture/`.
+- `tool/check.sh`: código 0. Um `double` posto de propósito em `lib/` reprovou o teste; `double` e importações proibidas também têm casos no próprio teste.
+- `gen.sh` é exercitado na T006, quando há código a gerar.
 
 ## T003 — Ambientes
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** RF-M001-04 a 07, RN-M001-01 · **Plano:** §4

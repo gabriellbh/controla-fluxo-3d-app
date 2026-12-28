@@ -1,0 +1,81 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'rules.dart';
+
+Map<String, String> _libSources() => {
+  for (final file in Directory(
+    'lib',
+  ).listSync(recursive: true).whereType<File>())
+    if (file.path.endsWith('.dart') && !isGenerated(file.path))
+      file.path.replaceAll(r'\', '/'): file.readAsStringSync(),
+};
+
+void main() {
+  group('lib/', () {
+    test('RN-M001-02: não usa double nem num fora do visual', () {
+      expect(doubleViolations(_libSources()), isEmpty);
+    });
+
+    test('RF-M001-01: respeita as fronteiras de importação', () {
+      expect(importViolations(_libSources()), isEmpty);
+    });
+  });
+
+  group('a verificação reprova', () {
+    for (final line in [
+      'double price = 1;',
+      'num? weight;',
+      'final x = value.toDouble();',
+      "final y = double.parse('1.5');",
+      r"final z = '${double.tryParse(a)}';",
+    ]) {
+      test('RN-M001-02: $line', () {
+        expect(doubleViolations({'lib/core/a.dart': line}), isNotEmpty);
+      });
+    }
+
+    test('RN-M001-02: ignora comentário, texto e pasta visual', () {
+      expect(
+        doubleViolations({
+          'lib/core/a.dart': "// double\n/* num */\nfinal s = 'double num';",
+          'lib/app/theme/a.dart': 'double gap = 8;',
+          'lib/shared/components/a.dart': 'double fraction = 0.5;',
+        }),
+        isEmpty,
+      );
+    });
+
+    for (final MapEntry(key: path, value: source) in {
+      'lib/features/a/domain/x.dart': "import 'package:flutter/material.dart';",
+      'lib/features/b/domain/x.dart': "import 'dart:convert';",
+      'lib/features/c/domain/x.dart': "import '../data/y.dart';",
+      'lib/features/d/presentation/x.dart':
+          "import 'package:supabase_flutter/supabase_flutter.dart';",
+      'lib/features/materials/data/x.dart':
+          "import '../../printers/domain/y.dart';",
+      'lib/features/e/data/x.dart': 'final a = getIt<A>();',
+      'lib/core/x.dart': "import 'package:decimal/decimal.dart';",
+    }.entries) {
+      test('RF-M001-01: $path com $source', () {
+        expect(importViolations({path: source}), isNotEmpty);
+      });
+    }
+
+    test('RF-M001-01: aceita as importações permitidas', () {
+      expect(
+        importViolations({
+          'lib/core/decimal_math.dart':
+              "import 'package:decimal/decimal.dart';",
+          'lib/features/a/data/x.dart':
+              "import 'package:supabase_flutter/supabase_flutter.dart';",
+          'lib/features/printers/domain/x.dart':
+              "import '../../materials/domain/y.dart';",
+          'lib/app/injection.dart': 'final getIt = GetIt.instance;',
+        }),
+        isEmpty,
+      );
+    });
+  });
+}
