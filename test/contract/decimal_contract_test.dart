@@ -17,6 +17,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'test_host.dart';
+
 Map<String, dynamic> _config(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
@@ -33,8 +35,7 @@ void main() {
   setUpAll(() async {
     final env = _config('config/dev.json');
     final url = env['SUPABASE_URL'] as String;
-    // Teste nunca toca a produção.
-    expect(Uri.parse(url).host, anyOf('127.0.0.1', 'localhost'));
+    expectTestSupabase(url);
 
     client = buildSupabaseClient(
       url: url,

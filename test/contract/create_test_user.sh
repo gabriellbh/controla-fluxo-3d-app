@@ -1,23 +1,31 @@
 #!/bin/sh
-# Cria as contas dos testes de contrato no Supabase LOCAL do repositório web e
-# grava o acesso em config/contract.json (fora do Git).
-# Uso: test/contract/create_test_user.sh [caminho do repositório web]
+# Cria as contas dos testes de contrato e grava o acesso em config/contract.json
+# (fora do Git).
+# Uso, no Supabase LOCAL: test/contract/create_test_user.sh [repositório web]
+# Uso, no projeto de TESTE hospedado, uma vez e na sua máquina:
+#   SUPABASE_TEST_URL=... SUPABASE_TEST_SECRET_KEY=... test/contract/create_test_user.sh
 #
 # Não use o CLI do web para isto: o .env dele pode apontar para a produção.
-# A chave secreta local é lida na hora e não é gravada em lugar nenhum.
+# A chave secreta não é gravada em lugar nenhum nem vai para o GitHub.
 set -eu
 cd "$(dirname "$0")/../.."
-web=${1:-../controla-fluxo-3d}
 
-status=$(cd "$web" && npx --no-install supabase status -o env 2>/dev/null)
-value() { printf '%s\n' "$status" | sed -n "s/^$1=\"\{0,1\}\([^\"]*\)\"\{0,1\}\$/\1/p"; }
-url=$(value API_URL)
-secret=$(value SECRET_KEY)
-case "$url" in
-  http://127.0.0.1:* | http://localhost:*) ;;
-  *) echo "Recusado: o Supabase encontrado não é local ($url)." >&2; exit 1 ;;
-esac
-[ -n "$secret" ] || { echo "Supabase local parado?" >&2; exit 1; }
+if [ -n "${SUPABASE_TEST_URL:-}" ]; then
+  url=${SUPABASE_TEST_URL%/}
+  secret=${SUPABASE_TEST_SECRET_KEY:-}
+  [ -n "$secret" ] || { echo "Informe SUPABASE_TEST_SECRET_KEY." >&2; exit 1; }
+else
+  web=${1:-../controla-fluxo-3d}
+  status=$(cd "$web" && npx --no-install supabase status -o env 2>/dev/null)
+  value() { printf '%s\n' "$status" | sed -n "s/^$1=\"\{0,1\}\([^\"]*\)\"\{0,1\}\$/\1/p"; }
+  url=$(value API_URL)
+  secret=$(value SECRET_KEY)
+  case "$url" in
+    http://127.0.0.1:* | http://localhost:*) ;;
+    *) echo "Recusado: o Supabase encontrado não é local ($url)." >&2; exit 1 ;;
+  esac
+  [ -n "$secret" ] || { echo "Supabase local parado?" >&2; exit 1; }
+fi
 
 stamp=$(date +%s)
 password=$(openssl rand -hex 16)
@@ -37,7 +45,7 @@ create() {
   [ -n "$id" ] || { echo "Não foi possível criar a conta $1." >&2; exit 1; }
   call /rest/v1/profiles \
     "{\"id\":\"$id\",\"name\":\"Contract Test\",\"status\":\"$2\"}" >/dev/null
-  echo "Conta $1 criada no Supabase local."
+  echo "Conta $1 criada em $url."
 }
 
 email="contract-$stamp@example.test"

@@ -43,7 +43,7 @@ A produção usa `config/prod.json`, com o endereço `https` do projeto hospedad
 
 ## Testes de contrato
 
-Rodam só na máquina, contra o Supabase **local**:
+Na máquina, contra o Supabase **local**:
 
 ```sh
 test/contract/create_test_user.sh   # uma vez; grava config/contract.json
@@ -51,6 +51,18 @@ flutter test --tags contract
 ```
 
 Não crie a conta de teste pelo CLI do web: o `.env` dele pode apontar para a produção.
+
+No CI, o job `contract` usa um projeto Supabase **hospedado só para teste**, nunca o de produção. As migrations dele são aplicadas pelo repositório web. PR vindo de fork não roda esse job.
+
+Preparo, uma vez (a chave secreta fica só na sua máquina):
+
+```sh
+SUPABASE_TEST_URL=https://PROJETO-DE-TESTE.supabase.co SUPABASE_TEST_SECRET_KEY=sb_secret_... \
+  test/contract/create_test_user.sh
+gh secret set SUPABASE_TEST_ACCOUNTS < config/contract.json
+gh secret set SUPABASE_TEST_URL              # o mesmo endereço
+gh secret set SUPABASE_TEST_PUBLISHABLE_KEY  # sb_publishable_...
+```
 
 ## Goldens
 
