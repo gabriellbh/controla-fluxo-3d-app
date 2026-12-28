@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/003-app-shell-ui/tasks.md": {
-    "mtime": 1798466458.288766,
-    "seen": 1798466461.7332108,
-    "ast_hash": "8557c8b4ec43c4e9bb29354f18c14cc6",
+    "mtime": 1798466563.3202012,
+    "seen": 1798466566.739419,
+    "ast_hash": "20ba31a6889e2cd30460601a49e98c26",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/plan.md": {
@@ -2577,6 +2577,36 @@
     "mtime": 1798466167.053202,
     "seen": 1798466461.7331479,
     "ast_hash": "1be2dcc0f3c0e979b487e30bf5253f76",
+    "semantic_hash": ""
+  },
+  "lib/core/sao_paulo.dart": {
+    "mtime": 1798466507.837912,
+    "seen": 1798466566.739274,
+    "ast_hash": "21f4f27795351d71e64ab5f7723bd330",
+    "semantic_hash": ""
+  },
+  "lib/shared/format/formats.dart": {
+    "mtime": 1798466522.415774,
+    "seen": 1798466566.739331,
+    "ast_hash": "9d66c7bd8e9a9607424a367b92bb0ab6",
+    "semantic_hash": ""
+  },
+  "lib/shared/format/spoken.dart": {
+    "mtime": 1798466507.8417578,
+    "seen": 1798466566.7393322,
+    "ast_hash": "10bf923c51cf6744b5f39185ae5a1f2c",
+    "semantic_hash": ""
+  },
+  "test/fixtures/web_formats.json": {
+    "mtime": 1798466491.0685742,
+    "seen": 1798466566.7393641,
+    "ast_hash": "3724c7d5fb958461c42c34eed9c5d857",
+    "semantic_hash": ""
+  },
+  "test/shared/format/formats_test.dart": {
+    "mtime": 1798466538.55011,
+    "seen": 1798466566.739375,
+    "ast_hash": "8cd45d0284bf6afaeed92c22237276bc",
     "semantic_hash": ""
   }
 }

@@ -28,8 +28,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Pacote de produção: APKs de release arm64 de `prod` e `dev`; textos que só existem na galeria aparecem no `libapp.so` de `dev` e não no de `prod`. No iOS, não verificado.
 
 ## T003 — Formatos
-**Situação:** Pendente · **Depende de:** 001 · **Cobre:** CA-M003-08, RF-003-07 · **Plano:** §4
+**Situação:** Concluída (28/12/2026) · **Depende de:** 001 · **Cobre:** CA-M003-08, RF-003-07 · **Plano:** §4
 - **Pronto quando:** todos os vetores do web passam com o aparelho em pt-BR e em inglês, e há teste para o texto falado.
+
+**Registro**
+- Arquivos: `lib/shared/format/formats.dart`, `spoken.dart`, `lib/core/sao_paulo.dart`, `test/fixtures/web_formats.json`, `test/shared/format/formats_test.dart`.
+- Vetores: entradas de `format.test.ts` do web e saídas geradas pelo `format.ts` dele no Node, com o espaço não separável.
+- `tool/check.sh` verde: todos os vetores com o aparelho em pt-BR e em inglês, e o texto falado.
+- São Paulo com deslocamento fixo de −3 h: não há horário de verão desde 2019. Se voltar, muda só `sao_paulo.dart`.
 
 ## T004 — Campos
 **Situação:** Pendente · **Depende de:** T002, T003 · **Cobre:** RF-M003-15 a 18, RF-M003-22, CA-M003-02 · **Plano:** §5
