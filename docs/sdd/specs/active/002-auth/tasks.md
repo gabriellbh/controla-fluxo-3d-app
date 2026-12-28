@@ -101,4 +101,5 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - 28/12/2026: `tool/check.sh` com 329 testes verdes; contrato com 11 verdes no Supabase local; APK `dev` e pacote do simulador iOS compilam.
 - Aparelho: POCO X8 Pro, Android 17. A instalação por USB foi recusada (`INSTALL_FAILED_USER_RESTRICTED`); falta liberar no aparelho. Nenhum critério foi conferido nele ainda.
 - O contrato rodou numa cópia do projeto, porque o `config/dev.json` passou a apontar para um projeto hospedado; o arquivo não foi usado nem alterado.
+- 28/12/2026, POCO X8 Pro (Android 17): instalação liberada. Conferido: a tela de login abre, e a senha errada mostra "E-mail ou senha inválidos." mantendo o e-mail (parte da CA-M002-02); sem sessão e sem servidor, aparece a tela de banco fora do ar. O login válido **não foi concluído**: os campos receberam texto que não veio do teste, e a automação foi interrompida.
 
