@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798487249.4252574,
-    "seen": 1798487783.272633,
-    "ast_hash": "398084ecabad3a1d73834567e7e34a67",
+    "mtime": 1798488363.7141252,
+    "seen": 1798488381.2967591,
+    "ast_hash": "c1082269caecf570eb1a8464ebfe0323",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/tasks.md": {
-    "mtime": 1798488034.5228677,
-    "seen": 1798488041.335818,
-    "ast_hash": "4d450962b5094f0f05274c60036b75df",
+    "mtime": 1798488363.6416452,
+    "seen": 1798488381.296793,
+    "ast_hash": "92b028d5833c7d2e07be5f9eb3e4e101",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/plan.md": {
@@ -3501,6 +3501,30 @@
     "mtime": 1798487969.5174446,
     "seen": 1798488041.335448,
     "ast_hash": "00a4c09288ebb669c2496bb5cbf51d92",
+    "semantic_hash": ""
+  },
+  "lib/features/pricing/domain/allocate.dart": {
+    "mtime": 1798488050.0406716,
+    "seen": 1798488381.2924821,
+    "ast_hash": "e81b87ae8b25b42593ec799812e2697c",
+    "semantic_hash": ""
+  },
+  "lib/features/pricing/domain/sale.dart": {
+    "mtime": 1798488050.765918,
+    "seen": 1798488381.292685,
+    "ast_hash": "ce4231aa963021eb99ceb64da6eda9dc",
+    "semantic_hash": ""
+  },
+  "test/features/pricing/allocate_test.dart": {
+    "mtime": 1798488042.4218369,
+    "seen": 1798488381.294612,
+    "ast_hash": "80fa9129cc72d99ccb81fa48b2200246",
+    "semantic_hash": ""
+  },
+  "test/features/pricing/sale_test.dart": {
+    "mtime": 1798488041.869721,
+    "seen": 1798488381.294636,
+    "ast_hash": "c7c178be7f355936e8f60abf1456d7df",
     "semantic_hash": ""
   }
 }

@@ -36,9 +36,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `price.dart`, `price_test.dart` e `reference_example_test.dart`, com os casos de `price.test.ts` e `referenceExample.test.ts`. O web confere texto formatado; aqui se comparam os números arredondados. Testes escritos antes e falhando. `flutter test test/features/pricing`: 134 verdes; análise limpa.
 
 ## T005 — Venda e rateio
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M007-01, RN-M007-07, CA-M007-03 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M007-01, RN-M007-07, CA-M007-03 · **Plano:** §5
 - **Pronto quando:** os casos de `sale.test.ts` e `allocate.test.ts` passam, e um empate com mais de 32 itens fica com os primeiros.
 - **Commit:** `feat(pricing): calcula venda e rateio [T005]`
+- **Registro (28/12/2026):** `allocate.dart`, `sale.dart`, `allocate_test.dart` e `sale_test.dart`, com os casos de `allocate.test.ts` e `sale.test.ts`; empate com 40 itens fica com os 10 primeiros. Ficaram de fora os casos `not_integer` e `not_a_number`. Testes escritos antes e falhando. `tool/check.sh`: formato e análise limpos, 813 testes verdes.
 
 ## T006 — Vetores de paridade
 **Situação:** Pendente · **Depende de:** W001, T003, T004, T005 · **Cobre:** RF-M007-03, RN-M007-04, CA-M007-01, 04, 06, 08 · **Plano:** §3, §6
