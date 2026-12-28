@@ -24,9 +24,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `lib/features/pricing/domain/` (`pricing`, `precision`, `validation`, `rules_version`) e `test/features/pricing/`. Testes escritos antes e falhando. `flutter test test/features/pricing`: 57 verdes; análise limpa. A T001 da 006 entrou pelo merge do commit `98ba8b1`, decidido pelo usuário.
 
 ## T003 — Custo do lote
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M007-01, CA-M007-02 (custo) · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M007-01, CA-M007-02 (custo) · **Plano:** §5
 - **Pronto quando:** os casos de `batchCost.test.ts` passam, e o exemplo da 007 dá `10.20210526315789473684`.
 - **Commit:** `feat(pricing): calcula custo do lote [T003]`
+- **Registro (28/12/2026):** `batch_cost.dart` e `batch_cost_test.dart`, com os casos de `batchCost.test.ts`; o exemplo da 007 dá `10.20210526315789473684`. O teste de imutabilidade do web não foi portado (entradas são `final`). `flutter test test/features/pricing`: 79 verdes; análise limpa.
 
 ## T004 — Preço
 **Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M007-01, CA-M007-02 · **Plano:** §5
