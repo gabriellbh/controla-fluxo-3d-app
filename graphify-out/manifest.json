@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/002-auth/tasks.md": {
-    "mtime": 1798462607.2403126,
-    "seen": 1798462608.819485,
-    "ast_hash": "c6c2e4be25a5a285bb2efe76ca0f1d8a",
+    "mtime": 1798462669.0048356,
+    "seen": 1798462670.8792489,
+    "ast_hash": "97a749a914cd4f92cb990768e5ffb0b9",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/003-app-shell-ui/plan.md": {
@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "lib/app/router.dart": {
-    "mtime": 1798462563.526789,
-    "seen": 1798462608.819367,
-    "ast_hash": "a4306f25bc7d2ca80360317a94d200ff",
+    "mtime": 1798462648.0073297,
+    "seen": 1798462670.8791192,
+    "ast_hash": "0f9bc23c0be54a0681ed337916c4d45a",
     "semantic_hash": ""
   },
   "lib/core/page_result.dart": {
@@ -2361,6 +2361,24 @@
     "mtime": 1798462592.9355567,
     "seen": 1798462608.8194292,
     "ast_hash": "a1fbe169473092d48863d99bf60683af",
+    "semantic_hash": ""
+  },
+  "lib/features/auth/presentation/password/change_password_cubit.dart": {
+    "mtime": 1798462647.9773233,
+    "seen": 1798462670.879144,
+    "ast_hash": "ffab54719d813a450c1b879552dfbd12",
+    "semantic_hash": ""
+  },
+  "lib/features/auth/presentation/password/change_password_page.dart": {
+    "mtime": 1798462648.27474,
+    "seen": 1798462670.879145,
+    "ast_hash": "d9a33d0fbb07b6bf0792860a57db598c",
+    "semantic_hash": ""
+  },
+  "test/features/auth/change_password_test.dart": {
+    "mtime": 1798462648.340036,
+    "seen": 1798462670.879183,
+    "ast_hash": "7ec02ba9842e2975e5e4ac5ff97aa342",
     "semantic_hash": ""
   }
 }

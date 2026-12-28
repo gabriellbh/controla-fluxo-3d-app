@@ -72,9 +72,14 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - "Trocar senha" leva a uma rota criada na T007.
 
 ## T007 — Trocar senha
-**Situação:** Pendente · **Depende de:** T003, T006 · **Cobre:** RF-M002-06 · **Plano:** §7, §8
+**Situação:** Concluída · **Depende de:** T003, T006 · **Cobre:** RF-M002-06 · **Plano:** §7, §8
 - Tela cheia; fechar com campo preenchido pergunta antes de descartar.
 - **Pronto quando:** cada mensagem aparece no campo certo, e `unknownResult` mostra o texto próprio.
+
+**Registro:**
+- Arquivos: `lib/features/auth/presentation/password/{change_password_cubit,change_password_page}.dart`, `lib/app/router.dart`, `test/features/auth/change_password_test.dart`.
+- `tool/check.sh`: 319 verdes, com 360 px e fonte em 200%.
+- Enviando, a tela não fecha. Nova senha e repetição são conferidas no envio.
 
 ## T008 — Sessão expirada sobre o formulário
 **Situação:** Pendente · **Depende de:** T007 · **Cobre:** RF-M002-07, CA-M002-08 · **Plano:** §5, §6, §8

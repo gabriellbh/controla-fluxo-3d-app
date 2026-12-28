@@ -9,6 +9,8 @@ import '../features/auth/domain/auth_repository.dart';
 import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/login/login_cubit.dart';
 import '../features/auth/presentation/login/login_page.dart';
+import '../features/auth/presentation/password/change_password_cubit.dart';
+import '../features/auth/presentation/password/change_password_page.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/auth/presentation/splash_page.dart';
 import '../features/connection/domain/connection_repository.dart';
@@ -71,6 +73,19 @@ GoRouter buildRouter({
       path: Routes.more,
       builder: (context, state) => _PerAccount(
         child: MorePage(forms: forms, passwordRoute: Routes.password),
+      ),
+    ),
+    GoRoute(
+      path: Routes.password,
+      pageBuilder: (context, state) => MaterialPage(
+        key: state.pageKey,
+        fullscreenDialog: true,
+        child: _PerAccount(
+          child: BlocProvider(
+            create: (_) => ChangePasswordCubit(auth),
+            child: ChangePasswordPage(forms: forms),
+          ),
+        ),
       ),
     ),
   ],
