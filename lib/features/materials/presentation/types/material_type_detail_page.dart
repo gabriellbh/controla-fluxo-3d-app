@@ -13,6 +13,7 @@ import '../../../../shared/components/components.dart';
 import '../../../../shared/format/authorship.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/format/spoken.dart';
+import '../../../../shared/forms/in_use_dialog.dart';
 import '../../../../shared/forms/record_detail_cubit.dart';
 import '../../../../shared/forms/record_detail_scaffold.dart';
 import '../../domain/material_type.dart';
@@ -111,20 +112,12 @@ class _MaterialTypeDetailPageState extends State<MaterialTypeDetailPage> {
         case AppErrorCode.notFound:
           _leave('Este registro foi excluído.');
         case AppErrorCode.inUse:
-          await showCfDialog<void>(
+          await showInUseDialog(
             context,
             title: '${type.name} não pode ser excluído',
-            content: const Text(
-              'Este tipo está em uso por rolos ou impressoras, inclusive '
-              'arquivados, e não pode ser excluído.',
-            ),
-            actions: (dialog) => [
-              CfButton(
-                label: 'Voltar',
-                variant: CfButtonVariant.secondary,
-                onPressed: () => Navigator.pop(dialog),
-              ),
-            ],
+            message:
+                'Este tipo está em uso por rolos ou impressoras, inclusive '
+                'arquivados, e não pode ser excluído.',
           );
         case _:
           setState(() => _error = error.message);

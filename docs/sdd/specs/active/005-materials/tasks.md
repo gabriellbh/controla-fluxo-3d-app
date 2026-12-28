@@ -48,8 +48,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `presentation/rolls/type_picker_sheet.dart` (escolha e criação na mesma folha), `roll_form_page.dart` (tipo excluído mantém o digitado e relê as opções). `tool/check.sh`: 554 verdes.
 
 ## T008 — Detalhe do rolo e ações
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M005-05, RF-M005-07, CA-M005-05 · **Plano:** §4, §5
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M005-05, RF-M005-07, CA-M005-05 · **Plano:** §4, §5
 - **Pronto quando:** os testes cobrem arquivar, reativar, excluir, recusa com e sem "Arquivar rolo", custo padrão com e sem valor atual, já igual e com conflito.
+
+**Registro:** arquivos: `presentation/rolls/roll_detail_page.dart`, `roll_detail_cubit.dart`, `shared/forms/record_action.dart` (uma ação por vez), `in_use_dialog.dart`, `RecordDetailScaffold.titleOf`. `tool/check.sh` verde.
 
 ## T009 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T008 · **Cobre:** CA-M005-08, CA-M003-03, 04, 06, 07

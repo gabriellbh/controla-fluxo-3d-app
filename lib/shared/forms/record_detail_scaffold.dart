@@ -21,11 +21,15 @@ class RecordDetailScaffold<T> extends StatelessWidget {
     required this.onBack,
     required this.builder,
     this.actions = const [],
+    this.titleOf,
     super.key,
   });
 
   final RecordDetailCubit<T> cubit;
   final String title;
+
+  /// Título que vem do registro; [title] vale enquanto ele não chega.
+  final String Function(T record)? titleOf;
 
   /// Como "Não foi possível carregar o material".
   final String errorTitle;
@@ -55,7 +59,9 @@ class RecordDetailScaffold<T> extends StatelessWidget {
           appBar: AppBar(
             title: AppMaxTextScale(
               max: AppTextScale.header,
-              child: Text(title),
+              child: Text(
+                record == null ? title : titleOf?.call(record) ?? title,
+              ),
             ),
             actions: record == null ? null : actions,
           ),
