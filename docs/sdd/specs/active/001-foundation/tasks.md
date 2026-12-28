@@ -77,9 +77,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Pronto quando:** os valores voltam idênticos por tabela e por função. O resultado é registrado em `architecture.md`. **Se falhar, parar e avisar**: as demais specs dependem disto.
 
 ## T008 — Tela de conexão
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M001-06, 09, 10 · **Plano:** §8
+**Situação:** Bloqueada · **Depende de:** T006 · **Cobre:** RF-M001-06, 09, 10 · **Plano:** §8
 - `features/connection/`, rota `/` e tela de configuração inválida.
 - **Pronto quando:** há teste de widget para cada situação da §6 da spec e, com o Supabase local parado e religado, "Tentar novamente" reconecta (CA-M001-04). Pedir autorização antes de parar os contêineres.
+
+**Registro (27/12/2026)**
+- Arquivos: `lib/features/connection/`, `lib/app/app.dart`, `router.dart`, `injection.dart`, `injection.config.dart`, `lib/main.dart`, `test/features/connection/`.
+- `tool/gen.sh` e `tool/check.sh`: código 0. Testes de widget para as cinco situações e 10 goldens (390 px e 360 px com fonte em 200%).
+- Goldens **aprovados pelo usuário** em 27/12/2026 como visual provisório (tema do Material; o do design chega na 003). Têm a marca `golden`, valem no macOS e ficam fora da integração contínua.
+- **Pendente (manual, no aparelho físico):** CA-M001-04, com o Supabase local parado e religado (pedir autorização antes de parar os contêineres).
 
 ## T009 — GitHub Actions
 **Situação:** Pendente · **Depende de:** T002, T003 · **Cobre:** RF-M001-03 · **Plano:** §9

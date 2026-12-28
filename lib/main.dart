@@ -1,3 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-void main() => runApp(const MaterialApp(home: Scaffold()));
+import 'app/app.dart';
+import 'app/env.dart';
+import 'app/injection.dart';
+import 'app/router.dart';
+import 'features/connection/presentation/invalid_config_page.dart';
+
+void main() {
+  final AppEnv env;
+  try {
+    env = AppEnv.parse(
+      environment: const String.fromEnvironment('APP_ENV'),
+      supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
+      publishableKey: const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY'),
+      flavor: appFlavor,
+    );
+  } on EnvError catch (error) {
+    runApp(InvalidConfigApp(home: InvalidConfigPage(variable: error.variable)));
+    return;
+  }
+  configureDependencies(env);
+  runApp(App(router: buildRouter()));
+}
