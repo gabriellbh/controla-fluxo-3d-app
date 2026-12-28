@@ -1,6 +1,6 @@
 # 006 — Configurações e canais de venda
 
-**Status:** `in_validation` · **Aprovada em:** 28/12/2026 · **Depende de:** 003 e 004 · **Entrada:** [M006](../../../../prompts/006-settings-sales-channels.md) · **Web:** [006](../../../../web/sdd/specs/archive/2026/006-settings-sales-channels/spec.md)
+**Status:** `completed` · **Arquivada em:** 28/12/2026 · **Aprovada em:** 28/12/2026 · **Depende de:** 003 e 004 · **Entrada:** [M006](../../../../../prompts/006-settings-sales-channels.md) · **Web:** [006](../../../../../web/sdd/specs/archive/2026/006-settings-sales-channels/spec.md)
 
 ## 1. Objetivo
 
@@ -23,7 +23,7 @@ Toda conta ativa pode tudo aqui. A linha de parâmetros e os canais iniciais já
 
 ## 3. Dados
 
-Campos e limites da [§4 da 006 do web](../../../../web/sdd/specs/archive/2026/006-settings-sales-channels/spec.md#4-dados), sem mudança. Em resumo:
+Campos e limites da [§4 da 006 do web](../../../../../web/sdd/specs/archive/2026/006-settings-sales-channels/spec.md#4-dados), sem mudança. Em resumo:
 
 | Formulário | Campo | Obrigatório | Regra |
 | --- | --- | --- | --- |
@@ -95,15 +95,15 @@ O último item vem do design e não existe no web (§8, ponto 1). Outros canais 
 
 | Tela | Rota | Design |
 | --- | --- | --- |
-| Configurações | `/settings` | [Configuracoes](../../../../design-controla-fluxo-3d/telas/6-cadastros/Configuracoes.png) |
-| Energia | `/settings/energy` | [ConfigEnergia](../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigEnergia.png) |
-| Manutenção | `/settings/maintenance` | [ConfigManutencao](../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigManutencao.png) |
-| Mão de obra | `/settings/labor` | [ConfigMaoDeObra](../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigMaoDeObra.png) |
-| Produção | `/settings/production` | [ConfigProducao](../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigProducao.png) |
-| Canais | `/settings/channels` | [Canais](../../../../design-controla-fluxo-3d/telas/6-cadastros/Canais.png) |
+| Configurações | `/settings` | [Configuracoes](../../../../../design-controla-fluxo-3d/telas/6-cadastros/Configuracoes.png) |
+| Energia | `/settings/energy` | [ConfigEnergia](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigEnergia.png) |
+| Manutenção | `/settings/maintenance` | [ConfigManutencao](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigManutencao.png) |
+| Mão de obra | `/settings/labor` | [ConfigMaoDeObra](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigMaoDeObra.png) |
+| Produção | `/settings/production` | [ConfigProducao](../../../../../design-controla-fluxo-3d/telas/6-cadastros/ConfigProducao.png) |
+| Canais | `/settings/channels` | [Canais](../../../../../design-controla-fluxo-3d/telas/6-cadastros/Canais.png) |
 | Detalhe do canal | `/settings/channels/:id` | sem desenho: segue o detalhe da impressora |
 | Novo canal | `/settings/channels/new` | mesma da edição |
-| Editar canal | `/settings/channels/:id/edit` | [CanalEditar](../../../../design-controla-fluxo-3d/telas/6-cadastros/CanalEditar.png) |
+| Editar canal | `/settings/channels/:id/edit` | [CanalEditar](../../../../../design-controla-fluxo-3d/telas/6-cadastros/CanalEditar.png) |
 
 Os formulários aceitam `?focus=<campo>`. Ao salvar, voltam à tela que os abriu; canal novo abre o detalhe.
 

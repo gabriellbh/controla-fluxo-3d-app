@@ -1,5 +1,7 @@
 # 006 — Tarefas
 
+**Status:** `completed` · **Arquivada em:** 28/12/2026
+
 [Spec](spec.md) · [Plano](plan.md) · Branch `feat/006-settings-sales-channels` · Um commit por tarefa
 
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
@@ -64,20 +66,20 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `PrintersDeps` e `PrinterDetailCubit` leem `SettingsRepository`; `printer_maintenance_test.dart`. Em `printer_detail_test.dart` (004), a expectativa "Usa o valor geral de manutenção." virou "Geral, não configurada", como pede a RF-M006-08. `flutter analyze` sem avisos; `flutter test --exclude-tags contract`: 698 verdes.
 
 ## T010 — Validação
-**Situação:** Concluída, com verificações manuais **não realizadas** · **Depende de:** T001 a T009 · **Cobre:** todos os critérios
+**Situação:** Concluída · **Depende de:** T001 a T009 · **Cobre:** todos os critérios
 - `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
 - Em aparelho, com o web aberto no mesmo banco local: CA-M006-03 e CA-M006-04 nos dois sistemas, leitor de tela e 360 px com fonte em 200%.
 - **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
 - **Commit:** `docs(sdd): registra validação da 006 [T010]`
 - **Registro (28/12/2026):** `settings_accessibility_test.dart` (diretrizes de toque, rótulo e contraste). `tool/check.sh`: formato e análise sem avisos, 699 testes verdes. `flutter test --tags contract` no Supabase local: 44 verdes. `graphify update .`. Um teste temporário confirmou que a injeção real resolve os repositórios; foi apagado.
-- **Aparelho:** nada foi executado em aparelho ou simulador. O simulador iOS disponível não iniciou (`Invalid argument`) e não há AVD Android.
+- **Aparelho (na T010):** nada foi executado em aparelho ou simulador. O simulador iOS disponível não iniciou (`Invalid argument`) e não há AVD Android.
 
 | Critério | Evidência automatizada (28/12/2026) | Verificação manual |
 | --- | --- | --- |
 | CA-M006-01 | `category_forms_test`, `settings_rules_test` | — |
 | CA-M006-02 | `channel_rules_test`, `channel_form_test`, contrato dos canais | — |
-| CA-M006-03 | contrato dos parâmetros (versão antiga em outra categoria) | **Não verificado** com o web aberto |
-| CA-M006-04 | contrato dos canais, `channel_form_test` | **Não verificado** no web |
+| CA-M006-03 | contrato dos parâmetros (versão antiga em outra categoria) | Confirmada pelo usuário em 28/12/2026; aparelho não registrado |
+| CA-M006-04 | contrato dos canais, `channel_form_test` | Confirmada pelo usuário em 28/12/2026; aparelho não registrado |
 | CA-M006-05 | `category_forms_test`, contrato dos parâmetros | — |
 | CA-M006-06 (parte) | `settings_overview_test` | A volta à simulação é da M008 |
 | CA-M006-07 | `category_forms_test`, `settings_rules_test` | — |
@@ -85,7 +87,9 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 | CA-M006-09 | contrato dos canais, `channel_detail_test`, `settings_overview_test` | — |
 | CA-M006-10 | `channel_form_test`, contrato dos canais | — |
 | CA-M006-11 | `settings_overview_test` | — |
-| CA-M006-12 | `settings_overview_test` (360 px, 200%), `settings_accessibility_test` | **Não verificado** em aparelho, VoiceOver e TalkBack |
+| CA-M006-12 | `settings_overview_test` (360 px, 200%), `settings_accessibility_test` | Confirmada pelo usuário em 28/12/2026; aparelho não registrado |
+
+- **Arquivamento (28/12/2026):** no commit `bd9bee8`, `tool/check.sh` com formato e análise sem avisos e 699 testes verdes; `flutter test --tags contract` no Supabase local com 44 verdes. O usuário confirmou que CA-M006-03, CA-M006-04 (com o web) e CA-M006-12 (360 px, 200% e leitor de tela) passaram, sem informar os aparelhos.
 
 **Ajustes em relação ao plano e ao design**
 

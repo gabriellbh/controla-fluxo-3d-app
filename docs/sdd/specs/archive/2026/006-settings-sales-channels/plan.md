@@ -103,7 +103,7 @@ Os testes de contrato guardam os parâmetros e o canal padrão e os restauram no
 
 ## 7. Decisões
 
-Registradas em [`architecture.md`](../../../project/architecture.md) em 28/12/2026.
+Registradas em [`architecture.md`](../../../../project/architecture.md) em 28/12/2026.
 
 | ID | Decisão | Motivo |
 | --- | --- | --- |
