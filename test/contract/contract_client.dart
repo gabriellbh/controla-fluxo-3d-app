@@ -41,15 +41,19 @@ Future<String> createSimulation(
   required String materialType,
   String? roll,
   String? printer,
+  String? channel,
 }) async {
   final printerId =
       printer ??
       (await client.from('printers').select('id').limit(1).single())['id'];
-  final channel = (await client
+  // Sem canal pedido, o mais antigo: um de outro teste pode sumir no meio.
+  final sales = await client
       .from('sales_channels')
       .select('id, name')
+      .match(channel == null ? <String, Object>{} : {'id': channel})
+      .order('created_at', ascending: true)
       .limit(1)
-      .single());
+      .single();
   return await client.rpc<String>(
     'create_simulation',
     params: {
@@ -58,8 +62,8 @@ Future<String> createSimulation(
         'status': 'under_review',
         'printer_id': printerId,
         'printer_name': 'contract',
-        'sales_channel_id': channel['id'],
-        'sales_channel_name': channel['name'],
+        'sales_channel_id': sales['id'],
+        'sales_channel_name': sales['name'],
         'pieces': 4,
         'print_minutes': 90,
         'average_power_w': '80.00',

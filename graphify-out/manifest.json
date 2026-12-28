@@ -2916,9 +2916,9 @@
     "semantic_hash": ""
   },
   "test/contract/contract_client.dart": {
-    "mtime": 1798486790.9781742,
-    "seen": 1798487176.568036,
-    "ast_hash": "4cf58130161d8be99f332d86dffddbfc",
+    "mtime": 1798487226.4572797,
+    "seen": 1798487280.7884128,
+    "ast_hash": "68310c9129ebc1edea484f6b0d6bf42b",
     "semantic_hash": ""
   },
   "test/contract/material_type_contract_test.dart": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798487163.685815,
-    "seen": 1798487176.568408,
-    "ast_hash": "fc6160e4696346e6da0650a5541afa6b",
+    "mtime": 1798487277.8932168,
+    "seen": 1798487280.788552,
+    "ast_hash": "b37833f654227396ab97572d90d852a3",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3429,6 +3429,30 @@
     "mtime": 1798486790.9270966,
     "seen": 1798487176.568502,
     "ast_hash": "aa5017098adaab5a030392573e1102c2",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/data/channel_datasource.dart": {
+    "mtime": 1798487257.388024,
+    "seen": 1798487280.78826,
+    "ast_hash": "31194e2f7a2a2728e9495d6069cf2758",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/data/channel_dto.dart": {
+    "mtime": 1798487227.518713,
+    "seen": 1798487280.788262,
+    "ast_hash": "4eeb1e89859db99ac04db57888080024",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/data/channel_repository_impl.dart": {
+    "mtime": 1798487226.2524192,
+    "seen": 1798487280.788264,
+    "ast_hash": "7632d454ec36636f9618983ae22ada22",
+    "semantic_hash": ""
+  },
+  "test/contract/channel_contract_test.dart": {
+    "mtime": 1798487227.5719998,
+    "seen": 1798487280.788411,
+    "ast_hash": "fcda381cc48e35b0e5b4535a3c032542",
     "semantic_hash": ""
   }
 }
