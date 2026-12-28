@@ -92,8 +92,8 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - A folha não fecha por arrasto, e não fecha enquanto envia.
 
 ## T009 — Validação
-**Situação:** Concluída · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 07, PM3
-- Em aparelho ou simulador dos dois sistemas: `user disable` com o aplicativo aberto, reabertura em modo avião, gerenciador de senha e reinstalação no iOS.
+**Situação:** Concluída · **Depende de:** T001 a T008 · **Cobre:** CA-M002-01, 03 a 06 (CA-M002-07 e PM3 adiados em 28/12/2026)
+- Em aparelho ou simulador dos dois sistemas: `user disable` com o aplicativo aberto, reabertura em modo avião e gerenciador de senha. A reinstalação no iOS saiu desta entrega.
 - **Pronto quando:** cada critério tem evidência com data e aparelho, o que não pôde ser conferido está escrito como **não verificado**, e o índice está em `in_validation`.
 
 **Registro:**
@@ -112,16 +112,22 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - 28/12/2026: o usuário tocou com o dedo em "Trocar senha", e o campo e "Mostrar" responderam. A falha anterior era da automação por `adb`; a T007 não é reaberta. O restante da T009 será conferido à mão pelo usuário.
 - 28/12/2026, **verificação manual relatada pelo usuário** no POCO X8 Pro (Android 17): "teste realizado no device físico e tudo ok", com a tarefa aprovada por ele. Sem detalhe por passo. As contas preparadas para o roteiro não registraram login no banco local, então não há evidência própria do que foi exercitado.
 - 28/12/2026, validação final: `tool/check.sh` com 329 verdes; `flutter test --tags contract` com 11 verdes no Supabase local.
+- 28/12/2026, **verificação manual relatada pelo usuário** na conferência de arquivamento: CA-M002-01 (conta criada pelo CLI entra no aplicativo e no web ao mesmo tempo) e CA-M002-05 (senha trocada no aplicativo funciona no web) "testei e funcionou". Sem detalhe de aparelho ou ambiente.
+- 28/12/2026, decisão do usuário: **adiar o iOS** (CA-M002-07 e PM3), que não foi testado. Depende de revisão da `spec.md` pelo `spec-flutter-planner`.
+- 28/12/2026, conferência de arquivamento (commit `62fd419`): `tool/check.sh` com 329 verdes; `flutter test --tags contract` com 11 verdes no Supabase local.
+- 28/12/2026, revisão da spec pelo `spec-flutter-planner`: CA-M002-07 e PM3 saem dos critérios desta entrega como **adiados e não verificados**. Onde serão cobrados ficou em aberto naquela revisão (spec §9).
+- 28/12/2026, decisão do usuário: o CA-M002-07 e a PM3 serão cobrados na M015.
+- 28/12/2026: funcionalidade **`completed`** e arquivada, com aprovação do usuário.
 
 | Critério | Evidência |
 | --- | --- |
-| CA-M002-01 | contrato (dois clientes). Entrada simultânea no web e conta criada pelo CLI: **não verificadas** |
+| CA-M002-01 | contrato (dois clientes); conta criada pelo CLI e entrada simultânea no web pelo relato do usuário |
 | CA-M002-02 | contrato e widget; senha errada também no aparelho |
 | CA-M002-03 | widget e unitário; aparelho pelo relato do usuário |
 | CA-M002-04 | widget; aparelho sem servidor (automação) e relato do usuário |
-| CA-M002-05 | contrato e widget; aparelho pelo relato do usuário. No web: **não verificada** |
+| CA-M002-05 | contrato e widget; aparelho e web pelo relato do usuário |
 | CA-M002-06 | widget; aparelho pelo relato do usuário |
-| CA-M002-07 | **não verificada** (iOS fora dos testes) |
+| CA-M002-07 | **adiado, não verificado** (iOS); fora desta entrega |
 | CA-M002-08 | widget. Aparelho: **não verificada** (não estava no roteiro) |
-| PM3 | **não verificada** (iOS) |
+| PM3 | **adiada, não verificada** (iOS); fora desta entrega |
 
