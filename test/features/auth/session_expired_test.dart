@@ -130,7 +130,7 @@ void main() {
       throw const AppError(AppErrorCode.sessionExpired);
     });
     await open(tester);
-    await tester.tap(find.byType(CloseButton).last);
+    await tester.tap(find.byTooltip('Fechar').last);
     await tester.pumpAndSettle();
     expect(find.text(_title), findsNothing);
     expectKept(tester);
@@ -144,7 +144,7 @@ void main() {
   testWidgets('RF-M002-09: fechar a folha e depois o formulário leva ao '
       'login', (tester) async {
     await open(tester);
-    await tester.tap(find.byType(CloseButton).last);
+    await tester.tap(find.byTooltip('Fechar').last);
     await tester.pumpAndSettle();
     await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();

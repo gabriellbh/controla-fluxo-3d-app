@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../app/theme/app_icons.dart';
+import '../../../shared/components/components.dart';
 import 'connection_cubit.dart';
 import 'status_layout.dart';
 
@@ -18,13 +20,9 @@ class ConnectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget retry() => FilledButton(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      ),
+    Widget retry() => CfButton(
+      label: 'Tentar novamente',
       onPressed: context.read<ConnectionCubit>().check,
-      child: const Text('Tentar novamente'),
     );
 
     return BlocBuilder<ConnectionCubit, ConnectionStatus>(
@@ -34,7 +32,7 @@ class ConnectionPage extends StatelessWidget {
           busy: true,
         ),
         ConnectionStatus.connected => StatusLayout(
-          icon: Icons.check_circle_outline,
+          icon: AppIcons.done,
           title: 'Conectado',
           lines: [
             isProduction ? 'Produção' : 'Desenvolvimento',
@@ -42,7 +40,7 @@ class ConnectionPage extends StatelessWidget {
           ],
         ),
         ConnectionStatus.unavailable => StatusLayout(
-          icon: Icons.storage,
+          icon: AppIcons.database,
           title: 'Não foi possível conectar ao banco de dados',
           lines: const [
             'Se continuar, peça ao administrador para verificar se o projeto '
@@ -51,7 +49,7 @@ class ConnectionPage extends StatelessWidget {
           actions: [retry()],
         ),
         ConnectionStatus.outdated => StatusLayout(
-          icon: Icons.settings_backup_restore,
+          icon: AppIcons.databaseOutdated,
           title: 'O banco de dados precisa ser atualizado',
           lines: const [
             'Fale com o administrador. As outras áreas do aplicativo '
@@ -59,9 +57,10 @@ class ConnectionPage extends StatelessWidget {
           ],
           actions: [
             retry(),
-            TextButton(
+            CfButton(
+              label: 'Voltar',
+              variant: CfButtonVariant.text,
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('Voltar'),
             ),
           ],
         ),

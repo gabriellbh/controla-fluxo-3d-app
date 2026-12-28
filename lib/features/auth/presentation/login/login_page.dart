@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_dimens.dart';
+import '../../../../app/theme/app_typography.dart';
+import '../../../../shared/components/components.dart';
 import '../auth_widgets.dart';
 import '../session_cubit.dart';
 import 'login_cubit.dart';
@@ -33,51 +37,54 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final c = context.colors;
     final session = context.watch<SessionCubit>().state;
     final notice = session is SessionSignedOut ? session.notice : null;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            AppSpacing.xxl + AppSpacing.xxl,
+            AppSpacing.xl,
+            AppSpacing.xl,
+          ),
           child: BlocBuilder<LoginCubit, LoginState>(
             builder: (context, state) => AutofillGroup(
               // Só o sucesso oferece guardar a senha.
               onDisposeAction: AutofillContextAction.cancel,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.xl,
                 children: [
-                  if (notice != null && !state.attempted) ...[
-                    MessageBox(notice.message, isError: false),
-                    const SizedBox(height: 24),
-                  ],
-                  Text('Controla Fluxo 3D', style: text.headlineSmall),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Entre com a conta do sistema web.',
-                    style: text.bodyLarge,
+                  if (notice != null && !state.attempted)
+                    CfNote(kind: CfNoteKind.info, message: notice.message),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: AppSpacing.xs,
+                    children: [
+                      Text(
+                        'Controla Fluxo 3D',
+                        style: AppText.headline.copyWith(color: c.text),
+                      ),
+                      Text(
+                        'Entre com a conta do sistema web.',
+                        style: AppText.body.copyWith(color: c.textSecondary),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 24),
-                  if (state.failure case final failure?) ...[
-                    MessageBox(failure),
-                    const SizedBox(height: 24),
-                  ],
-                  TextField(
+                  if (state.failure case final failure?)
+                    CfNote(kind: CfNoteKind.error, message: failure),
+                  CfField(
+                    label: 'E-mail',
                     controller: _email,
+                    placeholder: 'voce@exemplo.com',
                     keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.next,
                     autocorrect: false,
                     readOnly: state.busy,
                     autofillHints: const [AutofillHints.username],
-                    decoration: InputDecoration(
-                      labelText: 'E-mail',
-                      hintText: 'voce@exemplo.com',
-                      border: const OutlineInputBorder(),
-                      errorText: state.emailError,
-                      errorMaxLines: 4,
-                    ),
+                    error: state.emailError,
                   ),
-                  const SizedBox(height: 24),
                   PasswordField(
                     controller: _password,
                     label: 'Senha',
@@ -85,16 +92,14 @@ class _LoginPageState extends State<LoginPage> {
                     enabled: !state.busy,
                     onSubmitted: _submit,
                   ),
-                  const SizedBox(height: 24),
-                  SubmitButton(
+                  CfButton(
                     label: 'Entrar',
-                    busy: state.busy,
+                    loading: state.busy,
                     onPressed: _submit,
                   ),
-                  const SizedBox(height: 16),
                   Text(
                     'Esqueceu a senha? Fale com o administrador.',
-                    style: text.bodyMedium,
+                    style: AppText.support.copyWith(color: c.textSecondary),
                     textAlign: TextAlign.center,
                   ),
                 ],

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:controla_fluxo_3d/app/more/more_page.dart';
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
 import 'package:controla_fluxo_3d/features/auth/presentation/password/change_password_page.dart';
+import 'package:controla_fluxo_3d/shared/components/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -14,7 +15,10 @@ const _current = 'Senha atual';
 const _next = 'Nova senha';
 const _again = 'Repita a nova senha';
 
-Finder field(String label) => find.widgetWithText(TextField, label);
+Finder field(String label) => find.descendant(
+  of: find.widgetWithText(CfField, label),
+  matching: find.byType(TextField),
+);
 
 Future<void> openPassword(WidgetTester tester, SessionHarness h) async {
   await pumpApp(tester, h);
@@ -34,7 +38,7 @@ Future<void> fill(
 }
 
 Future<void> send(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(FilledButton, 'Trocar senha'));
+  await tester.tap(find.widgetWithText(CfButton, 'Trocar senha'));
   await tester.pump();
 }
 
@@ -52,8 +56,10 @@ void main() {
           .thenThrow(AppError(code));
 
   /// A mensagem está dentro do campo com este rótulo.
-  Finder under(String label, String message) =>
-      find.descendant(of: field(label), matching: find.text(message));
+  Finder under(String label, String message) => find.descendant(
+    of: find.widgetWithText(CfField, label),
+    matching: find.text(message),
+  );
 
   testWidgets('RF-M002-06: tela cheia com os textos do design', (tester) async {
     await openPassword(tester, h);
@@ -157,7 +163,14 @@ void main() {
     await fill(tester);
     await send(tester);
     expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      tester
+          .widget<TextButton>(
+            find.descendant(
+              of: find.byType(CfButton),
+              matching: find.byType(TextButton),
+            ),
+          )
+          .onPressed,
       isNull,
     );
     await tester.tap(find.byType(CloseButton));

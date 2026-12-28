@@ -6,6 +6,7 @@ library;
 
 import 'dart:io';
 
+import 'package:controla_fluxo_3d/app/theme/app_theme.dart';
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
 import 'package:controla_fluxo_3d/features/connection/presentation/invalid_config_page.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +32,10 @@ Future<void> _loadFonts() async {
 
   await load('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf']);
   await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
+  await (FontLoader('packages/lucide_icons_flutter/Lucide')..addFont(
+        rootBundle.load('packages/lucide_icons_flutter/assets/lucide.ttf'),
+      ))
+      .load();
 }
 
 void main() {
@@ -62,7 +67,11 @@ void main() {
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
         await tester.pumpWidget(
-          MaterialApp(debugShowCheckedModeBanner: false, home: build()),
+          MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: buildAppTheme(),
+            home: build(),
+          ),
         );
         await tester.pump(const Duration(milliseconds: 400));
 

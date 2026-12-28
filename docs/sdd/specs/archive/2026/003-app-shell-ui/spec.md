@@ -1,6 +1,6 @@
 # 003 — Navegação, interface e padrões comuns
 
-**Status:** `planned` · **Depende de:** 001, 002 e design aprovado em 27/12/2026 · **Entrada:** [M003](../../../../prompts/003-app-shell-ui.md) · **Web:** [003](../../../../web/sdd/specs/archive/2026/003-app-shell-ui/spec.md)
+**Status:** `completed` · **Arquivada em:** 28/12/2026 · **Depende de:** 001, 002 e design aprovado em 27/12/2026 · **Entrada:** [M003](../../../../../prompts/003-app-shell-ui.md) · **Web:** [003](../../../../../web/sdd/specs/archive/2026/003-app-shell-ui/spec.md)
 
 ## 1. Objetivo
 
@@ -29,7 +29,7 @@ Consequência: ao fim desta spec, o aplicativo mostra só "Mais", com a conta e,
 
 ## 4. Aparência
 
-- **RF-M003-07** — Tema único, com os [tokens](../../../../design-controla-fluxo-3d/tokens.md). Nenhuma tela define cor ou tamanho.
+- **RF-M003-07** — Tema único, com os [tokens](../../../../../design-controla-fluxo-3d/tokens.md). Nenhuma tela define cor ou tamanho.
 - **RF-M003-08** — A partir de 360 px e com fonte em até 200%, sem cortar valor. Limites de ampliação: valor principal 150%, cabeçalho 140%, barra 115%.
 - **RF-M003-09** — Galeria com todos os componentes e estados, só no desenvolvimento.
 
@@ -95,12 +95,12 @@ Horas e minutos vazios são "não informado"; um só vazio vale zero.
 | Situação | Conteúdo | Design |
 | --- | --- | --- |
 | Salvando | Botão bloqueado, com andamento; a tela não fecha | — |
-| Falha | "O … não foi salvo. O que você digitou continua aqui." e "Tentar salvar de novo" | [FalhaSalvar](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/FalhaSalvar.png) |
-| Resultado desconhecido | Diálogo: não sabemos se foi salvo; ver a lista ou voltar ao formulário | [ResultadoDesconhecido](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/ResultadoDesconhecido.png) |
-| Conflito | "Outra pessoa alterou este registro", "Recarregar" e "Continuar vendo" | [Conflito](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Conflito.png) |
+| Falha | "O … não foi salvo. O que você digitou continua aqui." e "Tentar salvar de novo" | [FalhaSalvar](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/FalhaSalvar.png) |
+| Resultado desconhecido | Diálogo: não sabemos se foi salvo; ver a lista ou voltar ao formulário | [ResultadoDesconhecido](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/ResultadoDesconhecido.png) |
+| Conflito | "Outra pessoa alterou este registro", "Recarregar" e "Continuar vendo" | [Conflito](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/Conflito.png) |
 | Excluído durante a edição | "Este registro foi excluído." e volta à lista | — |
-| Sair alterado | "Sair sem salvar?", "Continuar editando" e "Descartar e sair" | [SairSemSalvar](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/SairSemSalvar.png) |
-| Registro inexistente | "… não existe mais", "Pode ter sido excluído por outra pessoa." e volta à lista | [DetalheInexistente](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/DetalheInexistente.png) |
+| Sair alterado | "Sair sem salvar?", "Continuar editando" e "Descartar e sair" | [SairSemSalvar](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/SairSemSalvar.png) |
+| Registro inexistente | "… não existe mais", "Pode ter sido excluído por outra pessoa." e volta à lista | [DetalheInexistente](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/DetalheInexistente.png) |
 
 ## 7. Conexão e dados
 
@@ -126,17 +126,17 @@ Horas e minutos vazios são "não informado"; um só vazio vale zero.
 
 ## 10. Critérios de aceite
 
-| ID | Critério | Provado aqui | Por inteiro |
-| --- | --- | --- | --- |
-| CA-M003-01 | As oito áreas do web em até dois toques a partir do Início | lista de áreas com áreas falsas | M013 |
-| CA-M003-02 | Digitar `1234,5` mostra `R$ 1.234,50` e grava 1234,50, também com o aparelho em inglês | sim | aqui |
-| CA-M003-03 | Conflito entre web e aplicativo, nas duas ordens | formulário de amostra | 005 |
-| CA-M003-04 | Em modo avião, salvar não mostra sucesso e mantém o digitado | formulário de amostra | 005 |
-| CA-M003-05 | O sistema encerra o aplicativo, e o rascunho é oferecido na volta | gravação e leitura do rascunho | M008 |
-| CA-M003-06 | Cadastro concluído só com leitor de tela | formulário de amostra | 005 |
-| CA-M003-07 | Em 360 px e fonte em 200%, nenhum valor cortado | todos os componentes | cada spec |
-| CA-M003-08 | Formatos iguais aos do web para a mesma lista | sim | aqui |
+| ID | Critério | Provado aqui | Por inteiro | Resultado em 28/12/2026 |
+| --- | --- | --- | --- | --- |
+| CA-M003-01 | As oito áreas do web em até dois toques a partir do Início | lista de áreas com áreas falsas | M013 | Automatizado, com áreas falsas (`shell_test`). Não visto em aparelho |
+| CA-M003-02 | Digitar `1234,5` mostra `R$ 1.234,50` e grava 1234,50, também com o aparelho em inglês | sim | aqui | Automatizado com o aparelho em `en_US` (`fields_test`). Digitação em aparelho: verificada pelo usuário (Android e iOS) |
+| CA-M003-03 | Conflito entre web e aplicativo, nas duas ordens | formulário de amostra | 005 | Automatizado no formulário de amostra (`record_form_test`). Contra o web real: 005 |
+| CA-M003-04 | Em modo avião, salvar não mostra sucesso e mantém o digitado | formulário de amostra | 005 | Automatizado com falha simulada (`record_form_test`). Modo avião em aparelho: verificado pelo usuário (Android e iOS) |
+| CA-M003-05 | O sistema encerra o aplicativo, e o rascunho é oferecido na volta | gravação e leitura do rascunho | M008 | Gravação e leitura automatizadas (`file_draft_store_test`). Oferta na volta: M008 |
+| CA-M003-06 | Cadastro concluído só com leitor de tela | formulário de amostra | 005 | Rótulos, alvos, contraste e cadastro só por ações de acessibilidade (`record_form_test`). TalkBack e VoiceOver: verificados pelo usuário |
+| CA-M003-07 | Em 360 px e fonte em 200%, nenhum valor cortado | todos os componentes | cada spec | Automatizado em 360 px e 200% (`gallery_test`, `record_form_test`). Não conferido à parte em aparelho |
+| CA-M003-08 | Formatos iguais aos do web para a mesma lista | sim | aqui | Automatizado contra vetores do `format.ts` do web (`formats_test`) |
 
 ## 11. Pontos confirmados
 
-As 13 [decisões do design](../../../../design-controla-fluxo-3d/decisoes.md) e rascunho só em simulação e venda, em 27/12/2026. A regra do ponto digitado resolve a diferença entre a M003 e o web: um teclado em inglês só oferece o ponto. Não há pendência de requisito.
+As 13 [decisões do design](../../../../../design-controla-fluxo-3d/decisoes.md) e rascunho só em simulação e venda, em 27/12/2026. A regra do ponto digitado resolve a diferença entre a M003 e o web: um teclado em inglês só oferece o ponto. Não há pendência de requisito.

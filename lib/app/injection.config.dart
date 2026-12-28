@@ -12,7 +12,9 @@
 
 import 'package:controla_fluxo_3d/app/env.dart' as _i574;
 import 'package:controla_fluxo_3d/app/injection.dart' as _i369;
+import 'package:controla_fluxo_3d/core/draft_store.dart' as _i170;
 import 'package:controla_fluxo_3d/core/log.dart' as _i246;
+import 'package:controla_fluxo_3d/core/network_signals.dart' as _i295;
 import 'package:controla_fluxo_3d/core/open_forms.dart' as _i984;
 import 'package:controla_fluxo_3d/core/session_signals.dart' as _i507;
 import 'package:controla_fluxo_3d/features/auth/domain/auth_repository.dart'
@@ -29,6 +31,8 @@ import 'package:controla_fluxo_3d/infrastructure/session/secure_session_storage.
     as _i124;
 import 'package:controla_fluxo_3d/infrastructure/supabase/revocation_detector.dart'
     as _i50;
+import 'package:controla_fluxo_3d/shared/connection/connection_status_cubit.dart'
+    as _i935;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
@@ -42,23 +46,32 @@ extension GetItInjectableX on _i174.GetIt {
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
-    gh.lazySingleton<_i519.Client>(() => appModule.httpClient());
+    gh.lazySingleton<_i295.NetworkSignals>(() => appModule.networkSignals());
     gh.lazySingleton<_i124.SecureSessionStorage>(
       () => appModule.sessionStorage(),
     );
     gh.lazySingleton<_i507.SessionSignals>(() => appModule.sessionSignals());
     gh.lazySingleton<_i984.OpenForms>(() => appModule.openForms());
     gh.lazySingleton<_i1042.LocalData>(() => appModule.localData());
+    gh.lazySingleton<_i170.DraftStore>(
+      () => appModule.drafts(gh<_i1042.LocalData>()),
+    );
     gh.lazySingleton<_i246.AppLog>(() => appModule.log(gh<_i574.AppEnv>()));
+    gh.lazySingleton<_i519.Client>(
+      () => appModule.httpClient(gh<_i295.NetworkSignals>()),
+    );
+    gh.lazySingleton<_i935.ConnectionStatusCubit>(
+      () => appModule.connectionStatus(gh<_i295.NetworkSignals>()),
+    );
+    gh.lazySingleton<_i50.RevocationDetector>(
+      () => appModule.revocation(gh<_i519.Client>()),
+    );
     gh.lazySingleton<_i156.ConnectionRepository>(
       () => appModule.connection(
         gh<_i574.AppEnv>(),
         gh<_i519.Client>(),
         gh<_i246.AppLog>(),
       ),
-    );
-    gh.lazySingleton<_i50.RevocationDetector>(
-      () => appModule.revocation(gh<_i519.Client>()),
     );
     await gh.lazySingletonAsync<_i454.SupabaseClient>(
       () => appModule.supabase(
