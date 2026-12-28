@@ -93,8 +93,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Pendente (manual, no aparelho físico):** CA-M001-04, com o Supabase local parado e religado (pedir autorização antes de parar os contêineres).
 
 ## T009 — GitHub Actions
-**Situação:** Pendente · **Depende de:** T002, T003 · **Cobre:** RF-M001-03 · **Plano:** §9
+**Situação:** Bloqueada · **Depende de:** T002, T003 · **Cobre:** RF-M001-03 · **Plano:** §9
 - **Pronto quando:** o `check.yml` passa em um envio real, e um teste quebrado de propósito em branch o reprova. O envio exige autorização do usuário.
+
+**Registro (27/12/2026)**
+- Arquivo: `.github/workflows/check.yml` (actions: checkout v7, setup-java v6, flutter-action v2). Os goldens também ficam fora (só valem no macOS).
+- YAML lido sem erro. **Nunca executado:** falta autorização do usuário para o envio, e depois a prova com um teste quebrado em branch.
 
 ## T010 — Validação e documentação
 **Situação:** Pendente · **Depende de:** T001 a T009 · **Cobre:** CA-M001-01, CA-M001-03
