@@ -62,9 +62,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - `tool/check.sh` verde: 432 testes, com as oito áreas falsas.
 
 ## T006 — Base de lista
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M003-10 a 14, RN-M003-01, RNF-M003-03 · **Plano:** §6
+**Situação:** Concluída (28/12/2026) · **Depende de:** T002 · **Cobre:** RF-M003-10 a 14, RN-M003-01, RNF-M003-03 · **Plano:** §6
 - `RecordChanges`, `PagedListCubit`, `PagedListView` e folha de filtros.
 - **Pronto quando:** há teste para cada situação da §5 da spec, resposta fora de ordem, repetido e rolagem mantida ao voltar do detalhe.
+
+**Registro**
+- Arquivos: `lib/shared/lists/` (`paged_list_cubit.dart`, `paged_list_view.dart`, `list_search_field.dart`, `filter_sheet.dart`), `lib/core/records.dart` (`RecordChanges`), `page.dart` (`fetchPage` aceita `size`), `test/shared/lists/`.
+- Contrato para as features: o carregador recebe `(page, size, search, filters)`; a releitura em segundo plano pede a página 1 com o tamanho já carregado. Os filtros implementam `ListFilters`.
+- `RecordChanges` ainda não está na injeção: a 005 registra, junto do primeiro repositório que publica.
+- Leitor de tela: cada linha tem a ação "Atualizar"; sem linhas, há um botão que só o leitor encontra.
+- `tool/check.sh` verde: cada situação da §5, resposta fora de ordem, repetido e rolagem ao voltar do detalhe.
 
 ## T007 — Base de formulário e detalhe
 **Situação:** Pendente · **Depende de:** T004, T005 · **Cobre:** RF-M003-03, 04, 21, RN-M003-02 a 04 · **Plano:** §7

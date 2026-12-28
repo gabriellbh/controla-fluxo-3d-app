@@ -14,17 +14,18 @@ Never _fail(Object cause, StackTrace stack) => Error.throwWithStackTrace(
   stack,
 );
 
-/// Uma página de 20 itens. Além do fim, o PostgREST responde PGRST103 ou lista
+/// Uma página de [size] itens, 20 por padrão. Além do fim, o PostgREST responde PGRST103 ou lista
 /// vazia: o total diz para onde a tela deve voltar. [rows] pede contagem exata.
 Future<PageResult<T>> fetchPage<T>(
   int page,
   Rows<T> rows,
-  Future<int> Function() total,
-) async {
-  final from = (page - 1) * pageSize;
+  Future<int> Function() total, {
+  int size = pageSize,
+}) async {
+  final from = (page - 1) * size;
   try {
     try {
-      final response = await rows(from, from + pageSize - 1);
+      final response = await rows(from, from + size - 1);
       if (response.data.isNotEmpty || page == 1) {
         return PageResult(response.data, response.count);
       }
