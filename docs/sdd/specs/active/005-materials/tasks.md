@@ -54,6 +54,25 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `presentation/rolls/roll_detail_page.dart`, `roll_detail_cubit.dart`, `shared/forms/record_action.dart` (uma ação por vez), `in_use_dialog.dart`, `RecordDetailScaffold.titleOf`. `tool/check.sh` verde.
 
 ## T009 — Validação
-**Situação:** Pendente · **Depende de:** T001 a T008 · **Cobre:** CA-M005-08, CA-M003-03, 04, 06, 07
+**Situação:** Concluída · **Depende de:** T001 a T008 · **Cobre:** CA-M005-08, CA-M003-03, 04, 06, 07
 - Nos dois sistemas, com o web aberto no mesmo banco local: conferência cruzada, conflito nas duas ordens, modo avião, cadastro só com o leitor de tela e 360 px com fonte em 200%.
 - **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, a tabela da §10 da spec 003 foi atualizada, se ela ainda estiver ativa, e o índice está em `in_validation`.
+
+**Registro (28/12/2026):** validação automatizada feita; as verificações em aparelho **não foram feitas** (nenhum aparelho ou emulador conectado). `tool/check.sh` e `flutter test --tags contract` (Supabase local) verdes.
+
+| Critério | Evidência | Situação |
+| --- | --- | --- |
+| CA-M005-01 | `roll_rules_test.dart`, `roll_form_test.dart` | verificado por teste |
+| CA-M005-02 | `roll_rules_test.dart`, `roll_form_test.dart` | verificado por teste |
+| CA-M005-03 | `roll_rules_test.dart`, `roll_contract_test.dart` (`133.333333`) | verificado; abrir no web **não verificado** |
+| CA-M005-04 | `type_picker_test.dart`, `roll_contract_test.dart` | verificado por teste |
+| CA-M005-05 | `roll_detail_test.dart`, `roll_contract_test.dart` | verificado por teste |
+| CA-M005-06 | `roll_form_test.dart`, `roll_detail_test.dart` | verificado por teste |
+| CA-M005-07 | `roll_form_test.dart` (relógio fixo, dia de São Paulo) | verificado por teste; aparelho em outro fuso **não verificado** |
+| CA-M005-08 | contrato de gravação e leitura de rolos e tipos | **não verificado** com o web aberto |
+| CA-M003-03 | `roll_contract_test.dart`, `material_type_contract_test.dart`, `roll_form_test.dart` | conflito verificado por teste; as duas ordens com o web **não verificadas** |
+| CA-M003-04 | `roll_detail_test.dart`, `type_picker_test.dart`, `material_types_test.dart` | falha simulada; modo avião **não verificado** |
+| CA-M003-06 | `materials_accessibility_test.dart` | ações de semântica; VoiceOver e TalkBack **não verificados** |
+| CA-M003-07 | testes em 360 px com fonte em 200% em cada tela | verificado por teste; aparelho **não verificado** |
+
+A spec 003 já está arquivada; a tabela da §10 dela não foi alterada.

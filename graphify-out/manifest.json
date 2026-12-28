@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798478653.5511448,
-    "seen": 1798478656.0065532,
-    "ast_hash": "576f6b4a70fac75edf7505dc1751e701",
+    "mtime": 1798479968.861105,
+    "seen": 1798479974.707467,
+    "ast_hash": "be4991739b3df0809d6d75b94ea7ff3e",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/005-materials/tasks.md": {
-    "mtime": 1798479834.8356562,
-    "seen": 1798479839.387109,
-    "ast_hash": "f63ca20a74c160d9dcb6dc363118562d",
+    "mtime": 1798479968.860588,
+    "seen": 1798479974.70748,
+    "ast_hash": "e50b7cb98f633757bfb58d592266f15c",
     "semantic_hash": ""
   },
   "docs/web/sdd/constitution.md": {
@@ -3141,6 +3141,12 @@
     "mtime": 1798479743.4085176,
     "seen": 1798479839.386955,
     "ast_hash": "1399e56b25b751763923fe4889d9d2e6",
+    "semantic_hash": ""
+  },
+  "test/features/materials/materials_accessibility_test.dart": {
+    "mtime": 1798479851.3199434,
+    "seen": 1798479974.707343,
+    "ast_hash": "37b2727177c5b40ceb4c3d04ae6cac80",
     "semantic_hash": ""
   }
 }
