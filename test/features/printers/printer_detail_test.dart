@@ -64,7 +64,7 @@ void main() {
       ('Potência padrão', '80${_nbsp}W'),
       ('Potência máxima', '150${_nbsp}W'),
       ('Potência em standby', '7${_nbsp}W'),
-      ('Manutenção', 'Usa o valor geral de manutenção.'),
+      ('Manutenção', 'Geral, não configurada'),
       ('Observações', 'Perto da janela'),
       ('PLA', '95${_nbsp}W'),
       ('PETG', '—'),

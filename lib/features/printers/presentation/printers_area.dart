@@ -4,6 +4,7 @@ import '../../../app/theme/app_icons.dart';
 import '../../../core/open_forms.dart';
 import '../../../core/records.dart';
 import '../../materials/domain/material_type_repository.dart';
+import '../../settings/domain/settings_repository.dart';
 import '../domain/printer_repository.dart';
 import 'detail/printer_detail_page.dart';
 import 'form/printer_form_page.dart';
@@ -13,6 +14,7 @@ import 'list/printer_list_page.dart';
 typedef PrintersDeps = ({
   PrinterRepository printers,
   MaterialTypeRepository types,
+  SettingsRepository settings,
   RecordChanges changes,
   OpenForms forms,
 });

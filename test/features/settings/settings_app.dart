@@ -36,6 +36,7 @@ Future<GoRouter> openMoreWithSettings(
     printersArea((
       printers: world.printers,
       types: world.printers.materials.typeRepository,
+      settings: world.settings,
       changes: world.printers.changes,
       forms: h.forms,
     )),

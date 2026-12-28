@@ -31,6 +31,7 @@ Future<Widget> buildApp(AppEnv env) async {
         printers: (
           printers: getIt(),
           types: getIt(),
+          settings: getIt(),
           changes: getIt(),
           forms: getIt(),
         ),

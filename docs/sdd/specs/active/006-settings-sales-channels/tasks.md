@@ -58,9 +58,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `presentation/overview/`, `app/default_printer_pending.dart`, `settingsArea`, injeção regerada (`tool/gen.sh`), `PrinterRepository.findDefault`, regras de fronteira em `test/architecture/rules.dart` e `settings_overview_test.dart` (inclui 360 px com 200%). Em `appAreas`, Configurações vem depois de Materiais, como no design. Corrigida uma corrida no `createSimulation` dos testes de contrato. `flutter analyze` sem avisos; `flutter test --exclude-tags contract`: 694 verdes; `flutter test --tags contract`: 44 verdes.
 
 ## T009 — Manutenção geral na impressora
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M006-08, RN-M006-01, CA-M006-08 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M006-08, RN-M006-01, CA-M006-08 · **Plano:** §5
 - **Pronto quando:** os testes cobrem valor próprio, geral, geral não configurada, falha na leitura e atualização quando o valor geral muda; os testes da 004 continuam verdes.
 - **Commit:** `feat(printers): mostra manutenção geral no detalhe [T009]`
+- **Registro (28/12/2026):** `PrintersDeps` e `PrinterDetailCubit` leem `SettingsRepository`; `printer_maintenance_test.dart`. Em `printer_detail_test.dart` (004), a expectativa "Usa o valor geral de manutenção." virou "Geral, não configurada", como pede a RF-M006-08. `flutter analyze` sem avisos; `flutter test --exclude-tags contract`: 698 verdes.
 
 ## T010 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T009 · **Cobre:** todos os critérios
