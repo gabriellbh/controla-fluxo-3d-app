@@ -11,8 +11,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `lib/features/printers/domain/`, `test/features/printers/printer_rules_test.dart`. `tool/check.sh` verde. Branch `feat/004-printers` a partir de `feat/005-materials`.
 
 ## T002 — Dados
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** CA-M004-01, 03, 06, 07 · **Plano:** §3, §4
+**Situação:** Concluída · **Depende de:** T001 · **Cobre:** CA-M004-01, 03, 06, 07 · **Plano:** §3, §4
 - **Pronto quando:** o contrato cobre criar e editar com potências, apagar um campo, filtros e ordens, conflito, inexistente, padrão única, arquivar a padrão, estimativas, tipo inexistente e em uso.
+
+**Registro:** arquivos: `printers/data/`, `test/contract/printer_contract_test.dart`, `printer_dto_test.dart`; `RecordChanges.publishAll` (troca de padrão avisa sem `id`) e `RecordDetailCubit`. `flutter test --tags contract`: 31 verdes no Supabase local, com a padrão anterior restaurada no fim.
 
 ## T003 — Lista, filtros e "Mais"
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M004-01, RF-M004-07 · **Plano:** §3, §5
