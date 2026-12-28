@@ -5,6 +5,7 @@ import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/decimal.dart';
+import '../../../../core/errors/app_error.dart';
 import '../../../../core/records.dart';
 import '../../../../core/sao_paulo.dart';
 import '../../../../shared/components/components.dart';
@@ -74,13 +75,14 @@ class _Form extends StatefulWidget {
 
 class _FormState extends State<_Form> {
   late final Roll? _original = widget.editing ? widget.data.roll : null;
-  late final List<MaterialTypeOption> _types = widget.data.types;
+  late List<MaterialTypeOption> _types = widget.data.types;
   late final _cubit = RecordFormCubit<RollValues>(
     initial: _initial(),
     target: _original?.info.target,
     save: _save,
     validate: (values) => validateRoll(values, today: todayInSaoPaulo()),
     reload: _reload,
+    fieldErrors: _fieldErrors,
   );
 
   final _weight = DecimalFieldController(decimals: 2, minDecimals: 0);
@@ -145,6 +147,22 @@ class _FormState extends State<_Form> {
     }
     _cubit.close();
     super.dispose();
+  }
+
+  /// O tipo foi excluído por outra pessoa: o resto fica como está.
+  Map<String, String>? _fieldErrors(AppErrorCode code) {
+    if (code != AppErrorCode.missingReference) return null;
+    unawaited(_reloadTypes());
+    return {'type': 'Este tipo foi excluído. Escolha outro.'};
+  }
+
+  Future<void> _reloadTypes() async {
+    try {
+      final types = await widget.deps.types.options();
+      if (mounted) setState(() => _types = types);
+    } on AppError {
+      // Ficam as opções antigas; salvar de novo repete a mensagem.
+    }
   }
 
   Future<String> _save(RollValues values, RecordTarget? target) {
@@ -230,10 +248,15 @@ class _FormState extends State<_Form> {
     FocusManager.instance.primaryFocus?.unfocus();
     final chosen = await showTypePickerSheet(
       context,
+      repository: widget.deps.types,
       options: _types,
       selected: _cubit.state.values.typeId,
     );
-    if (chosen != null && mounted) _change('type', typeId: chosen.id);
+    if (chosen == null || !mounted) return;
+    if (_typeName(chosen.id) == null) {
+      setState(() => _types = [..._types, chosen]);
+    }
+    _change('type', typeId: chosen.id);
   }
 
   String? _typeName(String? id) =>

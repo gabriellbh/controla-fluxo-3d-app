@@ -42,8 +42,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Registro:** arquivos: `presentation/rolls/roll_form_page.dart`, `roll_form_values.dart` (validação e custos, puros), `type_picker_sheet.dart`, `shared/forms/field_pair.dart`; `RecordFormScaffold.summary` e `CfSummaryBar.note`. O resumo ocupa no máximo 30% da altura e rola, o que evita o estouro com teclado e fonte em 200%. `tool/check.sh` verde. O anúncio do leitor de tela após 1 s está provado em widget; a conferência em aparelho fica para a T009.
 
 ## T007 — Escolher e criar tipo no rolo
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M005-04, CA-M005-04 · **Plano:** §4, §5
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M005-04, CA-M005-04 · **Plano:** §4, §5
 - **Pronto quando:** o tipo criado já vem escolhido, e o tipo excluído por outra pessoa mostra a mensagem e mantém todo o digitado.
+
+**Registro:** arquivos: `presentation/rolls/type_picker_sheet.dart` (escolha e criação na mesma folha), `roll_form_page.dart` (tipo excluído mantém o digitado e relê as opções). `tool/check.sh`: 554 verdes.
 
 ## T008 — Detalhe do rolo e ações
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M005-05, RF-M005-07, CA-M005-05 · **Plano:** §4, §5
