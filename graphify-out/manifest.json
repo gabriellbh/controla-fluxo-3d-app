@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/006-settings-sales-channels/tasks.md": {
-    "mtime": 1798487527.3666387,
-    "seen": 1798487531.851464,
-    "ast_hash": "d4c6c3a5e28f0365474402c53b8c81b1",
+    "mtime": 1798487590.4902494,
+    "seen": 1798487593.7219682,
+    "ast_hash": "fd9092db4535992594c7386cfb382f26",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/007-pricing-engine/plan.md": {
@@ -3456,9 +3456,9 @@
     "semantic_hash": ""
   },
   "lib/features/channels/presentation/channel_routes.dart": {
-    "mtime": 1798487455.1336663,
-    "seen": 1798487531.851171,
-    "ast_hash": "2ed8b97d3416830caba7cca8e4b3e934",
+    "mtime": 1798487566.5444179,
+    "seen": 1798487593.721697,
+    "ast_hash": "e8fe5a60d6bab7182bd2232e19e8e513",
     "semantic_hash": ""
   },
   "lib/features/channels/presentation/channel_status.dart": {
@@ -3525,6 +3525,24 @@
     "mtime": 1798487496.829239,
     "seen": 1798487531.8513532,
     "ast_hash": "6823bc65af755858964be42febe75edf",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/detail/channel_detail_cubit.dart": {
+    "mtime": 1798487566.4988315,
+    "seen": 1798487593.7217002,
+    "ast_hash": "683d2168c7bdf5c489b0e989ebf3a612",
+    "semantic_hash": ""
+  },
+  "lib/features/channels/presentation/detail/channel_detail_page.dart": {
+    "mtime": 1798487566.9420497,
+    "seen": 1798487593.7217019,
+    "ast_hash": "dad63b9194c443c02d2671aac7a5bb4b",
+    "semantic_hash": ""
+  },
+  "test/features/channels/channel_detail_test.dart": {
+    "mtime": 1798487566.550291,
+    "seen": 1798487593.721864,
+    "ast_hash": "5fa2583b6717e17136f7685a8d1a9352",
     "semantic_hash": ""
   }
 }

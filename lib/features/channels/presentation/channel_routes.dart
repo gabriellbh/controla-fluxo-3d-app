@@ -5,6 +5,7 @@ import '../../../app/area_routes.dart';
 import '../../../core/open_forms.dart';
 import '../../../core/records.dart';
 import '../domain/channel_repository.dart';
+import 'detail/channel_detail_page.dart';
 import 'form/channel_form_page.dart';
 
 typedef ChannelsDeps = ({
@@ -35,7 +36,7 @@ List<RouteBase> channelRoutes(
     missingTitle: 'Este canal não existe mais',
     backLabel: 'Ver os canais',
     listPath: ChannelRoutes.list,
-    builder: (context, id) => const SizedBox.shrink(),
+    builder: (context, id) => ChannelDetailPage(deps: deps, id: id),
     routes: [
       formRoute(
         root,

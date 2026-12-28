@@ -33,9 +33,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Registro (28/12/2026):** `presentation/form/`, `CfPercentBar`, `CfOptionCard`, galeria e `channel_form_test.dart`. Desvio: no iOS os percentuais ficam em duas colunas e a margem abaixo, porque o botão "Avançar" (RF-M003-17) não cabe em um terço de 360 px. `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture test/app test/shared`: 209 verdes.
 
 ## T005 — Detalhe e ações do canal
-**Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RF-M006-07, CA-M006-09 · **Plano:** §4, §5
+**Situação:** Concluída · **Depende de:** T003, T004 · **Cobre:** RF-M006-07, CA-M006-09 · **Plano:** §4, §5
 - **Pronto quando:** os testes cobrem definir padrão, arquivar e excluir com o aviso do padrão, reativar com nome repetido, recusa por uso com e sem "Arquivar canal" e "Definir como padrão" ausente quando não se aplica.
 - **Commit:** `feat(channels): cria detalhe e ações do canal [T005]`
+- **Registro (28/12/2026):** `presentation/detail/` e `channel_detail_test.dart`. Acrescentado, como no detalhe da impressora: aviso com "Configurar canal" no canal não configurado. `flutter analyze` sem avisos; `flutter test test/features/channels test/architecture`: 55 verdes.
 
 ## T006 — Domínio e dados dos parâmetros
 **Situação:** Pendente · **Depende de:** — · **Cobre:** RN-006-01, 02, 09, 10, 11, CA-M006-01, CA-M006-03, CA-M006-05 · **Plano:** §2 a §4
