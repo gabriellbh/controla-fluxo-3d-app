@@ -102,4 +102,10 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Aparelho: POCO X8 Pro, Android 17. A instalação por USB foi recusada (`INSTALL_FAILED_USER_RESTRICTED`); falta liberar no aparelho. Nenhum critério foi conferido nele ainda.
 - O contrato rodou numa cópia do projeto, porque o `config/dev.json` passou a apontar para um projeto hospedado; o arquivo não foi usado nem alterado.
 - 28/12/2026, POCO X8 Pro (Android 17): instalação liberada. Conferido: a tela de login abre, e a senha errada mostra "E-mail ou senha inválidos." mantendo o e-mail (parte da CA-M002-02); sem sessão e sem servidor, aparece a tela de banco fora do ar. O login válido **não foi concluído**: os campos receberam texto que não veio do teste, e a automação foi interrompida.
+- 28/12/2026, POCO X8 Pro, segunda rodada (Supabase local por `adb reverse`, pacote `dev` de depuração):
+  - Login válido entra e "Mais" mostra nome e e-mail (RF-M002-05).
+  - CA-M002-04, **parcial**: reaberto sem alcançar o servidor, entrou com o e-mail e a faixa de aviso; com o servidor de volta, a faixa sumiu. O modo avião não foi ligado.
+  - **Problema em aberto:** em "Trocar senha", toques por `adb` não deram foco aos campos, nem acionaram "Mostrar" ou "X". No teste de widget o toque dá foco. Causa não determinada: falta conferir com o dedo. Se reproduzir, a T007 é reaberta.
+  - A rodada foi interrompida porque o Supabase local reiniciou (banco e Auth recém-subidos).
+  - **Não verificados:** CA-M002-03, CA-M002-05 no aparelho, CA-M002-06 no aparelho, gerenciador de senha e reabertura em modo avião.
 
