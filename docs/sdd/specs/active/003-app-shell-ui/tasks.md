@@ -38,8 +38,16 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - São Paulo com deslocamento fixo de −3 h: não há horário de verão desde 2019. Se voltar, muda só `sao_paulo.dart`.
 
 ## T004 — Campos
-**Situação:** Pendente · **Depende de:** T002, T003 · **Cobre:** RF-M003-15 a 18, RF-M003-22, CA-M003-02 · **Plano:** §5
+**Situação:** Concluída (28/12/2026) · **Depende de:** T002, T003 · **Cobre:** RF-M003-15 a 18, RF-M003-22, CA-M003-02 · **Plano:** §5
 - **Pronto quando:** os testes cobrem ponto digitado, ponto em campo inteiro, as três colagens da spec, cada mensagem, seleção ao entrar, duração com parte vazia e data limpa.
+
+**Registro**
+- Arquivos: `lib/shared/fields/` (formatador, controller, `DecimalField`, `DateField`, `field_rules.dart`), `cf_field.dart`, `formats.dart`, `sao_paulo.dart`, `lib/app/localization.dart`, `app.dart`, `test/shared/fields/`.
+- Duração: o `CfDurationField` já recebe os dois textos; `durationTexts` e `readDuration` convertem. Sem widget a mais.
+- Mensagens que a spec não traz (obrigatório, inteiro, máximo, tamanho e datas): as do web.
+- Pacote: só `flutter_localizations`. O `intl` previsto na §1 do plano vem com ele e não é importado.
+- **Decisão nova, a conferir no aparelho:** o teclado numérico do iOS não tem tecla de avançar; o campo em foco ganha um botão "Avançar" (ou "Concluir"), só no iOS (RF-M003-17).
+- `tool/check.sh` verde, inclusive as três colagens, o ponto digitado e o aparelho em inglês.
 
 ## T005 — Casca, abas e "Mais"
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M003-01, 02, 05, 06, CA-M003-01 · **Plano:** §3

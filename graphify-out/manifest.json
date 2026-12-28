@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "pubspec.yaml": {
-    "mtime": 1798465950.8010604,
-    "seen": 1798466079.254134,
-    "ast_hash": "e859c583529d9f69715fbc0b4fc50a31",
+    "mtime": 1798466653.342811,
+    "seen": 1798466749.545226,
+    "ast_hash": "75008abc2d3278a7883974b3ebfdeb6f",
     "semantic_hash": ""
   },
   "test/architecture/no_double_test.dart": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/003-app-shell-ui/tasks.md": {
-    "mtime": 1798466563.3202012,
-    "seen": 1798466566.739419,
-    "ast_hash": "20ba31a6889e2cd30460601a49e98c26",
+    "mtime": 1798466747.533342,
+    "seen": 1798466749.5453188,
+    "ast_hash": "daf31c677dbd7a94f74084e00f27ec4a",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/004-printers/plan.md": {
@@ -1578,9 +1578,9 @@
     "semantic_hash": ""
   },
   "lib/app/app.dart": {
-    "mtime": 1798466037.0245001,
-    "seen": 1798466079.254061,
-    "ast_hash": "5b363a7438ae4a1037f323a335051159",
+    "mtime": 1798466702.965519,
+    "seen": 1798466749.54513,
+    "ast_hash": "ad3f3fdc868a3d19467b6d3ff7d54c57",
     "semantic_hash": ""
   },
   "lib/app/env.dart": {
@@ -2448,9 +2448,9 @@
     "semantic_hash": ""
   },
   "lib/shared/components/cf_field.dart": {
-    "mtime": 1798466215.6898594,
-    "seen": 1798466461.7330759,
-    "ast_hash": "366c7ad9921a1798ac1aa817d332f35b",
+    "mtime": 1798466702.967031,
+    "seen": 1798466749.545204,
+    "ast_hash": "01e2ae7f102cbb2bfe8c6832039fdd06",
     "semantic_hash": ""
   },
   "lib/shared/components/cf_list_row.dart": {
@@ -2580,15 +2580,15 @@
     "semantic_hash": ""
   },
   "lib/core/sao_paulo.dart": {
-    "mtime": 1798466507.837912,
-    "seen": 1798466566.739274,
-    "ast_hash": "21f4f27795351d71e64ab5f7723bd330",
+    "mtime": 1798466702.9656408,
+    "seen": 1798466749.5451589,
+    "ast_hash": "e3139edfd8eddfc68950733b0c32f5db",
     "semantic_hash": ""
   },
   "lib/shared/format/formats.dart": {
-    "mtime": 1798466522.415774,
-    "seen": 1798466566.739331,
-    "ast_hash": "9d66c7bd8e9a9607424a367b92bb0ab6",
+    "mtime": 1798466702.9659755,
+    "seen": 1798466749.545224,
+    "ast_hash": "074089372b175c6880a7e0b0ed37a79e",
     "semantic_hash": ""
   },
   "lib/shared/format/spoken.dart": {
@@ -2607,6 +2607,60 @@
     "mtime": 1798466538.55011,
     "seen": 1798466566.739375,
     "ast_hash": "8cd45d0284bf6afaeed92c22237276bc",
+    "semantic_hash": ""
+  },
+  "lib/app/localization.dart": {
+    "mtime": 1798466702.9649978,
+    "seen": 1798466749.5451388,
+    "ast_hash": "bf1d6075f6d7fd16816ed4460c422dc1",
+    "semantic_hash": ""
+  },
+  "lib/shared/fields/date_field.dart": {
+    "mtime": 1798466702.96628,
+    "seen": 1798466749.545218,
+    "ast_hash": "681f62c8d2d5492c4ba591b0999ef1c8",
+    "semantic_hash": ""
+  },
+  "lib/shared/fields/decimal_field.dart": {
+    "mtime": 1798466703.3487096,
+    "seen": 1798466749.5452192,
+    "ast_hash": "48d01d6660efcd95bccc15e8cf04c5f1",
+    "semantic_hash": ""
+  },
+  "lib/shared/fields/decimal_field_controller.dart": {
+    "mtime": 1798466702.9661398,
+    "seen": 1798466749.5452201,
+    "ast_hash": "ddc314a9f7e545d598cc568459748264",
+    "semantic_hash": ""
+  },
+  "lib/shared/fields/decimal_input_formatter.dart": {
+    "mtime": 1798466703.349808,
+    "seen": 1798466749.5452218,
+    "ast_hash": "17979d00d579b87ec582f8159f74737a",
+    "semantic_hash": ""
+  },
+  "lib/shared/fields/field_rules.dart": {
+    "mtime": 1798466703.3505945,
+    "seen": 1798466749.545223,
+    "ast_hash": "424045ac0c0f0a24567ba548bae2eca9",
+    "semantic_hash": ""
+  },
+  "test/shared/fields/decimal_input_test.dart": {
+    "mtime": 1798466654.412142,
+    "seen": 1798466749.545269,
+    "ast_hash": "e650fea91a552123ffdd544a05981692",
+    "semantic_hash": ""
+  },
+  "test/shared/fields/field_rules_test.dart": {
+    "mtime": 1798466654.4130814,
+    "seen": 1798466749.5452712,
+    "ast_hash": "174e75b2f2fb6ddc5f454d387f9527ff",
+    "semantic_hash": ""
+  },
+  "test/shared/fields/fields_test.dart": {
+    "mtime": 1798466702.8867197,
+    "seen": 1798466749.5452712,
+    "ast_hash": "b21a284cc490f46fc6b63ddb5faa6839",
     "semantic_hash": ""
   }
 }

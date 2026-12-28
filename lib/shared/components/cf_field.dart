@@ -5,6 +5,7 @@ import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_dimens.dart';
 import '../../app/theme/app_icons.dart';
 import '../../app/theme/app_typography.dart';
+import '../fields/decimal_input_formatter.dart';
 import 'cf_status.dart';
 
 /// Campo de texto e de valor. A conversão e a validação ficam em
@@ -32,6 +33,9 @@ class CfField extends StatefulWidget {
     this.semanticLabel,
     this.keyboardType,
     this.inputFormatters,
+    this.autofillHints,
+    this.maxLength,
+    this.autocorrect = true,
     super.key,
   });
 
@@ -67,6 +71,13 @@ class CfField extends StatefulWidget {
   final String? semanticLabel;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
+
+  /// Limite de caracteres, sem contador na tela.
+  final int? maxLength;
+
+  /// Desligado em e-mail, código e senha.
+  final bool autocorrect;
 
   @override
   State<CfField> createState() => _CfFieldState();
@@ -112,6 +123,29 @@ class _CfFieldState extends State<CfField> {
       });
     }
     setState(() {});
+  }
+
+  /// O teclado numérico do iOS não tem tecla de avançar (RF-M003-17).
+  bool _needsNextKey(BuildContext context) =>
+      Theme.of(context).platform == TargetPlatform.iOS &&
+      (widget.keyboardType?.index ??
+              (widget.decimal ? TextInputType.number.index : null)) ==
+          TextInputType.number.index;
+
+  Widget _nextKey() {
+    final next = widget.textInputAction == TextInputAction.next;
+    // Fora do foco, para "avançar" não parar no próprio botão.
+    return ExcludeFocus(
+      child: IconButton(
+        onPressed: next ? _node.nextFocus : _node.unfocus,
+        tooltip: next ? 'Avançar' : 'Concluir',
+        icon: Icon(
+          next ? AppIcons.chevronDown : AppIcons.check,
+          size: AppSizes.iconSmall,
+        ),
+        color: context.colors.highlight,
+      ),
+    );
   }
 
   @override
@@ -172,15 +206,15 @@ class _CfFieldState extends State<CfField> {
                             : (widget.maxLines > 1
                                   ? TextInputType.multiline
                                   : null)),
-                    inputFormatters:
-                        widget.inputFormatters ??
-                        (widget.decimal
-                            ? [
-                                FilteringTextInputFormatter.allow(
-                                  RegExp('[0-9.,]'),
-                                ),
-                              ]
-                            : null),
+                    autofillHints: widget.autofillHints,
+                    autocorrect: widget.autocorrect,
+                    enableSuggestions: widget.autocorrect,
+                    inputFormatters: [
+                      ...widget.inputFormatters ??
+                          [if (widget.decimal) const DecimalInputFormatter()],
+                      if (widget.maxLength case final max?)
+                        LengthLimitingTextInputFormatter(max),
+                    ],
                     cursorColor: c.highlight,
                     style: (widget.decimal ? AppText.bodyStrong : AppText.body)
                         .copyWith(color: c.text),
@@ -195,7 +229,8 @@ class _CfFieldState extends State<CfField> {
                 ),
               ),
               if (widget.unit != null) Text(widget.unit!, style: secondary),
-              if (widget.trailing != null) widget.trailing!,
+              ?widget.trailing,
+              if (focused && _needsNextKey(context)) _nextKey(),
             ],
           ),
         ),

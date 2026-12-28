@@ -9,3 +9,7 @@ const _offset = Duration(hours: -3);
 
 /// O instante como data e hora de parede em São Paulo, em um `DateTime` UTC.
 DateTime inSaoPaulo(DateTime instant) => instant.toUtc().add(_offset);
+
+/// "Hoje" em São Paulo, como `2026-12-28`.
+String todayInSaoPaulo([DateTime Function() clock = DateTime.now]) =>
+    inSaoPaulo(clock()).toIso8601String().substring(0, 10);

@@ -7,6 +7,7 @@ import '../features/auth/domain/check_access.dart';
 import '../features/auth/presentation/session_cubit.dart';
 import '../features/auth/presentation/session_expired/reauth_cubit.dart';
 import '../features/auth/presentation/session_expired/session_expired_sheet.dart';
+import 'localization.dart';
 import 'theme/app_theme.dart';
 
 const _title = 'Controla Fluxo 3D';
@@ -72,6 +73,9 @@ class _AppState extends State<App> {
       child: MaterialApp.router(
         title: _title,
         theme: buildAppTheme(),
+        locale: appLocale,
+        supportedLocales: const [appLocale],
+        localizationsDelegates: appLocalizationsDelegates,
         routerConfig: widget.router,
       ),
     ),
@@ -85,6 +89,12 @@ class InvalidConfigApp extends StatelessWidget {
   final Widget home;
 
   @override
-  Widget build(BuildContext context) =>
-      MaterialApp(title: _title, theme: buildAppTheme(), home: home);
+  Widget build(BuildContext context) => MaterialApp(
+    title: _title,
+    theme: buildAppTheme(),
+    locale: appLocale,
+    supportedLocales: const [appLocale],
+    localizationsDelegates: appLocalizationsDelegates,
+    home: home,
+  );
 }

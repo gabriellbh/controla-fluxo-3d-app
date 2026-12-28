@@ -39,6 +39,16 @@ String _money(Decimal value, [int min = 2, int max = 2]) {
 String _optional<T>(T? value, String Function(T) format) =>
     value == null ? notInformed : format(value);
 
+/// Número sem unidade, para mensagens como a de limite.
+String formatNumber(Decimal value) => _number(value, 0, 6);
+
+/// Texto de um campo em repouso: com milhar e as casas do campo.
+String formatFieldNumber(Decimal value, int decimals) {
+  final [integer, ...fraction] = toInputText(value, decimals).split(',');
+  final grouped = integer.replaceAll(_thousands, '.');
+  return [grouped, ...fraction].join(',');
+}
+
 String formatMoney(Decimal? value) => _optional(value, _money);
 
 String formatCostPerGram(Decimal? value) =>
