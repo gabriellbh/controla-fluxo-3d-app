@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_dimens.dart';
 import '../../../../core/decimal.dart';
+import '../../../../core/draft_store.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/fields/decimal_field_controller.dart';
 import '../../../../shared/format/formats.dart';
@@ -21,21 +22,35 @@ import '../channels/compare_channels_page.dart';
 import '../issue_texts.dart';
 import '../price_test/price_test_page.dart';
 import '../simulations_area.dart';
+import 'draft_codec.dart';
+import 'draft_keeper.dart';
 import 'field_ids.dart';
 import 'form_view.dart';
+import 'leave_dialog.dart';
 import 'result_sheet.dart';
 import 'save_dialogs.dart';
 import 'sections.dart';
 import 'simulation_form_cubit.dart';
 import 'simulation_values.dart';
 
-typedef _Seed = ({SimulationSources sources, SimulationValues initial});
+typedef _Seed = ({
+  SimulationSources sources,
+  SimulationValues initial,
+  StoredDraft? draft,
+});
 
 /// Nova simulação.
 class SimulationFormPage extends StatefulWidget {
-  const SimulationFormPage({required this.deps, super.key});
+  const SimulationFormPage({
+    required this.deps,
+    this.resume = false,
+    super.key,
+  });
 
   final SimulationsDeps deps;
+
+  /// Continuar o rascunho guardado.
+  final bool resume;
 
   @override
   State<SimulationFormPage> createState() => _SimulationFormPageState();
@@ -56,7 +71,15 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
     return (
       sources: sources,
       initial: SimulationValues.from(initialDraft(sources, last)),
+      draft: widget.resume ? await _draft() : null,
     );
+  }
+
+  Future<StoredDraft?> _draft() async {
+    final account = widget.deps.account();
+    if (account == null) return null;
+    final data = await widget.deps.drafts.read(account, DraftKind.simulation);
+    return data == null ? null : decodeDraft(data);
   }
 
   @override
@@ -71,6 +94,7 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
       load: _load,
       sources: seed.sources,
       initial: seed.initial,
+      draft: seed.draft,
     ),
   );
 }
@@ -81,6 +105,7 @@ class SimulationForm extends StatefulWidget {
     required this.load,
     required this.sources,
     required this.initial,
+    this.draft,
     super.key,
   });
 
@@ -88,6 +113,7 @@ class SimulationForm extends StatefulWidget {
   final LoadSources load;
   final SimulationSources sources;
   final SimulationValues initial;
+  final StoredDraft? draft;
 
   @override
   State<SimulationForm> createState() => SimulationFormViewState();
@@ -100,7 +126,61 @@ class SimulationFormViewState extends State<SimulationForm> {
     load: widget.load,
     simulations: widget.deps.simulations,
     changes: widget.deps.changes,
+    restored: widget.draft?.values,
+    openSections: widget.draft?.openSections ?? const {SimulationSection.print},
   );
+
+  late final _drafts = DraftKeeper(
+    store: widget.deps.drafts,
+    account: widget.deps.account,
+    stored: widget.draft != null,
+  );
+
+  /// Ao ir para segundo plano, o que espera é gravado (CA-M003-05).
+  late final _lifecycle = AppLifecycleListener(
+    onInactive: _drafts.flush,
+    onHide: _drafts.flush,
+    onPause: _drafts.flush,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle;
+    _drafts;
+  }
+
+  Map<String, Object?> _draftData() {
+    final state = cubit.state;
+    return encodeDraft((
+      values: state.values,
+      openSections: state.openSections,
+      savedAt: DateTime.now(),
+      summary: printSummary(_view(state)),
+    ));
+  }
+
+  Future<bool> _leave(BuildContext context) async {
+    final choice = await showLeaveDialog(context, name: _name);
+    switch (choice) {
+      case null:
+        return false;
+      case LeaveChoice.discard:
+        await _drafts.discard();
+        return true;
+      case LeaveChoice.keep:
+        _drafts.changed(_draftData, dirty: true);
+        if (await _drafts.keep()) return true;
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Não foi possível guardar o rascunho.'),
+            ),
+          );
+        }
+        return false;
+    }
+  }
 
   // Seção fechada desmonta os campos: controladores e nós ficam aqui.
   final _texts = <String, TextEditingController>{};
@@ -126,6 +206,8 @@ class SimulationFormViewState extends State<SimulationForm> {
       node.dispose();
     }
     _announce?.cancel();
+    _lifecycle.dispose();
+    _drafts.dispose();
     cubit.close();
     super.dispose();
   }
@@ -519,38 +601,47 @@ class SimulationFormViewState extends State<SimulationForm> {
         },
         child: BlocListener<SimulationFormCubit, SimulationFormState>(
           bloc: cubit,
-          listenWhen: (before, after) =>
-              before.form.attempt != after.form.attempt &&
-              after.form.errors.isNotEmpty,
-          listener: (context, state) =>
-              unawaited(goTo(state.form.errors.keys.first)),
-          child: RecordFormScaffold<SimulationValues>(
-            cubit: cubit.form,
-            forms: widget.deps.forms,
-            edgeToEdge: true,
-            texts: (
-              title: 'Nova simulação',
-              submit: 'Salvar',
-              saved: 'Simulação salva.',
-              failed: 'A simulação não foi salva.',
-              unknown: 'Não sabemos se a simulação foi salva',
-            ),
-            onSaved: (context, id) =>
-                context.pushReplacement(SimulationRoutes.simulation(id)),
-            onDeleted: (context) => context.go(SimulationRoutes.list),
-            onViewList: (context) => context.go(SimulationRoutes.list),
-            actions: _actions,
-            summary: (_, _, {required compact}) =>
+          listenWhen: (before, after) => before.values != after.values,
+          listener: (_, state) =>
+              _drafts.changed(_draftData, dirty: state.form.dirty),
+          child: BlocListener<SimulationFormCubit, SimulationFormState>(
+            bloc: cubit,
+            listenWhen: (before, after) =>
+                before.form.attempt != after.form.attempt &&
+                after.form.errors.isNotEmpty,
+            listener: (context, state) =>
+                unawaited(goTo(state.form.errors.keys.first)),
+            child: RecordFormScaffold<SimulationValues>(
+              onLeave: _leave,
+              cubit: cubit.form,
+              forms: widget.deps.forms,
+              edgeToEdge: true,
+              texts: (
+                title: 'Nova simulação',
+                submit: 'Salvar',
+                saved: 'Simulação salva.',
+                failed: 'A simulação não foi salva.',
+                unknown: 'Não sabemos se a simulação foi salva',
+              ),
+              onSaved: (context, id) {
+                unawaited(_drafts.discard());
+                context.pushReplacement(SimulationRoutes.simulation(id));
+              },
+              onDeleted: (context) => context.go(SimulationRoutes.list),
+              onViewList: (context) => context.go(SimulationRoutes.list),
+              actions: _actions,
+              summary: (_, _, {required compact}) =>
+                  BlocBuilder<SimulationFormCubit, SimulationFormState>(
+                    bloc: cubit,
+                    builder: (_, state) => _summary(state, compact: compact),
+                  ),
+              fields: (_, _) => [
                 BlocBuilder<SimulationFormCubit, SimulationFormState>(
                   bloc: cubit,
-                  builder: (_, state) => _summary(state, compact: compact),
+                  builder: _sections,
                 ),
-            fields: (_, _) => [
-              BlocBuilder<SimulationFormCubit, SimulationFormState>(
-                bloc: cubit,
-                builder: _sections,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );

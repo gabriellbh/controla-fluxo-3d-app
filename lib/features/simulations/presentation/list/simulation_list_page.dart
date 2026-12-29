@@ -73,7 +73,7 @@ class _SimulationListPageState extends State<SimulationListPage> {
             title: 'Simulações',
             actions: [
               IconButton(
-                onPressed: () => openNewSimulation(context),
+                onPressed: () => openNewSimulation(context, widget.deps),
                 tooltip: 'Nova simulação',
                 icon: const Icon(AppIcons.add),
               ),
@@ -88,7 +88,7 @@ class _SimulationListPageState extends State<SimulationListPage> {
                   'Informe o que o fatiador mostrou para saber o custo e o '
                   'preço de uma peça.',
               createLabel: 'Nova simulação',
-              onCreate: () => openNewSimulation(context),
+              onCreate: () => openNewSimulation(context, widget.deps),
               emptyFilteredTitle: 'Nenhuma simulação com esses filtros',
               errorTitle: 'Não foi possível carregar as simulações',
             ),

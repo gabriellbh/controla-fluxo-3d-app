@@ -50,6 +50,8 @@ Future<Widget> buildApp(AppEnv env) async {
           settings: getIt(),
           changes: getIt(),
           forms: getIt(),
+          drafts: getIt(),
+          account: () => session.state.account?.id,
         ),
         settings: (
           settings: getIt(),

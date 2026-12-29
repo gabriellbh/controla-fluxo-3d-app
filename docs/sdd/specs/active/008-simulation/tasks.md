@@ -96,9 +96,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{form/,detail/}`, `test/features/simulations/{simulation_save_test,price_test_compare_test}.dart`.
 
 ## T013 — Rascunho
-**Situação:** Pendente · **Depende de:** T012 · **Cobre:** RF-M008-14, RN-M008-05, 06, CA-M008-15 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T012 · **Cobre:** RF-M008-14, RN-M008-05, 06, CA-M008-15 · **Plano:** §6
 - **Pronto quando:** os testes cobrem texto inválido que volta igual, item arquivado na retomada, versão desconhecida, falha ao gravar, segundo plano e gravação atrasada depois de salvar.
 - **Commit:** `feat(simulations): guarda e retoma rascunho [T013]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. O conversor ficou em `presentation/form/draft_codec.dart`, e não em `data/` como diz o plano, para `data` não depender dos valores da tela. `SimulationsDeps` ganhou `drafts` e `account`. Depois da saída da conta, nada é gravado; a exclusão na saída continua sendo a da 002. O CA-M008-09 com o sistema encerrando o aplicativo depende de aparelho (T014).
+- **Arquivos:** `lib/features/simulations/presentation/`, `lib/app/start.dart`, `test/features/simulations/{simulation_draft_test,simulations_app}.dart`.
 
 ## T014 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T013 · **Cobre:** todos os critérios

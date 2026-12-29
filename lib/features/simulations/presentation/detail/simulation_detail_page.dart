@@ -159,7 +159,7 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
         label: 'Nova simulação',
         icon: AppIcons.add,
         variant: CfButtonVariant.secondary,
-        onPressed: () => openNewSimulation(context),
+        onPressed: () => openNewSimulation(context, widget.deps),
       ),
     ];
   }

@@ -2202,9 +2202,9 @@
     "semantic_hash": ""
   },
   "lib/app/start.dart": {
-    "mtime": 1798524107.0458095,
-    "seen": 1798524188.527838,
-    "ast_hash": "8abe2f50dc521f06045ef48fee45b05c",
+    "mtime": 1798526103.7822948,
+    "seen": 1798526386.222657,
+    "ast_hash": "95c442c2d7ad60ec4435819561109aed",
     "semantic_hash": ""
   },
   "lib/core/open_forms.dart": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/tasks.md": {
-    "mtime": 1798526006.6392004,
-    "seen": 1798526011.489897,
-    "ast_hash": "97f0f49f5d6978759094277e5b884d9b",
+    "mtime": 1798526381.261204,
+    "seen": 1798526386.223218,
+    "ast_hash": "032b8ba38fe1ab4aefdc6e3daf0693e5",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/009-simulation-history/plan.md": {
@@ -3924,9 +3924,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/list/simulation_list_page.dart": {
-    "mtime": 1798524805.886765,
-    "seen": 1798524984.216811,
-    "ast_hash": "7ade384d9936f5480fe574cd0ad59bc9",
+    "mtime": 1798526103.779771,
+    "seen": 1798526386.2228868,
+    "ast_hash": "36480897c31de74bf1f3900f0179c712",
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/simulation_status.dart": {
@@ -3936,9 +3936,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/simulations_area.dart": {
-    "mtime": 1798524805.8864315,
-    "seen": 1798524984.216814,
-    "ast_hash": "d7f12dbf22003b5de7567a1b794da07d",
+    "mtime": 1798526103.7795117,
+    "seen": 1798526386.222893,
+    "ast_hash": "aca3d9874fdae075679cedcda7ee3ae0",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_list_test.dart": {
@@ -3948,9 +3948,9 @@
     "semantic_hash": ""
   },
   "test/features/simulations/simulations_app.dart": {
-    "mtime": 1798525319.3900588,
-    "seen": 1798525486.153867,
-    "ast_hash": "47f53834bfe7ad1b8dd4d1dcb9c20b4d",
+    "mtime": 1798526103.7827902,
+    "seen": 1798526386.22312,
+    "ast_hash": "850992f0263d68dce2573bf50e1c5c1e",
     "semantic_hash": ""
   },
   "test/features/simulations/simulations_fakes.dart": {
@@ -3972,9 +3972,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/detail/simulation_detail_page.dart": {
-    "mtime": 1798525859.1132417,
-    "seen": 1798526011.489561,
-    "ast_hash": "b9e3024ddf019a04bd69e09c645da731",
+    "mtime": 1798526103.7801027,
+    "seen": 1798526386.222861,
+    "ast_hash": "3f2e2f0bf7a3e8a697d4e1c2dca2e187",
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/result/result_blocks.dart": {
@@ -4002,9 +4002,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_form_cubit.dart": {
-    "mtime": 1798525859.1120932,
-    "seen": 1798526011.489575,
-    "ast_hash": "58c88828b55fd64b0decf709cc6e78c8",
+    "mtime": 1798526103.7789526,
+    "seen": 1798526386.222881,
+    "ast_hash": "b5a8c7581a11382bfd7094bd44ea125a",
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_values.dart": {
@@ -4062,9 +4062,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_form_page.dart": {
-    "mtime": 1798525859.112818,
-    "seen": 1798526011.4895759,
-    "ast_hash": "119eba174c7a822bd696fc75307efb98",
+    "mtime": 1798526137.559949,
+    "seen": 1798526386.222883,
+    "ast_hash": "67f60944c8ce4f945d5349e4a019b439",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_form_test.dart": {
@@ -4125,6 +4125,36 @@
     "mtime": 1798525794.3885956,
     "seen": 1798526011.489802,
     "ast_hash": "bb289d6f30846d7d644361b7c43938e3",
+    "semantic_hash": ""
+  },
+  "lib/features/simulations/presentation/form/draft_codec.dart": {
+    "mtime": 1798526104.249724,
+    "seen": 1798526386.2228649,
+    "ast_hash": "e48f4af6ff0fff4498867b4a4d42126a",
+    "semantic_hash": ""
+  },
+  "lib/features/simulations/presentation/form/draft_keeper.dart": {
+    "mtime": 1798526137.559195,
+    "seen": 1798526386.2228658,
+    "ast_hash": "1e2036d3d4a9374fc59dbaa64371bd52",
+    "semantic_hash": ""
+  },
+  "lib/features/simulations/presentation/form/leave_dialog.dart": {
+    "mtime": 1798526104.2518857,
+    "seen": 1798526386.222871,
+    "ast_hash": "d5efd48fb9472b67eb2ce2e5e03a085a",
+    "semantic_hash": ""
+  },
+  "lib/features/simulations/presentation/form/resume_sheet.dart": {
+    "mtime": 1798526103.7458868,
+    "seen": 1798526386.222877,
+    "ast_hash": "7aff4058bc69e0f55a10395d6c774126",
+    "semantic_hash": ""
+  },
+  "test/features/simulations/simulation_draft_test.dart": {
+    "mtime": 1798526226.6598313,
+    "seen": 1798526386.223107,
+    "ast_hash": "e2ecfd7917a7ddcafee07e5c9dcd4322",
     "semantic_hash": ""
   }
 }

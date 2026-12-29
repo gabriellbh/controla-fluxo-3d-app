@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/area_routes.dart';
 import '../../../app/areas.dart';
 import '../../../app/theme/app_icons.dart';
+import '../../../core/draft_store.dart';
 import '../../../core/open_forms.dart';
 import '../../../core/records.dart';
 import '../../channels/domain/channel_repository.dart';
@@ -15,6 +16,8 @@ import '../../printers/domain/printer_repository.dart';
 import '../../settings/domain/settings_repository.dart';
 import '../domain/simulation_repository.dart';
 import 'detail/simulation_detail_page.dart';
+import 'form/draft_codec.dart';
+import 'form/resume_sheet.dart';
 import 'form/simulation_form_page.dart';
 import 'list/simulation_list_page.dart';
 
@@ -27,6 +30,10 @@ typedef SimulationsDeps = ({
   SettingsRepository settings,
   RecordChanges changes,
   OpenForms forms,
+  DraftStore drafts,
+
+  /// A conta com sessão, dona do rascunho.
+  String? Function() account,
 });
 
 abstract final class SimulationRoutes {
@@ -35,9 +42,49 @@ abstract final class SimulationRoutes {
   static String simulation(String id) => '/simulations/$id';
 }
 
-/// A única porta para uma simulação nova.
-void openNewSimulation(BuildContext context) =>
-    unawaited(context.push(SimulationRoutes.create));
+var _opening = false;
+
+/// A única porta para uma simulação nova: com rascunho, pergunta antes.
+Future<void> openNewSimulation(
+  BuildContext context,
+  SimulationsDeps deps,
+) async {
+  if (_opening) return;
+  _opening = true;
+  var location = SimulationRoutes.create;
+  try {
+    final account = deps.account();
+    final draft = account == null ? null : await _readDraft(deps, account);
+    if (!context.mounted) return;
+    if (draft != null) {
+      final resume = await showResumeSheet(context, draft);
+      if (resume == null || !context.mounted) return;
+      if (resume) {
+        location = '$location?resume=1';
+      } else {
+        await deps.drafts.delete(account!, DraftKind.simulation);
+      }
+    }
+  } finally {
+    _opening = false;
+  }
+  if (context.mounted) unawaited(context.push(location));
+}
+
+/// Versão desconhecida ou leitura com falha valem como sem rascunho.
+Future<StoredDraft?> _readDraft(SimulationsDeps deps, String account) async {
+  try {
+    final data = await deps.drafts.read(account, DraftKind.simulation);
+    if (data == null) return null;
+    final draft = decodeDraft(data);
+    if (draft == null) {
+      await deps.drafts.delete(account, DraftKind.simulation);
+    }
+    return draft;
+  } on Object {
+    return null;
+  }
+}
 
 /// A primeira aba.
 AppArea simulationsArea(SimulationsDeps deps) => AppArea(
@@ -50,7 +97,10 @@ AppArea simulationsArea(SimulationsDeps deps) => AppArea(
     formRoute(
       root,
       path: 'new',
-      builder: (context, state) => SimulationFormPage(deps: deps),
+      builder: (context, state) => SimulationFormPage(
+        deps: deps,
+        resume: state.uri.queryParameters['resume'] == '1',
+      ),
     ),
     recordRoute(
       missingTitle: 'Esta simulação não existe mais',

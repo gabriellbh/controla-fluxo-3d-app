@@ -55,14 +55,21 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     required this._load,
     required this._simulations,
     required RecordChanges changes,
+    SimulationValues? restored,
+    Set<SimulationSection> openSections = const {SimulationSection.print},
   }) : super(
-         _compute(RecordFormState(initial: initial, values: initial), sources),
+         _compute(
+           RecordFormState(initial: initial, values: restored ?? initial),
+           sources,
+           open: openSections,
+         ),
        ) {
     form = RecordFormCubit<SimulationValues>(
       initial: initial,
       save: (_, _) => _simulations.create(_snapshot!),
       validate: textErrors,
     );
+    if (restored != null) form.change(restored);
     _formStates = form.stream.listen(_onForm);
     for (final entity in const [
       'printer',
