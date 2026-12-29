@@ -12,10 +12,13 @@ import '../../../../shared/fields/decimal_field_controller.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/forms/form_loader.dart';
 import '../../../../shared/forms/record_form_scaffold.dart';
+import '../../domain/compare_channels.dart';
 import '../../domain/initial_draft.dart';
 import '../../domain/load_sources.dart';
 import '../../domain/simulation.dart';
+import '../channels/compare_channels_page.dart';
 import '../issue_texts.dart';
+import '../price_test/price_test_page.dart';
 import '../simulations_area.dart';
 import 'field_ids.dart';
 import 'form_view.dart';
@@ -264,8 +267,51 @@ class SimulationFormViewState extends State<SimulationForm> {
 
   Future<void> _showResult() async {
     _resultOpen = true;
-    await showResultSheet(context, cubit: cubit, view: _view);
+    final action = await showResultSheet(context, cubit: cubit, view: _view);
     _resultOpen = false;
+    if (!mounted) return;
+    switch (action) {
+      case ResultAction.testPrice:
+        await _testPrice();
+      case ResultAction.compare:
+        await _compare();
+      case null:
+    }
+  }
+
+  String? get _name {
+    final name = cubit.state.values.name.trim();
+    return name.isEmpty ? null : name;
+  }
+
+  Future<void> _testPrice() async {
+    final calculation = cubit.state.calculation;
+    final cost = calculation.cost;
+    final quote = calculation.quote;
+    if (cost == null || quote == null) return;
+    await openPriceTest(context, (
+      name: _name,
+      channelName: calculation.channel!.name,
+      unitCost: cost.unitCost,
+      quote: quote,
+      fees: calculation.terms,
+    ));
+  }
+
+  Future<void> _compare() async {
+    final state = cubit.state;
+    final id = await openChannelComparison(
+      context,
+      name: _name,
+      comparisons: compareChannels(
+        readValues(state.values).draft,
+        state.sources,
+      ),
+    );
+    if (id == null || !mounted || id == cubit.state.values.channelId) return;
+    cubit.changeChannel(id);
+    // Onde estão o canal e o desfazer.
+    await goTo('channelId');
   }
 
   /// Abre a seção, espera o quadro, rola e foca.

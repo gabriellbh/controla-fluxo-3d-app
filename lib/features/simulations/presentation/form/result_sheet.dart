@@ -94,12 +94,15 @@ Future<PickedIssue?> showIssuesSheet(
   },
 );
 
+/// O que a pessoa pediu a partir do resultado.
+enum ResultAction { testPrice, compare }
+
 /// Resultado completo, com o modo de preço editável (RF-M008-08).
-Future<void> showResultSheet(
+Future<ResultAction?> showResultSheet(
   BuildContext context, {
   required SimulationFormCubit cubit,
   required FormView Function(SimulationFormState state) view,
-}) => showCfSheet<void>(
+}) => showCfSheet<ResultAction>(
   context,
   title: 'Resultado',
   builder: (context) => BlocBuilder<SimulationFormCubit, SimulationFormState>(
@@ -159,6 +162,21 @@ class _Result extends StatelessWidget {
           ResultRuler(unitCost: cost.unitCost, quote: quote),
           DiscountRoom(quote: quote),
           ResultAmounts(quote: quote, pieces: pieces),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final (label, action) in const [
+                ('Testar um preço', ResultAction.testPrice),
+                ('Comparar canais', ResultAction.compare),
+              ])
+                CfButton(
+                  label: label,
+                  variant: CfButtonVariant.secondary,
+                  onPressed: () => Navigator.of(context).pop(action),
+                ),
+            ],
+          ),
         ],
         if (cost != null) ...[
           CfKeyValue(

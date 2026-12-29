@@ -8,7 +8,9 @@ import '../../../../core/errors/app_error.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/forms/record_detail_scaffold.dart';
+import '../../../pricing/domain/pricing.dart';
 import '../../domain/simulation.dart';
+import '../price_test/price_test_page.dart';
 import '../result/result_blocks.dart';
 import '../simulation_status.dart';
 import '../simulations_area.dart';
@@ -121,6 +123,25 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
           onPressed: () => _approve(simulation),
         ),
       ],
+      gap,
+      CfButton(
+        label: 'Testar um preço',
+        variant: CfButtonVariant.secondary,
+        // Com os valores salvos, não com os cadastros de hoje.
+        onPressed: () => openPriceTest(context, (
+          name: details.name,
+          channelName: costing.channelName,
+          unitCost: costing.cost.unitCost,
+          quote: costing.quote,
+          fees: SaleFees(
+            commission: costing.commission,
+            tax: costing.tax,
+            fixedFee: costing.fixedFee,
+            fixedFeeBasis: costing.fixedFeeBasis,
+            unitsPerOrder: costing.unitsPerOrder,
+          ),
+        )),
+      ),
       gap,
       ResultAmounts(quote: costing.quote, pieces: costing.pieces),
       const SizedBox(height: AppSpacing.xl),

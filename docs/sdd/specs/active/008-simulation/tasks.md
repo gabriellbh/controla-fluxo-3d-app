@@ -82,9 +82,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/form/`, `test/features/simulations/{simulations_app,simulation_shortcuts_test}.dart`.
 
 ## T011 — Testar preço e comparar canais
-**Situação:** Pendente · **Depende de:** T009 · **Cobre:** RF-M008-10, RF-M008-11, CA-M008-13 · **Plano:** §7
+**Situação:** Concluída · **Depende de:** T009 · **Cobre:** RF-M008-10, RF-M008-11, CA-M008-13 · **Plano:** §7
 - **Pronto quando:** o teste não altera o formulário, o prejuízo é avisado, os não configurados são contados e escolher um canal descarta ajustes com desfazer.
 - **Commit:** `feat(simulations): testa preço e compara canais [T011]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.033 testes. O teste de preço é a mesma tela no formulário e no detalhe, onde usa os valores salvos. Os botões ficam na folha do resultado; o cabeçalho da comparação omite a margem do desenho, porque cada canal usa a sua.
+- **Arquivos:** `lib/features/simulations/presentation/{price_test/,channels/,form/result_sheet.dart,form/simulation_form_page.dart,detail/}`, `test/features/simulations/price_test_compare_test.dart`.
 
 ## T012 — Salvar
 **Situação:** Pendente · **Depende de:** T009 · **Cobre:** RF-M008-12, RF-M008-13 · **Plano:** §4
