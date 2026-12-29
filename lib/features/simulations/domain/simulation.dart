@@ -101,6 +101,43 @@ final class SimulationDraft {
     markup: markup,
   );
 
+  SimulationDraft withMargin(Adjustment<Decimal>? margin) => SimulationDraft(
+    printerId: printerId,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    materials: materials,
+    averagePower: averagePower,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    failureRate: failureRate,
+    packaging: packaging,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+  );
+
+  /// O campo tem valor próprio, e não o sugerido.
+  bool adjusts(AdjustedField field) =>
+      switch (field) {
+        .averagePower => averagePower,
+        .packaging => packaging,
+        .failureRate => failureRate,
+        .commission => commission,
+        .tax => tax,
+        .fixedFee => fixedFee,
+        .fixedFeeBasis => fixedFeeBasis,
+        .margin => margin,
+      } !=
+      null;
+
   final String? printerId;
   final int? pieces;
   final int? printMinutes;
@@ -401,6 +438,46 @@ final class CostingSnapshot {
   CostingSnapshot withResult({
     required BatchCost cost,
     required PriceQuote quote,
+  }) => CostingSnapshot(
+    printerId: printerId,
+    printerName: printerName,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    averagePower: averagePower,
+    energyTariff: energyTariff,
+    printerPrice: printerPrice,
+    printerLifespanHours: printerLifespanHours,
+    maintenanceCostPerHour: maintenanceCostPerHour,
+    maintenanceSource: maintenanceSource,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    laborCostPerHour: laborCostPerHour,
+    failureRate: failureRate,
+    packagingPerPiece: packagingPerPiece,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    channelName: channelName,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+    adjustedFields: adjustedFields,
+    rulesVersion: rulesVersion,
+    materials: materials,
+    totalWeight: totalWeight,
+    cost: cost,
+    quote: quote,
+  );
+
+  /// O mesmo retrato com as unidades e as marcas informadas.
+  CostingSnapshot withSaleInfo({
+    required int? unitsPerOrder,
+    required List<AdjustedField> adjustedFields,
   }) => CostingSnapshot(
     printerId: printerId,
     printerName: printerName,

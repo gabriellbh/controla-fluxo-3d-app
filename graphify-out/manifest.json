@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798526773.9449968,
-    "seen": 1798527007.780881,
-    "ast_hash": "7cd9ad71a3c7e5f7b0ad5ba2386babf5",
+    "mtime": 1798531095.2312534,
+    "seen": 1798531197.7547362,
+    "ast_hash": "d1381001aa1e4dfd36be44a6c800f5d5",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/009-simulation-history/tasks.md": {
-    "mtime": 1798529855.3704708,
-    "seen": 1798529860.733091,
-    "ast_hash": "e9c220376eaf439a989b0546b66a47bc",
+    "mtime": 1798530943.6330123,
+    "seen": 1798531197.75475,
+    "ast_hash": "6d183f010ca13e414d355ce1860a4803",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/010-products/plan.md": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/010-products/tasks.md": {
-    "mtime": 1798486470.549857,
-    "seen": 1798523428.623274,
-    "ast_hash": "4d1b69225cfaaa8b2f36879b6b0f0fa0",
+    "mtime": 1798531191.9771297,
+    "seen": 1798531197.754755,
+    "ast_hash": "8c398b707404bf942543a31b6fa17866",
     "semantic_hash": ""
   },
   "docs/sdd/specs/archive/2026/004-printers/plan.md": {
@@ -3828,9 +3828,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/domain/simulation.dart": {
-    "mtime": 1798527480.9650686,
-    "seen": 1798527707.248021,
-    "ast_hash": "80d8bf41139e504bec7208c37e61b111",
+    "mtime": 1798531055.9142108,
+    "seen": 1798531197.754229,
+    "ast_hash": "f5914a790c023ff509f834731f6bd04e",
     "semantic_hash": ""
   },
   "lib/features/simulations/domain/snapshot.dart": {
@@ -3906,9 +3906,9 @@
     "semantic_hash": ""
   },
   "test/contract/simulation_contract_test.dart": {
-    "mtime": 1798530115.2288265,
-    "seen": 1798530665.733569,
-    "ast_hash": "7d69033f28c447030db0fe87628966e5",
+    "mtime": 1798530733.5802996,
+    "seen": 1798531197.754451,
+    "ast_hash": "2da75c6432edd1142711f7b7094d45e0",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_dto_test.dart": {
@@ -4299,6 +4299,54 @@
     "mtime": 1798530340.9445975,
     "seen": 1798530665.733671,
     "ast_hash": "e8195ad47c8e8cb3257d8501bc5e535e",
+    "semantic_hash": ""
+  },
+  "lib/features/products/domain/channel_fees.dart": {
+    "mtime": 1798531055.8656394,
+    "seen": 1798531197.7541618,
+    "ast_hash": "e531394a66726a23ac8f0ce10c9fa330",
+    "semantic_hash": ""
+  },
+  "lib/features/products/domain/estimate.dart": {
+    "mtime": 1798531055.8636568,
+    "seen": 1798531197.754164,
+    "ast_hash": "b883fc28f08a5af12e80bf3974e62afd",
+    "semantic_hash": ""
+  },
+  "lib/features/products/domain/product.dart": {
+    "mtime": 1798531055.8618228,
+    "seen": 1798531197.7541661,
+    "ast_hash": "fe7d149dddd2dc45f7d9436f2564a263",
+    "semantic_hash": ""
+  },
+  "lib/features/products/domain/product_from.dart": {
+    "mtime": 1798531055.8674672,
+    "seen": 1798531197.754168,
+    "ast_hash": "25496c1beb03bc05d76e1a65b1d12d81",
+    "semantic_hash": ""
+  },
+  "lib/features/products/domain/recalculate.dart": {
+    "mtime": 1798531073.673206,
+    "seen": 1798531197.754169,
+    "ast_hash": "efbc3ef9dc2708d13d213f522cfd16e2",
+    "semantic_hash": ""
+  },
+  "test/features/products/product_domain_test.dart": {
+    "mtime": 1798531073.6737204,
+    "seen": 1798531197.754557,
+    "ast_hash": "0b1dc032e7dc671d735f65148fd6c57d",
+    "semantic_hash": ""
+  },
+  "test/features/products/product_fixtures.dart": {
+    "mtime": 1798531056.7997959,
+    "seen": 1798531197.754559,
+    "ast_hash": "28dd5bfd1fc277d94c710d4daa37f213",
+    "semantic_hash": ""
+  },
+  "test/features/products/recalculate_test.dart": {
+    "mtime": 1798531073.6739123,
+    "seen": 1798531197.75456,
+    "ast_hash": "499a733b30cb67b45d2744e1f50d826e",
     "semantic_hash": ""
   }
 }

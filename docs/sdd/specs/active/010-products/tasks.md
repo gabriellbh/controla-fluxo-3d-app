@@ -8,16 +8,21 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 
 **Só começa** com a 009 concluída. A T001 não depende dela e pode ser adiantada.
 
+**Desvio de 29/12/2026:** o usuário pediu para executar a 010 em seguida à 009, que está em `in_validation`. A branch saiu de `feat/009-simulation-history`. Entra em `main` só depois da 008 e da 009.
+
 ## T001 — Protótipo da foto (PM9)
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RF-M010-08, 09 (risco) · **Plano:** §4, §7
+**Situação:** Bloqueada · **Depende de:** — · **Cobre:** RF-M010-08, 09 (risco) · **Plano:** §4, §7
 - Tela descartável, em aparelho real nos dois sistemas. Precisa do usuário para fotografar em HEIC.
 - **Pronto quando:** tempo, memória, orientação, metadados e permissão estão registrados por aparelho; os pacotes estão fixados; e PM9 está resolvida em `architecture.md`.
 - **Commit:** `build(products): define pacotes de foto [T001]`
+- **Bloqueio (29/12/2026):** não há aparelho conectado, e a tarefa precisa de uma foto em HEIC tirada pelo usuário. Os pacotes não foram adicionados. PM9 continua aberta.
 
 ## T002 — Domínio
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-010-06 a 16, RN-M010-01, CA-M010-08, 10 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-010-06 a 16, RN-M010-01, CA-M010-08, 10 · **Plano:** §2
 - **Pronto quando:** os casos do web passam, o mínimo tem teste próprio e os testes de `simulations` continuam verdes, sem mudança de verificação.
 - **Commit:** `feat(products): cria domínio de produtos [T002]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Casos do web de `estimate`, `channelFees`, `recalculate` e `productFrom` com os mesmos valores, e o preço mínimo com teste próprio. `savedValuesOf` e `toCosting` já estavam como o plano pede.
+- **Arquivos:** `lib/features/products/domain/{product,estimate,channel_fees,product_from,recalculate}.dart`, `lib/features/simulations/domain/simulation.dart` (`withMargin`, `adjusts`, `withSaleInfo`), `test/features/products/{product_fixtures,product_domain_test,recalculate_test}.dart`.
 
 ## T003 — Dados
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** CA-M010-01, 04, 13 · **Plano:** §3
