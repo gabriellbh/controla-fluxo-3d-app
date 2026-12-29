@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/errors/app_error.dart';
 import '../../../../core/records.dart';
 import '../../../../shared/forms/record_form_cubit.dart';
+import '../../../channels/domain/channel.dart';
 import '../../domain/load_sources.dart';
 import '../../domain/simulate.dart';
 import '../../domain/simulation.dart';
@@ -94,11 +95,18 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     ChannelUndo? undo,
   }) {
     final read = readValues(form.values);
+    final calculation = simulate(read.draft, sources);
     return SimulationFormState(
       form: form,
       sources: sources,
-      calculation: simulate(read.draft, sources),
-      fieldErrors: read.errors,
+      calculation: calculation,
+      // Unidades por pedido só está na tela com a taxa por pedido.
+      fieldErrors: {
+        for (final MapEntry(:key, :value) in read.errors.entries)
+          if (key != 'unitsPerOrder' ||
+              calculation.terms.fixedFeeBasis == FixedFeeBasis.perOrder)
+            key: value,
+      },
       sourcesStatus: status,
       openSections: open,
       channelUndo: undo,
@@ -213,7 +221,7 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     if (form.state.outcome == FormOutcome.saving) return true;
     final values = state.values;
     final read = readValues(values);
-    final snapshot = read.errors.isEmpty
+    final snapshot = state.fieldErrors.isEmpty
         ? toSnapshot(detailsOf(values, status), read.draft, state.calculation)
         : null;
     if (snapshot == null) return false;

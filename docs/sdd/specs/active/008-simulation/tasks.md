@@ -68,9 +68,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{form/,list/,simulations_area.dart}`, `domain/{simulate,simulation}.dart`, `test/features/simulations/simulation_form_test.dart`.
 
 ## T009 — Resumo, resultado e pendências
-**Situação:** Pendente · **Depende de:** T006, T008 · **Cobre:** RF-M008-07 a 09, RN-M008-03, CA-M008-01, 04 · **Plano:** §4, §7
+**Situação:** Concluída · **Depende de:** T006, T008 · **Cobre:** RF-M008-07 a 09, RN-M008-03, CA-M008-01, 04 · **Plano:** §4, §7
 - **Pronto quando:** o exemplo da 007 mostra os seis valores, cada pendência tem texto e destino, erro só no preço mantém o custo e o anúncio espera a pausa.
 - **Commit:** `feat(simulations): mostra resultado e pendências [T009]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.023 testes. Textos das pendências iguais aos do web, com os rótulos de atalho do desenho ("Abrir Energia", "Abrir impressora"). A mensagem de campo ausente aparece sob o campo depois que a lista é aberta. O anúncio usa `SemanticsService.sendAnnouncement`. "Testar um preço" e "Comparar canais" entram na folha na T011.
+- **Arquivos:** `lib/features/simulations/presentation/{issue_texts.dart,form/result_sheet.dart,form/simulation_form_page.dart,form/simulation_form_cubit.dart}`, `test/features/simulations/simulation_result_test.dart`.
 
 ## T010 — Atalhos de cadastro
 **Situação:** Pendente · **Depende de:** T001, T009 · **Cobre:** RF-M008-06, CA-M008-05, CA-M008-10, CA-M006-06 · **Plano:** §5

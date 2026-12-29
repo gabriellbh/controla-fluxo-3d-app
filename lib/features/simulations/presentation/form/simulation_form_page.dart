@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Simulation;
+import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,9 +15,11 @@ import '../../../../shared/forms/record_form_scaffold.dart';
 import '../../domain/initial_draft.dart';
 import '../../domain/load_sources.dart';
 import '../../domain/simulation.dart';
+import '../issue_texts.dart';
 import '../simulations_area.dart';
 import 'field_ids.dart';
 import 'form_view.dart';
+import 'result_sheet.dart';
 import 'sections.dart';
 import 'simulation_form_cubit.dart';
 import 'simulation_values.dart';
@@ -99,6 +102,12 @@ class SimulationFormViewState extends State<SimulationForm> {
   final _focus = <String, FocusNode>{};
   final _anchors = <String, GlobalKey>{};
 
+  /// A pessoa pediu a lista: os campos passam a dizer o que falta.
+  bool _reveal = false;
+  bool _resultOpen = false;
+  Timer? _announce;
+  late String? _announced = _announcement(cubit.state);
+
   /// O texto que os valores pediam na última vez: só a mudança vinda deles
   /// reescreve o controlador, para não desfazer a formatação do campo.
   final _shown = <String, String>{};
@@ -111,6 +120,7 @@ class SimulationFormViewState extends State<SimulationForm> {
     for (final node in _focus.values) {
       node.dispose();
     }
+    _announce?.cancel();
     cubit.close();
     super.dispose();
   }
@@ -194,11 +204,78 @@ class SimulationFormViewState extends State<SimulationForm> {
   }
 
   String? errorFor(String field) =>
-      cubit.state.fieldErrors[field] ?? cubit.state.form.errors[field];
+      cubit.state.fieldErrors[field] ??
+      cubit.state.form.errors[field] ??
+      listIssues(cubit.state)
+          .where((issue) => issue.field == field && (_reveal || issue.always))
+          .firstOrNull
+          ?.message;
+
+  /// Custo e preço, para o leitor de tela (RN-M008-03).
+  String? _announcement(SimulationFormState state) {
+    final cost = state.calculation.cost;
+    if (cost == null) return null;
+    final quote = state.calculation.quote;
+    return [
+      'Custo por peça ${formatMoney(cost.unitCost)}.',
+      if (quote != null)
+        'Preço sugerido ${formatMoney(quote.suggested.price)}.',
+    ].join(' ');
+  }
+
+  /// Só depois de 1 segundo sem mudança.
+  void _scheduleAnnouncement(SimulationFormState state) {
+    final next = _announcement(state);
+    if (next == _announced) return;
+    _announced = next;
+    _announce?.cancel();
+    if (next == null) return;
+    _announce = Timer(const Duration(seconds: 1), () {
+      if (!mounted) return;
+      unawaited(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          next,
+          Directionality.of(context),
+        ),
+      );
+    });
+  }
+
+  Future<void> showMissing() async {
+    final issues = listIssues(cubit.state);
+    if (issues.isEmpty) return;
+    setState(() => _reveal = true);
+    final picked = await showIssuesSheet(context, issues);
+    if (picked == null || !mounted) return;
+    final shortcut = picked.issue.shortcut;
+    if (picked.shortcut && shortcut != null) {
+      await openShortcut(shortcut.path);
+    } else if (picked.issue.field case final field?) {
+      await goTo(field);
+    }
+  }
+
+  Future<void> openShortcut(String path) => context.push<void>(path);
+
+  Future<void> _showResult() async {
+    _resultOpen = true;
+    await showResultSheet(context, cubit: cubit, view: _view);
+    _resultOpen = false;
+  }
 
   /// Abre a seção, espera o quadro, rola e foca.
   Future<void> goTo(String field) async {
     final section = sectionOfField(field);
+    // Margem e markup ficam na folha do resultado.
+    if (section == null && !_resultOpen) {
+      unawaited(_showResult());
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+      await Future<void>.delayed(AppMotion.of(context, AppMotion.sheet));
+      _focus[field]?.requestFocus();
+      return;
+    }
     if (section != null) cubit.open(section);
     await WidgetsBinding.instance.endOfFrame;
     // A animação de abrir termina antes de rolar.
@@ -227,7 +304,34 @@ class SimulationFormViewState extends State<SimulationForm> {
   bool _hasError(SimulationFormState state, SimulationSection section) => [
     ...state.fieldErrors.keys,
     ...state.form.errors.keys,
+    for (final issue in listIssues(state))
+      if (_reveal || issue.always) ?issue.field,
   ].any((field) => sectionOfField(field) == section);
+
+  Widget _summary(SimulationFormState state, {required bool compact}) {
+    final cost = state.calculation.cost;
+    final quote = state.calculation.quote;
+    final issues = listIssues(state);
+    return CfSummaryBar(
+      compact: compact,
+      missingCount: cost == null ? issues.length : 0,
+      note: cost == null || issues.isEmpty
+          ? null
+          : '${missingTitle(issues.length)} para o preço. Toque para ver.',
+      onExpand: issues.isEmpty ? _showResult : showMissing,
+      values: [
+        CfSummaryValue(
+          label: 'Custo por peça',
+          value: cost == null ? '—' : formatMoney(cost.unitCost),
+        ),
+        CfSummaryValue(
+          label: 'Preço sugerido',
+          value: quote == null ? '—' : formatMoney(quote.suggested.price),
+          emphasis: true,
+        ),
+      ],
+    );
+  }
 
   Widget _sections(BuildContext context, SimulationFormState state) {
     final view = _view(state);
@@ -300,6 +404,7 @@ class SimulationFormViewState extends State<SimulationForm> {
         bloc: cubit,
         listener: (context, state) {
           _sync(state);
+          _scheduleAnnouncement(state);
         },
         child: BlocListener<SimulationFormCubit, SimulationFormState>(
           bloc: cubit,
@@ -324,6 +429,11 @@ class SimulationFormViewState extends State<SimulationForm> {
             onDeleted: (context) => context.go(SimulationRoutes.list),
             onViewList: (context) => context.go(SimulationRoutes.list),
             actions: (_, _) => const [],
+            summary: (_, _, {required compact}) =>
+                BlocBuilder<SimulationFormCubit, SimulationFormState>(
+                  bloc: cubit,
+                  builder: (_, state) => _summary(state, compact: compact),
+                ),
             fields: (_, _) => [
               BlocBuilder<SimulationFormCubit, SimulationFormState>(
                 bloc: cubit,
