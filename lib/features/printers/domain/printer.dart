@@ -71,6 +71,29 @@ final class Printer {
   final bool hasEstimatedPower;
 }
 
+/// O que o cálculo usa de uma impressora não arquivada.
+final class PrinterOption {
+  const PrinterOption({
+    required this.id,
+    required this.name,
+    required this.isDefault,
+    this.purchasePrice,
+    this.lifespanHours,
+    this.defaultPower,
+    this.maintenanceCostPerHour,
+    this.materialPowers = const [],
+  });
+
+  final String id;
+  final String name;
+  final bool isDefault;
+  final Decimal? purchasePrice;
+  final int? lifespanHours;
+  final Decimal? defaultPower;
+  final Decimal? maintenanceCostPerHour;
+  final List<MaterialPower> materialPowers;
+}
+
 /// Tudo é enviado: o que vai nulo fica vazio.
 typedef PrinterInput = ({
   String name,

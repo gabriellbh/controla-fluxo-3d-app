@@ -17,9 +17,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `test/app/shell/stacked_forms_test.dart`, `docs/sdd/project/architecture.md`.
 
 ## T002 — Domínio
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-008-01 a RN-008-17, CA-M008-01, 04, 11, 12, 13 · **Plano:** §2
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-008-01 a RN-008-17, CA-M008-01, 04, 11, 12, 13 · **Plano:** §2
 - **Pronto quando:** os casos dos testes do web para `simulate`, `compareChannels`, `snapshot` e `suggestPower` passam, menos os de valores salvos, que são da M009.
 - **Commit:** `feat(simulations): cria domínio da simulação [T002]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 971 testes. Casos do web portados, sem os de valores salvos (M009). `PrinterOption` e `RollOption` entraram nas features donas; `suggestPower`, em `printer_rules.dart`. `compare_channels` ordena os nomes sem distinguir acento, no lugar do `localeCompare` do web.
+- **Arquivos:** `lib/features/simulations/domain/{simulation,simulate,compare_channels,snapshot,initial_draft}.dart`, `printers/domain/{printer,printer_rules}.dart`, `materials/domain/roll.dart`, `test/features/simulations/`, `test/features/printers/printer_rules_test.dart`.
 
 ## T003 — Consultas para escolha
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M008-03 · **Plano:** §3

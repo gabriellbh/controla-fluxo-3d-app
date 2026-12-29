@@ -34,6 +34,27 @@ final class RollSummary {
   final String? purchaseDate;
 }
 
+/// Rolo não arquivado oferecido na simulação.
+final class RollOption {
+  const RollOption({
+    required this.id,
+    required this.materialTypeId,
+    required this.materialName,
+    required this.cost,
+    this.brand,
+    this.color,
+    this.purchaseDate,
+  });
+
+  final String id;
+  final String materialTypeId;
+  final String materialName;
+  final RollCost cost;
+  final String? brand;
+  final String? color;
+  final String? purchaseDate;
+}
+
 /// Tipo lido junto com o rolo, para copiar o custo sem sobrescrever.
 typedef RollMaterial = ({
   String id,
