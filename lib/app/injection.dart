@@ -29,6 +29,11 @@ import '../features/materials/domain/roll_repository.dart';
 import '../features/printers/data/printer_datasource.dart';
 import '../features/printers/data/printer_repository_impl.dart';
 import '../features/printers/domain/printer_repository.dart';
+import '../features/products/data/category_repository_impl.dart';
+import '../features/products/data/product_datasource.dart';
+import '../features/products/data/product_repository_impl.dart';
+import '../features/products/domain/category_repository.dart';
+import '../features/products/domain/product_repository.dart';
 import '../features/settings/data/settings_datasource.dart';
 import '../features/settings/data/settings_repository_impl.dart';
 import '../features/settings/domain/settings_repository.dart';
@@ -183,6 +188,20 @@ abstract class AppModule {
     RecordChanges changes,
     SessionSignals signals,
   ) => SimulationRepositoryImpl(SimulationDatasource(client), changes, signals);
+
+  @lazySingleton
+  ProductRepository products(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => ProductRepositoryImpl(ProductDatasource(client), changes, signals);
+
+  @lazySingleton
+  CategoryRepository categories(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => CategoryRepositoryImpl(client, changes, signals);
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>

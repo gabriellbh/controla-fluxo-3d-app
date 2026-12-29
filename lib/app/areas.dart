@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../core/open_forms.dart';
 import '../features/materials/presentation/materials_area.dart';
 import '../features/printers/presentation/printers_area.dart';
+import '../features/products/presentation/products_area.dart';
 import '../features/settings/presentation/settings_area.dart';
 import '../features/simulations/presentation/simulations_area.dart';
 import 'area_routes.dart';
@@ -48,8 +49,10 @@ List<AppArea> appAreas(
   required MaterialsDeps materials,
   required SettingsDeps settings,
   required SimulationsDeps simulations,
+  required ProductsDeps products,
 }) => [
   simulationsArea(simulations),
+  productsArea(products),
   printersArea(printers),
   materialsArea(materials),
   settingsArea(settings),

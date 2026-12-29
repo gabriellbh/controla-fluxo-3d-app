@@ -34,6 +34,10 @@ import 'package:controla_fluxo_3d/features/materials/domain/roll_repository.dart
     as _i270;
 import 'package:controla_fluxo_3d/features/printers/domain/printer_repository.dart'
     as _i871;
+import 'package:controla_fluxo_3d/features/products/domain/category_repository.dart'
+    as _i82;
+import 'package:controla_fluxo_3d/features/products/domain/product_repository.dart'
+    as _i795;
 import 'package:controla_fluxo_3d/features/settings/domain/settings_repository.dart'
     as _i802;
 import 'package:controla_fluxo_3d/features/simulations/domain/simulation_repository.dart'
@@ -139,6 +143,20 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i199.SimulationRepository>(
       () => appModule.simulations(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i795.ProductRepository>(
+      () => appModule.products(
+        gh<_i454.SupabaseClient>(),
+        gh<_i884.RecordChanges>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i82.CategoryRepository>(
+      () => appModule.categories(
         gh<_i454.SupabaseClient>(),
         gh<_i884.RecordChanges>(),
         gh<_i507.SessionSignals>(),

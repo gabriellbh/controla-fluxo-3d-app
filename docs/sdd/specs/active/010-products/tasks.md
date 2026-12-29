@@ -32,10 +32,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/domain/{product,product_repository,category,category_repository}.dart`, `lib/features/products/data/*`, `test/features/products/product_dto_test.dart`, `test/contract/product_contract_test.dart`.
 
 ## T004 — Lista e aba
-**Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M010-01 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T003 · **Cobre:** RF-M010-01 · **Plano:** §5
 - Sem foto ainda: ícone neutro.
 - **Pronto quando:** busca, filtros, ordem e estados têm teste, e a barra mostra Simulações, Produtos e Mais.
 - **Commit:** `feat(products): lista produtos [T004]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Lista com busca, filtros, ordem, vazio, falha e 360 px com fonte em 200%; Produtos é a segunda aba. A linha ainda não abre o detalhe (T005) e não há ação de criar (T006). Sem conferência em aparelho.
+- **Arquivos:** `lib/features/products/presentation/{products_area,list/*,photo/product_thumbnail}.dart`, `lib/app/{areas,start,injection,injection.config}.dart`, `lib/app/theme/{app_icons,app_dimens}.dart`, `test/features/products/{products_fakes,products_app,product_list_test}.dart`.
 
 ## T005 — Detalhe e ações
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M010-02, 03, 05, RN-M010-07, CA-M010-13 · **Plano:** §5

@@ -1,0 +1,179 @@
+import 'package:controla_fluxo_3d/core/decimal.dart';
+import 'package:controla_fluxo_3d/core/decimal_math.dart';
+import 'package:controla_fluxo_3d/core/errors/app_error.dart';
+import 'package:controla_fluxo_3d/core/page_result.dart';
+import 'package:controla_fluxo_3d/core/records.dart';
+import 'package:controla_fluxo_3d/features/products/domain/category.dart';
+import 'package:controla_fluxo_3d/features/products/domain/category_repository.dart';
+import 'package:controla_fluxo_3d/features/products/domain/product.dart';
+import 'package:controla_fluxo_3d/features/products/domain/product_repository.dart';
+import 'package:controla_fluxo_3d/features/simulations/domain/simulation.dart';
+
+/// Os três grupos com outros dados de registro.
+Product withInfo(ProductSeed from, RecordInfo info, {CategoryRef? category}) =>
+    Product(
+      info: info,
+      name: from.name,
+      sku: from.sku,
+      description: from.description,
+      notes: from.notes,
+      category: category ?? from.category,
+      isActive: from.isActive,
+      simulation: from.simulation,
+      photoId: from.photoId,
+      costOrigin: from.costOrigin,
+      unitCost: from.unitCost,
+      salePrice: from.salePrice,
+      suggestedPrice: from.suggestedPrice,
+      fees: from.fees,
+      technical: from.technical,
+      costing: from.costing,
+    );
+
+final class FakeProducts implements ProductRepository {
+  FakeProducts(this.changes);
+
+  final RecordChanges changes;
+  final items = <String, Product>{};
+  final queries = <ListQuery<ProductFilters>>[];
+  AppError? failRead;
+  AppError? failWrite;
+  var _next = 0;
+
+  String add(ProductSeed seed, {String? createdAt}) {
+    _next++;
+    final id = '00000000-0000-4000-8000-${'$_next'.padLeft(12, '0')}';
+    items[id] = withInfo(
+      seed,
+      RecordInfo(
+        id: id,
+        version: 1,
+        createdAt:
+            createdAt ??
+            '2026-12-${'${_next % 28 + 1}'.padLeft(2, '0')}T12:00:00+00:00',
+        updatedAt: '2026-12-24T12:00:00+00:00',
+        createdBy: 'Ana',
+        updatedBy: 'Ana',
+      ),
+    );
+    return id;
+  }
+
+  void _read() {
+    if (failRead case final error?) throw error;
+  }
+
+  @override
+  Future<PageResult<ProductSummary>> list(
+    ListQuery<ProductFilters> query,
+  ) async {
+    queries.add(query);
+    _read();
+    final filters = query.filters;
+    final term = query.search.toLowerCase();
+    final found = [
+      for (final item in items.values)
+        if ((term.isEmpty ||
+                item.name.toLowerCase().contains(term) ||
+                (item.sku?.toLowerCase().contains(term) ?? false)) &&
+            (filters.status == null ||
+                item.isActive == (filters.status == ProductStatus.active)) &&
+            (filters.category == null ||
+                item.category?.id == filters.category!.id))
+          item,
+    ];
+    found.sort(
+      (a, b) => switch (filters.sort) {
+        ProductSort.newest => b.info.createdAt.compareTo(a.info.createdAt),
+        ProductSort.name => a.name.compareTo(b.name),
+        ProductSort.costAsc => compareDecimals(a.unitCost, b.unitCost),
+        ProductSort.priceDesc => compareDecimals(b.salePrice, a.salePrice),
+      },
+    );
+    return PageResult([
+      for (final item
+          in found.skip((query.page - 1) * query.size).take(query.size))
+        ProductSummary(
+          id: item.info.id,
+          name: item.name,
+          sku: item.sku,
+          categoryName: item.category?.name,
+          isActive: item.isActive,
+          photoId: item.photoId,
+          createdAt: item.info.createdAt,
+          unitCost: item.unitCost,
+          salePrice: item.salePrice,
+          fees: item.fees,
+        ),
+    ], found.length);
+  }
+
+  @override
+  Future<Product> find(String id) async {
+    _read();
+    return items[id] ?? (throw const AppError(AppErrorCode.notFound));
+  }
+
+  @override
+  Future<PageResult<CostChange>> costHistory(String id, int page) async =>
+      const PageResult([], 0);
+
+  @override
+  Future<List<OriginatedProduct>> originatedFrom(String simulationId) async => [
+    for (final item in items.values)
+      if (item.simulation?.id == simulationId)
+        (id: item.info.id, name: item.name, isActive: item.isActive),
+  ];
+
+  @override
+  Future<String> create(ProductInput input) => throw UnimplementedError();
+
+  @override
+  Future<String> createFromSimulation(
+    RecordTarget source,
+    ProductDetails details,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<String> update(RecordTarget target, ProductInput input) =>
+      throw UnimplementedError();
+
+  @override
+  Future<String> recalculate(
+    RecordTarget target,
+    CostingSnapshot costing,
+    Decimal? salePrice,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<String> setCost(RecordTarget target, Decimal unitCost) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> setActive(RecordTarget target, {required bool isActive}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> remove(String id) => throw UnimplementedError();
+}
+
+final class FakeCategories implements CategoryRepository {
+  final items = <Category>[];
+  AppError? failRead;
+
+  @override
+  Future<List<Category>> list() async {
+    if (failRead case final error?) throw error;
+    return List.of(items);
+  }
+
+  @override
+  Future<String> create(String name) => throw UnimplementedError();
+
+  @override
+  Future<void> rename(RecordTarget target, String name) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> remove(String id) => throw UnimplementedError();
+}

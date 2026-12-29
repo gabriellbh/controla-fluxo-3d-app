@@ -25,6 +25,7 @@ abstract final class AppIcons {
   static const IconData device = LucideIcons.smartphone;
   static const IconData compare = LucideIcons.gitCompareArrows;
   static const IconData best = LucideIcons.trophy;
+  static const IconData noPhoto = LucideIcons.imageOff;
   static const IconData update = LucideIcons.refreshCw;
   static const IconData filters = LucideIcons.slidersHorizontal;
   static const IconData chevronDown = LucideIcons.chevronDown;

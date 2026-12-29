@@ -1536,15 +1536,15 @@
     "semantic_hash": ""
   },
   "lib/app/injection.config.dart": {
-    "mtime": 1798524117.1229842,
-    "seen": 1798524188.5278232,
-    "ast_hash": "422b599123ed7e6bfd7918be0eaa73f7",
+    "mtime": 1798531523.5250757,
+    "seen": 1798531930.1135201,
+    "ast_hash": "1908f98f046b8fa11d7cde6c5af792e3",
     "semantic_hash": ""
   },
   "lib/app/injection.dart": {
-    "mtime": 1798524120.5904741,
-    "seen": 1798524188.527824,
-    "ast_hash": "0239a76cdbe33bbfa07e3452b7385a08",
+    "mtime": 1798531513.7183533,
+    "seen": 1798531930.1135209,
+    "ast_hash": "eec1521a41ba3972bb3293fc6ea9153c",
     "semantic_hash": ""
   },
   "lib/app/router.dart": {
@@ -2202,9 +2202,9 @@
     "semantic_hash": ""
   },
   "lib/app/start.dart": {
-    "mtime": 1798526103.7822948,
-    "seen": 1798526386.222657,
-    "ast_hash": "95c442c2d7ad60ec4435819561109aed",
+    "mtime": 1798531523.7700844,
+    "seen": 1798531930.113539,
+    "ast_hash": "86987b93768efd5a06c08c9f7e0d3d52",
     "semantic_hash": ""
   },
   "lib/core/open_forms.dart": {
@@ -2346,15 +2346,15 @@
     "semantic_hash": ""
   },
   "lib/app/theme/app_dimens.dart": {
-    "mtime": 1798529964.5395079,
-    "seen": 1798530665.73321,
-    "ast_hash": "9d546850ae84c2313d3540cd09d93d9e",
+    "mtime": 1798531513.7170384,
+    "seen": 1798531930.1135418,
+    "ast_hash": "8ef47c1e89f1788d4e6eae2420622fbe",
     "semantic_hash": ""
   },
   "lib/app/theme/app_icons.dart": {
-    "mtime": 1798529964.538153,
-    "seen": 1798530665.7332108,
-    "ast_hash": "ddb904e4e55a02794e23566e7410ceba",
+    "mtime": 1798531513.7168174,
+    "seen": 1798531930.113544,
+    "ast_hash": "f012dc2cd5217dc1b442fab91a502a0d",
     "semantic_hash": ""
   },
   "lib/app/theme/app_theme.dart": {
@@ -2616,9 +2616,9 @@
     "semantic_hash": ""
   },
   "lib/app/areas.dart": {
-    "mtime": 1798524107.0456147,
-    "seen": 1798524188.5278158,
-    "ast_hash": "3111664682999efdc1fb92766d18e86d",
+    "mtime": 1798531513.7177567,
+    "seen": 1798531930.1135108,
+    "ast_hash": "4683a78e09d9d5c8ee1ea455095e4f24",
     "semantic_hash": ""
   },
   "lib/app/not_found_page.dart": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/010-products/tasks.md": {
-    "mtime": 1798531473.2883933,
-    "seen": 1798531478.832406,
-    "ast_hash": "12b977161d9e62ebfb90ca887fa4d313",
+    "mtime": 1798531924.6215508,
+    "seen": 1798531930.114275,
+    "ast_hash": "db9eb785bf5962eef653e9a20cc6bfd0",
     "semantic_hash": ""
   },
   "docs/sdd/specs/archive/2026/004-printers/plan.md": {
@@ -4401,6 +4401,48 @@
     "mtime": 1798531314.2752655,
     "seen": 1798531478.832244,
     "ast_hash": "8067d4ee06b9f4bd9c2d17903239f0ff",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/list/product_filter_sheet.dart": {
+    "mtime": 1798531533.436831,
+    "seen": 1798531930.113739,
+    "ast_hash": "007c85860f714e76941cd8a74f02d707",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/list/product_list_page.dart": {
+    "mtime": 1798531513.6888092,
+    "seen": 1798531930.1137412,
+    "ast_hash": "8e1f8967462bf11e0d0bf29147160b88",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/photo/product_thumbnail.dart": {
+    "mtime": 1798531557.2856736,
+    "seen": 1798531930.113742,
+    "ast_hash": "bfebd86396efa95fc2686d0feb706b19",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/products_area.dart": {
+    "mtime": 1798531557.2858875,
+    "seen": 1798531930.113743,
+    "ast_hash": "d93814d2473e14b4d84280ab99a4ce4f",
+    "semantic_hash": ""
+  },
+  "test/features/products/product_list_test.dart": {
+    "mtime": 1798531764.1261005,
+    "seen": 1798531930.1140952,
+    "ast_hash": "a32329381e67cae101b63ff76931dfd9",
+    "semantic_hash": ""
+  },
+  "test/features/products/products_app.dart": {
+    "mtime": 1798531557.527627,
+    "seen": 1798531930.1140962,
+    "ast_hash": "871a24c9076d55acc686ba8114d1489e",
+    "semantic_hash": ""
+  },
+  "test/features/products/products_fakes.dart": {
+    "mtime": 1798531557.2897227,
+    "seen": 1798531930.1140969,
+    "ast_hash": "4b21720671640687a88f4b081810fe6e",
     "semantic_hash": ""
   }
 }
