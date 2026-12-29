@@ -45,7 +45,7 @@ void main() {
       expect(saved.details.name, 'Suporte');
       expect(saved.costing.channelId, ids.shopee);
       expect(find.text('Simulação salva.'), findsOneWidget);
-      expect(find.text('Nova simulação'), findsOneWidget);
+      expect(find.byTooltip('Ações da simulação'), findsOneWidget);
       expect(
         find.text('Aprovar'),
         status == SimulationStatus.underReview ? findsOneWidget : findsNothing,
@@ -58,6 +58,7 @@ void main() {
   ) async {
     await open(tester);
     await tapOn(tester, find.text('Salvar aprovada'));
+    await tapOn(tester, find.byTooltip('Ações da simulação'));
     await tapOn(tester, find.text('Nova simulação'));
     expect(find.text('Salvar em análise'), findsOneWidget);
   });

@@ -5,7 +5,7 @@ import 'simulation.dart';
 
 /// Toda falha sai como `AppError`.
 abstract interface class SimulationRepository {
-  /// Das mais recentes para as mais antigas.
+  /// Na ordem pedida nos filtros; o padrão é das mais recentes.
   Future<PageResult<SimulationSummary>> list(
     ListQuery<SimulationFilters> query,
   );
@@ -19,5 +19,13 @@ abstract interface class SimulationRepository {
   /// Simulação e materiais, juntos ou nada. Devolve o `id`.
   Future<String> create(SimulationSnapshot snapshot);
 
-  Future<void> approve(RecordTarget target);
+  /// Na ordem pedida, sem as que não existem.
+  Future<List<Simulation>> findMany(List<String> ids);
+
+  /// Substitui os dados e os materiais. A situação é mantida.
+  Future<String> update(RecordTarget target, SimulationSnapshot snapshot);
+
+  Future<void> setStatus(RecordTarget target, SimulationStatus status);
+
+  Future<void> remove(String id);
 }

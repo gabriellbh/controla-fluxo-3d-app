@@ -51,19 +51,22 @@ MaterialTypeSummary type({
 /// O tipo do exemplo com outro `id`.
 MaterialTypeSummary typeSummary(String id) => type(id: id);
 
-RollOption roll({String id = 'r1', String materialTypeId = 'pla'}) =>
-    RollOption(
-      id: id,
-      materialTypeId: materialTypeId,
-      materialName: 'PLA',
-      brand: 'Voolt',
-      color: 'Preto',
-      cost: (
-        netWeight: d('750.00'),
-        purchasePrice: d('90.00'),
-        shippingCost: d('10.00'),
-      ),
-    );
+RollOption roll({
+  String id = 'r1',
+  String materialTypeId = 'pla',
+  String purchasePrice = '90.00',
+}) => RollOption(
+  id: id,
+  materialTypeId: materialTypeId,
+  materialName: 'PLA',
+  brand: 'Voolt',
+  color: 'Preto',
+  cost: (
+    netWeight: d('750.00'),
+    purchasePrice: d(purchasePrice),
+    shippingCost: d('10.00'),
+  ),
+);
 
 ChannelSummary channel({
   String id = 'shopee',
@@ -143,7 +146,13 @@ MaterialDraft row({
   String? materialTypeId = 'pla',
   String? rollId,
   String? weight = '120.00',
-}) => (materialTypeId: materialTypeId, rollId: rollId, weight: _d(weight));
+  int? savedLine,
+}) => (
+  savedLine: savedLine,
+  materialTypeId: materialTypeId,
+  rollId: rollId,
+  weight: _d(weight),
+);
 
 SimulationDraft draft({
   Object? printerId = _keep,
@@ -210,3 +219,40 @@ List<String> pending(Iterable<SimulationIssue> issues) => [
         }}:${unavailable ? 'unavailable' : 'missing'}',
     },
 ]..sort();
+
+/// O retrato salvo por um aplicativo com regras mais novas.
+CostingSnapshot newerRules(CostingSnapshot value) => CostingSnapshot(
+  printerId: value.printerId,
+  printerName: value.printerName,
+  pieces: value.pieces,
+  printMinutes: value.printMinutes,
+  averagePower: value.averagePower,
+  energyTariff: value.energyTariff,
+  printerPrice: value.printerPrice,
+  printerLifespanHours: value.printerLifespanHours,
+  maintenanceCostPerHour: value.maintenanceCostPerHour,
+  maintenanceSource: value.maintenanceSource,
+  preparationMinutes: value.preparationMinutes,
+  finishingMinutes: value.finishingMinutes,
+  assemblyMinutes: value.assemblyMinutes,
+  laborCostPerHour: value.laborCostPerHour,
+  failureRate: value.failureRate,
+  packagingPerPiece: value.packagingPerPiece,
+  extraCosts: value.extraCosts,
+  channelId: value.channelId,
+  channelName: value.channelName,
+  commission: value.commission,
+  tax: value.tax,
+  fixedFee: value.fixedFee,
+  fixedFeeBasis: value.fixedFeeBasis,
+  unitsPerOrder: value.unitsPerOrder,
+  priceMode: value.priceMode,
+  margin: value.margin,
+  markup: value.markup,
+  totalWeight: value.totalWeight,
+  cost: value.cost,
+  quote: value.quote,
+  rulesVersion: value.rulesVersion + 1,
+  adjustedFields: value.adjustedFields,
+  materials: value.materials,
+);

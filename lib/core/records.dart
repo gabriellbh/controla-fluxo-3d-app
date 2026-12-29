@@ -31,6 +31,9 @@ final class RecordInfo {
 
 /// Quem grava publica aqui depois da confirmação; listas e detalhes abertos
 /// escutam e releem (DA7).
+/// Um item oferecido como filtro, arquivado ou não.
+typedef ArchivableOption = ({String id, String name, bool isArchived});
+
 final class RecordChanges {
   final _changes = StreamController<RecordChange>.broadcast();
 

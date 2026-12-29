@@ -7,6 +7,9 @@ abstract interface class PrinterRepository {
   Future<PageResult<PrinterSummary>> list(ListQuery<PrinterFilters> query);
 
   /// As não arquivadas, todas, por nome.
+  /// Todos, com os arquivados, por nome.
+  Future<List<ArchivableOption>> listOptions();
+
   Future<List<PrinterOption>> listActive();
 
   /// `null` quando não há impressora padrão.

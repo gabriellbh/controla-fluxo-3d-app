@@ -14,7 +14,9 @@ import '../../../../shared/format/formats.dart';
 import '../../../../shared/forms/form_loader.dart';
 import '../../../../shared/forms/record_form_cubit.dart';
 import '../../../../shared/forms/record_form_scaffold.dart';
+import '../../../pricing/domain/rules_version.dart';
 import '../../domain/compare_channels.dart';
+import '../../domain/copy_name.dart';
 import '../../domain/initial_draft.dart';
 import '../../domain/load_sources.dart';
 import '../../domain/simulation.dart';
@@ -22,6 +24,9 @@ import '../channels/compare_channels_page.dart';
 import '../issue_texts.dart';
 import '../price_test/price_test_page.dart';
 import '../simulations_area.dart';
+import '../update/update_page.dart';
+import '../update/update_texts.dart';
+import '../update_required.dart';
 import 'draft_codec.dart';
 import 'draft_keeper.dart';
 import 'field_ids.dart';
@@ -37,20 +42,34 @@ typedef _Seed = ({
   SimulationSources sources,
   SimulationValues initial,
   StoredDraft? draft,
+  Simulation? original,
 });
 
-/// Nova simulação.
+/// Nova simulação; com [editId], edição de uma salva; com [copyOf], uma nova a
+/// partir dela.
 class SimulationFormPage extends StatefulWidget {
   const SimulationFormPage({
     required this.deps,
     this.resume = false,
+    this.editId,
+    this.copyOf,
+    this.update = false,
+    this.channelId,
     super.key,
   });
 
   final SimulationsDeps deps;
 
+  /// Abrir com este canal escolhido, ainda sem gravar (RF-M009-09).
+  final String? channelId;
+
+  /// Abrir já com "Atualizar parâmetros"; cancelar volta.
+  final bool update;
+
   /// Continuar o rascunho guardado.
   final bool resume;
+  final String? editId;
+  final String? copyOf;
 
   @override
   State<SimulationFormPage> createState() => _SimulationFormPageState();
@@ -66,12 +85,28 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
   );
 
   Future<_Seed> _seed() async {
+    if (widget.editId ?? widget.copyOf case final id?) {
+      // O registro e os cadastros são relidos a cada abertura.
+      // Em sequência: em paralelo, o erro viria embrulhado.
+      final original = await widget.deps.simulations.find(id);
+      final sources = await _load();
+      final values = SimulationValues.fromSaved(original);
+      return (
+        sources: sources,
+        initial: widget.copyOf == null
+            ? values
+            : values.copyWith(name: copyName(values.name)),
+        draft: null,
+        original: original,
+      );
+    }
     final sources = await _load();
     final last = await widget.deps.simulations.lastMaterial();
     return (
       sources: sources,
       initial: SimulationValues.from(initialDraft(sources, last)),
       draft: widget.resume ? await _draft() : null,
+      original: null,
     );
   }
 
@@ -86,16 +121,36 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
   Widget build(BuildContext context) => FormLoader<_Seed>(
     load: _seed,
     errorTitle: 'Não foi possível carregar o formulário',
-    missingTitle: 'Os cadastros não estão disponíveis',
+    missingTitle: widget.editId == null && widget.copyOf == null
+        ? 'Os cadastros não estão disponíveis'
+        : 'Esta simulação não existe mais',
     backLabel: 'Ver as simulações',
     onBack: () => context.go(SimulationRoutes.list),
-    builder: (context, seed) => SimulationForm(
-      deps: widget.deps,
-      load: _load,
-      sources: seed.sources,
-      initial: seed.initial,
-      draft: seed.draft,
-    ),
+    builder: (context, seed) {
+      final original = seed.original;
+      // Conferido no destino: um endereço direto não passa (DA18).
+      if (original != null &&
+          !canRecalculate(original.snapshot.costing.rulesVersion)) {
+        return UpdateRequired(
+          name: original.snapshot.details.name,
+          purpose: widget.copyOf == null ? 'editar' : 'duplicar',
+          onView: () =>
+              context.go(SimulationRoutes.simulation(original.info.id)),
+        );
+      }
+      return SimulationForm(
+        deps: widget.deps,
+        load: _load,
+        sources: seed.sources,
+        initial: seed.initial,
+        draft: seed.draft,
+        update: widget.update,
+        channelId: widget.channelId,
+        opened: original == null
+            ? null
+            : (simulation: original, editing: widget.copyOf == null),
+      );
+    },
   );
 }
 
@@ -106,10 +161,17 @@ class SimulationForm extends StatefulWidget {
     required this.sources,
     required this.initial,
     this.draft,
+    this.opened,
+    this.update = false,
+    this.channelId,
     super.key,
   });
 
+  final bool update;
+  final String? channelId;
+
   final SimulationsDeps deps;
+  final OpenedSimulation? opened;
   final LoadSources load;
   final SimulationSources sources;
   final SimulationValues initial;
@@ -128,11 +190,16 @@ class SimulationFormViewState extends State<SimulationForm> {
     changes: widget.deps.changes,
     restored: widget.draft?.values,
     openSections: widget.draft?.openSections ?? const {SimulationSection.print},
+    opened: widget.opened,
   );
+
+  /// Só a simulação nova guarda rascunho (RN-M009-02).
+  bool get _isNew => widget.opened == null;
 
   late final _drafts = DraftKeeper(
     store: widget.deps.drafts,
-    account: widget.deps.account,
+    // Sem conta, nada é gravado nem apagado.
+    account: _isNew ? widget.deps.account : () => null,
     stored: widget.draft != null,
   );
 
@@ -148,6 +215,64 @@ class SimulationFormViewState extends State<SimulationForm> {
     super.initState();
     _lifecycle;
     _drafts;
+    final channel = widget.channelId;
+    if (channel != null &&
+        cubit.state.sources.channels.any((item) => item.id == channel)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        cubit.changeChannel(channel);
+        unawaited(goTo('channelId'));
+      });
+    }
+    if (widget.update) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_update(leaveOnCancel: true));
+      });
+    }
+  }
+
+  Future<void> _update({bool leaveOnCancel = false}) async {
+    final plan = await openUpdatePage(context, cubit);
+    if (!mounted) return;
+    if (plan == null) {
+      if (leaveOnCancel) context.pop();
+      return;
+    }
+    cubit.applyUpdate(plan);
+    setState(() => _updated = true);
+  }
+
+  /// Uma nota no topo, para não cobrir o botão de salvar.
+  bool _updated = false;
+
+  /// O aviso de que os cadastros mudaram, na edição e na cópia.
+  Widget? _notice(SimulationFormState state) {
+    final plan = pendingPlan(state.values, state.registry);
+    if (plan == null) return null;
+    final texts = [
+      if (plan.changes.isNotEmpty)
+        'Os cadastros mudaram desde que esta simulação foi salva.',
+      ...archivedTexts(state.values, plan),
+    ];
+    if (texts.isEmpty) {
+      return _updated
+          ? Semantics(
+              liveRegion: true,
+              child: const CfNote(
+                kind: CfNoteKind.info,
+                fullWidth: true,
+                message: 'Parâmetros atualizados. Salve para gravar.',
+              ),
+            )
+          : null;
+    }
+    return CfNote(
+      kind: CfNoteKind.warning,
+      fullWidth: true,
+      message: texts.join(' '),
+      actionLabel: 'Atualizar parâmetros',
+      onAction: _update,
+    );
   }
 
   Map<String, Object?> _draftData() {
@@ -379,6 +504,7 @@ class SimulationFormViewState extends State<SimulationForm> {
       unitCost: cost.unitCost,
       quote: quote,
       fees: calculation.terms,
+      rulesVersion: calculation.rulesVersion,
     ));
   }
 
@@ -390,6 +516,7 @@ class SimulationFormViewState extends State<SimulationForm> {
       comparisons: compareChannels(
         readValues(state.values).draft,
         state.sources,
+        state.values.saved,
       ),
     );
     if (id == null || !mounted || id == cubit.state.values.channelId) return;
@@ -451,6 +578,17 @@ class SimulationFormViewState extends State<SimulationForm> {
     RecordFormState<SimulationValues> form,
   ) {
     final saving = form.outcome == FormOutcome.saving;
+    if (cubit.editing) {
+      return [
+        CfButton(
+          label: 'Salvar alterações',
+          loading: saving,
+          onPressed: () {
+            if (!saving) unawaited(_save(cubit.status!));
+          },
+        ),
+      ];
+    }
     if (isLargeText(context)) {
       return [
         CfButton(label: 'Salvar', loading: saving, onPressed: _chooseAndSave),
@@ -547,6 +685,7 @@ class SimulationFormViewState extends State<SimulationForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        ?_notice(state),
         if (state.sourcesStatus == SourcesStatus.stale)
           CfNote(
             kind: CfNoteKind.warning,
@@ -612,20 +751,34 @@ class SimulationFormViewState extends State<SimulationForm> {
             listener: (context, state) =>
                 unawaited(goTo(state.form.errors.keys.first)),
             child: RecordFormScaffold<SimulationValues>(
-              onLeave: _leave,
+              onLeave: _isNew ? _leave : null,
               cubit: cubit.form,
               forms: widget.deps.forms,
               edgeToEdge: true,
-              texts: (
-                title: 'Nova simulação',
-                submit: 'Salvar',
-                saved: 'Simulação salva.',
-                failed: 'A simulação não foi salva.',
-                unknown: 'Não sabemos se a simulação foi salva',
-              ),
+              texts: cubit.editing
+                  ? (
+                      title: 'Editar simulação',
+                      submit: 'Salvar alterações',
+                      saved: 'Alterações salvas.',
+                      failed: 'As alterações não foram salvas.',
+                      unknown: 'Não sabemos se as alterações foram salvas',
+                    )
+                  : (
+                      title: 'Nova simulação',
+                      submit: 'Salvar',
+                      saved: 'Simulação salva.',
+                      failed: 'A simulação não foi salva.',
+                      unknown: 'Não sabemos se a simulação foi salva',
+                    ),
               onSaved: (context, id) {
-                unawaited(_drafts.discard());
-                context.pushReplacement(SimulationRoutes.simulation(id));
+                if (!cubit.editing) {
+                  unawaited(_drafts.discard());
+                  context.pushReplacement(SimulationRoutes.simulation(id));
+                } else if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go(SimulationRoutes.simulation(id));
+                }
               },
               onDeleted: (context) => context.go(SimulationRoutes.list),
               onViewList: (context) => context.go(SimulationRoutes.list),

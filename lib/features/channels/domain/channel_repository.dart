@@ -7,6 +7,9 @@ abstract interface class ChannelRepository {
   Future<PageResult<ChannelSummary>> list(ListQuery<ChannelFilters> query);
 
   /// Os não arquivados, todos, por nome.
+  /// Todos, com os arquivados, por nome.
+  Future<List<ArchivableOption>> listOptions();
+
   Future<List<ChannelSummary>> listActive();
 
   /// `notFound` quando não existe.

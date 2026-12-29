@@ -6,7 +6,10 @@ import '../../../../core/errors/app_error.dart';
 import '../../../../core/records.dart';
 import '../../../../shared/forms/record_form_cubit.dart';
 import '../../../channels/domain/channel.dart';
+import '../../domain/keep_saved_result.dart';
 import '../../domain/load_sources.dart';
+import '../../domain/parameter_update.dart';
+import '../../domain/saved_values.dart';
 import '../../domain/simulate.dart';
 import '../../domain/simulation.dart';
 import '../../domain/simulation_repository.dart';
@@ -25,6 +28,7 @@ typedef ChannelUndo = ({SimulationValues before, String channelName});
 final class SimulationFormState {
   const SimulationFormState({
     required this.form,
+    required this.registry,
     required this.sources,
     required this.calculation,
     required this.fieldErrors,
@@ -34,6 +38,12 @@ final class SimulationFormState {
   });
 
   final RecordFormState<SimulationValues> form;
+
+  /// Os cadastros de hoje.
+  final SimulationSources registry;
+
+  /// O que o cálculo e as escolhas usam: com um registro aberto, os cadastros
+  /// com os valores salvos por cima ([EffectiveSources]).
   final SimulationSources sources;
   final Calculation calculation;
 
@@ -46,6 +56,9 @@ final class SimulationFormState {
   SimulationValues get values => form.values;
 }
 
+/// O formulário de [original]: edição, ou cópia quando não é para gravar nele.
+typedef OpenedSimulation = ({Simulation simulation, bool editing});
+
 /// O formulário da simulação: o cálculo acompanha cada alteração, e o envio é
 /// o de um cadastro.
 class SimulationFormCubit extends Cubit<SimulationFormState> {
@@ -57,16 +70,24 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     required RecordChanges changes,
     SimulationValues? restored,
     Set<SimulationSection> openSections = const {SimulationSection.print},
-  }) : super(
+    OpenedSimulation? opened,
+  }) : _original = opened?.simulation,
+       editing = opened?.editing ?? false,
+       super(
          _compute(
            RecordFormState(initial: initial, values: restored ?? initial),
            sources,
+           original: opened?.simulation,
            open: openSections,
          ),
        ) {
     form = RecordFormCubit<SimulationValues>(
       initial: initial,
-      save: (_, _) => _simulations.create(_snapshot!),
+      target: editing ? _original!.info.target : null,
+      save: (_, target) => target == null
+          ? _simulations.create(_snapshot!)
+          : _simulations.update(target, _snapshot!),
+      reload: editing ? _reload : null,
       validate: textErrors,
     );
     if (restored != null) form.change(restored);
@@ -86,6 +107,22 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
 
   final LoadSources _load;
   final SimulationRepository _simulations;
+  final bool editing;
+
+  /// O registro aberto, de onde saem os valores salvos.
+  Simulation? _original;
+
+  /// A situação é mantida pela edição.
+  SimulationStatus? get status => _original?.snapshot.details.status;
+
+  Future<(SimulationValues, RecordTarget)> _reload() async {
+    // Em sequência: em paralelo, o erro viria embrulhado.
+    final fresh = await _simulations.find(_original!.info.id);
+    final sources = await _load();
+    _original = fresh;
+    emit(_with(registry: sources));
+    return (SimulationValues.fromSaved(fresh), fresh.info.target);
+  }
 
   /// O envio e os resultados dele.
   late final RecordFormCubit<SimulationValues> form;
@@ -96,15 +133,29 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
 
   static SimulationFormState _compute(
     RecordFormState<SimulationValues> form,
-    SimulationSources sources, {
+    SimulationSources registry, {
+    Simulation? original,
     SourcesStatus status = SourcesStatus.ready,
     Set<SimulationSection> open = const {SimulationSection.print},
     ChannelUndo? undo,
   }) {
     final read = readValues(form.values);
-    final calculation = simulate(read.draft, sources);
+    final saved = form.values.saved;
+    final sources = saved == null
+        ? registry
+        : withSaved(read.draft, registry, saved);
+    var calculation = simulate(read.draft, sources);
+    // Sem mudança, o resultado salvo é mantido (RN-009-04).
+    if (original != null) {
+      calculation = keepSavedResult(
+        calculation,
+        read.draft,
+        original.snapshot.costing,
+      );
+    }
     return SimulationFormState(
       form: form,
+      registry: registry,
       sources: sources,
       calculation: calculation,
       // Unidades por pedido só está na tela com a taxa por pedido.
@@ -122,13 +173,14 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
 
   SimulationFormState _with({
     RecordFormState<SimulationValues>? formState,
-    SimulationSources? sources,
+    SimulationSources? registry,
     SourcesStatus? status,
     Set<SimulationSection>? open,
     ChannelUndo? Function()? undo,
   }) => _compute(
     formState ?? state.form,
-    sources ?? state.sources,
+    registry ?? state.registry,
+    original: _original,
     status: status ?? state.sourcesStatus,
     open: open ?? state.openSections,
     undo: undo == null ? state.channelUndo : undo(),
@@ -156,6 +208,39 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     // Depois de mexer nas taxas, desfazer apagaria o que foi digitado.
     if (termsEdited) emit(_with(undo: () => null));
     form.change(values, field: field);
+    emit(_with(formState: form.state));
+  }
+
+  /// Leva ao formulário o plano confirmado; só salvar grava (RF-M009-06).
+  void applyUpdate(UpdatePlan plan) {
+    final values = state.values;
+    final draft = plan.draft;
+    var next = values.copyWith(
+      saved: plan.saved,
+      printerId: draft.printerId,
+      materials: [
+        for (final (index, line) in values.materials.indexed)
+          (
+            savedLine: draft.materials[index].savedLine,
+            materialTypeId: line.materialTypeId,
+            rollId: draft.materials[index].rollId,
+            weight: line.weight,
+          ),
+      ],
+    );
+    // Outro canal no lugar do arquivado descarta taxas e margem (RN-009-20).
+    if (draft.channelId != values.channelId) {
+      next = next.copyWith(
+        channelId: draft.channelId,
+        commission: null,
+        tax: null,
+        fixedFee: null,
+        fixedFeeBasis: null,
+        margin: null,
+      );
+    }
+    emit(_with(undo: () => null));
+    form.change(next);
     emit(_with(formState: form.state));
   }
 
@@ -215,7 +300,7 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     try {
       final sources = await _load();
       if (isClosed || request != _read) return;
-      emit(_with(sources: sources, status: SourcesStatus.ready));
+      emit(_with(registry: sources, status: SourcesStatus.ready));
     } on Object {
       if (isClosed || request != _read) return;
       emit(_with(status: SourcesStatus.stale));

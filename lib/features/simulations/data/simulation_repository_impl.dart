@@ -3,6 +3,7 @@ import '../../../core/page_result.dart';
 import '../../../core/records.dart';
 import '../../../core/session_signals.dart';
 import '../../../infrastructure/supabase/record_access.dart';
+import '../../../infrastructure/supabase/supabase_errors.dart';
 import '../domain/initial_draft.dart';
 import '../domain/simulation.dart';
 import '../domain/simulation_repository.dart';
@@ -57,13 +58,47 @@ final class SimulationRepositoryImpl implements SimulationRepository {
   }
 
   @override
-  Future<void> approve(RecordTarget target) async {
+  Future<List<Simulation>> findMany(List<String> ids) =>
+      guardRead(_signals, () async {
+        final found = {
+          for (final row in await _source.findMany(ids))
+            row['id'] as String: toSimulation(row),
+        };
+        return [for (final id in ids) ?found[id]];
+      });
+
+  @override
+  Future<String> update(
+    RecordTarget target,
+    SimulationSnapshot snapshot,
+  ) async {
+    final id = await guardWrite(
+      _signals,
+      () => _source.update(
+        target.id,
+        target.version,
+        simulationParams(snapshot),
+        materialParams(snapshot),
+      ),
+    );
+    _changes.publish(simulationEntity, id);
+    return id;
+  }
+
+  @override
+  Future<void> setStatus(RecordTarget target, SimulationStatus status) async {
     await guardWrite(
       _signals,
       () => _source.patch(target.id, target.version, {
-        'status': simulationStatuses[SimulationStatus.approved],
+        'status': simulationStatuses[status],
       }),
     );
     _changes.publish(simulationEntity, target.id);
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    await guardWrite(_signals, () => _source.delete(id), op: Operation.delete);
+    _changes.publish(simulationEntity, id);
   }
 }

@@ -22,7 +22,14 @@ SimulationDraft initialDraft(SimulationSources sources, LastMaterial? last) {
     printerId: sources.printers.where((item) => item.isDefault).firstOrNull?.id,
     pieces: 1,
     printMinutes: null,
-    materials: [(materialTypeId: type?.id, rollId: roll?.id, weight: null)],
+    materials: [
+      (
+        savedLine: null,
+        materialTypeId: type?.id,
+        rollId: roll?.id,
+        weight: null,
+      ),
+    ],
     preparationMinutes: 0,
     finishingMinutes: 0,
     assemblyMinutes: 0,

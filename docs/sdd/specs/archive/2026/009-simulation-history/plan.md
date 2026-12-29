@@ -99,7 +99,7 @@ Os testes da 008 passam sem mudança de verificação: é a prova de que a camad
 
 ## 8. Decisão
 
-Registrada em [`architecture.md`](../../../project/architecture.md) em 28/12/2026.
+Registrada em [`architecture.md`](../../../../project/architecture.md) em 28/12/2026.
 
 | ID | Decisão | Motivo |
 | --- | --- | --- |

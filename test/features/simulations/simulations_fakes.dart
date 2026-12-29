@@ -1,6 +1,9 @@
+import 'package:controla_fluxo_3d/core/decimal.dart';
+import 'package:controla_fluxo_3d/core/decimal_math.dart';
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
 import 'package:controla_fluxo_3d/core/page_result.dart';
 import 'package:controla_fluxo_3d/core/records.dart';
+import 'package:controla_fluxo_3d/core/sao_paulo.dart';
 import 'package:controla_fluxo_3d/features/simulations/domain/initial_draft.dart';
 import 'package:controla_fluxo_3d/features/simulations/domain/simulate.dart';
 import 'package:controla_fluxo_3d/features/simulations/domain/simulation.dart';
@@ -78,16 +81,20 @@ class FakeSimulations implements SimulationRepository {
     if (code != null) throw AppError(code);
   }
 
+  /// Os pedidos de lista, na ordem.
+  final queries = <ListQuery<SimulationFilters>>[];
+
   @override
   Future<PageResult<SimulationSummary>> list(
     ListQuery<SimulationFilters> query,
   ) async {
+    queries.add(query);
     _read();
-    final sorted = records.values.toList()
-      ..sort((a, b) => b.info.createdAt.compareTo(a.info.createdAt));
+    final found = records.values.where((item) => _matches(item, query)).toList()
+      ..sort((a, b) => _compare(a, b, query.filters.sort));
     return PageResult([
       for (final item
-          in sorted.skip((query.page - 1) * query.size).take(query.size))
+          in found.skip((query.page - 1) * query.size).take(query.size))
         SimulationSummary(
           id: item.info.id,
           name: item.snapshot.details.name,
@@ -100,7 +107,49 @@ class FakeSimulations implements SimulationRepository {
           pieces: item.snapshot.costing.pieces,
           netMargin: item.snapshot.costing.quote.suggested.netMargin,
         ),
-    ], sorted.length);
+    ], found.length);
+  }
+
+  bool _matches(Simulation item, ListQuery<SimulationFilters> query) {
+    final filters = query.filters;
+    final costing = item.snapshot.costing;
+    final day = todayInSaoPaulo(() => DateTime.parse(item.info.createdAt));
+    return item.snapshot.details.name.toLowerCase().contains(
+          query.search.toLowerCase(),
+        ) &&
+        (filters.status == null ||
+            item.snapshot.details.status == filters.status) &&
+        (filters.printer == null || costing.printerId == filters.printer!.id) &&
+        (filters.channel == null || costing.channelId == filters.channel!.id) &&
+        (filters.materialType == null ||
+            costing.materials.any(
+              (line) => line.materialTypeId == filters.materialType!.id,
+            )) &&
+        (filters.from == null || day.compareTo(filters.from!) >= 0) &&
+        (filters.to == null || day.compareTo(filters.to!) <= 0);
+  }
+
+  int _compare(Simulation a, Simulation b, SimulationSort sort) {
+    final one = a.snapshot.costing;
+    final other = b.snapshot.costing;
+    return switch (sort) {
+      SimulationSort.newest => b.info.createdAt.compareTo(a.info.createdAt),
+      SimulationSort.name => a.snapshot.details.name.compareTo(
+        b.snapshot.details.name,
+      ),
+      SimulationSort.costAsc => compareDecimals(
+        one.cost.unitCost,
+        other.cost.unitCost,
+      ),
+      SimulationSort.priceDesc => compareDecimals(
+        other.quote.suggested.price,
+        one.quote.suggested.price,
+      ),
+      SimulationSort.marginDesc => compareDecimals(
+        other.quote.suggested.netMargin ?? Decimal('-999999'),
+        one.quote.suggested.netMargin ?? Decimal('-999999'),
+      ),
+    };
   }
 
   @override
@@ -125,34 +174,74 @@ class FakeSimulations implements SimulationRepository {
   }
 
   @override
-  Future<void> approve(RecordTarget target) async {
-    _write();
+  Future<List<Simulation>> findMany(List<String> ids) async {
+    _read();
+    return [for (final id in ids) ?records[id]];
+  }
+
+  Simulation _current(RecordTarget target) {
     final current = records[target.id];
     if (current == null) throw const AppError(AppErrorCode.notFound);
     if (current.info.version != target.version) {
       throw const AppError(AppErrorCode.conflict);
     }
-    final details = current.snapshot.details;
-    records[target.id] = Simulation(
+    return current;
+  }
+
+  void _replace(Simulation current, SimulationSnapshot snapshot) {
+    final info = current.info;
+    records[info.id] = Simulation(
       info: RecordInfo(
-        id: target.id,
-        version: target.version + 1,
-        createdAt: current.info.createdAt,
+        id: info.id,
+        version: info.version + 1,
+        createdAt: info.createdAt,
         updatedAt: '2026-12-29T13:00:00+00:00',
-        createdBy: current.info.createdBy,
+        createdBy: info.createdBy,
         updatedBy: 'Bia',
       ),
-      snapshot: SimulationSnapshot(
-        details: (
-          name: details.name,
-          description: details.description,
-          notes: details.notes,
-          extraCostsDescription: details.extraCostsDescription,
-          status: SimulationStatus.approved,
-        ),
-        costing: current.snapshot.costing,
-      ),
+      snapshot: snapshot,
     );
-    changes.publish('simulation', target.id);
+    changes.publish('simulation', info.id);
+  }
+
+  SimulationSnapshot _with(
+    SimulationSnapshot snapshot,
+    SimulationStatus status,
+  ) => SimulationSnapshot(
+    details: (
+      name: snapshot.details.name,
+      description: snapshot.details.description,
+      notes: snapshot.details.notes,
+      extraCostsDescription: snapshot.details.extraCostsDescription,
+      status: status,
+    ),
+    costing: snapshot.costing,
+  );
+
+  @override
+  Future<String> update(
+    RecordTarget target,
+    SimulationSnapshot snapshot,
+  ) async {
+    _write();
+    final current = _current(target);
+    _replace(current, _with(snapshot, current.snapshot.details.status));
+    return target.id;
+  }
+
+  @override
+  Future<void> setStatus(RecordTarget target, SimulationStatus status) async {
+    _write();
+    final current = _current(target);
+    _replace(current, _with(current.snapshot, status));
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    _write();
+    if (records.remove(id) == null) {
+      throw const AppError(AppErrorCode.notFound);
+    }
+    changes.publish('simulation', id);
   }
 }

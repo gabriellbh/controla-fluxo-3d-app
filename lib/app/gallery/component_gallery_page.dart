@@ -226,6 +226,28 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
             ),
           ),
           const CfSection(
+            title: 'CfCompareTable',
+            child: SizedBox(
+              height: 320,
+              child: CfCompareTable(
+                lastLabel: 'Ver a coluna PETG',
+                header: [
+                  (semantics: 'PLA', child: Text('PLA')),
+                  (semantics: 'PETG', child: Text('PETG')),
+                ],
+                rows: [
+                  (
+                    label: 'Custo por peça',
+                    cells: [
+                      (semantics: 'PLA, 10,20', child: Text('R\$ 10,20')),
+                      (semantics: 'PETG, 10,85', child: Text('R\$ 10,85')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const CfSection(
             title: 'CfFieldError',
             child: CfFieldError('Use vírgula para as casas decimais.'),
           ),

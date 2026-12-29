@@ -29,6 +29,19 @@ final class PrinterRepositoryImpl implements PrinterRepository {
       });
 
   @override
+  Future<List<ArchivableOption>> listOptions() => guardRead(
+    _signals,
+    () async => [
+      for (final row in await _source.listOptions())
+        (
+          id: row['id'] as String,
+          name: row['name'] as String,
+          isArchived: row['is_archived'] as bool,
+        ),
+    ],
+  );
+
+  @override
   Future<List<PrinterOption>> listActive() => guardRead(
     _signals,
     () async => (await _source.listActive()).map(toPrinterOption).toList(),

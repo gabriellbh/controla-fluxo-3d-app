@@ -31,7 +31,18 @@ final class Adjustment<T> {
   String toString() => 'Adjustment($value)';
 }
 
+/// O que a simulação salvou de uma linha; `costPerKg` nulo usa o cadastro.
+typedef SavedLine = ({
+  String materialTypeId,
+  String materialName,
+  String? rollId,
+  String? rollLabel,
+  Decimal? costPerKg,
+});
+
+/// [savedLine] é a posição da linha no registro que se edita ou copia.
 typedef MaterialDraft = ({
+  int? savedLine,
   String? materialTypeId,
 
   /// `null` usa o custo padrão do tipo.
@@ -64,6 +75,32 @@ final class SimulationDraft {
     this.markup,
   });
 
+  SimulationDraft withSelection({
+    String? printerId,
+    List<MaterialDraft>? materials,
+  }) => SimulationDraft(
+    printerId: printerId ?? this.printerId,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    materials: materials ?? this.materials,
+    averagePower: averagePower,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    failureRate: failureRate,
+    packaging: packaging,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+  );
+
   final String? printerId;
   final int? pieces;
   final int? printMinutes;
@@ -94,13 +131,44 @@ final class SimulationSources {
     required this.rolls,
     required this.channels,
     required this.settings,
+    this.savedLines = const [],
   });
+
+  /// Por linha do rascunho: os valores salvos que valem para ela.
+  final List<SavedLine?> savedLines;
 
   final List<PrinterOption> printers;
   final List<MaterialTypeSummary> materialTypes;
   final List<RollOption> rolls;
   final List<ChannelSummary> channels;
   final Settings settings;
+}
+
+/// O rolo salvo que não está mais disponível, oferecido só à linha que o
+/// salvou.
+typedef LineRoll = ({String id, String materialTypeId, String label});
+
+/// Os cadastros atuais com os valores salvos por cima.
+final class EffectiveSources extends SimulationSources {
+  const EffectiveSources({
+    required super.printers,
+    required super.materialTypes,
+    required super.rolls,
+    required super.channels,
+    required super.settings,
+    required super.savedLines,
+    required this.lineRolls,
+    required this.archived,
+    required this.powerToCheck,
+  });
+
+  final List<LineRoll?> lineRolls;
+
+  /// O item escolhido é o salvo e não está mais disponível.
+  final ({bool printer, bool channel, List<bool> lines}) archived;
+
+  /// Tipos trocados sem sugestão atual de potência (RN-009-09).
+  final bool powerToCheck;
 }
 
 /// Onde falta um cadastro, ou onde o escolhido deixou de estar disponível.
@@ -216,8 +284,29 @@ final class Calculation {
     required this.costIssues,
     required this.priceIssues,
     required this.rulesVersion,
+    this.kept,
   });
 
+  /// O resultado e a versão das regras do registro, sem recálculo (RN-009-04).
+  Calculation keeping(CostingSnapshot original) => Calculation(
+    printer: printer,
+    channel: channel,
+    suggestions: suggestions,
+    materials: materials,
+    totalWeight: totalWeight,
+    maintenance: maintenance,
+    batch: batch,
+    terms: terms,
+    cost: original.cost,
+    quote: original.quote,
+    costIssues: const [],
+    priceIssues: const [],
+    rulesVersion: original.rulesVersion,
+    kept: original,
+  );
+
+  /// O registro cujo resultado foi mantido.
+  final CostingSnapshot? kept;
   final PrinterOption? printer;
   final ChannelSummary? channel;
   final Suggestions suggestions;
@@ -308,6 +397,88 @@ final class CostingSnapshot {
     required this.quote,
   });
 
+  /// O mesmo retrato com outro resultado.
+  CostingSnapshot withResult({
+    required BatchCost cost,
+    required PriceQuote quote,
+  }) => CostingSnapshot(
+    printerId: printerId,
+    printerName: printerName,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    averagePower: averagePower,
+    energyTariff: energyTariff,
+    printerPrice: printerPrice,
+    printerLifespanHours: printerLifespanHours,
+    maintenanceCostPerHour: maintenanceCostPerHour,
+    maintenanceSource: maintenanceSource,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    laborCostPerHour: laborCostPerHour,
+    failureRate: failureRate,
+    packagingPerPiece: packagingPerPiece,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    channelName: channelName,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+    adjustedFields: adjustedFields,
+    rulesVersion: rulesVersion,
+    materials: materials,
+    totalWeight: totalWeight,
+    cost: cost,
+    quote: quote,
+  );
+
+  /// O mesmo retrato com os nomes e as marcas de agora.
+  CostingSnapshot renamed({
+    required String printerName,
+    required String channelName,
+    required List<SnapshotMaterial> materials,
+    required List<AdjustedField> adjustedFields,
+  }) => CostingSnapshot(
+    printerId: printerId,
+    printerName: printerName,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    averagePower: averagePower,
+    energyTariff: energyTariff,
+    printerPrice: printerPrice,
+    printerLifespanHours: printerLifespanHours,
+    maintenanceCostPerHour: maintenanceCostPerHour,
+    maintenanceSource: maintenanceSource,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    laborCostPerHour: laborCostPerHour,
+    failureRate: failureRate,
+    packagingPerPiece: packagingPerPiece,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    channelName: channelName,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+    adjustedFields: adjustedFields,
+    rulesVersion: rulesVersion,
+    materials: materials,
+    totalWeight: totalWeight,
+    cost: cost,
+    quote: quote,
+  );
+
   final String printerId;
   final String printerName;
   final int pieces;
@@ -387,19 +558,76 @@ final class SimulationSummary {
   final Decimal? netMargin;
 }
 
-/// Os filtros da lista chegam na M009.
+enum SimulationSort { newest, name, costAsc, priceDesc, marginDesc }
+
+/// Um item escolhido como filtro; o nome vai no resumo.
+typedef FilterChoice = ({String id, String name});
+
+/// Uma opção por grupo, combinadas (RF-M009-02). [from] e [to] são dias, como
+/// `2026-12-24`, em São Paulo.
 final class SimulationFilters implements ListFilters {
-  const SimulationFilters();
+  const SimulationFilters({
+    this.status,
+    this.channel,
+    this.printer,
+    this.materialType,
+    this.from,
+    this.to,
+    this.sort = SimulationSort.newest,
+  });
+
+  final SimulationStatus? status;
+  final FilterChoice? channel;
+  final FilterChoice? printer;
+  final FilterChoice? materialType;
+  final String? from;
+  final String? to;
+  final SimulationSort sort;
+
+  /// A data inicial depois da final não é consultada.
+  bool get periodInverted =>
+      from != null && to != null && from!.compareTo(to!) > 0;
+
+  /// A ordem não conta; o período conta uma vez.
+  @override
+  int get activeCount => [
+    status != null,
+    channel != null,
+    printer != null,
+    materialType != null,
+    from != null || to != null,
+  ].where((active) => active).length;
 
   @override
-  int get activeCount => 0;
+  String get summary {
+    String day(String value) => value.split('-').reversed.join('/');
+    return [
+      if (status == SimulationStatus.approved) 'aprovadas',
+      if (status == SimulationStatus.underReview) 'em análise',
+      if (channel != null) 'canal ${channel!.name}',
+      if (printer != null) 'impressora ${printer!.name}',
+      if (materialType != null) 'material ${materialType!.name}',
+      if (from != null && to != null)
+        'de ${day(from!)} a ${day(to!)}'
+      else if (from != null)
+        'desde ${day(from!)}'
+      else if (to != null)
+        'até ${day(to!)}',
+    ].join(', ');
+  }
 
   @override
-  String get summary => '';
+  bool operator ==(Object other) =>
+      other is SimulationFilters &&
+      other.status == status &&
+      other.channel == channel &&
+      other.printer == printer &&
+      other.materialType == materialType &&
+      other.from == from &&
+      other.to == to &&
+      other.sort == sort;
 
   @override
-  bool operator ==(Object other) => other is SimulationFilters;
-
-  @override
-  int get hashCode => 0;
+  int get hashCode =>
+      Object.hash(status, channel, printer, materialType, from, to, sort);
 }

@@ -149,6 +149,15 @@ class FakeChannels implements ChannelRepository {
   }
 
   @override
+  Future<List<ArchivableOption>> listOptions() async {
+    _read();
+    return [
+      for (final MapEntry(key: id, value: channel) in channels.entries)
+        (id: id, name: channel.name, isArchived: channel.archived),
+    ]..sort((a, b) => a.name.compareTo(b.name));
+  }
+
+  @override
   Future<List<ChannelSummary>> listActive() async {
     _read();
     final ids = channels.keys.where((id) => !channels[id]!.archived).toList()

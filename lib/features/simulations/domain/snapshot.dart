@@ -46,6 +46,10 @@ CostingSnapshot? toCosting(SimulationDraft draft, Calculation calculation) {
     .margin => byMargin && draft.margin != null,
   };
 
+  final adjustedFields = AdjustedField.values.where(adjusted).toList();
+  final kept = calculation.kept;
+  if (kept != null) return _keptCosting(kept, calculation, adjustedFields);
+
   return CostingSnapshot(
     printerId: printer.id,
     printerName: printer.name,
@@ -76,7 +80,7 @@ CostingSnapshot? toCosting(SimulationDraft draft, Calculation calculation) {
     priceMode: draft.priceMode,
     margin: byMargin ? terms.margin : null,
     markup: byMargin ? null : draft.markup,
-    adjustedFields: AdjustedField.values.where(adjusted).toList(),
+    adjustedFields: adjustedFields,
     rulesVersion: calculation.rulesVersion,
     materials: [
       for (final (index, material) in calculation.materials.indexed)
@@ -94,3 +98,26 @@ CostingSnapshot? toCosting(SimulationDraft draft, Calculation calculation) {
     quote: quote,
   );
 }
+
+/// Sem recálculo, mudam só os nomes dos itens e as marcas de ajuste
+/// (RN-009-04).
+CostingSnapshot _keptCosting(
+  CostingSnapshot original,
+  Calculation calculation,
+  List<AdjustedField> adjustedFields,
+) => original.renamed(
+  printerName: calculation.printer!.name,
+  channelName: calculation.channel!.name,
+  materials: [
+    for (final (index, line) in original.materials.indexed)
+      (
+        materialTypeId: line.materialTypeId,
+        materialName: calculation.materials[index].type!.name,
+        rollId: line.rollId,
+        rollLabel: calculation.materials[index].roll?.label,
+        weight: line.weight,
+        costPerKg: line.costPerKg,
+      ),
+  ],
+  adjustedFields: adjustedFields,
+);

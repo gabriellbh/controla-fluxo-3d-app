@@ -11,6 +11,8 @@ import '../../../../shared/fields/decimal_field_controller.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../pricing/domain/price.dart';
 import '../../../pricing/domain/pricing.dart';
+import '../../../pricing/domain/rules_version.dart';
+import '../update_required.dart';
 
 /// O que o teste usa: o custo, as taxas que valem e o resultado calculado.
 typedef PriceTestData = ({
@@ -19,6 +21,9 @@ typedef PriceTestData = ({
   Decimal unitCost,
   PriceQuote quote,
   SaleFees fees,
+
+  /// Versão das regras do custo mostrado.
+  int rulesVersion,
 });
 
 /// Testar um preço (RF-M008-10). Nada do que se digita aqui é guardado.
@@ -26,7 +31,14 @@ Future<void> openPriceTest(BuildContext context, PriceTestData data) =>
     Navigator.of(context, rootNavigator: true).push<void>(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => _PriceTestPage(data: data),
+        // Conferido no destino (DA18).
+        builder: (context) => canRecalculate(data.rulesVersion)
+            ? _PriceTestPage(data: data)
+            : UpdateRequired(
+                name: data.name ?? 'Testar um preço',
+                purpose: 'testar um preço',
+                onView: () => Navigator.of(context).pop(),
+              ),
       ),
     );
 
