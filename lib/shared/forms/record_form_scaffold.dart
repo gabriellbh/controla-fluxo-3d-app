@@ -41,6 +41,9 @@ class RecordFormScaffold<V> extends StatefulWidget {
     this.onReload,
     this.summary,
     this.focusNodes = const {},
+    this.onLeave,
+    this.actions,
+    this.edgeToEdge = false,
     super.key,
   });
 
@@ -69,6 +72,17 @@ class RecordFormScaffold<V> extends StatefulWidget {
   /// Por nome de campo, para o foco ir ao primeiro erro (RF-M003-22).
   final Map<String, FocusNode> focusNodes;
 
+  /// Pergunta o que fazer ao sair com alterações; `true` fecha a tela. Sem
+  /// ela, confirma o descarte.
+  final Future<bool> Function(BuildContext context)? onLeave;
+
+  /// Botões do rodapé no lugar do de salvar.
+  final List<Widget> Function(BuildContext context, RecordFormState<V> state)?
+  actions;
+
+  /// Campos até as bordas, para seções que têm o próprio recuo.
+  final bool edgeToEdge;
+
   @override
   State<RecordFormScaffold<V>> createState() => _RecordFormScaffoldState<V>();
 }
@@ -94,14 +108,16 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
 
   Future<void> _leave() async {
     final navigator = Navigator.of(context);
-    final leave = await showCfConfirm(
-      context,
-      title: 'Sair sem salvar?',
-      message: 'O que você digitou será perdido.',
-      confirmLabel: 'Descartar e sair',
-      cancelLabel: 'Continuar editando',
-      kind: CfConfirmKind.discard,
-    );
+    final leave =
+        await (widget.onLeave?.call(context) ??
+            showCfConfirm(
+              context,
+              title: 'Sair sem salvar?',
+              message: 'O que você digitou será perdido.',
+              confirmLabel: 'Descartar e sair',
+              cancelLabel: 'Continuar editando',
+              kind: CfConfirmKind.discard,
+            ));
     if (leave && mounted) navigator.pop();
   }
 
@@ -215,12 +231,20 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
               Expanded(
                 child: SingleChildScrollView(
                   controller: _scroll,
-                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  padding: widget.edgeToEdge
+                      ? EdgeInsets.zero
+                      : const EdgeInsets.all(AppSpacing.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppSpacing.lg,
+                    spacing: widget.edgeToEdge ? 0 : AppSpacing.lg,
                     children: [
-                      if (failed) _failure(state.failure!),
+                      if (failed)
+                        Padding(
+                          padding: widget.edgeToEdge
+                              ? const EdgeInsets.all(AppSpacing.lg)
+                              : EdgeInsets.zero,
+                          child: _failure(state.failure!),
+                        ),
                       ...widget.fields(context, state),
                     ],
                   ),
@@ -240,15 +264,17 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
                   ),
                 ),
               CfFooterActions(
-                children: [
-                  CfButton(
-                    label: failed
-                        ? 'Tentar salvar de novo'
-                        : widget.texts.submit,
-                    loading: saving,
-                    onPressed: _cubit.submit,
-                  ),
-                ],
+                children:
+                    widget.actions?.call(context, state) ??
+                    [
+                      CfButton(
+                        label: failed
+                            ? 'Tentar salvar de novo'
+                            : widget.texts.submit,
+                        loading: saving,
+                        onPressed: _cubit.submit,
+                      ),
+                    ],
               ),
             ],
           ),

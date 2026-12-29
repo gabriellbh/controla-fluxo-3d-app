@@ -53,10 +53,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{result,detail}/`, `simulations_area.dart`, `list/`, `shared/components/{cf_list_row,cf_fraction,components}.dart`, `test/features/simulations/simulation_detail_test.dart`.
 
 ## T007 — Estado do formulário
-**Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RN-M008-01, RN-M008-04, CA-M008-06, CA-M008-14 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T003, T004 · **Cobre:** RN-M008-01, RN-M008-04, CA-M008-06, CA-M008-14 · **Plano:** §4
 - Inclui os três pontos novos de `RecordFormScaffold`.
 - **Pronto quando:** os testes cobrem ajuste e volta, sugestão que muda com e sem ajuste, desfazer, releitura com falha e envio do retrato do toque; os formulários anteriores passam sem mudança.
 - **Commit:** `feat(simulations): cria estado do formulário [T007]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.005 testes, com os formulários anteriores sem mudança. `SimulationValues` guarda os textos; `LoadSources` entrou aqui. O desfazer restaura canal e ajustes sobre o que está na tela, sem voltar o resto, e é descartado se as taxas forem editadas depois.
+- **Arquivos:** `lib/features/simulations/{domain/load_sources.dart,presentation/form/}`, `shared/forms/record_form_scaffold.dart`, `test/features/simulations/simulation_form_cubit_test.dart`, `test/shared/forms/record_form_options_test.dart`.
 
 ## T008 — Seções e campos
 **Situação:** Pendente · **Depende de:** T007 · **Cobre:** RF-M008-01 a 05, 15 · **Plano:** §4
