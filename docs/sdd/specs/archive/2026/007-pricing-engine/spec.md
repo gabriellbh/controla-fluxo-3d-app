@@ -1,6 +1,6 @@
 # 007 — Motor de cálculo em Dart
 
-**Status:** `planned` · **Aprovada em:** 28/12/2026 · **Depende de:** 001 e T001 da 006 (forma da taxa fixa) · **Entrada:** [M007](../../../../prompts/007-pricing-engine.md) · **Web:** [007](../../../../web/sdd/specs/archive/2026/007-pricing-engine/spec.md) e cálculo da [011](../../../../web/sdd/specs/archive/2026/011-sales/spec.md)
+**Status:** `completed` · **Arquivada em:** 29/12/2026 · **Aprovada em:** 28/12/2026 · **Depende de:** 001 e T001 da 006 (forma da taxa fixa) · **Entrada:** [M007](../../../../../prompts/007-pricing-engine.md) · **Web:** [007](../../../../../web/sdd/specs/archive/2026/007-pricing-engine/spec.md) e cálculo da [011](../../../../../web/sdd/specs/archive/2026/011-sales/spec.md)
 
 ## 1. Objetivo
 
