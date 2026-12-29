@@ -397,6 +397,46 @@ final class CostingSnapshot {
     required this.quote,
   });
 
+  /// O mesmo retrato com outro resultado.
+  CostingSnapshot withResult({
+    required BatchCost cost,
+    required PriceQuote quote,
+  }) => CostingSnapshot(
+    printerId: printerId,
+    printerName: printerName,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    averagePower: averagePower,
+    energyTariff: energyTariff,
+    printerPrice: printerPrice,
+    printerLifespanHours: printerLifespanHours,
+    maintenanceCostPerHour: maintenanceCostPerHour,
+    maintenanceSource: maintenanceSource,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    laborCostPerHour: laborCostPerHour,
+    failureRate: failureRate,
+    packagingPerPiece: packagingPerPiece,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    channelName: channelName,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+    adjustedFields: adjustedFields,
+    rulesVersion: rulesVersion,
+    materials: materials,
+    totalWeight: totalWeight,
+    cost: cost,
+    quote: quote,
+  );
+
   /// O mesmo retrato com os nomes e as marcas de agora.
   CostingSnapshot renamed({
     required String printerName,

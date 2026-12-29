@@ -26,9 +26,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/domain/{parameter_update,saved_values,simulation}.dart`, `test/features/simulations/parameter_update_test.dart`.
 
 ## T003 — Comparação e nome da cópia
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-009-26 a 28 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-009-26 a 28 · **Plano:** §3
 - **Pronto quando:** empate, todas iguais, margem não aplicável, limite de 150 e emoji no corte têm teste.
 - **Commit:** `feat(simulations): compara simulações salvas [T003]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.135 testes. O corte do nome conta em UTF-16, como o formulário, sem partir um caractere. `compareValues` serve também às linhas do design.
+- **Arquivos:** `lib/features/simulations/domain/{compare_simulations,copy_name,simulation}.dart`, `test/features/simulations/compare_simulations_test.dart`.
 
 ## T004 — Dados
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** RN-009-13, 14, 22 a 24, CA-M009-05, 14 · **Plano:** §4
