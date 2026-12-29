@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "lib/app/theme/app_dimens.dart": {
-    "mtime": 1798531513.7170384,
-    "seen": 1798531930.1135418,
-    "ast_hash": "8ef47c1e89f1788d4e6eae2420622fbe",
+    "mtime": 1798532002.4371197,
+    "seen": 1798532355.876054,
+    "ast_hash": "87b74f55646c61029bfe78e513a3f32c",
     "semantic_hash": ""
   },
   "lib/app/theme/app_icons.dart": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/010-products/tasks.md": {
-    "mtime": 1798531924.6215508,
-    "seen": 1798531930.114275,
-    "ast_hash": "db9eb785bf5962eef653e9a20cc6bfd0",
+    "mtime": 1798532349.5298395,
+    "seen": 1798532355.876699,
+    "ast_hash": "3160523b3f1d0e5241e71c0f6f55618d",
     "semantic_hash": ""
   },
   "docs/sdd/specs/archive/2026/004-printers/plan.md": {
@@ -4410,21 +4410,21 @@
     "semantic_hash": ""
   },
   "lib/features/products/presentation/list/product_list_page.dart": {
-    "mtime": 1798531513.6888092,
-    "seen": 1798531930.1137412,
-    "ast_hash": "8e1f8967462bf11e0d0bf29147160b88",
+    "mtime": 1798532002.4655032,
+    "seen": 1798532355.8762372,
+    "ast_hash": "7f68c0a032aecdfff02580b310e8d7ef",
     "semantic_hash": ""
   },
   "lib/features/products/presentation/photo/product_thumbnail.dart": {
-    "mtime": 1798531557.2856736,
-    "seen": 1798531930.113742,
-    "ast_hash": "bfebd86396efa95fc2686d0feb706b19",
+    "mtime": 1798532169.4293375,
+    "seen": 1798532355.876239,
+    "ast_hash": "a3c379e347ca3ccef1730201c05691a3",
     "semantic_hash": ""
   },
   "lib/features/products/presentation/products_area.dart": {
-    "mtime": 1798531557.2858875,
-    "seen": 1798531930.113743,
-    "ast_hash": "d93814d2473e14b4d84280ab99a4ce4f",
+    "mtime": 1798532002.465018,
+    "seen": 1798532355.8762398,
+    "ast_hash": "8fd5191706a42219e583c2591ddab89b",
     "semantic_hash": ""
   },
   "test/features/products/product_list_test.dart": {
@@ -4440,9 +4440,39 @@
     "semantic_hash": ""
   },
   "test/features/products/products_fakes.dart": {
-    "mtime": 1798531557.2897227,
-    "seen": 1798531930.1140969,
-    "ast_hash": "4b21720671640687a88f4b081810fe6e",
+    "mtime": 1798532002.4660146,
+    "seen": 1798532355.876547,
+    "ast_hash": "db8ab21ebbdf489a757b454e0d117614",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/detail/cost_history.dart": {
+    "mtime": 1798532002.4430885,
+    "seen": 1798532355.87623,
+    "ast_hash": "f19bea517c17f4ba61bfff6645a30c7d",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/detail/product_detail_cubit.dart": {
+    "mtime": 1798532002.9012282,
+    "seen": 1798532355.876232,
+    "ast_hash": "ff981e747f5061bee3115feebd92b6b4",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/detail/product_detail_page.dart": {
+    "mtime": 1798532169.4294624,
+    "seen": 1798532355.8762329,
+    "ast_hash": "517262412e01ceebda0e8ccca271470c",
+    "semantic_hash": ""
+  },
+  "lib/features/products/presentation/detail/product_sections.dart": {
+    "mtime": 1798532002.4449234,
+    "seen": 1798532355.876234,
+    "ast_hash": "8beb8bb7270ca05d76978a7b9b2d506e",
+    "semantic_hash": ""
+  },
+  "test/features/products/product_detail_test.dart": {
+    "mtime": 1798532022.1495554,
+    "seen": 1798532355.876538,
+    "ast_hash": "547c381b256efe2007523c530c2cd9c5",
     "semantic_hash": ""
   }
 }

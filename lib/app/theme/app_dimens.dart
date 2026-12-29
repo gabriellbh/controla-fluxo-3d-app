@@ -23,6 +23,9 @@ abstract final class AppSizes {
   /// Miniatura do produto na lista.
   static const double thumbnail = 64;
 
+  /// Foto no alto do detalhe e do cadastro.
+  static const double photo = 112;
+
   /// Colunas da comparação de simulações, sem ampliação de fonte.
   static const double compareLabel = 104;
   static const double compareColumn = 132;

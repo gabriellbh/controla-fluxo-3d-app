@@ -40,9 +40,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/presentation/{products_area,list/*,photo/product_thumbnail}.dart`, `lib/app/{areas,start,injection,injection.config}.dart`, `lib/app/theme/{app_icons,app_dimens}.dart`, `test/features/products/{products_fakes,products_app,product_list_test}.dart`.
 
 ## T005 — Detalhe e ações
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M010-02, 03, 05, RN-M010-07, CA-M010-13 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M010-02, 03, 05, RN-M010-07, CA-M010-13 · **Plano:** §5
 - **Pronto quando:** os testes cobrem produto com e sem composição, prejuízo, histórico, inativar, exclusão recusada com inativação e regras mais novas.
 - **Commit:** `feat(products): cria detalhe do produto [T005]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Detalhe com e sem composição, prejuízo, histórico, inativar, exclusão recusada com inativação, conflito, regras mais novas e 360 px com fonte em 200%. Sem conferência em aparelho.
+- **Diferenças:** o menu ainda não tem "Recalcular custo" nem "Informar custo" (T009), e "Editar" e "Duplicar" chegam na T006, junto com o bloqueio por regras mais novas. O preço de lista do design com "—" não ocorre.
+- **Arquivos:** `lib/features/products/presentation/{detail/*,products_area,list/product_list_page,photo/product_thumbnail}.dart`, `lib/app/theme/app_dimens.dart`, `test/features/products/{products_fakes,product_detail_test}.dart`.
 
 ## T006 — Formulário manual, edição e cópia
 **Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M010-04, 05, 10, RN-M010-08, CA-M010-04, 10, 14 · **Plano:** §5

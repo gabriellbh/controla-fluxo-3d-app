@@ -38,6 +38,10 @@ final class FakeProducts implements ProductRepository {
   final queries = <ListQuery<ProductFilters>>[];
   AppError? failRead;
   AppError? failWrite;
+  final history = <CostChange>[];
+
+  /// Produtos com venda: a exclusão é recusada.
+  final sold = <String>{};
   var _next = 0;
 
   String add(ProductSeed seed, {String? createdAt}) {
@@ -115,8 +119,13 @@ final class FakeProducts implements ProductRepository {
   }
 
   @override
-  Future<PageResult<CostChange>> costHistory(String id, int page) async =>
-      const PageResult([], 0);
+  Future<PageResult<CostChange>> costHistory(String id, int page) async {
+    _read();
+    return PageResult(
+      history.skip((page - 1) * 20).take(20).toList(),
+      history.length,
+    );
+  }
 
   @override
   Future<List<OriginatedProduct>> originatedFrom(String simulationId) async => [
@@ -149,12 +158,66 @@ final class FakeProducts implements ProductRepository {
   Future<String> setCost(RecordTarget target, Decimal unitCost) =>
       throw UnimplementedError();
 
-  @override
-  Future<void> setActive(RecordTarget target, {required bool isActive}) =>
-      throw UnimplementedError();
+  /// Zero linhas: conflito ou excluído.
+  Product _open(RecordTarget target) {
+    if (failWrite case final error?) throw error;
+    final found = items[target.id];
+    if (found == null) throw const AppError(AppErrorCode.notFound);
+    if (found.info.version != target.version) {
+      throw const AppError(AppErrorCode.conflict);
+    }
+    return found;
+  }
+
+  /// A versão seguinte com outros dados, como o banco.
+  void save(String id, ProductSeed seed) {
+    final old = items[id]!.info;
+    items[id] = withInfo(
+      seed,
+      RecordInfo(
+        id: id,
+        version: old.version + 1,
+        createdAt: old.createdAt,
+        updatedAt: '2026-12-29T12:00:00+00:00',
+        createdBy: old.createdBy,
+        updatedBy: 'Bia',
+      ),
+    );
+    changes.publish('product', id);
+  }
 
   @override
-  Future<void> remove(String id) => throw UnimplementedError();
+  Future<void> setActive(RecordTarget target, {required bool isActive}) async {
+    final found = _open(target);
+    save(
+      target.id,
+      ProductSeed(
+        name: found.name,
+        sku: found.sku,
+        description: found.description,
+        notes: found.notes,
+        category: found.category,
+        isActive: isActive,
+        simulation: found.simulation,
+        photoId: found.photoId,
+        costOrigin: found.costOrigin,
+        unitCost: found.unitCost,
+        salePrice: found.salePrice,
+        suggestedPrice: found.suggestedPrice,
+        fees: found.fees,
+        technical: found.technical,
+        costing: found.costing,
+      ),
+    );
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    if (failWrite case final error?) throw error;
+    if (sold.contains(id)) throw const AppError(AppErrorCode.inUse);
+    if (items.remove(id) == null) throw const AppError(AppErrorCode.notFound);
+    changes.publish('product', id);
+  }
 }
 
 final class FakeCategories implements CategoryRepository {

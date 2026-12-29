@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_dimens.dart';
@@ -133,7 +134,7 @@ class _ProductListPageState extends State<ProductListPage> {
                 style: AppText.support.copyWith(color: c.textSecondary),
               ),
       ),
-      onTap: null,
+      onTap: () => context.push(ProductRoutes.product(item.id)),
     );
   }
 
