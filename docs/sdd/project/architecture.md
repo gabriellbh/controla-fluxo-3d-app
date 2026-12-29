@@ -73,6 +73,6 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 
 ## Pendências para o repositório web
 
-- **Gerador de vetores de paridade** (W001 da [007](../specs/active/007-pricing-engine/tasks.md)): `scripts/pricing-vectors.ts` criado em 28/12/2026, **ainda sem commit no web**.
+- **Gerador de vetores de paridade** (W001 da [007](../specs/archive/2026/007-pricing-engine/tasks.md)): `scripts/pricing-vectors.ts` criado em 28/12/2026, **ainda sem commit no web**.
 - Antes de mudar coluna, função ou parâmetro, conferir o [contrato](../../prompts/supabase-contract.md#compatibilidade).
 - A M015 vai precisar de uma função que informe a versão mínima do aplicativo.

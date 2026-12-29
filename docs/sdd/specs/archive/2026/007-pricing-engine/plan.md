@@ -92,7 +92,7 @@ Em falha, o teste mostra a função, o número da linha, o esperado e o obtido, 
 
 ## 7. Decisões
 
-Registrada em [`architecture.md`](../../../project/architecture.md) em 28/12/2026.
+Registrada em [`architecture.md`](../../../../project/architecture.md) em 28/12/2026.
 
 | ID | Decisão | Motivo |
 | --- | --- | --- |

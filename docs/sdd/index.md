@@ -7,7 +7,6 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 | ID | Nome | Status | Localização | Arquivada em | Observação |
 | --- | --- | --- | --- | --- | --- |
 | 006 | Configurações e canais de venda | `planned` | [`specs/active/006-settings-sales-channels/`](specs/active/006-settings-sales-channels/) | — | M006. Aprovada em 28/12/2026. CA-M006-06 se completa na M008 |
-| 007 | Motor de cálculo em Dart | `in_validation` | [`specs/active/007-pricing-engine/`](specs/active/007-pricing-engine/) | — | M007. Aprovada em 28/12/2026. T001 a T007 concluídas; vetores verdes e CA-M007-05 medido em aparelho. Gerador de vetores sem commit no web |
 | 008 | Nova simulação e resultado | `planned` | [`specs/active/008-simulation/`](specs/active/008-simulation/) | — | M008. Aprovada em 28/12/2026. Só começa com a 006 concluída e os vetores da 007 verdes |
 | 009 | Histórico e comparação de simulações | `planned` | [`specs/active/009-simulation-history/`](specs/active/009-simulation-history/) | — | M009. Aprovada em 28/12/2026. Só começa com a 008 concluída |
 | 010 | Catálogo de produtos | `planned` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. Só começa com a 009 concluída; a T001 (protótipo da foto) pode ser adiantada |
@@ -23,6 +22,7 @@ As próximas, M011 a M015, estão descritas em [`docs/prompts/`](../prompts/READ
 | 003 | Navegação, interface e padrões comuns | `completed` | [`specs/archive/2026/003-app-shell-ui/`](specs/archive/2026/003-app-shell-ui/) | 28/12/2026 | M003. Teste em aparelho Android e iOS confirmado pelo usuário. CA-M003-01, 03 e 05 se completam na M013, 005 e M008 |
 | 004 | Impressoras | `completed` | [`specs/archive/2026/004-printers/`](specs/archive/2026/004-printers/) | 28/12/2026 | M004. Testes em aparelho e com o web confirmados pelo usuário, sem registro dos aparelhos |
 | 005 | Materiais e filamentos | `completed` | [`specs/archive/2026/005-materials/`](specs/archive/2026/005-materials/) | 28/12/2026 | M005. Testes em aparelho e com o web confirmados pelo usuário, sem registro dos aparelhos |
+| 007 | Motor de cálculo em Dart | `completed` | [`specs/archive/2026/007-pricing-engine/`](specs/archive/2026/007-pricing-engine/) | 29/12/2026 | M007. Vetores verdes. CA-M007-05 medido só no Android (POCO X8 Pro). Gerador de vetores sem commit no web |
 
 ## Vocabulário de status
 

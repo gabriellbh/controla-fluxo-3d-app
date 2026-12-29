@@ -1,5 +1,7 @@
 # 007 — Tarefas
 
+**Status:** `completed` · **Arquivada em:** 29/12/2026
+
 [Spec](spec.md) · [Plano](plan.md) · Branch `feat/007-pricing-engine` · Um commit por tarefa
 
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
@@ -72,6 +74,13 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 | CA-M007-06 | Mutações registradas na T006, repetidas depois da otimização |
 | CA-M007-07 | `decimal_math_test.dart` e os testes da 004 e da 005, sem alteração, verdes |
 | CA-M007-08 | `vectors_test.dart`, versão diferente |
+
+**Conferência do arquivamento (29/12/2026).**
+- `tool/check.sh`: formato e análise limpos, 824 testes verdes.
+- Vetores regenerados fora dos repositórios, a partir do web em `63f28d0`: idênticos byte a byte aos de `test/fixtures/pricing/`.
+- Mutações de 60, 40, 20 e 12, em uma casa para menos e para mais, numa cópia do projeto: todas fizeram `vectors_test.dart` falhar.
+- CA-M007-05 **não foi medido de novo**, por não haver aparelho conectado. O usuário aceitou a medição registrada na T007.
+- Ressalvas: a causa do pior caso isolado (até 30 ms) não foi investigada; o gerador de vetores segue sem commit no web.
 
 
 ## Cobertura
