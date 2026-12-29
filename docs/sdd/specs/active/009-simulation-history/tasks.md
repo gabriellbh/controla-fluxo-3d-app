@@ -95,11 +95,31 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{compare/*,list/{comparison_selection,simulation_list_page},detail/simulation_detail_page,simulations_area}.dart`, `lib/shared/components/{cf_compare_table,cf_list_row,components}.dart`, `lib/app/{gallery/component_gallery_page,theme/app_icons,theme/app_dimens}.dart`, `test/features/simulations/simulation_compare_test.dart`.
 
 ## T012 — Validação
-**Situação:** Pendente · **Depende de:** T001 a T011 · **Cobre:** todos os critérios
+**Situação:** Concluída · **Depende de:** T001 a T011 · **Cobre:** todos os critérios
 - `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
 - Em aparelho, com o web no mesmo banco: CA-M009-01, 05, 06, 07 e 17.
 - **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
 - **Commit:** `docs(sdd): registra validação da 009 [T012]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde (formatação, `flutter analyze` sem apontamentos, 1.189 testes); `flutter test --tags contract` no Supabase local, 61 verdes; `graphify update .` rodado. Sem aparelho conectado: nada foi verificado em aparelho.
+
+| Critério | Evidência | Situação |
+| --- | --- | --- |
+| CA-M009-01 | `saved_values_test` | Só automatizado. Mudança feita no web e vista no aparelho: **não verificado** |
+| CA-M009-02 | `saved_values_test`, `simulation_edit_test` | Verificado por teste |
+| CA-M009-03 | Casos do web em `saved_values_test`, `parameter_update_test`, `compare_simulations_test` | Verificado por teste |
+| CA-M009-04 | `simulation_update_test` | Verificado por teste |
+| CA-M009-05 | Contrato (dois materiais do mesmo tipo, combinação, período) e `simulation_list_test` | Parcial: o total não foi comparado com o do web lado a lado |
+| CA-M009-06 | `simulation_compare_test` (360 px, fonte em 200%) e casos do web | Só automatizado: **não verificado em aparelho** |
+| CA-M009-07 | `simulation_edit_test` e contrato (`CF001`, `CF002`) | Parcial: edição cruzada entre web e aplicativo **não verificada** |
+| CA-M009-08, 09 | `saved_values_test`, `simulation_edit_test` | Verificado por teste |
+| CA-M009-10, 11 | `saved_values_test`, `parameter_update_test`, `simulation_update_test` | Verificado por teste |
+| CA-M009-12, 16 | `simulation_copy_test` | Verificado por teste |
+| CA-M009-13 | `simulation_edit_test`, `simulation_actions_test` | Verificado por teste |
+| CA-M009-14 | `simulation_filters_test` (limites do dia) | Verificado por teste |
+| CA-M009-15 | `simulation_edit_test` | Edição e teste de preço testados; comparar canais, copiar e o aviso de atualização usam a mesma conferência, sem teste próprio |
+| CA-M009-17 | `simulation_compare_test` (semântica) | VoiceOver e TalkBack: **não verificado** |
+
+- **Telas:** não houve conferência visual contra o design.
 
 ## Cobertura
 

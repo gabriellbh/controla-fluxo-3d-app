@@ -345,6 +345,40 @@ void main() {
     expect(await ids(const SimulationFilters(to: '2020-01-01')), isEmpty);
   });
 
+  test('CA-M009-05: dois materiais do mesmo tipo contam uma vez', () async {
+    await client.from('simulations').delete().like('name', '$tag%');
+    final current = draft(
+      printerId: printerId,
+      channelId: channelId,
+      materials: [
+        row(materialTypeId: type),
+        row(materialTypeId: type, rollId: rollId),
+      ],
+    );
+    final id = await create(
+      toSnapshot(
+        (
+          name: '$tag dois materiais',
+          description: null,
+          notes: null,
+          extraCostsDescription: null,
+          status: SimulationStatus.underReview,
+        ),
+        current,
+        simulate(current, reference()),
+      )!,
+    );
+
+    final page = await repository.list((
+      page: 1,
+      size: 20,
+      search: tag,
+      filters: SimulationFilters(materialType: (id: type, name: 'x')),
+    ));
+    expect([for (final item in page.items) item.id], [id]);
+    expect(page.total, 1);
+  });
+
   test('CA-M009-05: as ordens, com margem nula no fim', () async {
     await client.from('simulations').delete().like('name', '$tag%');
     final a = await create(snapshot(name: '$tag a'));
