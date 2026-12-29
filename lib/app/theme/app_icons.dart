@@ -23,6 +23,7 @@ abstract final class AppIcons {
   static const IconData search = LucideIcons.search;
   static const IconData sort = LucideIcons.arrowUpDown;
   static const IconData device = LucideIcons.smartphone;
+  static const IconData update = LucideIcons.refreshCw;
   static const IconData filters = LucideIcons.slidersHorizontal;
   static const IconData chevronDown = LucideIcons.chevronDown;
   static const IconData chevronUp = LucideIcons.chevronUp;

@@ -71,9 +71,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/detail/{simulation_detail_cubit,simulation_detail_page}.dart`, `test/features/simulations/{simulation_actions_test,simulation_save_test}.dart`.
 
 ## T009 — Atualizar parâmetros
-**Situação:** Pendente · **Depende de:** T002, T008 · **Cobre:** RF-M009-06, RN-M009-03, CA-M009-04, 11 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T002, T008 · **Cobre:** RF-M009-06, RN-M009-03, CA-M009-04, 11 · **Plano:** §6
 - **Pronto quando:** os testes cobrem aviso nas três telas, aplicar, cancelar pelos dois caminhos, substitutos, pendência no formulário, fontes que mudam e falha ao lê-las.
 - **Commit:** `feat(simulations): atualiza parâmetros [T009]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Aviso no detalhe, na edição e na cópia; tela "Atualizar parâmetros" com antes e depois, substitutos, efeito e "Sem valor atual"; `/simulations/:id/edit?update=1` pelo detalhe.
+- **Diferença do web:** a confirmação "Parâmetros atualizados. Salve para gravar." é uma nota no topo do formulário; como snackbar, cobria o botão de salvar.
+- **Arquivos:** `lib/features/simulations/presentation/{update/update_page,update/update_texts,detail/simulation_detail_page,form/simulation_form_page,form/simulation_form_cubit,simulations_area}.dart`, `lib/app/theme/app_icons.dart`, `test/features/simulations/simulation_update_test.dart`.
 
 ## T010 — Comparar canais no detalhe
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M009-09, RN-009-12 · **Plano:** §6

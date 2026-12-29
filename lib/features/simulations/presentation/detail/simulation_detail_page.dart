@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart' hide Simulation;
 import 'package:go_router/go_router.dart';
 
@@ -6,19 +8,24 @@ import '../../../../app/theme/app_dimens.dart';
 import '../../../../app/theme/app_icons.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/errors/app_error.dart';
+import '../../../../core/records.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/forms/record_detail_scaffold.dart';
 import '../../../pricing/domain/pricing.dart';
+import '../../../pricing/domain/rules_version.dart';
+import '../../domain/load_sources.dart';
 import '../../domain/simulation.dart';
+import '../form/simulation_values.dart';
 import '../price_test/price_test_page.dart';
 import '../result/result_blocks.dart';
 import '../simulation_status.dart';
 import '../simulations_area.dart';
+import '../update/update_texts.dart';
 import 'simulation_data.dart';
 import 'simulation_detail_cubit.dart';
 
-enum _Action { review, create, duplicate, remove }
+enum _Action { review, update, create, duplicate, remove }
 
 class SimulationDetailPage extends StatefulWidget {
   const SimulationDetailPage({required this.deps, required this.id, super.key});
@@ -37,12 +44,77 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
     changes: widget.deps.changes,
   )..refresh();
 
+  late final _load = LoadSources(
+    printers: widget.deps.printers,
+    types: widget.deps.types,
+    rolls: widget.deps.rolls,
+    channels: widget.deps.channels,
+    settings: widget.deps.settings,
+  );
+
+  /// Só para o aviso: sem eles, o detalhe abre sem ele (RN-M009-03).
+  SimulationSources? _sources;
+  final _registry = <StreamSubscription<RecordChange>>[];
+  int _read = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_readSources());
+    for (final entity in const [
+      'printer',
+      'materialType',
+      'roll',
+      'channel',
+      'settings',
+    ]) {
+      _registry.add(
+        widget.deps.changes.of(entity).listen((_) => unawaited(_readSources())),
+      );
+    }
+  }
+
+  Future<void> _readSources() async {
+    final request = ++_read;
+    SimulationSources? sources;
+    try {
+      sources = await _load();
+    } on Object {
+      sources = null;
+    }
+    if (mounted && request == _read) setState(() => _sources = sources);
+  }
+
+  /// O que há para atualizar; nulo sem nada, ou sem como calcular.
+  List<String>? _pending(Simulation simulation) {
+    final sources = _sources;
+    if (sources == null ||
+        !canRecalculate(simulation.snapshot.costing.rulesVersion)) {
+      return null;
+    }
+    final values = SimulationValues.fromSaved(simulation);
+    final plan = pendingPlan(values, sources)!;
+    final texts = [
+      if (plan.changes.isNotEmpty)
+        'Os cadastros mudaram depois desta simulação. Os valores salvos '
+            'continuam iguais.',
+      ...archivedTexts(values, plan),
+    ];
+    return texts.isEmpty ? null : texts;
+  }
+
+  void _openUpdate(Simulation simulation) =>
+      unawaited(context.push(SimulationRoutes.update(simulation.info.id)));
+
   /// Fica na tela até a próxima ação (RN-M003-04).
   String? _error;
   bool _approving = false;
 
   @override
   void dispose() {
+    for (final subscription in _registry) {
+      unawaited(subscription.cancel());
+    }
     _cubit.close();
     super.dispose();
   }
@@ -122,6 +194,12 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
             label: 'Voltar para Em análise',
             icon: AppIcons.waiting,
           ),
+        if (_pending(simulation) != null)
+          const CfAction(
+            value: _Action.update,
+            label: 'Atualizar parâmetros',
+            icon: AppIcons.update,
+          ),
         const CfAction(
           value: _Action.create,
           label: 'Nova simulação',
@@ -144,6 +222,8 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
     switch (action) {
       case _Action.review:
         await _setStatus(simulation, SimulationStatus.underReview);
+      case _Action.update:
+        _openUpdate(simulation);
       case _Action.create:
         await openNewSimulation(context, widget.deps);
       case _Action.duplicate:
@@ -235,6 +315,15 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       gap,
       _primary(simulation),
       gap,
+      if (_pending(simulation) case final texts?) ...[
+        CfNote(
+          kind: CfNoteKind.warning,
+          message: texts.join(' '),
+          actionLabel: 'Ver o que mudou',
+          onAction: () => _openUpdate(simulation),
+        ),
+        gap,
+      ],
       CfButton(
         label: 'Testar um preço',
         variant: CfButtonVariant.secondary,

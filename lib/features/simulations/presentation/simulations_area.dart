@@ -42,6 +42,7 @@ abstract final class SimulationRoutes {
   static const create = '/simulations/new';
   static String simulation(String id) => '/simulations/$id';
   static String edit(String id) => '/simulations/$id/edit';
+  static String update(String id) => '${edit(id)}?update=1';
 
   /// Cópia: não passa por `openNewSimulation`, porque não mexe no rascunho.
   static String copy(String id) => '/simulations/new?from=$id';
@@ -124,7 +125,11 @@ AppArea simulationsArea(SimulationsDeps deps) => AppArea(
       builder: (context, state) {
         final id = state.pathParameters['id']!;
         return isRecordId(id)
-            ? SimulationFormPage(deps: deps, editId: id)
+            ? SimulationFormPage(
+                deps: deps,
+                editId: id,
+                update: state.uri.queryParameters['update'] == '1',
+              )
             : _missing(context);
       },
     ),

@@ -24,6 +24,8 @@ import '../channels/compare_channels_page.dart';
 import '../issue_texts.dart';
 import '../price_test/price_test_page.dart';
 import '../simulations_area.dart';
+import '../update/update_page.dart';
+import '../update/update_texts.dart';
 import '../update_required.dart';
 import 'draft_codec.dart';
 import 'draft_keeper.dart';
@@ -51,10 +53,14 @@ class SimulationFormPage extends StatefulWidget {
     this.resume = false,
     this.editId,
     this.copyOf,
+    this.update = false,
     super.key,
   });
 
   final SimulationsDeps deps;
+
+  /// Abrir já com "Atualizar parâmetros"; cancelar volta.
+  final bool update;
 
   /// Continuar o rascunho guardado.
   final bool resume;
@@ -134,6 +140,7 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
         sources: seed.sources,
         initial: seed.initial,
         draft: seed.draft,
+        update: widget.update,
         opened: original == null
             ? null
             : (simulation: original, editing: widget.copyOf == null),
@@ -150,8 +157,11 @@ class SimulationForm extends StatefulWidget {
     required this.initial,
     this.draft,
     this.opened,
+    this.update = false,
     super.key,
   });
+
+  final bool update;
 
   final SimulationsDeps deps;
   final OpenedSimulation? opened;
@@ -198,6 +208,55 @@ class SimulationFormViewState extends State<SimulationForm> {
     super.initState();
     _lifecycle;
     _drafts;
+    if (widget.update) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_update(leaveOnCancel: true));
+      });
+    }
+  }
+
+  Future<void> _update({bool leaveOnCancel = false}) async {
+    final plan = await openUpdatePage(context, cubit);
+    if (!mounted) return;
+    if (plan == null) {
+      if (leaveOnCancel) context.pop();
+      return;
+    }
+    cubit.applyUpdate(plan);
+    setState(() => _updated = true);
+  }
+
+  /// Uma nota no topo, para não cobrir o botão de salvar.
+  bool _updated = false;
+
+  /// O aviso de que os cadastros mudaram, na edição e na cópia.
+  Widget? _notice(SimulationFormState state) {
+    final plan = pendingPlan(state.values, state.registry);
+    if (plan == null) return null;
+    final texts = [
+      if (plan.changes.isNotEmpty)
+        'Os cadastros mudaram desde que esta simulação foi salva.',
+      ...archivedTexts(state.values, plan),
+    ];
+    if (texts.isEmpty) {
+      return _updated
+          ? Semantics(
+              liveRegion: true,
+              child: const CfNote(
+                kind: CfNoteKind.info,
+                fullWidth: true,
+                message: 'Parâmetros atualizados. Salve para gravar.',
+              ),
+            )
+          : null;
+    }
+    return CfNote(
+      kind: CfNoteKind.warning,
+      fullWidth: true,
+      message: texts.join(' '),
+      actionLabel: 'Atualizar parâmetros',
+      onAction: _update,
+    );
   }
 
   Map<String, Object?> _draftData() {
@@ -610,6 +669,7 @@ class SimulationFormViewState extends State<SimulationForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        ?_notice(state),
         if (state.sourcesStatus == SourcesStatus.stale)
           CfNote(
             kind: CfNoteKind.warning,

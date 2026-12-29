@@ -8,6 +8,7 @@ import '../../../../shared/forms/record_form_cubit.dart';
 import '../../../channels/domain/channel.dart';
 import '../../domain/keep_saved_result.dart';
 import '../../domain/load_sources.dart';
+import '../../domain/parameter_update.dart';
 import '../../domain/saved_values.dart';
 import '../../domain/simulate.dart';
 import '../../domain/simulation.dart';
@@ -207,6 +208,39 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     // Depois de mexer nas taxas, desfazer apagaria o que foi digitado.
     if (termsEdited) emit(_with(undo: () => null));
     form.change(values, field: field);
+    emit(_with(formState: form.state));
+  }
+
+  /// Leva ao formulário o plano confirmado; só salvar grava (RF-M009-06).
+  void applyUpdate(UpdatePlan plan) {
+    final values = state.values;
+    final draft = plan.draft;
+    var next = values.copyWith(
+      saved: plan.saved,
+      printerId: draft.printerId,
+      materials: [
+        for (final (index, line) in values.materials.indexed)
+          (
+            savedLine: draft.materials[index].savedLine,
+            materialTypeId: line.materialTypeId,
+            rollId: draft.materials[index].rollId,
+            weight: line.weight,
+          ),
+      ],
+    );
+    // Outro canal no lugar do arquivado descarta taxas e margem (RN-009-20).
+    if (draft.channelId != values.channelId) {
+      next = next.copyWith(
+        channelId: draft.channelId,
+        commission: null,
+        tax: null,
+        fixedFee: null,
+        fixedFeeBasis: null,
+        margin: null,
+      );
+    }
+    emit(_with(undo: () => null));
+    form.change(next);
     emit(_with(formState: form.state));
   }
 
