@@ -182,4 +182,15 @@ void main() {
     expect(said, startsWith('Custo por peça R\$'));
     expect(said, contains('Preço sugerido R\$'));
   });
+
+  testWidgets('CA-M008-03: com impressora, canal e uma simulação anterior, '
+      'o preço só pede peso e tempo', (tester) async {
+    world.simulations.last = (materialTypeId: ids.pla, rollId: null);
+    await open(tester);
+    await app.type(tester, 'Peso usado', '120');
+    await app.type(tester, 'Horas', '5');
+
+    expect(inBar('—'), findsNothing);
+    expect(find.textContaining('Falta'), findsNothing);
+  });
 }

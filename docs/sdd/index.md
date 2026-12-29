@@ -6,7 +6,7 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 
 | ID | Nome | Status | Localização | Arquivada em | Observação |
 | --- | --- | --- | --- | --- | --- |
-| 008 | Nova simulação e resultado | `in_progress` | [`specs/active/008-simulation/`](specs/active/008-simulation/) | — | M008. Aprovada em 28/12/2026. Só começa com a 006 concluída e os vetores da 007 verdes |
+| 008 | Nova simulação e resultado | `in_validation` | [`specs/active/008-simulation/`](specs/active/008-simulation/) | — | M008. Aprovada em 28/12/2026. Só começa com a 006 concluída e os vetores da 007 verdes. Implementada em 29/12/2026; faltam aparelho e conferência com o web |
 | 009 | Histórico e comparação de simulações | `planned` | [`specs/active/009-simulation-history/`](specs/active/009-simulation-history/) | — | M009. Aprovada em 28/12/2026. Só começa com a 008 concluída |
 | 010 | Catálogo de produtos | `planned` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. Só começa com a 009 concluída; a T001 (protótipo da foto) pode ser adiantada |
 

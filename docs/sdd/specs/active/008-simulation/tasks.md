@@ -103,11 +103,34 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/`, `lib/app/start.dart`, `test/features/simulations/{simulation_draft_test,simulations_app}.dart`.
 
 ## T014 — Validação
-**Situação:** Pendente · **Depende de:** T001 a T013 · **Cobre:** todos os critérios
+**Situação:** Concluída · **Depende de:** T001 a T013 · **Cobre:** todos os critérios
 - `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
 - Em aparelho, com o web no mesmo banco: CA-M008-02, 07, 08, 09 e 10, VoiceOver e TalkBack.
 - **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
 - **Commit:** `docs(sdd): registra validação da 008 [T014]`
+- **Resultado (29/12/2026), sem aparelho:** `tool/check.sh` verde (formatação, análise sem avisos, 1.058 testes); `flutter test --tags contract` no Supabase local verde (56 testes); `graphify update .`.
+
+### Critérios de aceite
+
+| Critério | Evidência | Situação |
+| --- | --- | --- |
+| CA-M008-01 | `simulate_test`, `simulation_result_test` | Verificado em teste |
+| CA-M008-02 | `simulation_dto_test`, `simulation_contract_test` com `web_simulation.json`, gerado pelo código do web | **Parcial:** não feito pelas telas dos dois |
+| CA-M008-03 | `simulation_result_test`, `initial_draft_test` | Verificado em teste |
+| CA-M008-04 | `simulate_test`, `simulation_result_test` | Verificado em teste |
+| CA-M008-05 | `simulation_shortcuts_test` | Verificado em teste |
+| CA-M008-06 | `simulation_form_cubit_test` | Verificado em teste |
+| CA-M008-07 | — | **Não verificado** (abrir no web) |
+| CA-M008-08 | `simulation_form_test`, `simulation_large_text_test`, `simulation_save_test` | Verificado em teste; **não verificado em aparelho** |
+| CA-M008-09 | `simulation_draft_test` (segundo plano) | **Parcial:** o sistema encerrar o aplicativo não foi verificado |
+| CA-M008-10 | `simulation_shortcuts_test` | Verificado em teste; **não verificado em aparelho** |
+| CA-M008-11, 12 | `simulate_test` | Verificado em teste |
+| CA-M008-13 | `compare_channels_test`, `price_test_compare_test` | Verificado em teste |
+| CA-M008-14 | `simulation_form_cubit_test` | Verificado em teste |
+| CA-M008-15 | `simulation_draft_test`, `file_draft_store_test` (002) | Verificado em teste |
+| VoiceOver e TalkBack | — | **Não verificado** |
+
+Não havia aparelho conectado. Os emuladores existem, mas nenhum roteiro manual foi feito neles.
 
 ## Cobertura
 

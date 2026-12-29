@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/index.md": {
-    "mtime": 1798523419.3423495,
-    "seen": 1798523428.623263,
-    "ast_hash": "ada06ad0afd554b991aca5ef631b0d10",
+    "mtime": 1798526757.594558,
+    "seen": 1798526761.7789881,
+    "ast_hash": "b8c045249291c0d582abfc14f4888c5b",
     "semantic_hash": ""
   },
   "docs/sdd/project/architecture.md": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/tasks.md": {
-    "mtime": 1798526381.261204,
-    "seen": 1798526386.223218,
-    "ast_hash": "032b8ba38fe1ab4aefdc6e3daf0693e5",
+    "mtime": 1798526757.5755103,
+    "seen": 1798526761.7789922,
+    "ast_hash": "5dd31c6a6317545e0e3001f4a52ecb40",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/009-simulation-history/plan.md": {
@@ -4086,9 +4086,9 @@
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_result_test.dart": {
-    "mtime": 1798525196.3835785,
-    "seen": 1798525265.9701838,
-    "ast_hash": "e9ab67a2764e8137d1155e29ae38de99",
+    "mtime": 1798526603.0679555,
+    "seen": 1798526761.778908,
+    "ast_hash": "d3f10ccdefd2dd9fa5ec75a940e52fdd",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_shortcuts_test.dart": {
@@ -4155,6 +4155,12 @@
     "mtime": 1798526226.6598313,
     "seen": 1798526386.223107,
     "ast_hash": "e2ecfd7917a7ddcafee07e5c9dcd4322",
+    "semantic_hash": ""
+  },
+  "test/features/simulations/simulation_large_text_test.dart": {
+    "mtime": 1798526453.7125652,
+    "seen": 1798526761.7789052,
+    "ast_hash": "243717394e1830d33a5b7bafce3992cc",
     "semantic_hash": ""
   }
 }
