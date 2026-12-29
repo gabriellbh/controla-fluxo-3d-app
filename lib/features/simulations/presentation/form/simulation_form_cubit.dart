@@ -115,10 +115,9 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
   SimulationStatus? get status => _original?.snapshot.details.status;
 
   Future<(SimulationValues, RecordTarget)> _reload() async {
-    final (fresh, sources) = await (
-      _simulations.find(_original!.info.id),
-      _load(),
-    ).wait;
+    // Em sequência: em paralelo, o erro viria embrulhado.
+    final fresh = await _simulations.find(_original!.info.id);
+    final sources = await _load();
     _original = fresh;
     emit(_with(registry: sources));
     return (SimulationValues.fromSaved(fresh), fresh.info.target);

@@ -16,6 +16,7 @@ import '../../../../shared/forms/record_form_cubit.dart';
 import '../../../../shared/forms/record_form_scaffold.dart';
 import '../../../pricing/domain/rules_version.dart';
 import '../../domain/compare_channels.dart';
+import '../../domain/copy_name.dart';
 import '../../domain/initial_draft.dart';
 import '../../domain/load_sources.dart';
 import '../../domain/simulation.dart';
@@ -42,12 +43,14 @@ typedef _Seed = ({
   Simulation? original,
 });
 
-/// Nova simulação ou, com [editId], edição de uma salva.
+/// Nova simulação; com [editId], edição de uma salva; com [copyOf], uma nova a
+/// partir dela.
 class SimulationFormPage extends StatefulWidget {
   const SimulationFormPage({
     required this.deps,
     this.resume = false,
     this.editId,
+    this.copyOf,
     super.key,
   });
 
@@ -56,6 +59,7 @@ class SimulationFormPage extends StatefulWidget {
   /// Continuar o rascunho guardado.
   final bool resume;
   final String? editId;
+  final String? copyOf;
 
   @override
   State<SimulationFormPage> createState() => _SimulationFormPageState();
@@ -71,15 +75,17 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
   );
 
   Future<_Seed> _seed() async {
-    if (widget.editId case final id?) {
+    if (widget.editId ?? widget.copyOf case final id?) {
       // O registro e os cadastros são relidos a cada abertura.
-      final (original, sources) = await (
-        widget.deps.simulations.find(id),
-        _load(),
-      ).wait;
+      // Em sequência: em paralelo, o erro viria embrulhado.
+      final original = await widget.deps.simulations.find(id);
+      final sources = await _load();
+      final values = SimulationValues.fromSaved(original);
       return (
         sources: sources,
-        initial: SimulationValues.fromSaved(original),
+        initial: widget.copyOf == null
+            ? values
+            : values.copyWith(name: copyName(values.name)),
         draft: null,
         original: original,
       );
@@ -105,7 +111,9 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
   Widget build(BuildContext context) => FormLoader<_Seed>(
     load: _seed,
     errorTitle: 'Não foi possível carregar o formulário',
-    missingTitle: 'Os cadastros não estão disponíveis',
+    missingTitle: widget.editId == null && widget.copyOf == null
+        ? 'Os cadastros não estão disponíveis'
+        : 'Esta simulação não existe mais',
     backLabel: 'Ver as simulações',
     onBack: () => context.go(SimulationRoutes.list),
     builder: (context, seed) {
@@ -115,7 +123,7 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
           !canRecalculate(original.snapshot.costing.rulesVersion)) {
         return UpdateRequired(
           name: original.snapshot.details.name,
-          purpose: 'editar',
+          purpose: widget.copyOf == null ? 'editar' : 'duplicar',
           onView: () =>
               context.go(SimulationRoutes.simulation(original.info.id)),
         );
@@ -126,7 +134,9 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
         sources: seed.sources,
         initial: seed.initial,
         draft: seed.draft,
-        opened: original == null ? null : (simulation: original, editing: true),
+        opened: original == null
+            ? null
+            : (simulation: original, editing: widget.copyOf == null),
       );
     },
   );

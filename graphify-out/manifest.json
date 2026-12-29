@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/009-simulation-history/tasks.md": {
-    "mtime": 1798528488.2920632,
-    "seen": 1798528492.407569,
-    "ast_hash": "6c354e8ae73935fa1ab63cc84dcf5725",
+    "mtime": 1798528931.5397193,
+    "seen": 1798528937.068466,
+    "ast_hash": "7745facaa9893cb04f928888ca6e980e",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/010-products/plan.md": {
@@ -3936,9 +3936,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/simulations_area.dart": {
-    "mtime": 1798528249.3342578,
-    "seen": 1798528492.4072928,
-    "ast_hash": "abf7fb683633ce743da7c447f5c7fd45",
+    "mtime": 1798528510.8526697,
+    "seen": 1798528937.068085,
+    "ast_hash": "842686ef0b7b25656919d5117bbc5c7b",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_list_test.dart": {
@@ -4002,9 +4002,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_form_cubit.dart": {
-    "mtime": 1798528249.8353205,
-    "seen": 1798528492.4072828,
-    "ast_hash": "b9501d957b0b3d848073894cf57bd89b",
+    "mtime": 1798528554.3491895,
+    "seen": 1798528937.06807,
+    "ast_hash": "a4c9d43ef669ac52c3d358a62670daf8",
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_values.dart": {
@@ -4062,9 +4062,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_form_page.dart": {
-    "mtime": 1798528249.8419087,
-    "seen": 1798528492.407284,
-    "ast_hash": "d1a8a42d71e19aa17c05ad7422924717",
+    "mtime": 1798528799.5417638,
+    "seen": 1798528937.0680718,
+    "ast_hash": "dac3311dd3918d5d69c006d0dc0a9a0c",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_form_test.dart": {
@@ -4233,6 +4233,12 @@
     "mtime": 1798528408.4901197,
     "seen": 1798528492.4074628,
     "ast_hash": "a1a94e1900d89f069ac659b692ac588e",
+    "semantic_hash": ""
+  },
+  "test/features/simulations/simulation_copy_test.dart": {
+    "mtime": 1798528511.7279358,
+    "seen": 1798528937.0683289,
+    "ast_hash": "8be23ab799962f5b02ea2c3da9294d4c",
     "semantic_hash": ""
   }
 }

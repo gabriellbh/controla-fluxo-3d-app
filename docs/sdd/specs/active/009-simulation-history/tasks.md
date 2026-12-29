@@ -57,9 +57,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{form/*,price_test/price_test_page,detail/simulation_detail_page,list/simulation_filter_sheet,simulations_area,update_required}.dart`, `lib/app/theme/app_icons.dart`, `test/features/simulations/{simulation_edit_test,simulation_fixtures}.dart`.
 
 ## T007 — Cópia
-**Situação:** Pendente · **Depende de:** T003, T006 · **Cobre:** RF-M009-05, CA-M009-12, 16 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T003, T006 · **Cobre:** RF-M009-05, CA-M009-12, 16 · **Plano:** §5
 - **Pronto quando:** a cópia abre sem alteração pendente, salva nas duas situações, não toca no rascunho e trata original inexistente.
 - **Commit:** `feat(simulations): duplica simulação [T007]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Cópia em `/simulations/new?from=:id`, sem pendência ao abrir, sem tocar no rascunho. Corrigido no caminho: a leitura em paralelo embrulhava o erro, o que impediria reconhecer um registro excluído na edição e no "Recarregar".
+- **Arquivos:** `lib/features/simulations/presentation/{simulations_area,form/simulation_form_page,form/simulation_form_cubit}.dart`, `test/features/simulations/simulation_copy_test.dart`.
 
 ## T008 — Ações do detalhe
 **Situação:** Pendente · **Depende de:** T006, T007 · **Cobre:** RF-M009-03, 04, CA-M009-13 · **Plano:** §6

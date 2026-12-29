@@ -42,6 +42,9 @@ abstract final class SimulationRoutes {
   static const create = '/simulations/new';
   static String simulation(String id) => '/simulations/$id';
   static String edit(String id) => '/simulations/$id/edit';
+
+  /// Cópia: não passa por `openNewSimulation`, porque não mexe no rascunho.
+  static String copy(String id) => '/simulations/new?from=$id';
 }
 
 var _opening = false;
@@ -88,6 +91,12 @@ Future<StoredDraft?> _readDraft(SimulationsDeps deps, String account) async {
   }
 }
 
+Widget _missing(BuildContext context) => MissingRecordScreen(
+  title: 'Esta simulação não existe mais',
+  backLabel: 'Ver as simulações',
+  onBack: () => context.go(SimulationRoutes.list),
+);
+
 /// A primeira aba.
 AppArea simulationsArea(SimulationsDeps deps) => AppArea(
   path: SimulationRoutes.list,
@@ -99,10 +108,15 @@ AppArea simulationsArea(SimulationsDeps deps) => AppArea(
     formRoute(
       root,
       path: 'new',
-      builder: (context, state) => SimulationFormPage(
-        deps: deps,
-        resume: state.uri.queryParameters['resume'] == '1',
-      ),
+      builder: (context, state) {
+        final from = state.uri.queryParameters['from'];
+        if (from != null && !isRecordId(from)) return _missing(context);
+        return SimulationFormPage(
+          deps: deps,
+          resume: state.uri.queryParameters['resume'] == '1',
+          copyOf: from,
+        );
+      },
     ),
     formRoute(
       root,
@@ -111,11 +125,7 @@ AppArea simulationsArea(SimulationsDeps deps) => AppArea(
         final id = state.pathParameters['id']!;
         return isRecordId(id)
             ? SimulationFormPage(deps: deps, editId: id)
-            : MissingRecordScreen(
-                title: 'Esta simulação não existe mais',
-                backLabel: 'Ver as simulações',
-                onBack: () => context.go(SimulationRoutes.list),
-              );
+            : _missing(context);
       },
     ),
     recordRoute(
