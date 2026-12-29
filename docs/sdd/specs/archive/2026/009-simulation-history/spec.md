@@ -1,6 +1,6 @@
 # 009 — Histórico e comparação de simulações
 
-**Status:** `planned` · **Aprovada em:** 28/12/2026 · **Depende de:** 008 · **Entrada:** [M009](../../../../prompts/009-simulation-history.md) · **Web:** [009](../../../../web/sdd/specs/archive/2026/009-simulation-history/spec.md)
+**Status:** `planned` · **Aprovada em:** 28/12/2026 · **Depende de:** 008 · **Entrada:** [M009](../../../../../prompts/009-simulation-history.md) · **Web:** [009](../../../../../web/sdd/specs/archive/2026/009-simulation-history/spec.md)
 
 ## 1. Objetivo
 
@@ -57,14 +57,14 @@ Do web, sem mudança: RN-009-01 a RN-009-28. Próprias:
 
 | Tela | Rota | Design |
 | --- | --- | --- |
-| Lista | `/simulations` | [Simulacoes](../../../../design-controla-fluxo-3d/telas/2-simulacoes/Simulacoes.png), [Filtros](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoFiltros.png), [Ordenar](../../../../design-controla-fluxo-3d/telas/2-simulacoes/Ordenar.png) |
-| Seleção | a própria lista | [Selecionar](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoSelecionar.png) |
-| Comparação | `/simulations/compare?ids=a,b` | [Comparar](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoComparar.png) |
-| Detalhe | `/simulations/:id` | [Detalhe](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoDetalhe.png), [Menu](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoMenu.png), [Excluir](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/ExcluirConfirmar.png) |
+| Lista | `/simulations` | [Simulacoes](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/Simulacoes.png), [Filtros](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoFiltros.png), [Ordenar](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/Ordenar.png) |
+| Seleção | a própria lista | [Selecionar](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoSelecionar.png) |
+| Comparação | `/simulations/compare?ids=a,b` | [Comparar](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoComparar.png) |
+| Detalhe | `/simulations/:id` | [Detalhe](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoDetalhe.png), [Menu](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoMenu.png), [Excluir](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/ExcluirConfirmar.png) |
 | Edição | `/simulations/:id/edit` | o formulário da 008 |
 | Cópia | `/simulations/new?from=:id` | o formulário da 008 |
-| Atualizar parâmetros | sobre o formulário | [Atualizar](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoAtualizar.png) |
-| Regras mais novas | no lugar do formulário | [AtualizarApp](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/AtualizarApp.png) |
+| Atualizar parâmetros | sobre o formulário | [Atualizar](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoAtualizar.png) |
+| Regras mais novas | no lugar do formulário | [AtualizarApp](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/AtualizarApp.png) |
 
 **Diferenças em relação ao design**
 
@@ -75,7 +75,7 @@ Do web, sem mudança: RN-009-01 a RN-009-28. Próprias:
 
 ### Mensagens
 
-Valem as da [§7 da 009 do web](../../../../web/sdd/specs/archive/2026/009-simulation-history/spec.md#situações). Próprias, ou com o texto do design:
+Valem as da [§7 da 009 do web](../../../../../web/sdd/specs/archive/2026/009-simulation-history/spec.md#situações). Próprias, ou com o texto do design:
 
 | Situação | Conteúdo |
 | --- | --- |

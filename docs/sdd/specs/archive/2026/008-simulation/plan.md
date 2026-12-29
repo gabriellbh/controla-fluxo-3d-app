@@ -117,7 +117,7 @@ Para o CA-M008-02, o contrato grava o exemplo da 007 e compara todas as colunas 
 
 ## 9. Decisões
 
-Registradas em [`architecture.md`](../../../project/architecture.md) em 28/12/2026.
+Registradas em [`architecture.md`](../../../../project/architecture.md) em 28/12/2026.
 
 | ID | Decisão | Motivo |
 | --- | --- | --- |

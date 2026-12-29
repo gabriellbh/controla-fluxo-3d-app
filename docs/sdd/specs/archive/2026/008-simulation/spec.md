@@ -1,6 +1,6 @@
 # 008 — Nova simulação e resultado
 
-**Status:** `planned` · **Aprovada em:** 28/12/2026 · **Depende de:** 004, 005, 006 e 007 · **Entrada:** [M008](../../../../prompts/008-simulation.md) · **Web:** [008](../../../../web/sdd/specs/archive/2026/008-simulation/spec.md)
+**Status:** `completed` · **Arquivada em:** 29/12/2026 · **Aprovada em:** 28/12/2026 · **Depende de:** 004, 005, 006 e 007 · **Entrada:** [M008](../../../../../prompts/008-simulation.md) · **Web:** [008](../../../../../web/sdd/specs/archive/2026/008-simulation/spec.md)
 
 ## 1. Objetivo
 
@@ -22,7 +22,7 @@ Nenhum botão sem função é exibido. Toda conta ativa pode tudo aqui.
 
 ## 3. Dados
 
-Campos, limites e valores iniciais da [§4 da 008 do web](../../../../web/sdd/specs/archive/2026/008-simulation/spec.md#4-dados), sem mudança. Os pontos que mais pesam:
+Campos, limites e valores iniciais da [§4 da 008 do web](../../../../../web/sdd/specs/archive/2026/008-simulation/spec.md#4-dados), sem mudança. Os pontos que mais pesam:
 
 - **Ajustáveis**, os únicos que o banco aceita marcar: potência, embalagem, reserva, comissão, imposto, taxa fixa, forma da taxa e margem.
 - **Só pelo cadastro:** tarifa, valor e vida útil da impressora, manutenção, valor da hora e custo por kg.
@@ -73,17 +73,17 @@ Do web, sem mudança: RN-008-01 a RN-008-17, RN-008-19 e RN-008-20. Próprias:
 
 | Tela | Rota | Design |
 | --- | --- | --- |
-| Lista | `/simulations` | [Simulacoes](../../../../design-controla-fluxo-3d/telas/2-simulacoes/Simulacoes.png), sem busca, filtros nem comparação |
-| Nova | `/simulations/new` | [NovaSimulacao](../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacao.png), [Teclado](../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoTeclado.png), [Resultado](../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoResultado.png), [Falta](../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoFalta.png), [Ajustado](../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoAjustado.png), [Material](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoMaterial.png), [Salvar](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoSalvar.png) |
-| Comparar canais, Testar um preço | sobre a atual, sem rota própria | [Canais](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoCanais.png), [TestarPreco](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoTestarPreco.png) |
-| Detalhe | `/simulations/:id` | [Em análise](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoDetalheAnalise.png), [Aprovada](../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoDetalhe.png), sem Editar, menu nem produto |
-| Rascunho | folha e diálogo | [Retomar](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/RascunhoRetomar.png), [Sair](../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/RascunhoSair.png) |
+| Lista | `/simulations` | [Simulacoes](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/Simulacoes.png), sem busca, filtros nem comparação |
+| Nova | `/simulations/new` | [NovaSimulacao](../../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacao.png), [Teclado](../../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoTeclado.png), [Resultado](../../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoResultado.png), [Falta](../../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoFalta.png), [Ajustado](../../../../../design-controla-fluxo-3d/telas/1-principais/NovaSimulacaoAjustado.png), [Material](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoMaterial.png), [Salvar](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoSalvar.png) |
+| Comparar canais, Testar um preço | sobre a atual, sem rota própria | [Canais](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoCanais.png), [TestarPreco](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoTestarPreco.png) |
+| Detalhe | `/simulations/:id` | [Em análise](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoDetalheAnalise.png), [Aprovada](../../../../../design-controla-fluxo-3d/telas/2-simulacoes/SimulacaoDetalhe.png), sem Editar, menu nem produto |
+| Rascunho | folha e diálogo | [Retomar](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/RascunhoRetomar.png), [Sair](../../../../../design-controla-fluxo-3d/telas/7-acesso-e-estados/RascunhoSair.png) |
 
 **Diferença em relação ao design:** a imagem do campo ajustado mostra tarifa e depreciação editáveis. Aqui são só leitura (RF-M008-15): o web não as ajusta, e o banco recusa a marca.
 
 ### Mensagens
 
-Valem as da [§7 da 008 do web](../../../../web/sdd/specs/archive/2026/008-simulation/spec.md#situações), com os atalhos "Abrir Energia", "Abrir impressora" e semelhantes, do design. Próprias:
+Valem as da [§7 da 008 do web](../../../../../web/sdd/specs/archive/2026/008-simulation/spec.md#situações), com os atalhos "Abrir Energia", "Abrir impressora" e semelhantes, do design. Próprias:
 
 | Situação | Conteúdo |
 | --- | --- |

@@ -1,5 +1,7 @@
 # 008 — Tarefas
 
+**Status:** `completed` · **Arquivada em:** 29/12/2026
+
 [Spec](spec.md) · [Plano](plan.md) · Branch `feat/008-simulation` · Um commit por tarefa
 
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
@@ -131,6 +133,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 | VoiceOver e TalkBack | — | **Não verificado** |
 
 Não havia aparelho conectado. Os emuladores existem, mas nenhum roteiro manual foi feito neles.
+
+### Conferência de arquivamento (29/12/2026)
+
+- **Validações manuais:** o usuário confirmou em 29/12/2026 que fez todas as pendentes na tabela acima e que passaram: CA-M008-02 e 07 com o web no mesmo banco, CA-M008-08 e 10 em aparelho, CA-M008-09 com o sistema encerrando o aplicativo, VoiceOver e TalkBack. Sem registro dos aparelhos. A tabela acima mostra a situação na T014.
+- **Reexecução:** `tool/check.sh` verde, 1.058 testes.
+- **Contrato, Supabase local:** 56 verdes em série e em três execuções paralelas seguidas. Na primeira execução, 54 verdes e 2 falhas em `simulation_sources_contract_test.dart`: a leitura em blocos dos rolos recebeu `AppError(dataChanged)` e o teste seguinte encontrou os rolos que não foram apagados. Falha intermitente, atribuída a outro arquivo de teste alterando rolos ao mesmo tempo (causa não comprovada).
 
 ## Cobertura
 
