@@ -5,8 +5,10 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/decimal.dart';
 import '../../../../shared/fields/field_rules.dart';
+import '../../../../shared/format/formats.dart';
 import '../../../channels/domain/channel.dart';
 import '../../../pricing/domain/pricing.dart';
+import '../../domain/saved_values.dart';
 import '../../domain/simulation.dart';
 
 typedef MaterialValues = ({
@@ -57,7 +59,52 @@ final class SimulationValues {
     this.priceMode = PriceMode.margin,
     this.margin,
     this.markup = '',
+    this.saved,
   });
+
+  /// Do registro salvo aos textos: campo ajustado vira texto; os outros
+  /// seguem a camada salva (RN-009-01 a 03).
+  factory SimulationValues.fromSaved(Simulation simulation) {
+    final details = simulation.snapshot.details;
+    final costing = simulation.snapshot.costing;
+    final saved = savedValuesOf(costing);
+    String text(Decimal? value) =>
+        value == null ? '' : formatFieldNumber(value, 2);
+    DurationValues time(int minutes) =>
+        (hours: '${minutes ~/ 60}', minutes: '${minutes % 60}');
+    Adjustment<String>? own(AdjustedField field, Decimal? value) =>
+        costing.adjustedFields.contains(field) ? Adjustment(text(value)) : null;
+    return SimulationValues(
+      name: details.name,
+      description: details.description ?? '',
+      notes: details.notes ?? '',
+      printerId: costing.printerId,
+      pieces: '${costing.pieces}',
+      printTime: time(costing.printMinutes),
+      materials: [
+        for (final (index, line) in costing.materials.indexed)
+          (
+            savedLine: index,
+            materialTypeId: line.materialTypeId,
+            rollId: line.rollId,
+            weight: text(line.weight),
+          ),
+      ],
+      averagePower: own(AdjustedField.averagePower, costing.averagePower),
+      preparation: time(costing.preparationMinutes),
+      finishing: time(costing.finishingMinutes),
+      assembly: time(costing.assemblyMinutes),
+      failureRate: own(AdjustedField.failureRate, costing.failureRate),
+      packaging: own(AdjustedField.packaging, costing.packagingPerPiece),
+      extraCosts: text(costing.extraCosts),
+      extraCostsDescription: details.extraCostsDescription ?? '',
+      channelId: costing.channelId,
+      unitsPerOrder: '${costing.unitsPerOrder ?? 1}',
+      priceMode: costing.priceMode,
+      markup: text(costing.markup),
+      saved: saved,
+    )._withTerms(saved.channel.adjustments);
+  }
 
   /// Os valores com que uma simulação nova abre.
   factory SimulationValues.from(SimulationDraft draft) => SimulationValues(
@@ -101,6 +148,10 @@ final class SimulationValues {
   final Adjustment<String>? margin;
   final String markup;
 
+  /// Os valores salvos do registro aberto; nulo em uma simulação nova. Fazem
+  /// parte dos valores: trocá-los é uma alteração.
+  final SavedValues? saved;
+
   /// Há taxa ou margem informada só nesta simulação.
   bool get hasAdjustedTerms =>
       commission != null ||
@@ -109,15 +160,26 @@ final class SimulationValues {
       fixedFeeBasis != null ||
       margin != null;
 
-  /// Trocar de canal volta taxas e margem à sugestão (RN-008-08).
-  SimulationValues withChannel(String? id) => copyWith(
-    channelId: id,
-    commission: null,
-    tax: null,
-    fixedFee: null,
-    fixedFeeBasis: null,
-    margin: null,
-  );
+  /// Trocar de canal volta taxas e margem à sugestão (RN-008-08). Voltar ao
+  /// canal salvo traz os ajustes dele (RN-009-03).
+  SimulationValues withChannel(String? id) => copyWith(channelId: id)
+      ._withTerms(saved?.channel.id == id ? saved?.channel.adjustments : null);
+
+  SimulationValues _withTerms(ChannelAdjustments? terms) {
+    Adjustment<String>? text(Adjustment<Decimal>? adjustment) {
+      if (adjustment == null) return null;
+      final value = adjustment.value;
+      return Adjustment(value == null ? '' : formatFieldNumber(value, 2));
+    }
+
+    return copyWith(
+      commission: text(terms?.commission),
+      tax: text(terms?.tax),
+      fixedFee: text(terms?.fixedFee),
+      fixedFeeBasis: terms?.fixedFeeBasis,
+      margin: text(terms?.margin),
+    );
+  }
 
   SimulationValues copyWith({
     String? name,
@@ -144,6 +206,7 @@ final class SimulationValues {
     PriceMode? priceMode,
     Object? margin = _keep,
     String? markup,
+    SavedValues? saved,
   }) {
     T pick<T>(Object? value, T current) =>
         identical(value, _keep) ? current : value as T;
@@ -173,6 +236,7 @@ final class SimulationValues {
       priceMode: priceMode ?? this.priceMode,
       margin: pick(margin, this.margin),
       markup: markup ?? this.markup,
+      saved: saved ?? this.saved,
     );
   }
 
@@ -200,6 +264,7 @@ final class SimulationValues {
     priceMode,
     margin,
     markup,
+    saved,
   ];
 
   @override

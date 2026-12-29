@@ -89,7 +89,14 @@ String? materialLabel(FormView view, MaterialValues line) {
   final roll = sources.rolls
       .where((item) => item.id == line.rollId)
       .firstOrNull;
-  if (roll == null) return type.name;
+  if (roll == null) {
+    final archived = sources is EffectiveSources
+        ? sources.lineRolls.nonNulls
+              .where((item) => item.id == line.rollId)
+              .firstOrNull
+        : null;
+    return archived == null ? type.name : '${archived.label} (arquivado)';
+  }
   return [
     rollTitle(materialName: type.name, color: roll.color),
     ?roll.brand,
@@ -167,6 +174,13 @@ Widget _material(BuildContext context, FormView view, int index) {
       context,
       types: view.state.sources.materialTypes,
       rolls: view.state.sources.rolls,
+      // O rolo arquivado só é oferecido à linha que o salvou.
+      archived: view.state.sources is EffectiveSources
+          ? (view.state.sources as EffectiveSources).lineRolls[index]
+          : null,
+      archivedCost: line.savedLine == null
+          ? null
+          : view.values.saved?.lines[line.savedLine!].costPerKg,
       selected: line.materialTypeId == null
           ? null
           : (materialTypeId: line.materialTypeId!, rollId: line.rollId),
@@ -256,7 +270,12 @@ Widget printSection(BuildContext context, FormView view) {
         for (final printer in printers)
           (
             id: printer.id,
-            title: printer.name,
+            title:
+                view.state.registry.printers.any(
+                  (item) => item.id == printer.id,
+                )
+                ? printer.name
+                : '${printer.name} (arquivada)',
             subtitle: printer.isDefault ? 'Padrão' : null,
           ),
       ],
@@ -387,6 +406,13 @@ Widget energySection(BuildContext context, FormView view) {
       origin: _powerOrigin(view),
       apply: (value) => view.values.copyWith(averagePower: value),
     ),
+    if (view.state.sources case EffectiveSources(powerToCheck: true))
+      const CfNote(
+        kind: CfNoteKind.warning,
+        message:
+            'Confira a potência: a impressora está arquivada e não tem '
+            'sugestão atual.',
+      ),
     // Só leitura: o valor vem do cadastro (RF-M008-15).
     Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -531,7 +557,7 @@ Widget channelSection(BuildContext context, FormView view) {
         for (final item in view.state.sources.channels)
           (
             id: item.id,
-            title: item.name,
+            title: item.isArchived ? '${item.name} (arquivado)' : item.name,
             subtitle: item.isConfigured ? null : 'Não configurado',
           ),
       ],

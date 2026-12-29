@@ -48,10 +48,13 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{list/simulation_list_page,list/simulation_filter_sheet,simulation_status}.dart`, `lib/shared/lists/filter_sheet.dart` (`canApply`), `lib/app/theme/app_icons.dart`, `test/features/simulations/simulation_list_test.dart`.
 
 ## T006 — Edição
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M009-05, RN-M009-01, 02, 06, CA-M009-07, 10, 13, 15 · **Plano:** §5, §6
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M009-05, RN-M009-01, 02, 06, CA-M009-07, 10, 13, 15 · **Plano:** §5, §6
 - Inclui a tela de regras mais novas e a conferência no destino, também em "Testar um preço".
 - **Pronto quando:** os testes cobrem só o nome, só o peso, troca e volta, item arquivado, conflito com recarregar, excluída, saída e endereço direto com regras mais novas.
 - **Commit:** `feat(simulations): edita simulação [T006]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Edição em `/simulations/:id/edit`, com a camada de valores salvos dentro dos valores do formulário, para aplicar parâmetros contar como alteração. Sem rascunho. Regras mais novas são conferidas no destino, na edição e no teste de preço. Itens arquivados aparecem marcados.
+- **Ordem:** feita antes da T008; a entrada pelo botão "Editar" entra lá.
+- **Arquivos:** `lib/features/simulations/presentation/{form/*,price_test/price_test_page,detail/simulation_detail_page,list/simulation_filter_sheet,simulations_area,update_required}.dart`, `lib/app/theme/app_icons.dart`, `test/features/simulations/{simulation_edit_test,simulation_fixtures}.dart`.
 
 ## T007 — Cópia
 **Situação:** Pendente · **Depende de:** T003, T006 · **Cobre:** RF-M009-05, CA-M009-12, 16 · **Plano:** §5

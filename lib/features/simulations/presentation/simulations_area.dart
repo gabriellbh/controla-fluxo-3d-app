@@ -9,6 +9,7 @@ import '../../../app/theme/app_icons.dart';
 import '../../../core/draft_store.dart';
 import '../../../core/open_forms.dart';
 import '../../../core/records.dart';
+import '../../../shared/forms/missing_record.dart';
 import '../../channels/domain/channel_repository.dart';
 import '../../materials/domain/material_type_repository.dart';
 import '../../materials/domain/roll_repository.dart';
@@ -40,6 +41,7 @@ abstract final class SimulationRoutes {
   static const list = '/simulations';
   static const create = '/simulations/new';
   static String simulation(String id) => '/simulations/$id';
+  static String edit(String id) => '/simulations/$id/edit';
 }
 
 var _opening = false;
@@ -101,6 +103,20 @@ AppArea simulationsArea(SimulationsDeps deps) => AppArea(
         deps: deps,
         resume: state.uri.queryParameters['resume'] == '1',
       ),
+    ),
+    formRoute(
+      root,
+      path: ':id/edit',
+      builder: (context, state) {
+        final id = state.pathParameters['id']!;
+        return isRecordId(id)
+            ? SimulationFormPage(deps: deps, editId: id)
+            : MissingRecordScreen(
+                title: 'Esta simulação não existe mais',
+                backLabel: 'Ver as simulações',
+                onBack: () => context.go(SimulationRoutes.list),
+              );
+      },
     ),
     recordRoute(
       missingTitle: 'Esta simulação não existe mais',

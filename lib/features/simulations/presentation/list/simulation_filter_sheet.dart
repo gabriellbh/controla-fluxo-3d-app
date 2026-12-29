@@ -84,13 +84,14 @@ Future<SimulationFilters?> showSimulationFilterSheet(
     List<Widget>? choices(
       List<ArchivableOption>? items,
       FilterChoice? selected,
-      ValueChanged<FilterChoice?> choose,
-    ) => items == null
+      ValueChanged<FilterChoice?> choose, {
+      required String mark,
+    }) => items == null
         ? null
         : [
             for (final item in items)
               CfChip(
-                label: item.isArchived ? '${item.name} (arquivado)' : item.name,
+                label: item.isArchived ? '${item.name} ($mark)' : item.name,
                 selected: selected?.id == item.id,
                 onTap: () => choose(
                   selected?.id == item.id
@@ -144,6 +145,7 @@ Future<SimulationFilters?> showSimulationFilterSheet(
             options.channels,
             draft.channel,
             (choice) => update(_copy(draft, channel: () => choice)),
+            mark: 'arquivado',
           ),
         ),
         group(
@@ -152,6 +154,7 @@ Future<SimulationFilters?> showSimulationFilterSheet(
             options.printers,
             draft.printer,
             (choice) => update(_copy(draft, printer: () => choice)),
+            mark: 'arquivada',
           ),
         ),
         CfSelectField(

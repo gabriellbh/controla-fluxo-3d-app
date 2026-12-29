@@ -10,6 +10,7 @@ import '../../../../shared/format/spoken.dart';
 import '../../../materials/domain/material_type.dart';
 import '../../../materials/domain/roll.dart';
 import '../../../materials/domain/roll_rules.dart';
+import '../../domain/simulation.dart';
 
 /// `rollId` nulo é o custo padrão do tipo.
 typedef MaterialChoice = ({String materialTypeId, String? rollId});
@@ -23,11 +24,18 @@ Future<MaterialPick?> showMaterialSheet(
   required List<MaterialTypeSummary> types,
   required List<RollOption> rolls,
   MaterialChoice? selected,
+  LineRoll? archived,
+  Decimal? archivedCost,
 }) => showCfSheet<MaterialPick>(
   context,
   title: 'Escolher material',
-  builder: (context) =>
-      _Materials(types: types, rolls: rolls, selected: selected),
+  builder: (context) => _Materials(
+    types: types,
+    rolls: rolls,
+    selected: selected,
+    archived: archived,
+    archivedCost: archivedCost,
+  ),
 );
 
 /// Custo por grama a partir do custo por kg.
@@ -39,11 +47,15 @@ class _Materials extends StatefulWidget {
     required this.types,
     required this.rolls,
     required this.selected,
+    required this.archived,
+    required this.archivedCost,
   });
 
   final List<MaterialTypeSummary> types;
   final List<RollOption> rolls;
   final MaterialChoice? selected;
+  final LineRoll? archived;
+  final Decimal? archivedCost;
 
   @override
   State<_Materials> createState() => _MaterialsState();
@@ -97,6 +109,15 @@ class _MaterialsState extends State<_Materials> {
     ];
     final options = [
       for (final type in shown) ...[
+        if (widget.archived case final roll?
+            when roll.materialTypeId == type.id &&
+                _matches([type.name, roll.label]))
+          _option(
+            title: '${roll.label} (arquivado)',
+            subtitle: 'Valor salvo nesta simulação',
+            perGram: _perGram(widget.archivedCost),
+            choice: (materialTypeId: type.id, rollId: roll.id),
+          ),
         for (final roll in widget.rolls)
           if (roll.materialTypeId == type.id &&
               _matches([type.name, roll.brand, roll.color]))

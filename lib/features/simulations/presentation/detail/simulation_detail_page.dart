@@ -134,6 +134,7 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
           channelName: costing.channelName,
           unitCost: costing.cost.unitCost,
           quote: costing.quote,
+          rulesVersion: costing.rulesVersion,
           fees: SaleFees(
             commission: costing.commission,
             tax: costing.tax,
