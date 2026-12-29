@@ -134,8 +134,46 @@ final class FakeProducts implements ProductRepository {
         (id: item.info.id, name: item.name, isActive: item.isActive),
   ];
 
+  final created = <ProductInput>[];
+  final updated = <ProductInput>[];
+
+  /// Como o banco: o SKU não se repete, sem diferença de caixa.
+  void _unique(ProductInput input, [String? own]) {
+    if (failWrite case final error?) throw error;
+    final sku = input.details.sku?.toLowerCase();
+    final taken = items.values.any(
+      (item) => item.info.id != own && item.sku?.toLowerCase() == sku,
+    );
+    if (sku != null && taken) throw const AppError(AppErrorCode.duplicate);
+  }
+
+  ProductSeed _seed(ProductInput input) => ProductSeed(
+    name: input.details.name,
+    sku: input.details.sku,
+    description: input.details.description,
+    notes: input.details.notes,
+    category: input.details.categoryId == null
+        ? null
+        : (id: input.details.categoryId!, name: 'Categoria'),
+    isActive: input.details.isActive,
+    photoId: input.details.photoId,
+    costOrigin: input.costOrigin,
+    unitCost: input.unitCost,
+    salePrice: input.details.salePrice,
+    suggestedPrice: input.suggestedPrice,
+    fees: input.fees,
+    technical: input.technical,
+    costing: input.costing,
+  );
+
   @override
-  Future<String> create(ProductInput input) => throw UnimplementedError();
+  Future<String> create(ProductInput input) async {
+    _unique(input);
+    created.add(input);
+    final id = add(_seed(input));
+    changes.publish('product', id);
+    return id;
+  }
 
   @override
   Future<String> createFromSimulation(
@@ -144,8 +182,13 @@ final class FakeProducts implements ProductRepository {
   ) => throw UnimplementedError();
 
   @override
-  Future<String> update(RecordTarget target, ProductInput input) =>
-      throw UnimplementedError();
+  Future<String> update(RecordTarget target, ProductInput input) async {
+    _unique(input, target.id);
+    _open(target);
+    updated.add(input);
+    save(target.id, _seed(input));
+    return target.id;
+  }
 
   @override
   Future<String> recalculate(

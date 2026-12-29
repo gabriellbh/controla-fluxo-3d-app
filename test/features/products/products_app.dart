@@ -14,8 +14,17 @@ class ProductWorld extends SimulationWorld {
   late final products = FakeProducts(materials.changes);
   final categories = FakeCategories();
 
-  ProductsDeps get productDeps =>
-      (products: products, categories: categories, changes: materials.changes);
+  ProductsDeps get productDeps => (
+    products: products,
+    categories: categories,
+    printers: printers,
+    types: materials.typeRepository,
+    rolls: materials.rollRepository,
+    channels: channels,
+    settings: settings,
+    changes: materials.changes,
+    forms: h.forms,
+  );
 }
 
 /// O aplicativo com as áreas, aberto em [location].

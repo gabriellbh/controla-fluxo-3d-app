@@ -12,6 +12,10 @@ class UpdateRequired extends StatelessWidget {
     required this.name,
     required this.purpose,
     required this.onView,
+    this.message =
+        'Esta simulação foi salva com regras de cálculo mais novas. Você '
+        'ainda pode consultá-la.',
+    this.viewLabel = 'Ver a simulação',
     super.key,
   });
 
@@ -20,6 +24,8 @@ class UpdateRequired extends StatelessWidget {
   /// Como "editar".
   final String purpose;
   final VoidCallback onView;
+  final String message;
+  final String viewLabel;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -28,11 +34,9 @@ class UpdateRequired extends StatelessWidget {
       child: CfEmptyState(
         icon: AppIcons.device,
         title: 'Atualize o aplicativo para $purpose',
-        message:
-            'Esta simulação foi salva com regras de cálculo mais novas. Você '
-            'ainda pode consultá-la.',
+        message: message,
         actions: [
-          CfButton(label: 'Ver a simulação', onPressed: onView),
+          CfButton(label: viewLabel, onPressed: onView),
           Text(
             'A atualização chega pelo TestFlight ou pelo teste interno do '
             'Google Play.',

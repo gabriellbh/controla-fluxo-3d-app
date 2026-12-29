@@ -145,7 +145,16 @@ class _ProductListPageState extends State<ProductListPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const CfTabHeader(title: 'Produtos'),
+          CfTabHeader(
+            title: 'Produtos',
+            actions: [
+              IconButton(
+                onPressed: () => context.push(ProductRoutes.create),
+                tooltip: 'Novo produto',
+                icon: const Icon(AppIcons.add),
+              ),
+            ],
+          ),
           Expanded(
             child: PagedListView(
               cubit: _cubit,
@@ -155,6 +164,8 @@ class _ProductListPageState extends State<ProductListPage> {
               emptyMessage:
                   'Os produtos guardam o custo e o preço para consultar '
                   'diante do cliente.',
+              createLabel: 'Novo produto',
+              onCreate: () => context.push(ProductRoutes.create),
               emptyFilteredTitle: 'Nenhum produto com esses filtros',
               errorTitle: 'Não foi possível carregar os produtos',
             ),

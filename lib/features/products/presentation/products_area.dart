@@ -1,22 +1,48 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../app/area_routes.dart';
 import '../../../app/areas.dart';
 import '../../../app/theme/app_icons.dart';
+import '../../../core/open_forms.dart';
 import '../../../core/records.dart';
+import '../../../shared/forms/missing_record.dart';
+import '../../channels/domain/channel_repository.dart';
+import '../../materials/domain/material_type_repository.dart';
+import '../../materials/domain/roll_repository.dart';
+import '../../printers/domain/printer_repository.dart';
+import '../../settings/domain/settings_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/product_repository.dart';
 import 'detail/product_detail_page.dart';
+import 'form/product_form_page.dart';
 import 'list/product_list_page.dart';
 
 typedef ProductsDeps = ({
   ProductRepository products,
   CategoryRepository categories,
+  PrinterRepository printers,
+  MaterialTypeRepository types,
+  RollRepository rolls,
+  ChannelRepository channels,
+  SettingsRepository settings,
   RecordChanges changes,
+  OpenForms forms,
 });
 
 abstract final class ProductRoutes {
   static const list = '/products';
+  static const create = '/products/new';
+  static String edit(String id) => '/products/$id/edit';
+  static String copy(String id) => '/products/new?from=$id';
   static String product(String id) => '/products/$id';
 }
+
+Widget _missing(BuildContext context) => MissingRecordScreen(
+  title: 'Este produto não existe mais',
+  backLabel: 'Ver os produtos',
+  onBack: () => context.go(ProductRoutes.list),
+);
 
 /// A segunda aba.
 AppArea productsArea(ProductsDeps deps) => AppArea(
@@ -26,6 +52,25 @@ AppArea productsArea(ProductsDeps deps) => AppArea(
   place: AreaPlace.tab,
   builder: (context) => ProductListPage(deps: deps),
   routes: (root) => [
+    formRoute(
+      root,
+      path: 'new',
+      builder: (context, state) {
+        final from = state.uri.queryParameters['from'];
+        if (from != null && !isRecordId(from)) return _missing(context);
+        return ProductFormPage(deps: deps, copyOf: from);
+      },
+    ),
+    formRoute(
+      root,
+      path: ':id/edit',
+      builder: (context, state) {
+        final id = state.pathParameters['id']!;
+        return isRecordId(id)
+            ? ProductFormPage(deps: deps, editId: id)
+            : _missing(context);
+      },
+    ),
     recordRoute(
       missingTitle: 'Este produto não existe mais',
       backLabel: 'Ver os produtos',

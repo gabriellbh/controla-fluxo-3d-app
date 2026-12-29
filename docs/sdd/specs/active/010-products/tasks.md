@@ -48,9 +48,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/presentation/{detail/*,products_area,list/product_list_page,photo/product_thumbnail}.dart`, `lib/app/theme/app_dimens.dart`, `test/features/products/{products_fakes,product_detail_test}.dart`.
 
 ## T006 — Formulário manual, edição e cópia
-**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M010-04, 05, 10, RN-M010-08, CA-M010-04, 10, 14 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T005 · **Cobre:** RF-M010-04, 05, 10, RN-M010-08, CA-M010-04, 10, 14 · **Plano:** §5
 - **Pronto quando:** dados técnicos opcionais, troca de canal, taxas alteradas, SKU repetido, conflito, prejuízo e saída têm teste.
 - **Commit:** `feat(products): cadastra e edita produto [T006]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.263 testes. Cadastro manual, edição e cópia, com dados técnicos opcionais, troca de canal, taxas alteradas, SKU repetido, conflito, prejuízo, falha, saída e regras mais novas. Sem conferência em aparelho.
+- **Diferenças:** a foto chega na T011 e criar categoria dentro do cadastro, na T007. Na criação, o campo de custo é digitado; o texto "Da simulação" aparece sem a data.
+- **Arquivos:** `lib/features/products/presentation/{form/*,products_area,list/product_list_page,detail/product_detail_page}.dart`, `lib/features/simulations/presentation/update_required.dart` (texto configurável), `lib/app/start.dart`, `test/features/products/{products_fakes,products_app,product_form_test}.dart`.
 
 ## T007 — Categorias
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M010-07 · **Plano:** §3, §5
