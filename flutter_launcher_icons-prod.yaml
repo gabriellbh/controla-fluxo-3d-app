@@ -4,3 +4,7 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   image_path: assets/icons/prod.png
+  adaptive_icon_background: "#171717"
+  adaptive_icon_foreground: assets/icons/prod_foreground.png
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: assets/icons/monochrome.png
