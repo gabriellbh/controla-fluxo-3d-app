@@ -17,7 +17,7 @@ Encontrar, corrigir, reaproveitar e comparar simulações, sem que o tempo ou a 
 | Criar produto, produtos originados no detalhe e o aviso deles ao excluir | M010 |
 | Histórico de versões e exportação | Fora desta versão, como no web |
 
-**Muda na [008](../008-simulation/spec.md):** a lista simples (RF-M008-16) dá lugar à RF-M009-01 e à RF-M009-02, e "Nova simulação" no detalhe (RF-M008-13) passa para o menu.
+**Muda na [008](../../archive/2026/008-simulation/spec.md):** a lista simples (RF-M008-16) dá lugar à RF-M009-01 e à RF-M009-02, e "Nova simulação" no detalhe (RF-M008-13) passa para o menu.
 
 ## 3. Requisitos funcionais
 
