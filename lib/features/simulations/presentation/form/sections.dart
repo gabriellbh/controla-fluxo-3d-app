@@ -13,10 +13,14 @@ import '../../../../shared/fields/decimal_field.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/format/spoken.dart';
 import '../../../channels/domain/channel.dart';
+import '../../../channels/presentation/channel_routes.dart';
 import '../../../materials/domain/roll_rules.dart';
+import '../../../materials/presentation/materials_area.dart';
 import '../../../pricing/domain/pricing.dart';
 import '../../../printers/domain/printer_rules.dart';
+import '../../../printers/presentation/printers_area.dart';
 import '../../../settings/domain/settings_rules.dart';
+import '../../../settings/presentation/settings_area.dart';
 import '../../domain/simulation.dart';
 import '../simulation_status.dart';
 import 'adjustable_field.dart';
@@ -159,7 +163,7 @@ Widget _material(BuildContext context, FormView view, int index) {
   );
 
   Future<void> choose() async {
-    final choice = await showMaterialSheet(
+    final pick = await showMaterialSheet(
       context,
       types: view.state.sources.materialTypes,
       rolls: view.state.sources.rolls,
@@ -167,7 +171,9 @@ Widget _material(BuildContext context, FormView view, int index) {
           ? null
           : (materialTypeId: line.materialTypeId!, rollId: line.rollId),
     );
-    if (choice == null || view.cubit.isClosed) return;
+    if (pick == null || view.cubit.isClosed) return;
+    final choice = pick.choice;
+    if (choice == null) return view.open(MaterialRoutes.newRoll);
     view.cubit.change(
       replace((
         materialTypeId: choice.materialTypeId,
@@ -402,6 +408,22 @@ Widget energySection(BuildContext context, FormView view) {
         pair('Custo de manutenção', amount(CostComponent.maintenance)),
       ],
     ),
+    Wrap(
+      spacing: AppSpacing.sm,
+      children: [
+        CfButton(
+          label: 'Abrir Energia',
+          variant: CfButtonVariant.text,
+          onPressed: () => view.open(SettingsRoutes.energy('tariff')),
+        ),
+        if (printer != null)
+          CfButton(
+            label: 'Abrir impressora',
+            variant: CfButtonVariant.text,
+            onPressed: () => view.open(PrinterRoutes.edit(printer.id)),
+          ),
+      ],
+    ),
   ]);
 }
 
@@ -556,11 +578,13 @@ Widget channelSection(BuildContext context, FormView view) {
         onAction: view.cubit.undoChannel,
       ),
     if (channel != null && !channel.isConfigured)
-      const CfNote(
+      CfNote(
         kind: CfNoteKind.warning,
         message:
             'Este canal não está configurado. Informe os valores ou configure '
             'o canal.',
+        actionLabel: 'Abrir canal',
+        onAction: () => view.open(ChannelRoutes.edit(channel.id, 'commission')),
       ),
     adjustable(
       'commission',

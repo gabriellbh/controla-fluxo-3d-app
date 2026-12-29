@@ -19,6 +19,7 @@ final class FormView {
     required this.focusOf,
     required this.errorFor,
     required this.typed,
+    required this.open,
   });
 
   final SimulationFormCubit cubit;
@@ -37,6 +38,9 @@ final class FormView {
 
   /// A pessoa digitou em [field]: os valores mudam.
   final void Function(String field, String text, SimulationValues values) typed;
+
+  /// Abre um cadastro por cima e, na volta, relê.
+  final Future<void> Function(String path) open;
 
   SimulationValues get values => state.values;
 }

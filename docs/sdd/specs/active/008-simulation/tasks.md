@@ -75,9 +75,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{issue_texts.dart,form/result_sheet.dart,form/simulation_form_page.dart,form/simulation_form_cubit.dart}`, `test/features/simulations/simulation_result_test.dart`.
 
 ## T010 — Atalhos de cadastro
-**Situação:** Pendente · **Depende de:** T001, T009 · **Cobre:** RF-M008-06, CA-M008-05, CA-M008-10, CA-M006-06 · **Plano:** §5
+**Situação:** Concluída · **Depende de:** T001, T009 · **Cobre:** RF-M008-06, CA-M008-05, CA-M008-10, CA-M006-06 · **Plano:** §5
 - **Pronto quando:** cada linha da §5 do plano abre o formulário no campo certo, e a volta recalcula com o digitado intacto.
 - **Commit:** `feat(simulations): abre cadastros a partir da simulação [T010]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Os atalhos abrem com `context.push` (PM8, verificado na T001) e a volta relê os cadastros. Tarifa sem `?focus=` no web abre aqui no campo que falta. Os testes de simulação passam a montar as quatro áreas reais.
+- **Arquivos:** `lib/features/simulations/presentation/form/`, `test/features/simulations/{simulations_app,simulation_shortcuts_test}.dart`.
 
 ## T011 — Testar preço e comparar canais
 **Situação:** Pendente · **Depende de:** T009 · **Cobre:** RF-M008-10, RF-M008-11, CA-M008-13 · **Plano:** §7

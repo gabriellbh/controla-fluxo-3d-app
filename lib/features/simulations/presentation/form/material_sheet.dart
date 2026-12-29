@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_dimens.dart';
+import '../../../../app/theme/app_icons.dart';
 import '../../../../core/decimal.dart';
 import '../../../../core/decimal_math.dart';
 import '../../../../shared/components/components.dart';
@@ -13,13 +14,16 @@ import '../../../materials/domain/roll_rules.dart';
 /// `rollId` nulo é o custo padrão do tipo.
 typedef MaterialChoice = ({String materialTypeId, String? rollId});
 
+/// A escolha, ou o pedido de cadastrar um rolo ([choice] nulo).
+typedef MaterialPick = ({MaterialChoice? choice});
+
 /// Primeiro o tipo, depois um rolo ou o custo padrão (RF-M008-03).
-Future<MaterialChoice?> showMaterialSheet(
+Future<MaterialPick?> showMaterialSheet(
   BuildContext context, {
   required List<MaterialTypeSummary> types,
   required List<RollOption> rolls,
   MaterialChoice? selected,
-}) => showCfSheet<MaterialChoice>(
+}) => showCfSheet<MaterialPick>(
   context,
   title: 'Escolher material',
   builder: (context) =>
@@ -80,7 +84,7 @@ class _MaterialsState extends State<_Materials> {
       status: choice == widget.selected
           ? const CfStatus(CfStatusKind.ready, label: 'Escolhido')
           : null,
-      onTap: () => Navigator.of(context).pop(choice),
+      onTap: () => Navigator.of(context).pop((choice: choice)),
     );
   }
 
@@ -142,6 +146,15 @@ class _MaterialsState extends State<_Materials> {
           children: options.isEmpty
               ? [const Text('Nenhum material encontrado.')]
               : options,
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: CfButton(
+            label: 'Cadastrar novo rolo',
+            icon: AppIcons.add,
+            variant: CfButtonVariant.text,
+            onPressed: () => Navigator.of(context).pop((choice: null)),
+          ),
         ),
       ],
     );

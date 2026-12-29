@@ -256,7 +256,11 @@ class SimulationFormViewState extends State<SimulationForm> {
     }
   }
 
-  Future<void> openShortcut(String path) => context.push<void>(path);
+  /// O digitado fica: o cadastro abre por cima (RF-M008-06).
+  Future<void> openShortcut(String path) async {
+    await context.push<void>(path);
+    if (mounted) await cubit.refreshSources();
+  }
 
   Future<void> _showResult() async {
     _resultOpen = true;
@@ -299,6 +303,7 @@ class SimulationFormViewState extends State<SimulationForm> {
     focusOf: _node,
     errorFor: errorFor,
     typed: _typed,
+    open: openShortcut,
   );
 
   bool _hasError(SimulationFormState state, SimulationSection section) => [

@@ -1,3 +1,8 @@
+import 'package:controla_fluxo_3d/app/areas.dart';
+import 'package:controla_fluxo_3d/app/default_printer_pending.dart';
+import 'package:controla_fluxo_3d/features/materials/presentation/materials_area.dart';
+import 'package:controla_fluxo_3d/features/printers/presentation/printers_area.dart';
+import 'package:controla_fluxo_3d/features/settings/presentation/settings_area.dart';
 import 'package:controla_fluxo_3d/features/simulations/presentation/simulations_area.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -33,6 +38,31 @@ class SimulationWorld {
   );
 }
 
+/// As quatro áreas reais, para os atalhos terem destino.
+List<AppArea> allAreas(SimulationWorld world) => [
+  simulationsArea(world.deps),
+  printersArea((
+    printers: world.printers,
+    types: world.materials.typeRepository,
+    settings: world.settings,
+    changes: world.materials.changes,
+    forms: world.h.forms,
+  )),
+  materialsArea((
+    types: world.materials.typeRepository,
+    rolls: world.materials.rollRepository,
+    changes: world.materials.changes,
+    forms: world.h.forms,
+  )),
+  settingsArea((
+    settings: world.settings,
+    channels: world.channels,
+    changes: world.materials.changes,
+    forms: world.h.forms,
+    defaultPrinter: defaultPrinterPending(world.printers),
+  )),
+];
+
 /// O aplicativo aberto na aba Simulações.
 Future<GoRouter> openSimulations(WidgetTester tester, SimulationWorld world) =>
-    pumpApp(tester, world.h, areas: [simulationsArea(world.deps)]);
+    pumpApp(tester, world.h, areas: allAreas(world));
