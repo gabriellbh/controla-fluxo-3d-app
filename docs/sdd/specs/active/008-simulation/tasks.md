@@ -31,9 +31,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `domain/*_repository.dart` e `data/` de `printers`, `materials` e `channels`; os três fakes de teste; o contrato novo.
 
 ## T004 — Dados das simulações
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** CA-M008-02 (parte), RN-M008-07 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** CA-M008-02 (parte), RN-M008-07 · **Plano:** §3
 - **Pronto quando:** o contrato grava o exemplo da 007 com as colunas da fixture do web e cobre item inexistente, aprovar, conflito, última simulação e cadastro em uso.
 - **Commit:** `feat(simulations): grava e lê simulações [T004]`
+- **Resultado (29/12/2026):** `flutter test test/contract/simulation_contract_test.dart` (Supabase local), 7 verdes; `tool/check.sh` verde. `test/fixtures/web_simulation.json` foi gerado executando `simulate`, `toSnapshot` e `toSnapshotRow` do código do web (commit 63f28d0), e não por uma simulação feita na tela do web: o CA-M008-02 com o web aberto continua para a T014.
+- **Arquivos:** `lib/features/simulations/{domain/simulation_repository.dart,data/}`, `test/contract/simulation_contract_test.dart`, `test/features/simulations/simulation_dto_test.dart`, a fixture.
 
 ## T005 — Lista e aba
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M008-16 · **Plano:** §7

@@ -3,6 +3,8 @@
 library;
 
 import '../../../core/decimal.dart';
+import '../../../core/page_result.dart';
+import '../../../core/records.dart';
 import '../../channels/domain/channel.dart';
 import '../../materials/domain/material_type.dart';
 import '../../materials/domain/roll.dart';
@@ -343,4 +345,58 @@ final class SimulationSnapshot {
 
   final SimulationDetails details;
   final CostingSnapshot costing;
+}
+
+/// Uma simulação salva.
+final class Simulation {
+  const Simulation({required this.info, required this.snapshot});
+
+  final RecordInfo info;
+  final SimulationSnapshot snapshot;
+}
+
+/// Linha da lista.
+final class SimulationSummary {
+  const SimulationSummary({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    required this.status,
+    required this.unitCost,
+    required this.suggestedPrice,
+    required this.printerName,
+    required this.channelName,
+    required this.pieces,
+    this.netMargin,
+  });
+
+  final String id;
+  final String name;
+  final String createdAt;
+  final SimulationStatus status;
+  final Decimal unitCost;
+  final Decimal suggestedPrice;
+  final String printerName;
+  final String channelName;
+  final int pieces;
+
+  /// `null` quando a margem não se aplica.
+  final Decimal? netMargin;
+}
+
+/// Os filtros da lista chegam na M009.
+final class SimulationFilters implements ListFilters {
+  const SimulationFilters();
+
+  @override
+  int get activeCount => 0;
+
+  @override
+  String get summary => '';
+
+  @override
+  bool operator ==(Object other) => other is SimulationFilters;
+
+  @override
+  int get hashCode => 0;
 }

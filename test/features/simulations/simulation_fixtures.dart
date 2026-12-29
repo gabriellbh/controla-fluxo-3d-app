@@ -48,6 +48,9 @@ MaterialTypeSummary type({
   defaultCostPerKg: _d(defaultCostPerKg),
 );
 
+/// O tipo do exemplo com outro `id`.
+MaterialTypeSummary typeSummary(String id) => type(id: id);
+
 RollOption roll({String id = 'r1', String materialTypeId = 'pla'}) =>
     RollOption(
       id: id,
