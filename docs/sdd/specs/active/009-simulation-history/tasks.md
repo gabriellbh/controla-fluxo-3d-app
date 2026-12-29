@@ -86,9 +86,13 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{detail/simulation_detail_page,form/simulation_form_page,simulations_area}.dart`, `test/features/simulations/simulation_update_test.dart`.
 
 ## T011 — Seleção e comparação
-**Situação:** Pendente · **Depende de:** T003, T005, T008 · **Cobre:** RF-M009-07, 08, RN-M009-04, 05, CA-M009-06, 17 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T003, T005, T008 · **Cobre:** RF-M009-07, 08, RN-M009-04, 05, CA-M009-06, 17 · **Plano:** §6
 - **Pronto quando:** as três entradas, o limite de 4, a seleção entre buscas, inexistente, endereço inválido, rótulos fixos e 360 px com fonte em 200% têm teste.
 - **Commit:** `feat(simulations): seleciona e compara simulações [T011]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.189 testes. Seleção na lista (botão, toque longo e "Comparar com outras") e tabela em `/simulations/compare?ids=`, com cabeçalho e rótulos fixos. O desenho da tabela ficou em `CfCompareTable`, na galeria, porque medidas só são permitidas no visual.
+- **Diferenças:** na seleção, a barra inferior do aplicativo continua visível; trocar de aba descarta a seleção. Diferença zero aparece como "igual", como no design.
+- **Ajuste junto:** nomes de testes corrigidos para o número certo do critério.
+- **Arquivos:** `lib/features/simulations/presentation/{compare/*,list/{comparison_selection,simulation_list_page},detail/simulation_detail_page,simulations_area}.dart`, `lib/shared/components/{cf_compare_table,cf_list_row,components}.dart`, `lib/app/{gallery/component_gallery_page,theme/app_icons,theme/app_dimens}.dart`, `test/features/simulations/simulation_compare_test.dart`.
 
 ## T012 — Validação
 **Situação:** Pendente · **Depende de:** T001 a T011 · **Cobre:** todos os critérios

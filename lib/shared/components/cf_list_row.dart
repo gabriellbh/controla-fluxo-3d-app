@@ -11,6 +11,7 @@ class CfListRow extends StatelessWidget {
   const CfListRow({
     required this.title,
     required this.onTap,
+    this.onLongPress,
     this.value,
     this.valueSemantics,
     this.titleStatus,
@@ -27,6 +28,7 @@ class CfListRow extends StatelessWidget {
 
   final String title;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final String? value;
 
   /// Texto do leitor de tela, quando o visual não basta.
@@ -72,6 +74,7 @@ class CfListRow extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
           child: Container(
             constraints: const BoxConstraints(minHeight: 56),
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),

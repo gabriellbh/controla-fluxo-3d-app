@@ -1,5 +1,6 @@
 export 'cf_accordion_section.dart';
 export 'cf_button.dart';
+export 'cf_compare_table.dart';
 export 'cf_cost_bars.dart';
 export 'cf_duration_field.dart';
 export 'cf_feedback.dart';

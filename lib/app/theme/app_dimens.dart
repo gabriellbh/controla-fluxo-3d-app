@@ -20,6 +20,10 @@ abstract final class AppRadius {
 }
 
 abstract final class AppSizes {
+  /// Colunas da comparação de simulações, sem ampliação de fonte.
+  static const double compareLabel = 104;
+  static const double compareColumn = 132;
+
   /// Área de toque mínima (RNF-M003-01).
   static const double touch = 48;
   static const double control = 52;

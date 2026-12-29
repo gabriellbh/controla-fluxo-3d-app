@@ -10,6 +10,15 @@ void main() {
     expect(saoPauloDayStart('2026-12-31', 1), '2027-01-01T03:00:00.000Z');
   });
 
+  test('CA-M009-14: 23h30 em São Paulo entra no filtro daquele dia', () {
+    final created = DateTime.parse('2026-12-25T02:30:00Z');
+    final start = DateTime.parse(saoPauloDayStart('2026-12-24'));
+    final end = DateTime.parse(saoPauloDayStart('2026-12-24', 1));
+
+    expect(created.isBefore(start), isFalse);
+    expect(created.isBefore(end), isTrue);
+  });
+
   test('RF-M009-02: a ordem não conta e o período conta uma vez', () {
     const ordered = SimulationFilters(sort: SimulationSort.name);
     expect(ordered.activeCount, 0);

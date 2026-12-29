@@ -33,7 +33,7 @@ void main() {
   CostingSnapshot saved(String id) =>
       world.simulations.records[id]!.snapshot.costing;
 
-  testWidgets('CA-M009-07: mudar só o nome mantém o custo e o preço salvos, '
+  testWidgets('CA-M009-02: mudar só o nome mantém o custo e o preço salvos, '
       'mesmo sem os cadastros', (tester) async {
     final id = save();
     final before = saved(id);
@@ -55,7 +55,7 @@ void main() {
     expect(find.text('Alterações salvas.'), findsOneWidget);
   });
 
-  testWidgets('CA-M009-07: mudar o peso recalcula com os valores salvos', (
+  testWidgets('CA-M009-08: mudar o peso recalcula com os valores salvos', (
     tester,
   ) async {
     final id = save();
@@ -122,7 +122,7 @@ void main() {
     expect(find.text('Valor salvo nesta simulação'), findsOneWidget);
   });
 
-  testWidgets('RF-M009-05: a situação é mantida', (tester) async {
+  testWidgets('CA-M009-13: a situação é mantida', (tester) async {
     final id = save(value: exampleSnapshot(status: SimulationStatus.approved));
     await edit(tester, id);
     await submit(tester);
@@ -133,7 +133,7 @@ void main() {
     );
   });
 
-  testWidgets('CA-M009-13: no conflito, recarregar traz o que está salvo', (
+  testWidgets('CA-M009-07: no conflito, recarregar traz o que está salvo', (
     tester,
   ) async {
     final id = save();
@@ -151,7 +151,7 @@ void main() {
     expect(world.simulations.records[id]!.info.version, 3);
   });
 
-  testWidgets('CA-M009-13: excluída leva à lista', (tester) async {
+  testWidgets('RF-M009-05: excluída leva à lista', (tester) async {
     final id = save();
     await edit(tester, id);
     await world.simulations.remove(id);
@@ -176,7 +176,7 @@ void main() {
     expect(world.simulations.writes, 0);
   });
 
-  testWidgets('RN-M009-01: regras mais novas bloqueiam pelo endereço', (
+  testWidgets('CA-M009-15: regras mais novas bloqueiam pelo endereço', (
     tester,
   ) async {
     final example = exampleSnapshot();

@@ -20,6 +20,7 @@ import '../../domain/saved_values.dart';
 import '../../domain/simulation.dart';
 import '../channels/compare_channels_page.dart';
 import '../form/simulation_values.dart';
+import '../list/comparison_selection.dart';
 import '../price_test/price_test_page.dart';
 import '../result/result_blocks.dart';
 import '../simulation_status.dart';
@@ -29,12 +30,18 @@ import '../update_required.dart';
 import 'simulation_data.dart';
 import 'simulation_detail_cubit.dart';
 
-enum _Action { review, update, create, duplicate, remove }
+enum _Action { review, update, create, duplicate, compare, remove }
 
 class SimulationDetailPage extends StatefulWidget {
-  const SimulationDetailPage({required this.deps, required this.id, super.key});
+  const SimulationDetailPage({
+    required this.deps,
+    required this.id,
+    required this.selection,
+    super.key,
+  });
 
   final SimulationsDeps deps;
+  final ComparisonSelection selection;
   final String id;
 
   @override
@@ -268,6 +275,11 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
           icon: AppIcons.duplicate,
         ),
         const CfAction(
+          value: _Action.compare,
+          label: 'Comparar com outras',
+          icon: AppIcons.compare,
+        ),
+        const CfAction(
           value: _Action.remove,
           label: 'Excluir',
           icon: AppIcons.delete,
@@ -285,6 +297,9 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
         await openNewSimulation(context, widget.deps);
       case _Action.duplicate:
         await context.push(SimulationRoutes.copy(simulation.info.id));
+      case _Action.compare:
+        widget.selection.start(simulation.info.id);
+        context.go(SimulationRoutes.list);
       case _Action.remove:
         await _remove(simulation);
     }

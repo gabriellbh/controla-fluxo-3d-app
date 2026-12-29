@@ -65,7 +65,7 @@ void main() {
     expect(find.text('Atualizar parâmetros'), findsNothing);
   });
 
-  testWidgets('CA-M009-11: o detalhe avisa, mostra antes e depois e só grava '
+  testWidgets('RF-M009-06: o detalhe avisa, mostra antes e depois e só grava '
       'ao salvar', (tester) async {
     final id = await save();
     raiseTariff();
@@ -189,7 +189,7 @@ void main() {
     expect(find.text('O que mudou nos cadastros'), findsOneWidget);
   });
 
-  testWidgets('CA-M009-11: cadastros que mudam com a tela aberta refazem os '
+  testWidgets('RF-M009-06: cadastros que mudam com a tela aberta refazem os '
       'valores', (tester) async {
     await save();
     raiseTariff();

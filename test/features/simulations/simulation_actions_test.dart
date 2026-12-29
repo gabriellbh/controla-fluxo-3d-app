@@ -49,7 +49,7 @@ void main() {
     }
   });
 
-  testWidgets('RF-M009-04: aprovada volta para Em análise', (tester) async {
+  testWidgets('CA-M009-13: aprovada volta para Em análise', (tester) async {
     final (_, id) = await open(tester, status: SimulationStatus.approved);
     expect(find.text('Aprovar'), findsNothing);
     await menu(tester);
@@ -78,7 +78,7 @@ void main() {
     expect(find.text('Suporte de fone (cópia)'), findsWidgets);
   });
 
-  testWidgets('CA-M009-13: excluir pergunta; "Manter" não apaga', (
+  testWidgets('RF-M009-04: excluir pergunta; "Manter" não apaga', (
     tester,
   ) async {
     final (_, id) = await open(tester);
@@ -96,7 +96,7 @@ void main() {
     expect(find.text('Nenhuma simulação ainda'), findsOneWidget);
   });
 
-  testWidgets('CA-M009-13: excluir o que já não existe é excluído', (
+  testWidgets('RF-M009-04: excluir o que já não existe é excluído', (
     tester,
   ) async {
     await open(tester);
@@ -108,7 +108,7 @@ void main() {
   });
 
   for (final code in [AppErrorCode.unknownResult, AppErrorCode.unavailable]) {
-    testWidgets('CA-M009-13: excluir com ${code.name} mantém o detalhe', (
+    testWidgets('RF-M009-04: excluir com ${code.name} mantém o detalhe', (
       tester,
     ) async {
       await open(tester);
@@ -122,7 +122,7 @@ void main() {
     });
   }
 
-  testWidgets('CA-M009-13: conflito ao mudar a situação relê', (tester) async {
+  testWidgets('RF-M009-04: conflito ao mudar a situação relê', (tester) async {
     final (_, id) = await open(tester);
     world.simulations.failWrite = AppErrorCode.conflict;
     // Sem rolar: o aviso fica acima do botão.

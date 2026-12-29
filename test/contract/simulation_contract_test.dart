@@ -364,7 +364,7 @@ void main() {
     expect(await by(SimulationSort.priceDesc), tied);
   });
 
-  test('CA-M009-14: atualizar, mudar situação e excluir', () async {
+  test('RF-M009-05: atualizar, mudar situação e excluir', () async {
     final id = await create(
       snapshot(status: SimulationStatus.approved, roll: rollId),
     );

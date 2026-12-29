@@ -23,7 +23,7 @@ void main() {
   String save() =>
       world.simulations.add(exampleSnapshot(status: SimulationStatus.approved));
 
-  testWidgets('CA-M009-12: abre com o nome da cópia e sai sem perguntar', (
+  testWidgets('CA-M009-16: abre com o nome da cópia e sai sem perguntar', (
     tester,
   ) async {
     final id = save();
@@ -63,12 +63,12 @@ void main() {
     });
   }
 
-  testWidgets('CA-M009-16: original que não existe mais', (tester) async {
+  testWidgets('RF-M009-05: original que não existe mais', (tester) async {
     await copy(tester, '00000000-0000-4000-8000-000000000999');
     expect(find.text('Esta simulação não existe mais'), findsOneWidget);
   });
 
-  testWidgets('CA-M009-16: endereço inválido não é consultado', (tester) async {
+  testWidgets('RF-M009-05: endereço inválido não é consultado', (tester) async {
     await copy(tester, 'abc');
     expect(find.text('Esta simulação não existe mais'), findsOneWidget);
     await tapOn(tester, find.text('Ver as simulações'));

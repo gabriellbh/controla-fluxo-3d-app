@@ -16,10 +16,12 @@ import '../../materials/domain/roll_repository.dart';
 import '../../printers/domain/printer_repository.dart';
 import '../../settings/domain/settings_repository.dart';
 import '../domain/simulation_repository.dart';
+import 'compare/compare_simulations_page.dart';
 import 'detail/simulation_detail_page.dart';
 import 'form/draft_codec.dart';
 import 'form/resume_sheet.dart';
 import 'form/simulation_form_page.dart';
+import 'list/comparison_selection.dart';
 import 'list/simulation_list_page.dart';
 
 typedef SimulationsDeps = ({
@@ -48,6 +50,8 @@ abstract final class SimulationRoutes {
 
   /// Cópia: não passa por `openNewSimulation`, porque não mexe no rascunho.
   static String copy(String id) => '/simulations/new?from=$id';
+  static String compare(List<String> ids) =>
+      '/simulations/compare?ids=${ids.join(',')}';
 }
 
 var _opening = false;
@@ -101,46 +105,59 @@ Widget _missing(BuildContext context) => MissingRecordScreen(
 );
 
 /// A primeira aba.
-AppArea simulationsArea(SimulationsDeps deps) => AppArea(
-  path: SimulationRoutes.list,
-  label: 'Simulações',
-  icon: AppIcons.simulations,
-  place: AreaPlace.tab,
-  builder: (context) => SimulationListPage(deps: deps),
-  routes: (root) => [
-    formRoute(
-      root,
-      path: 'new',
-      builder: (context, state) {
-        final from = state.uri.queryParameters['from'];
-        if (from != null && !isRecordId(from)) return _missing(context);
-        return SimulationFormPage(
+AppArea simulationsArea(SimulationsDeps deps) {
+  // Da lista e do "Comparar com outras" do detalhe.
+  final selection = ComparisonSelection();
+  return AppArea(
+    path: SimulationRoutes.list,
+    label: 'Simulações',
+    icon: AppIcons.simulations,
+    place: AreaPlace.tab,
+    builder: (context) => SimulationListPage(deps: deps, selection: selection),
+    routes: (root) => [
+      formRoute(
+        root,
+        path: 'new',
+        builder: (context, state) {
+          final from = state.uri.queryParameters['from'];
+          if (from != null && !isRecordId(from)) return _missing(context);
+          return SimulationFormPage(
+            deps: deps,
+            resume: state.uri.queryParameters['resume'] == '1',
+            copyOf: from,
+          );
+        },
+      ),
+      formRoute(
+        root,
+        path: 'compare',
+        builder: (context, state) => CompareSimulationsPage(
           deps: deps,
-          resume: state.uri.queryParameters['resume'] == '1',
-          copyOf: from,
-        );
-      },
-    ),
-    formRoute(
-      root,
-      path: ':id/edit',
-      builder: (context, state) {
-        final id = state.pathParameters['id']!;
-        return isRecordId(id)
-            ? SimulationFormPage(
-                deps: deps,
-                editId: id,
-                update: state.uri.queryParameters['update'] == '1',
-                channelId: state.uri.queryParameters['channel'],
-              )
-            : _missing(context);
-      },
-    ),
-    recordRoute(
-      missingTitle: 'Esta simulação não existe mais',
-      backLabel: 'Ver as simulações',
-      listPath: SimulationRoutes.list,
-      builder: (context, id) => SimulationDetailPage(deps: deps, id: id),
-    ),
-  ],
-);
+          ids: comparedIds(state.uri.queryParameters['ids']),
+        ),
+      ),
+      formRoute(
+        root,
+        path: ':id/edit',
+        builder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return isRecordId(id)
+              ? SimulationFormPage(
+                  deps: deps,
+                  editId: id,
+                  update: state.uri.queryParameters['update'] == '1',
+                  channelId: state.uri.queryParameters['channel'],
+                )
+              : _missing(context);
+        },
+      ),
+      recordRoute(
+        missingTitle: 'Esta simulação não existe mais',
+        backLabel: 'Ver as simulações',
+        listPath: SimulationRoutes.list,
+        builder: (context, id) =>
+            SimulationDetailPage(deps: deps, id: id, selection: selection),
+      ),
+    ],
+  );
+}
