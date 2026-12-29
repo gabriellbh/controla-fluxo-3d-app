@@ -25,6 +25,7 @@ Future<ProductFilters?> showProductFilterSheet(
   BuildContext context, {
   required ProductFilters current,
   required List<Category>? categories,
+  required VoidCallback onManage,
 }) => showFilterSheet<ProductFilters>(
   context,
   current: current,
@@ -85,6 +86,17 @@ Future<ProductFilters?> showProductFilterSheet(
             category(item.id, item.name),
           category(null, _uncategorized),
         ]),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: CfButton(
+            label: 'Gerenciar categorias',
+            variant: CfButtonVariant.text,
+            onPressed: () {
+              Navigator.of(context).pop();
+              onManage();
+            },
+          ),
+        ),
         if (categories == null)
           Text(
             'Não foi possível carregar as categorias.',

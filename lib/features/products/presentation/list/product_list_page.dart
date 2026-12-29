@@ -58,6 +58,7 @@ class _ProductListPageState extends State<ProductListPage> {
       context,
       current: _cubit.state.filters,
       categories: categories,
+      onManage: () => context.push(ProductRoutes.categories),
     );
     if (chosen != null && !_cubit.isClosed) await _cubit.applyFilters(chosen);
   }

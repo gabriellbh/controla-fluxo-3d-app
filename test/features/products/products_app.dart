@@ -12,7 +12,7 @@ class ProductWorld extends SimulationWorld {
   ProductWorld(super.h);
 
   late final products = FakeProducts(materials.changes);
-  final categories = FakeCategories();
+  late final categories = FakeCategories(materials.changes);
 
   ProductsDeps get productDeps => (
     products: products,

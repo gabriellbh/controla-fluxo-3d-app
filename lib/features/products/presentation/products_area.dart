@@ -14,6 +14,7 @@ import '../../printers/domain/printer_repository.dart';
 import '../../settings/domain/settings_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/product_repository.dart';
+import 'categories/category_list_page.dart';
 import 'detail/product_detail_page.dart';
 import 'form/product_form_page.dart';
 import 'list/product_list_page.dart';
@@ -33,6 +34,7 @@ typedef ProductsDeps = ({
 abstract final class ProductRoutes {
   static const list = '/products';
   static const create = '/products/new';
+  static const categories = '/products/categories';
   static String edit(String id) => '/products/$id/edit';
   static String copy(String id) => '/products/new?from=$id';
   static String product(String id) => '/products/$id';
@@ -60,6 +62,10 @@ AppArea productsArea(ProductsDeps deps) => AppArea(
         if (from != null && !isRecordId(from)) return _missing(context);
         return ProductFormPage(deps: deps, copyOf: from);
       },
+    ),
+    pageRoute(
+      path: 'categories',
+      builder: (context, state) => CategoryListPage(deps: deps),
     ),
     formRoute(
       root,

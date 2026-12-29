@@ -56,9 +56,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/presentation/{form/*,products_area,list/product_list_page,detail/product_detail_page}.dart`, `lib/features/simulations/presentation/update_required.dart` (texto configurável), `lib/app/start.dart`, `test/features/products/{products_fakes,products_app,product_form_test}.dart`.
 
 ## T007 — Categorias
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M010-07 · **Plano:** §3, §5
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M010-07 · **Plano:** §3, §5
 - **Pronto quando:** criar dentro do cadastro já a escolhe, nome repetido aparece no campo e excluir em uso informa a contagem.
 - **Commit:** `feat(products): gerencia categorias [T007]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.270 testes. Criar dentro do cadastro já escolhe, nome repetido aparece no campo, excluir em uso informa a contagem, e a tela abre pelos filtros e pela escolha de categoria. Sem conferência em aparelho.
+- **Arquivos:** `lib/features/products/presentation/{categories/*,products_area,form/product_form_page,list/product_filter_sheet,list/product_list_page}.dart`, `test/features/products/{category_test,products_fakes,products_app}.dart`.
 
 ## T008 — Produto a partir de simulação
 **Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M010-04, 11, RN-M010-09, CA-M010-01, 09 · **Plano:** §1, §5

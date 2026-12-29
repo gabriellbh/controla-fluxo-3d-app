@@ -264,22 +264,64 @@ final class FakeProducts implements ProductRepository {
 }
 
 final class FakeCategories implements CategoryRepository {
+  FakeCategories(this.changes);
+
+  final RecordChanges changes;
   final items = <Category>[];
   AppError? failRead;
+  AppError? failWrite;
+  var _next = 0;
 
   @override
   Future<List<Category>> list() async {
     if (failRead case final error?) throw error;
-    return List.of(items);
+    return List.of(items)..sort((a, b) => a.name.compareTo(b.name));
+  }
+
+  void _unique(String name, [String? own]) {
+    if (failWrite case final error?) throw error;
+    final lower = name.toLowerCase();
+    if (items.any((c) => c.id != own && c.name.toLowerCase() == lower)) {
+      throw const AppError(AppErrorCode.duplicate);
+    }
+  }
+
+  String add(String name, {int productCount = 0}) {
+    final id = 'c${++_next}';
+    items.add((id: id, name: name, version: 1, productCount: productCount));
+    return id;
   }
 
   @override
-  Future<String> create(String name) => throw UnimplementedError();
+  Future<String> create(String name) async {
+    _unique(name);
+    final id = add(name);
+    changes.publish('productCategory', id);
+    return id;
+  }
 
   @override
-  Future<void> rename(RecordTarget target, String name) =>
-      throw UnimplementedError();
+  Future<void> rename(RecordTarget target, String name) async {
+    _unique(name, target.id);
+    final index = items.indexWhere((c) => c.id == target.id);
+    if (index < 0) throw const AppError(AppErrorCode.notFound);
+    final old = items[index];
+    if (old.version != target.version) {
+      throw const AppError(AppErrorCode.conflict);
+    }
+    items[index] = (
+      id: old.id,
+      name: name,
+      version: old.version + 1,
+      productCount: old.productCount,
+    );
+    changes.publish('productCategory', target.id);
+  }
 
   @override
-  Future<void> remove(String id) => throw UnimplementedError();
+  Future<void> remove(String id) async {
+    if (failWrite case final error?) throw error;
+    items.removeWhere((c) => c.id == id);
+    changes.publish('productCategory', id);
+  }
 }

@@ -27,6 +27,8 @@ import '../../domain/channel_fees.dart';
 import '../../domain/estimate.dart';
 import '../../domain/product.dart';
 import '../../domain/product_from.dart';
+import '../categories/category_dialog.dart';
+import '../categories/category_sheet.dart';
 import '../products_area.dart';
 import 'form_fields.dart';
 import 'product_values.dart';
@@ -37,8 +39,6 @@ typedef _Opened = ({
   SimulationSources sources,
   List<Category> categories,
 });
-
-const _noCategory = '';
 
 /// Produto novo, edição ([editId]) ou cópia ([copyOf]).
 class ProductFormPage extends StatelessWidget {
@@ -122,7 +122,7 @@ class _ProductForm extends StatefulWidget {
 
 class _ProductFormState extends State<_ProductForm> {
   late SimulationSources _sources = widget.opened.sources;
-  late final List<Category> _categories = widget.opened.categories;
+  late List<Category> _categories = widget.opened.categories;
 
   /// O registro de partida: o editado, o copiado ou nenhum.
   late ProductSeed? _seed = _seedOf(widget.opened.product);
@@ -268,18 +268,43 @@ class _ProductFormState extends State<_ProductForm> {
   FocusNode _node(String field) => _focus.putIfAbsent(field, FocusNode.new);
 
   Future<void> _pickCategory() async {
-    final id = await showPickSheet(
+    final pick = await showCategorySheet(
       context,
-      title: 'Categoria',
-      selected: _category?.id ?? _noCategory,
-      options: [
-        (id: _noCategory, title: 'Sem categoria', subtitle: null),
-        for (final item in _categories)
-          (id: item.id, title: item.name, subtitle: null),
-      ],
+      categories: _categories,
+      selected: _category?.id,
     );
-    if (id == null) return;
-    final found = _categories.where((item) => item.id == id).firstOrNull;
+    if (pick == null || !mounted) return;
+    switch (pick) {
+      case PickedCategory(:final category):
+        _category = category == null
+            ? null
+            : (id: category.id, name: category.name);
+        _changed();
+      case CreateCategory():
+        final id = await showCategoryDialog(
+          context,
+          categories: widget.deps.categories,
+        );
+        if (id != null) await _readCategories(choose: id);
+      case ManageCategories():
+        await context.push<void>(ProductRoutes.categories);
+        await _readCategories();
+    }
+  }
+
+  /// Relê sem tocar no digitado. A escolhida segue o nome atual, ou sai se
+  /// foi excluída.
+  Future<void> _readCategories({String? choose}) async {
+    final List<Category> categories;
+    try {
+      categories = await widget.deps.categories.list();
+    } on AppError {
+      return;
+    }
+    if (!mounted) return;
+    _categories = categories;
+    final wanted = choose ?? _category?.id;
+    final found = categories.where((item) => item.id == wanted).firstOrNull;
     _category = found == null ? null : (id: found.id, name: found.name);
     _changed();
   }
