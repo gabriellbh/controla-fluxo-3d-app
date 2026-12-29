@@ -10,6 +10,7 @@ import '../features/simulations/presentation/simulations_area.dart';
 import 'area_routes.dart';
 import 'dev_tools.dart';
 import 'gallery/component_gallery_page.dart';
+import 'origin_slots.dart';
 import 'sample/sample_area.dart';
 import 'theme/app_icons.dart';
 
@@ -51,7 +52,7 @@ List<AppArea> appAreas(
   required SimulationsDeps simulations,
   required ProductsDeps products,
 }) => [
-  simulationsArea(simulations),
+  simulationsArea(simulations, slots: originSlots(products)),
   productsArea(products),
   printersArea(printers),
   materialsArea(materials),

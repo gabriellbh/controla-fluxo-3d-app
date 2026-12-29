@@ -27,6 +27,23 @@ void main() {
     });
   });
 
+  test('DA13: nenhuma feature conhece `products`', () {
+    final sources = _libSources()
+      ..removeWhere(
+        (path, _) =>
+            !path.startsWith('lib/features/') ||
+            path.startsWith('lib/features/products/'),
+      );
+    final imports = RegExp(
+      r'''^import\s+['"][^'"]*/products/''',
+      multiLine: true,
+    );
+    expect([
+      for (final MapEntry(key: path, value: source) in sources.entries)
+        if (imports.hasMatch(source)) path,
+    ], isEmpty);
+  });
+
   group('a verificação reprova', () {
     for (final line in [
       'final c = Color(0xFF000000);',

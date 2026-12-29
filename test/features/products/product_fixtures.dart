@@ -86,17 +86,20 @@ Product product({
   SimulationSources? with_,
   ProductFees? savedFees,
   String? photoId,
+  String name = 'Suporte',
+  bool isActive = true,
+  SimulationRef? origin,
 }) {
   final snapshot = costing(from: from, with_: with_);
   return Product(
     info: _record,
-    name: 'Suporte',
+    name: name,
     sku: 'SUP-1',
     description: 'Peça',
     category: (id: 'c1', name: 'Decoração'),
-    isActive: true,
+    isActive: isActive,
     photoId: photoId,
-    simulation: (id: 'sim-1', name: 'Simulação'),
+    simulation: origin ?? (id: 'sim-1', name: 'Simulação'),
     costOrigin: CostOrigin.simulation,
     unitCost: snapshot.cost.unitCost,
     salePrice: d('30.00'),

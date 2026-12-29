@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Simulation;
 import 'package:go_router/go_router.dart';
 
 import '../../../app/area_routes.dart';
@@ -15,6 +15,7 @@ import '../../materials/domain/material_type_repository.dart';
 import '../../materials/domain/roll_repository.dart';
 import '../../printers/domain/printer_repository.dart';
 import '../../settings/domain/settings_repository.dart';
+import '../domain/simulation.dart';
 import '../domain/simulation_repository.dart';
 import 'compare/compare_simulations_page.dart';
 import 'detail/simulation_detail_page.dart';
@@ -37,6 +38,15 @@ typedef SimulationsDeps = ({
 
   /// A conta com sessão, dona do rascunho.
   String? Function() account,
+});
+
+/// O que outras áreas põem no detalhe, ligado em `app/` (DA13).
+typedef SimulationSlots = ({
+  /// Abaixo das ações principais.
+  Widget Function(Simulation simulation) section,
+
+  /// Frase que completa a confirmação de exclusão; nula sem o que dizer.
+  Future<String?> Function(String id) deleteNote,
 });
 
 abstract final class SimulationRoutes {
@@ -105,7 +115,7 @@ Widget _missing(BuildContext context) => MissingRecordScreen(
 );
 
 /// A primeira aba.
-AppArea simulationsArea(SimulationsDeps deps) {
+AppArea simulationsArea(SimulationsDeps deps, {SimulationSlots? slots}) {
   // Da lista e do "Comparar com outras" do detalhe.
   final selection = ComparisonSelection();
   return AppArea(
@@ -155,8 +165,12 @@ AppArea simulationsArea(SimulationsDeps deps) {
         missingTitle: 'Esta simulação não existe mais',
         backLabel: 'Ver as simulações',
         listPath: SimulationRoutes.list,
-        builder: (context, id) =>
-            SimulationDetailPage(deps: deps, id: id, selection: selection),
+        builder: (context, id) => SimulationDetailPage(
+          deps: deps,
+          id: id,
+          selection: selection,
+          slots: slots,
+        ),
       ),
     ],
   );

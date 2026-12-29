@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Simulation;
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
@@ -29,6 +29,7 @@ import '../../domain/product.dart';
 import '../../domain/product_from.dart';
 import '../categories/category_dialog.dart';
 import '../categories/category_sheet.dart';
+import '../origin/origin_warning.dart';
 import '../products_area.dart';
 import 'form_fields.dart';
 import 'product_values.dart';
@@ -36,22 +37,26 @@ import 'technical_fields.dart';
 
 typedef _Opened = ({
   Product? product,
+  Simulation? simulation,
   SimulationSources sources,
   List<Category> categories,
 });
 
-/// Produto novo, edição ([editId]) ou cópia ([copyOf]).
+/// Produto novo, edição ([editId]), cópia ([copyOf]) ou a partir da
+/// simulação [simulationId].
 class ProductFormPage extends StatelessWidget {
   const ProductFormPage({
     required this.deps,
     this.editId,
     this.copyOf,
+    this.simulationId,
     super.key,
   });
 
   final ProductsDeps deps;
   final String? editId;
   final String? copyOf;
+  final String? simulationId;
 
   Future<_Opened> _load() async {
     final sources = LoadSources(
@@ -64,8 +69,10 @@ class ProductFormPage extends StatelessWidget {
     final origin = editId ?? copyOf;
     // Em sequência: uma falha chega com o próprio código.
     final product = origin == null ? null : await deps.products.find(origin);
+    final from = simulationId;
     return (
       product: product,
+      simulation: from == null ? null : await deps.simulations.find(from),
       sources: await sources(),
       categories: await deps.categories.list(),
     );
@@ -75,7 +82,9 @@ class ProductFormPage extends StatelessWidget {
   Widget build(BuildContext context) => FormLoader<_Opened>(
     load: _load,
     errorTitle: 'Não foi possível abrir o produto',
-    missingTitle: 'Este produto não existe mais',
+    missingTitle: simulationId == null
+        ? 'Este produto não existe mais'
+        : 'Esta simulação não existe mais',
     backLabel: 'Ver os produtos',
     onBack: () => context.go(ProductRoutes.list),
     builder: (context, opened) {
@@ -90,6 +99,15 @@ class ProductFormPage extends StatelessWidget {
               'Este produto foi salvo com regras de cálculo mais novas. Você '
               'ainda pode consultá-lo.',
           viewLabel: 'Ver o produto',
+          onView: () => context.pop(),
+        );
+      }
+      final simulation = opened.simulation;
+      if (simulation != null &&
+          !canRecalculate(simulation.snapshot.costing.rulesVersion)) {
+        return UpdateRequired(
+          name: simulation.snapshot.details.name,
+          purpose: 'criar o produto',
           onView: () => context.pop(),
         );
       }
@@ -125,7 +143,10 @@ class _ProductFormState extends State<_ProductForm> {
   late List<Category> _categories = widget.opened.categories;
 
   /// O registro de partida: o editado, o copiado ou nenhum.
-  late ProductSeed? _seed = _seedOf(widget.opened.product);
+  late ProductSeed? _seed = _seedOf(widget.opened);
+
+  /// A simulação de origem, na criação a partir dela.
+  late Simulation? _source = widget.opened.simulation;
 
   final _name = TextEditingController();
   final _sku = TextEditingController();
@@ -140,8 +161,15 @@ class _ProductFormState extends State<_ProductForm> {
   ProductFees? _fees;
   final _focus = <String, FocusNode>{};
 
-  ProductSeed? _seedOf(Product? product) =>
-      product == null || widget.editing ? product : productFromCopy(product);
+  ProductSeed? _seedOf(_Opened opened) {
+    if (opened.simulation case final simulation?) {
+      return productFromSimulation(simulation);
+    }
+    final product = opened.product;
+    return product == null || widget.editing
+        ? product
+        : productFromCopy(product);
+  }
 
   bool get _composed => _seed?.costing != null;
 
@@ -156,7 +184,10 @@ class _ProductFormState extends State<_ProductForm> {
     _fill(_seed);
     _cubit = RecordFormCubit(
       initial: _read(),
-      target: widget.editing ? widget.opened.product!.info.target : null,
+      // Na criação pela simulação, a versão conferida é a dela.
+      target: widget.editing
+          ? widget.opened.product!.info.target
+          : _source?.info.target,
       validate: (values) =>
           validateProduct(values, withCost: _editableCost, composed: _composed),
       save: _save,
@@ -233,6 +264,12 @@ class _ProductFormState extends State<_ProductForm> {
   }
 
   Future<String> _save(ProductValues values, RecordTarget? target) {
+    if (_source != null) {
+      return widget.deps.products.createFromSimulation(
+        target!,
+        detailsOf(values),
+      );
+    }
     final input = toProductInput(
       values,
       _sources,
@@ -248,9 +285,10 @@ class _ProductFormState extends State<_ProductForm> {
   Future<(ProductValues, RecordTarget)> _reload() async {
     final opened = await widget.load();
     _sources = opened.sources;
-    _seed = opened.product;
+    _source = opened.simulation;
+    _seed = _seedOf(opened);
     _fill(_seed);
-    return (_read(), opened.product!.info.target);
+    return (_read(), (_source?.info ?? opened.product!.info).target);
   }
 
   Future<void> _open(String path) async {
@@ -263,6 +301,22 @@ class _ProductFormState extends State<_ProductForm> {
     } on AppError {
       // O que está aberto continua; a lista velha é relida na próxima vez.
     }
+  }
+
+  /// Sai do formulário para o produto já criado; com alteração, pergunta.
+  Future<void> _openOrigin(String id) async {
+    if (_cubit.state.dirty) {
+      final leave = await showCfConfirm(
+        context,
+        title: 'Sair sem salvar?',
+        message: 'O que você digitou será perdido.',
+        confirmLabel: 'Descartar e sair',
+        cancelLabel: 'Continuar editando',
+        kind: CfConfirmKind.discard,
+      );
+      if (!leave) return;
+    }
+    if (mounted) context.go(ProductRoutes.product(id));
   }
 
   FocusNode _node(String field) => _focus.putIfAbsent(field, FocusNode.new);
@@ -381,7 +435,6 @@ class _ProductFormState extends State<_ProductForm> {
   ) {
     final errors = state.errors;
     final outdated = _outdated();
-    final technical = _technical;
     Widget text(
       String field,
       String label,
@@ -410,14 +463,30 @@ class _ProductFormState extends State<_ProductForm> {
           onTap: _pickCategory,
         ),
       ),
+      if (_source case final source?) ...[
+        CfNote(
+          kind: CfNoteKind.info,
+          message:
+              'Custo, dados técnicos e canal vêm da simulação '
+              '${source.snapshot.details.name} e não mudam aqui.',
+        ),
+        OriginWarning(
+          deps: widget.deps,
+          simulationId: source.info.id,
+          onOpen: _openOrigin,
+        ),
+      ],
       _cost(context, errors),
-      CfSelectField(
-        label: 'Canal de referência',
-        value: _fees?.channelName,
-        error: errors['channel'],
-        onTap: _pickChannel,
-      ),
-      if (_fees?.fixedFeeBasis == .perOrder)
+      if (_source != null)
+        CfKeyValue(label: 'Canal de referência', value: _fees!.channelName)
+      else
+        CfSelectField(
+          label: 'Canal de referência',
+          value: _fees?.channelName,
+          error: errors['channel'],
+          onTap: _pickChannel,
+        ),
+      if (_source == null && _fees?.fixedFeeBasis == .perOrder)
         DecimalField(
           label: 'Unidades por pedido',
           optional: true,
@@ -462,6 +531,16 @@ class _ProductFormState extends State<_ProductForm> {
       ),
       text('description', 'Descrição (opcional)', _description, maxLines: 3),
       text('notes', 'Observações (opcional)', _notes, maxLines: 3),
+      if (_source == null) ..._technicalSection(context, errors),
+    ];
+  }
+
+  List<Widget> _technicalSection(
+    BuildContext context,
+    Map<String, String> errors,
+  ) {
+    final technical = _technical;
+    return [
       Semantics(
         header: true,
         child: Text(
@@ -577,14 +656,26 @@ class _ProductFormState extends State<_ProductForm> {
           )
         : (
             title: 'Novo produto',
-            submit: 'Salvar produto',
+            submit:
+                _source?.snapshot.details.status == SimulationStatus.underReview
+                ? 'Aprovar e salvar'
+                : 'Salvar produto',
             saved: 'Produto salvo.',
             failed: 'O produto não foi salvo.',
             unknown: 'Não sabemos se o produto foi salvo',
           ),
     onReload: (_) => setState(() {}),
+    conflict: _source == null
+        ? null
+        : (
+            title: 'A simulação foi alterada',
+            message: 'Recarregue para usar os valores atuais.',
+          ),
     onSaved: (context, id) {
-      if (!widget.editing) {
+      if (_source != null) {
+        // Sai da aba da simulação para a dos produtos.
+        context.go(ProductRoutes.product(id));
+      } else if (!widget.editing) {
         context.pushReplacement(ProductRoutes.product(id));
       } else if (context.canPop()) {
         context.pop();

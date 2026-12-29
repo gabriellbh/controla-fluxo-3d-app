@@ -63,9 +63,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/presentation/{categories/*,products_area,form/product_form_page,list/product_filter_sheet,list/product_list_page}.dart`, `test/features/products/{category_test,products_fakes,products_app}.dart`.
 
 ## T008 — Produto a partir de simulação
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M010-04, 11, RN-M010-09, CA-M010-01, 09 · **Plano:** §1, §5
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M010-04, 11, RN-M010-09, CA-M010-01, 09 · **Plano:** §1, §5
 - **Pronto quando:** criar, aprovar e criar, desistir, simulação alterada, já usada e aviso de exclusão têm teste, e `simulations` não importa `products`.
 - **Commit:** `feat(products): cria produto da simulação [T008]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.279 testes. Criar, aprovar e criar, desistir, simulação alterada, já usada e aviso de exclusão têm teste; um teste de arquitetura confere que nenhuma outra feature importa `products` (DA13). O "custo idêntico ao web" (CA-M010-01) foi conferido só pelo fake: o banco copia o retrato, e a conferência lado a lado com o web não foi feita.
+- **Diferenças:** nas telas de criação por simulação, o custo aparece sem os dados técnicos (ficam no detalhe do produto); o link para um produto já criado sai do formulário, e pergunta antes se houver algo digitado.
+- **Arquivos:** `lib/app/{origin_slots,areas,start}.dart`, `lib/features/products/presentation/{origin/*,form/product_form_page,products_area}.dart`, `lib/features/simulations/presentation/{simulations_area,detail/simulation_detail_page}.dart`, `lib/shared/forms/record_form_scaffold.dart` (texto de conflito), testes de `products` e `test/architecture/no_double_test.dart`.
 
 ## T009 — Recalcular e informar custo
 **Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M010-06, CA-M010-05, 08, 11 · **Plano:** §2, §5

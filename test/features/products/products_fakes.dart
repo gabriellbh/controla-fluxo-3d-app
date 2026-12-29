@@ -6,6 +6,7 @@ import 'package:controla_fluxo_3d/core/records.dart';
 import 'package:controla_fluxo_3d/features/products/domain/category.dart';
 import 'package:controla_fluxo_3d/features/products/domain/category_repository.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product.dart';
+import 'package:controla_fluxo_3d/features/products/domain/product_from.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product_repository.dart';
 import 'package:controla_fluxo_3d/features/simulations/domain/simulation.dart';
 
@@ -128,11 +129,14 @@ final class FakeProducts implements ProductRepository {
   }
 
   @override
-  Future<List<OriginatedProduct>> originatedFrom(String simulationId) async => [
-    for (final item in items.values)
-      if (item.simulation?.id == simulationId)
-        (id: item.info.id, name: item.name, isActive: item.isActive),
-  ];
+  Future<List<OriginatedProduct>> originatedFrom(String simulationId) async {
+    if (failRead case final error?) throw error;
+    return [
+      for (final item in items.values)
+        if (item.simulation?.id == simulationId)
+          (id: item.info.id, name: item.name, isActive: item.isActive),
+    ];
+  }
 
   final created = <ProductInput>[];
   final updated = <ProductInput>[];
@@ -175,11 +179,44 @@ final class FakeProducts implements ProductRepository {
     return id;
   }
 
+  /// A simulação de origem, como o banco a lê.
+  late Future<Simulation> Function(String id) sourceOf;
+
+  /// O que o banco faz: confere a versão, copia o retrato e aprova.
+  late Future<void> Function(Simulation source) approve;
+
   @override
   Future<String> createFromSimulation(
     RecordTarget source,
     ProductDetails details,
-  ) => throw UnimplementedError();
+  ) async {
+    if (failWrite case final error?) throw error;
+    final simulation = await sourceOf(source.id);
+    if (simulation.info.version != source.version) {
+      throw const AppError(AppErrorCode.conflict);
+    }
+    final seed = productFromSimulation(simulation);
+    final id = add(
+      ProductSeed(
+        name: details.name,
+        sku: details.sku,
+        description: details.description,
+        notes: details.notes,
+        isActive: details.isActive,
+        simulation: seed.simulation,
+        costOrigin: seed.costOrigin,
+        unitCost: seed.unitCost,
+        salePrice: details.salePrice,
+        suggestedPrice: seed.suggestedPrice,
+        fees: seed.fees,
+        technical: seed.technical,
+        costing: seed.costing,
+      ),
+    );
+    await approve(simulation);
+    changes.publish('product', id);
+    return id;
+  }
 
   @override
   Future<String> update(RecordTarget target, ProductInput input) async {

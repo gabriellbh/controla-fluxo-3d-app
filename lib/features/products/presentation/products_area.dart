@@ -12,6 +12,7 @@ import '../../materials/domain/material_type_repository.dart';
 import '../../materials/domain/roll_repository.dart';
 import '../../printers/domain/printer_repository.dart';
 import '../../settings/domain/settings_repository.dart';
+import '../../simulations/domain/simulation_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/product_repository.dart';
 import 'categories/category_list_page.dart';
@@ -27,6 +28,7 @@ typedef ProductsDeps = ({
   RollRepository rolls,
   ChannelRepository channels,
   SettingsRepository settings,
+  SimulationRepository simulations,
   RecordChanges changes,
   OpenForms forms,
 });
@@ -37,6 +39,7 @@ abstract final class ProductRoutes {
   static const categories = '/products/categories';
   static String edit(String id) => '/products/$id/edit';
   static String copy(String id) => '/products/new?from=$id';
+  static String fromSimulation(String id) => '/products/new?simulation=$id';
   static String product(String id) => '/products/$id';
 }
 
@@ -59,8 +62,15 @@ AppArea productsArea(ProductsDeps deps) => AppArea(
       path: 'new',
       builder: (context, state) {
         final from = state.uri.queryParameters['from'];
-        if (from != null && !isRecordId(from)) return _missing(context);
-        return ProductFormPage(deps: deps, copyOf: from);
+        final simulation = state.uri.queryParameters['simulation'];
+        // `simulation` vence `from`.
+        final id = simulation ?? from;
+        if (id != null && !isRecordId(id)) return _missing(context);
+        return ProductFormPage(
+          deps: deps,
+          copyOf: simulation == null ? from : null,
+          simulationId: simulation,
+        );
       },
     ),
     pageRoute(

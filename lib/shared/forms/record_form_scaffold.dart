@@ -44,6 +44,7 @@ class RecordFormScaffold<V> extends StatefulWidget {
     this.onLeave,
     this.actions,
     this.edgeToEdge = false,
+    this.conflict,
     super.key,
   });
 
@@ -82,6 +83,9 @@ class RecordFormScaffold<V> extends StatefulWidget {
 
   /// Campos até as bordas, para seções que têm o próprio recuo.
   final bool edgeToEdge;
+
+  /// Quando quem mudou não é o próprio registro.
+  final ({String title, String message})? conflict;
 
   @override
   State<RecordFormScaffold<V>> createState() => _RecordFormScaffoldState<V>();
@@ -155,10 +159,11 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
   Future<void> _conflict() async {
     final reload = await showCfConfirm(
       context,
-      title: 'Outra pessoa alterou este registro',
+      title: widget.conflict?.title ?? 'Outra pessoa alterou este registro',
       message:
+          widget.conflict?.message ??
           'Sua alteração não foi salva. Recarregar traz a versão atual e '
-          'descarta o que você digitou.',
+              'descarta o que você digitou.',
       confirmLabel: 'Recarregar',
       cancelLabel: 'Continuar vendo',
     );

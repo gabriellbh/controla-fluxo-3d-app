@@ -61,6 +61,7 @@ Future<Widget> buildApp(AppEnv env) async {
           rolls: getIt(),
           channels: getIt(),
           settings: getIt(),
+          simulations: getIt(),
           changes: getIt(),
           forms: getIt(),
         ),

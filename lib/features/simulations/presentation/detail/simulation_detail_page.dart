@@ -37,12 +37,14 @@ class SimulationDetailPage extends StatefulWidget {
     required this.deps,
     required this.id,
     required this.selection,
+    this.slots,
     super.key,
   });
 
   final SimulationsDeps deps;
   final ComparisonSelection selection;
   final String id;
+  final SimulationSlots? slots;
 
   @override
   State<SimulationDetailPage> createState() => _SimulationDetailPageState();
@@ -223,10 +225,15 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
   }
 
   Future<void> _remove(Simulation simulation) async {
+    final note = await widget.slots?.deleteNote(simulation.info.id);
+    if (!mounted) return;
     final confirmed = await showCfConfirm(
       context,
       title: 'Excluir a simulação ${simulation.snapshot.details.name}?',
-      message: 'Ela some do histórico, e isso não pode ser desfeito.',
+      message: [
+        'Ela some do histórico, e isso não pode ser desfeito.',
+        ?note,
+      ].join(' '),
       confirmLabel: 'Excluir simulação',
       cancelLabel: 'Manter',
       kind: CfConfirmKind.destructive,
@@ -431,6 +438,7 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       ],
       _secondary(simulation),
       gap,
+      if (widget.slots case final slots?) ...[slots.section(simulation), gap],
       ResultAmounts(quote: costing.quote, pieces: costing.pieces),
       const SizedBox(height: AppSpacing.xl),
       CostComposition(cost: costing.cost),
