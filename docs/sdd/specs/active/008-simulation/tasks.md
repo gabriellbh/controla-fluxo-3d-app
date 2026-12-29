@@ -89,9 +89,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{price_test/,channels/,form/result_sheet.dart,form/simulation_form_page.dart,detail/}`, `test/features/simulations/price_test_compare_test.dart`.
 
 ## T012 — Salvar
-**Situação:** Pendente · **Depende de:** T009 · **Cobre:** RF-M008-12, RF-M008-13 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T009 · **Cobre:** RF-M008-12, RF-M008-13 · **Plano:** §4
 - **Pronto quando:** os testes cobrem as duas situações, sem nome, pendência, fonte acima de 140%, item inexistente, falha, resultado desconhecido e sessão expirada.
 - **Commit:** `feat(simulations): salva simulação [T012]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Situações, diálogo de nome, pendência, botão único com fonte grande, falha, item inexistente, resultado desconhecido e sessão expirada têm teste. O retrato usa o estado do toque mesmo quando o nome é pedido depois. "Nova simulação" no detalhe entrou aqui.
+- **Arquivos:** `lib/features/simulations/presentation/{form/,detail/}`, `test/features/simulations/{simulation_save_test,price_test_compare_test}.dart`.
 
 ## T013 — Rascunho
 **Situação:** Pendente · **Depende de:** T012 · **Cobre:** RF-M008-14, RN-M008-05, 06, CA-M008-15 · **Plano:** §6

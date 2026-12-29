@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_dimens.dart';
+import '../../../../app/theme/app_icons.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/errors/app_error.dart';
 import '../../../../shared/components/components.dart';
@@ -153,6 +154,13 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       if (notes != null) textSection(context, 'Observações', notes),
       gap,
       Text(_authorship(simulation), style: secondary),
+      gap,
+      CfButton(
+        label: 'Nova simulação',
+        icon: AppIcons.add,
+        variant: CfButtonVariant.secondary,
+        onPressed: () => openNewSimulation(context),
+      ),
     ];
   }
 

@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/tasks.md": {
-    "mtime": 1798525749.7409384,
-    "seen": 1798525754.256554,
-    "ast_hash": "85497d59e2e56730c7b12c9c7605b2b6",
+    "mtime": 1798526006.6392004,
+    "seen": 1798526011.489897,
+    "ast_hash": "97f0f49f5d6978759094277e5b884d9b",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/009-simulation-history/plan.md": {
@@ -3972,9 +3972,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/detail/simulation_detail_page.dart": {
-    "mtime": 1798525543.8201551,
-    "seen": 1798525754.256234,
-    "ast_hash": "192fc5ac64df7c83ee63dd4aed232b11",
+    "mtime": 1798525859.1132417,
+    "seen": 1798526011.489561,
+    "ast_hash": "b9e3024ddf019a04bd69e09c645da731",
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/result/result_blocks.dart": {
@@ -4002,9 +4002,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_form_cubit.dart": {
-    "mtime": 1798525122.4646554,
-    "seen": 1798525265.970006,
-    "ast_hash": "52a9261bd3909ec21a981fc119646d2f",
+    "mtime": 1798525859.1120932,
+    "seen": 1798526011.489575,
+    "ast_hash": "58c88828b55fd64b0decf709cc6e78c8",
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_values.dart": {
@@ -4062,9 +4062,9 @@
     "semantic_hash": ""
   },
   "lib/features/simulations/presentation/form/simulation_form_page.dart": {
-    "mtime": 1798525543.8190527,
-    "seen": 1798525754.256247,
-    "ast_hash": "3281b7639b63df9d2a905e00f4847d68",
+    "mtime": 1798525859.112818,
+    "seen": 1798526011.4895759,
+    "ast_hash": "119eba174c7a822bd696fc75307efb98",
     "semantic_hash": ""
   },
   "test/features/simulations/simulation_form_test.dart": {
@@ -4110,9 +4110,21 @@
     "semantic_hash": ""
   },
   "test/features/simulations/price_test_compare_test.dart": {
-    "mtime": 1798525608.107955,
-    "seen": 1798525754.256452,
-    "ast_hash": "d8696915f5806cfff4ccd83e7c5cc159",
+    "mtime": 1798525859.1135488,
+    "seen": 1798526011.48979,
+    "ast_hash": "c4e46d5d20087a811434225ce4a7e07b",
+    "semantic_hash": ""
+  },
+  "lib/features/simulations/presentation/form/save_dialogs.dart": {
+    "mtime": 1798525793.5985765,
+    "seen": 1798526011.489571,
+    "ast_hash": "f85ffa10d6e19e8f2b9b20d7c04334bc",
+    "semantic_hash": ""
+  },
+  "test/features/simulations/simulation_save_test.dart": {
+    "mtime": 1798525794.3885956,
+    "seen": 1798526011.489802,
+    "ast_hash": "bb289d6f30846d7d644361b7c43938e3",
     "semantic_hash": ""
   }
 }

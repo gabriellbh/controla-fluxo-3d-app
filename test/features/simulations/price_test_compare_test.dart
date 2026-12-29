@@ -103,8 +103,30 @@ void main() {
     expect(top('Mercado Livre'), lessThan(top('Zeta')));
     expect(find.text('Escolhido'), findsOneWidget);
 
+    // CA-M008-13: o preço passa a ser o da linha.
+    final row = tester
+        .widgetList<Text>(
+          find.descendant(
+            of: find.ancestor(
+              of: find.text('Mercado Livre'),
+              matching: find.byType(InkWell),
+            ),
+            matching: find.byType(Text),
+          ),
+        )
+        .map((text) => text.data)
+        .toList();
+    final suggested = row[row.indexOf('Sugerido') + 1]!;
+
     await tapOn(tester, find.text('Mercado Livre'));
     expect(find.text('Comparar canais'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(CfSummaryBar),
+        matching: find.text(suggested),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Desfazer'), findsOneWidget);
     await tapOn(tester, find.text('Desfazer'));
     expect(

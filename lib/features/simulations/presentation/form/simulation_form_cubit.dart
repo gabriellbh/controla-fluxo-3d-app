@@ -215,14 +215,19 @@ class SimulationFormCubit extends Cubit<SimulationFormState> {
     }
   }
 
-  /// Grava o que está na tela **neste toque** (RN-M008-01). `false`: há
-  /// pendência, e nada é enviado.
-  bool save(SimulationStatus status) {
+  /// Grava o que estava na tela **no toque** (RN-M008-01). `false`: há
+  /// pendência, e nada é enviado. [at] é o estado do toque, quando houve uma
+  /// pergunta entre ele e o envio; só o nome vem de agora.
+  bool save(SimulationStatus status, {SimulationFormState? at}) {
     if (form.state.outcome == FormOutcome.saving) return true;
-    final values = state.values;
-    final read = readValues(values);
-    final snapshot = state.fieldErrors.isEmpty
-        ? toSnapshot(detailsOf(values, status), read.draft, state.calculation)
+    final seen = at ?? state;
+    final values = seen.values.copyWith(name: state.values.name);
+    final snapshot = seen.fieldErrors.isEmpty
+        ? toSnapshot(
+            detailsOf(values, status),
+            readValues(values).draft,
+            seen.calculation,
+          )
         : null;
     if (snapshot == null) return false;
     _snapshot = snapshot;

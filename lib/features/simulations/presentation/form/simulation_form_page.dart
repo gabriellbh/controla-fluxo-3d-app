@@ -11,6 +11,7 @@ import '../../../../shared/components/components.dart';
 import '../../../../shared/fields/decimal_field_controller.dart';
 import '../../../../shared/format/formats.dart';
 import '../../../../shared/forms/form_loader.dart';
+import '../../../../shared/forms/record_form_cubit.dart';
 import '../../../../shared/forms/record_form_scaffold.dart';
 import '../../domain/compare_channels.dart';
 import '../../domain/initial_draft.dart';
@@ -23,6 +24,7 @@ import '../simulations_area.dart';
 import 'field_ids.dart';
 import 'form_view.dart';
 import 'result_sheet.dart';
+import 'save_dialogs.dart';
 import 'sections.dart';
 import 'simulation_form_cubit.dart';
 import 'simulation_values.dart';
@@ -340,6 +342,64 @@ class SimulationFormViewState extends State<SimulationForm> {
     node?.requestFocus();
   }
 
+  SimulationStatus? _saving;
+
+  /// Pendência abre a lista; sem nome, o diálogo continua o salvamento.
+  Future<void> _save(SimulationStatus status) async {
+    final touched = cubit.state;
+    if (touched.calculation.quote == null || touched.fieldErrors.isNotEmpty) {
+      return showMissing();
+    }
+    if (touched.values.name.trim().isEmpty) {
+      final name = await askName(context);
+      if (name == null || !mounted) return;
+      cubit.change(cubit.state.values.copyWith(name: name), field: 'name');
+    }
+    setState(() => _saving = status);
+    if (!cubit.save(status, at: touched)) await showMissing();
+  }
+
+  Future<void> _chooseAndSave() async {
+    final status = await showStatusSheet(context);
+    if (status != null && mounted) await _save(status);
+  }
+
+  List<Widget> _actions(
+    BuildContext context,
+    RecordFormState<SimulationValues> form,
+  ) {
+    final saving = form.outcome == FormOutcome.saving;
+    if (isLargeText(context)) {
+      return [
+        CfButton(label: 'Salvar', loading: saving, onPressed: _chooseAndSave),
+      ];
+    }
+    CfButton button(
+      String label,
+      SimulationStatus status,
+      CfButtonVariant variant,
+    ) => CfButton(
+      label: label,
+      variant: variant,
+      loading: saving && _saving == status,
+      onPressed: () {
+        if (!saving) unawaited(_save(status));
+      },
+    );
+    return [
+      button(
+        'Salvar em análise',
+        SimulationStatus.underReview,
+        CfButtonVariant.secondary,
+      ),
+      button(
+        'Salvar aprovada',
+        SimulationStatus.approved,
+        CfButtonVariant.primary,
+      ),
+    ];
+  }
+
   FormView _view(SimulationFormState state) => FormView(
     cubit: cubit,
     state: state,
@@ -479,7 +539,7 @@ class SimulationFormViewState extends State<SimulationForm> {
                 context.pushReplacement(SimulationRoutes.simulation(id)),
             onDeleted: (context) => context.go(SimulationRoutes.list),
             onViewList: (context) => context.go(SimulationRoutes.list),
-            actions: (_, _) => const [],
+            actions: _actions,
             summary: (_, _, {required compact}) =>
                 BlocBuilder<SimulationFormCubit, SimulationFormState>(
                   bloc: cubit,
