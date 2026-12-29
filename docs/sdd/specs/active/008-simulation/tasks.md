@@ -9,10 +9,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 **Só começa** com a 006 concluída e a T006 da 007 (vetores) verde.
 
 ## T001 — Protótipo dos atalhos (PM8)
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RF-M008-06 (risco) · **Plano:** §5
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RF-M008-06 (risco) · **Plano:** §5
 - Teste de widget com um formulário de aba aberto e outro, de "Mais", por cima.
 - **Pronto quando:** o teste prova que o primeiro volta com o estado intacto, ou a alternativa do plano está adotada; PM8 fica registrada em `architecture.md`.
 - **Commit:** `test(app): verifica formulários empilhados entre abas [T001]`
+- **Resultado (29/12/2026):** `flutter test test/app/shell/stacked_forms_test.dart`, 1 verde. Cinco destinos da §5 abrem por cima e voltam com o texto digitado; o formulário é criado uma só vez. A alternativa do plano não foi necessária.
+- **Arquivos:** `test/app/shell/stacked_forms_test.dart`, `docs/sdd/project/architecture.md`.
 
 ## T002 — Domínio
 **Situação:** Pendente · **Depende de:** — · **Cobre:** RN-008-01 a RN-008-17, CA-M008-01, 04, 11, 12, 13 · **Plano:** §2

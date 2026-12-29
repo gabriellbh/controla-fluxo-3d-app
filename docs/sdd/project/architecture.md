@@ -66,7 +66,7 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | PM2 | **Resolvida (28/12/2026):** `UserAttributes.currentPassword` do `updateUser` serve; o servidor local recusa a troca sem a senha atual ou com ela errada. `test/contract/auth_contract_test.dart`. Em produção, depende de `require_current_password` ligado no projeto hospedado | 002 |
 | PM3 | Sessão segura após fechar e após reinstalar no iOS. **Adiada pelo usuário em 28/12/2026, não verificada**; inclui o CA-M002-07 | M015 (era da 002) |
 | PM7 | **Resolvida (28/12/2026):** `active:filament_rolls(count), archived:filament_rolls(count)`, com `is_archived` filtrado em cada apelido, devolve as duas contagens na consulta da lista. `test/contract/material_type_contract_test.dart` | 005 |
-| PM8 | Formulário de uma aba aberto por cima do formulário de outra volta ao primeiro com o estado intacto | 008 |
+| PM8 | **Resolvida (29/12/2026):** `context.push` de um formulário da aba "Mais", com o de Simulações no navegador raiz, volta ao primeiro com o estado intacto, sem rota alternativa. `test/app/shell/stacked_forms_test.dart` | 008 |
 | PM4 | **Resolvida (28/12/2026):** os 6.325 vetores do web passam, texto com texto. `test/features/pricing/vectors_test.dart` | 007 |
 | PM5 | Códigos de erro do Storage no cliente Dart | 010 |
 | PM9 | Foto HEIC de 12 MP em aparelho: leitura, orientação, memória, tempo e metadados; câmera sem declarar `CAMERA` no Android | 010 |
