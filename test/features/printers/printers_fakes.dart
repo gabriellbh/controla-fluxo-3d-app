@@ -179,6 +179,23 @@ class FakePrinters implements PrinterRepository {
   }
 
   @override
+  Future<PrinterSummary?> findDefault() async {
+    _read();
+    final id = printers.keys.where((id) => printers[id]!.isDefault).firstOrNull;
+    if (id == null) return null;
+    final p = printers[id]!;
+    return PrinterSummary(
+      id: id,
+      name: p.input.name,
+      purchasePrice: p.input.purchasePrice,
+      lifespanHours: p.input.lifespanHours,
+      defaultPower: p.input.defaultPower,
+      isDefault: true,
+      isArchived: p.archived,
+    );
+  }
+
+  @override
   Future<Printer> find(String id) async {
     _read();
     final p = _existing(id);
