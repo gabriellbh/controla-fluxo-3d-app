@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../components/components.dart';
 
 /// Filtros em folha (RF-M003-11). Devolve o escolhido em "Aplicar" ou
-/// [cleared] em "Limpar"; fechar a folha devolve `null` e nada muda.
+/// [cleared] em "Limpar"; fechar a folha devolve `null` e nada muda. Sem
+/// [canApply], aplicar está sempre disponível.
 Future<F?> showFilterSheet<F>(
   BuildContext context, {
   required F current,
@@ -15,14 +16,16 @@ Future<F?> showFilterSheet<F>(
   )
   builder,
   String applyLabel = 'Aplicar',
+  bool Function(F draft)? canApply,
 }) {
-  var draft = current;
+  final draft = ValueNotifier(current);
   return showCfSheet<F>(
     context,
     title: 'Filtros',
-    builder: (context) => StatefulBuilder(
-      builder: (context, setState) =>
-          builder(context, draft, (next) => setState(() => draft = next)),
+    builder: (context) => ValueListenableBuilder(
+      valueListenable: draft,
+      builder: (context, value, _) =>
+          builder(context, value, (next) => draft.value = next),
     ),
     footer: Builder(
       builder: (context) => CfFooterActions(
@@ -32,9 +35,15 @@ Future<F?> showFilterSheet<F>(
             variant: CfButtonVariant.secondary,
             onPressed: () => Navigator.of(context).pop(cleared),
           ),
-          CfButton(
-            label: applyLabel,
-            onPressed: () => Navigator.of(context).pop(draft),
+          ValueListenableBuilder(
+            valueListenable: draft,
+            builder: (context, value, _) => CfButton(
+              label: applyLabel,
+              onPressed: canApply?.call(value) ?? true
+                  // O valor no toque, não o da última construção.
+                  ? () => Navigator.of(context).pop(draft.value)
+                  : null,
+            ),
           ),
         ],
       ),

@@ -40,9 +40,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/{domain/{simulation,simulation_repository}.dart,data/{simulation_datasource,simulation_repository_impl}.dart,presentation/detail/simulation_detail_cubit.dart}`, `lib/features/{printers,channels}/{domain,data}`, `lib/core/{records,sao_paulo}.dart`, `test/contract/simulation_contract_test.dart`, `test/features/simulations/{simulation_filters_test,simulations_fakes}.dart`, fakes de impressoras e canais.
 
 ## T005 — Busca, filtros e ordem
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M009-01, 02 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M009-01, 02 · **Plano:** §6
 - **Pronto quando:** combinação, limpar, período inválido sem consulta, arquivados nas opções e falha das opções têm teste.
 - **Commit:** `feat(simulations): busca e filtra simulações [T005]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Lista com busca, filtros e ordem.
+- **Diferenças do design:** o botão da folha diz "Ver simulações", sem a contagem (não é requisito, e as outras listas fazem igual); o período usa dois campos ("Criadas de" e "Até"), como no web, para aceitar um só lado e mostrar o período invertido. A ordem usa a folha de escolha já existente.
+- **Arquivos:** `lib/features/simulations/presentation/{list/simulation_list_page,list/simulation_filter_sheet,simulation_status}.dart`, `lib/shared/lists/filter_sheet.dart` (`canApply`), `lib/app/theme/app_icons.dart`, `test/features/simulations/simulation_list_test.dart`.
 
 ## T006 — Edição
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M009-05, RN-M009-01, 02, 06, CA-M009-07, 10, 13, 15 · **Plano:** §5, §6

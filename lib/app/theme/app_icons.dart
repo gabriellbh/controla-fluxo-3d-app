@@ -21,6 +21,7 @@ abstract final class AppIcons {
   static const IconData actions = LucideIcons.ellipsisVertical;
   static const IconData remove = LucideIcons.minus;
   static const IconData search = LucideIcons.search;
+  static const IconData sort = LucideIcons.arrowUpDown;
   static const IconData filters = LucideIcons.slidersHorizontal;
   static const IconData chevronDown = LucideIcons.chevronDown;
   static const IconData chevronUp = LucideIcons.chevronUp;
