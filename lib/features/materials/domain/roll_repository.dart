@@ -6,6 +6,9 @@ import 'roll.dart';
 abstract interface class RollRepository {
   Future<PageResult<RollSummary>> list(ListQuery<RollFilters> query);
 
+  /// Os não arquivados, todos, mais recentes primeiro.
+  Future<List<RollOption>> listActive();
+
   /// `notFound` quando não existe.
   Future<Roll> find(String id);
 

@@ -79,6 +79,32 @@ class FakePrinters implements PrinterRepository {
     return id;
   }
 
+  @override
+  Future<List<PrinterOption>> listActive() async {
+    _read();
+    return [
+      for (final MapEntry(key: id, value: p) in printers.entries)
+        if (!p.archived)
+          PrinterOption(
+            id: id,
+            name: p.input.name,
+            isDefault: p.isDefault,
+            purchasePrice: p.input.purchasePrice,
+            lifespanHours: p.input.lifespanHours,
+            defaultPower: p.input.defaultPower,
+            maintenanceCostPerHour: p.input.maintenanceCostPerHour,
+            materialPowers: [
+              for (final power in p.input.materialPowers)
+                (
+                  materialTypeId: power.materialTypeId,
+                  materialName: materials.types[power.materialTypeId]!.name,
+                  power: power.power,
+                ),
+            ],
+          ),
+    ]..sort((a, b) => a.name.compareTo(b.name));
+  }
+
   void _read() {
     final code = failRead;
     if (code != null) throw AppError(code);

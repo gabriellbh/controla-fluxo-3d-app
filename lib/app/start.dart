@@ -41,6 +41,18 @@ Future<Widget> buildApp(AppEnv env) async {
           changes: getIt(),
           forms: getIt(),
         ),
+        simulations: (
+          simulations: getIt(),
+          printers: getIt(),
+          types: getIt(),
+          rolls: getIt(),
+          channels: getIt(),
+          settings: getIt(),
+          changes: getIt(),
+          forms: getIt(),
+          drafts: getIt(),
+          account: () => session.state.account?.id,
+        ),
         settings: (
           settings: getIt(),
           channels: getIt(),

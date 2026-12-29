@@ -159,12 +159,16 @@ class CfKeyValue extends StatelessWidget {
     this.strong = false,
     this.valueColor,
     this.showDivider = true,
+    this.badge,
     super.key,
   });
 
   final String label;
   final String? value;
   final String? valueSemantics;
+
+  /// Situação do valor, como "Ajustado".
+  final Widget? badge;
   final bool strong;
   final Color? valueColor;
   final bool showDivider;
@@ -182,9 +186,16 @@ class CfKeyValue extends StatelessWidget {
               )
             : null,
         child: CfPairWrap(
-          start: Text(
-            label,
-            style: style.copyWith(color: strong ? c.text : c.textSecondary),
+          start: Wrap(
+            spacing: AppSpacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                label,
+                style: style.copyWith(color: strong ? c.text : c.textSecondary),
+              ),
+              ?badge,
+            ],
           ),
           end: Text(
             value ?? '—',

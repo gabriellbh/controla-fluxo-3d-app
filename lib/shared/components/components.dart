@@ -4,6 +4,7 @@ export 'cf_cost_bars.dart';
 export 'cf_duration_field.dart';
 export 'cf_feedback.dart';
 export 'cf_field.dart';
+export 'cf_fraction.dart';
 export 'cf_list_row.dart';
 export 'cf_nav_bar.dart';
 export 'cf_overlays.dart';

@@ -21,6 +21,16 @@ RollSummary toRollSummary(Map<String, dynamic> row) => RollSummary(
   purchaseDate: row['purchase_date'] as String?,
 );
 
+RollOption toRollOption(Map<String, dynamic> row) => RollOption(
+  id: row['id'] as String,
+  materialTypeId: row['material_type_id'] as String,
+  materialName: (row['type'] as Map)['name'] as String,
+  cost: _cost(row),
+  brand: row['brand'] as String?,
+  color: row['color'] as String?,
+  purchaseDate: row['purchase_date'] as String?,
+);
+
 Roll toRoll(Map<String, dynamic> row) {
   final type = row['type'] as Map;
   return Roll(

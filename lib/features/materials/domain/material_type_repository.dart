@@ -20,6 +20,9 @@ abstract interface class MaterialTypeRepository {
   /// Todos, por nome, para as escolhas.
   Future<List<MaterialTypeOption>> options();
 
+  /// Todos, por nome, com o custo padrão.
+  Future<List<MaterialTypeSummary>> listWithCosts();
+
   /// `notFound` quando não existe.
   Future<MaterialType> find(String id);
 

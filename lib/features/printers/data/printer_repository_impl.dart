@@ -29,6 +29,12 @@ final class PrinterRepositoryImpl implements PrinterRepository {
       });
 
   @override
+  Future<List<PrinterOption>> listActive() => guardRead(
+    _signals,
+    () async => (await _source.listActive()).map(toPrinterOption).toList(),
+  );
+
+  @override
   Future<Printer> find(String id) => guardRead(_signals, () async {
     final row = await _source.find(id);
     if (row == null) throw const AppError(AppErrorCode.notFound);

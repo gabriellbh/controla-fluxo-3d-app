@@ -63,4 +63,45 @@ void main() {
       expect(isMaxPowerValid(d(max), averages.map(d)), valid);
     });
   }
+
+  group('suggestPower (RN-004-02 e 03)', () {
+    String? suggest(List<({String materialTypeId, Decimal weight})> used) =>
+        suggestPower(
+          defaultPower: Decimal('90'),
+          materialPowers: [
+            (materialTypeId: 'pla', materialName: 'PLA', power: Decimal('80')),
+            (
+              materialTypeId: 'petg',
+              materialName: 'PETG',
+              power: Decimal('75'),
+            ),
+          ],
+          materials: used,
+        )?.value;
+    ({String materialTypeId, Decimal weight}) use(String id, String weight) =>
+        (materialTypeId: id, weight: Decimal(weight));
+
+    test('RN-004-02: PETG sugere a potência dele', () {
+      expect(suggest([use('petg', '50')]), '75');
+    });
+
+    test('RN-004-02: tipo sem potência, ou sem material, usa a padrão', () {
+      expect(suggest([use('abs', '50')]), '90');
+      expect(suggest([]), '90');
+    });
+
+    test('RN-004-03: soma os pesos de vários rolos do mesmo tipo', () {
+      expect(
+        suggest([use('pla', '60'), use('petg', '40'), use('petg', '40')]),
+        '75',
+      );
+    });
+
+    test('RN-004-03: a soma é exata, e no empate vale a maior', () {
+      expect(
+        suggest([use('pla', '0.3'), use('petg', '0.1'), use('petg', '0.2')]),
+        '80',
+      );
+    });
+  });
 }

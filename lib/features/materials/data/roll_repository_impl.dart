@@ -26,6 +26,12 @@ final class RollRepositoryImpl implements RollRepository {
       });
 
   @override
+  Future<List<RollOption>> listActive() => guardRead(
+    _signals,
+    () async => (await _source.listActive()).map(toRollOption).toList(),
+  );
+
+  @override
   Future<Roll> find(String id) => guardRead(_signals, () async {
     final row = await _source.find(id);
     if (row == null) throw const AppError(AppErrorCode.notFound);

@@ -43,6 +43,17 @@ class MaterialTypeDatasource {
     );
   }
 
+  Future<List<Map<String, dynamic>>> listWithCosts() => fetchAll(
+    (from, to) => _client
+        .from(_table)
+        .select(_summary)
+        .order('name', ascending: true)
+        .order('id', ascending: true)
+        .range(from, to)
+        .count(CountOption.exact),
+    (row) => row['id'] as String,
+  );
+
   Future<PostgrestList> options() => _client
       .from(_table)
       .select('id, name')

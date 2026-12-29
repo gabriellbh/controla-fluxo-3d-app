@@ -5,6 +5,7 @@ import '../core/open_forms.dart';
 import '../features/materials/presentation/materials_area.dart';
 import '../features/printers/presentation/printers_area.dart';
 import '../features/settings/presentation/settings_area.dart';
+import '../features/simulations/presentation/simulations_area.dart';
 import 'area_routes.dart';
 import 'dev_tools.dart';
 import 'gallery/component_gallery_page.dart';
@@ -46,7 +47,9 @@ List<AppArea> appAreas(
   required PrintersDeps printers,
   required MaterialsDeps materials,
   required SettingsDeps settings,
+  required SimulationsDeps simulations,
 }) => [
+  simulationsArea(simulations),
   printersArea(printers),
   materialsArea(materials),
   settingsArea(settings),

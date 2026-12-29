@@ -48,6 +48,18 @@ class ChannelDatasource {
     );
   }
 
+  Future<List<Map<String, dynamic>>> listActive() => fetchAll(
+    (from, to) => _client
+        .from(_table)
+        .select(_summary)
+        .eq('is_archived', false)
+        .order('name', ascending: true)
+        .order('id', ascending: true)
+        .range(from, to)
+        .count(CountOption.exact),
+    (row) => row['id'] as String,
+  );
+
   Future<Map<String, dynamic>?> find(String id) =>
       _client.from(_table).select(_detail).eq('id', id).maybeSingle();
 
