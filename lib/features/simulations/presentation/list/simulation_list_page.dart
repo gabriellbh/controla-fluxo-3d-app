@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
@@ -56,7 +57,7 @@ class _SimulationListPageState extends State<SimulationListPage> {
         ),
         end: simulationStatus(item.status),
       ),
-      onTap: null,
+      onTap: () => context.push(SimulationRoutes.simulation(item.id)),
     );
   }
 

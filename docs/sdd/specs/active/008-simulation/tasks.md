@@ -45,10 +45,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{simulations_area,simulation_status}.dart`, `list/`, `app/{areas,start,injection}.dart`, `injection.config.dart`, `test/features/simulations/{simulation_list_test,simulations_app,simulations_fakes}.dart`.
 
 ## T006 — Detalhe e aprovação
-**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M008-13, RF-M008-17, RN-M008-02 · **Plano:** §7
+**Situação:** Concluída · **Depende de:** T005 · **Cobre:** RF-M008-13, RF-M008-17, RN-M008-02 · **Plano:** §7
 - Cria os blocos de `result/`, usados também na T009.
 - **Pronto quando:** ajustes, composição, autoria e margem não aplicável têm teste, e aprovar trata conflito e excluída.
 - **Commit:** `feat(simulations): cria detalhe e aprovação [T006]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 989 testes. "Nova simulação" no detalhe (RF-M008-13) entra com o formulário, na T012. `CfKeyValue` ganhou `badge` e há `cfFraction` em `shared/components`, porque `double` só pode aparecer ali.
+- **Arquivos:** `lib/features/simulations/presentation/{result,detail}/`, `simulations_area.dart`, `list/`, `shared/components/{cf_list_row,cf_fraction,components}.dart`, `test/features/simulations/simulation_detail_test.dart`.
 
 ## T007 — Estado do formulário
 **Situação:** Pendente · **Depende de:** T003, T004 · **Cobre:** RN-M008-01, RN-M008-04, CA-M008-06, CA-M008-14 · **Plano:** §4
