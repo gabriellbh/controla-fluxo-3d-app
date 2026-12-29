@@ -30,6 +30,13 @@ final class MaterialTypeRepositoryImpl implements MaterialTypeRepository {
       });
 
   @override
+  Future<List<MaterialTypeSummary>> listWithCosts() => guardRead(
+    _signals,
+    () async =>
+        (await _source.listWithCosts()).map(toMaterialTypeSummary).toList(),
+  );
+
+  @override
   Future<List<MaterialTypeOption>> options() => guardRead(
     _signals,
     () async => [

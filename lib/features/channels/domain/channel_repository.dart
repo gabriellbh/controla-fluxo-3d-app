@@ -6,6 +6,9 @@ import 'channel.dart';
 abstract interface class ChannelRepository {
   Future<PageResult<ChannelSummary>> list(ListQuery<ChannelFilters> query);
 
+  /// Os não arquivados, todos, por nome.
+  Future<List<ChannelSummary>> listActive();
+
   /// `notFound` quando não existe.
   Future<Channel> find(String id);
 

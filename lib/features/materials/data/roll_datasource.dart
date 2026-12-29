@@ -16,6 +16,9 @@ const _detail =
     '$_columns, notes, $recordColumns, '
     'type:material_types(id, name, version, default_cost_per_kg::text)';
 
+const _option =
+    '$_columns, material_type_id, created_at, type:material_types(name)';
+
 const _order = {
   RollSort.newest: ('created_at', false),
   RollSort.costAsc: ('cost_per_gram', true),
@@ -64,6 +67,18 @@ class RollDatasource {
       size: query.size,
     );
   }
+
+  Future<List<Map<String, dynamic>>> listActive() => fetchAll(
+    (from, to) => _client
+        .from(_table)
+        .select(_option)
+        .eq('is_archived', false)
+        .order('created_at', ascending: false)
+        .order('id', ascending: true)
+        .range(from, to)
+        .count(CountOption.exact),
+    (row) => row['id'] as String,
+  );
 
   Future<Map<String, dynamic>?> find(String id) =>
       _client.from(_table).select('id, $_detail').eq('id', id).maybeSingle();

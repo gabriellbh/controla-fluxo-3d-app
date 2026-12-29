@@ -29,6 +29,12 @@ final class ChannelRepositoryImpl implements ChannelRepository {
       });
 
   @override
+  Future<List<ChannelSummary>> listActive() => guardRead(
+    _signals,
+    () async => (await _source.listActive()).map(toChannelSummary).toList(),
+  );
+
+  @override
   Future<Channel> find(String id) => guardRead(_signals, () async {
     final row = await _source.find(id);
     if (row == null) throw const AppError(AppErrorCode.notFound);

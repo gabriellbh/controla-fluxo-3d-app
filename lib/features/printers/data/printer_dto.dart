@@ -6,6 +6,26 @@ import '../domain/printer.dart';
 Decimal? _decimal(Object? text) =>
     text == null ? null : Decimal(text as String);
 
+List<MaterialPower> _powers(Map<String, dynamic> row) => [
+  for (final power in (row['powers'] as List).cast<Map<String, dynamic>>())
+    (
+      materialTypeId: power['material_type_id'] as String,
+      materialName: (power['material'] as Map)['name'] as String,
+      power: Decimal(power['power_w'] as String),
+    ),
+];
+
+PrinterOption toPrinterOption(Map<String, dynamic> row) => PrinterOption(
+  id: row['id'] as String,
+  name: row['name'] as String,
+  isDefault: row['is_default'] as bool,
+  purchasePrice: _decimal(row['purchase_price']),
+  lifespanHours: row['lifespan_hours'] as int?,
+  defaultPower: _decimal(row['default_power_w']),
+  maintenanceCostPerHour: _decimal(row['maintenance_cost_per_hour']),
+  materialPowers: _powers(row),
+);
+
 PrinterSummary toPrinterSummary(Map<String, dynamic> row) => PrinterSummary(
   id: row['id'] as String,
   name: row['name'] as String,
@@ -30,14 +50,7 @@ Printer toPrinter(Map<String, dynamic> row) => Printer(
   standbyPower: _decimal(row['standby_power_w']),
   maintenanceCostPerHour: _decimal(row['maintenance_cost_per_hour']),
   notes: row['notes'] as String?,
-  materialPowers: [
-    for (final power in (row['powers'] as List).cast<Map<String, dynamic>>())
-      (
-        materialTypeId: power['material_type_id'] as String,
-        materialName: (power['material'] as Map)['name'] as String,
-        power: Decimal(power['power_w'] as String),
-      ),
-  ],
+  materialPowers: _powers(row),
   isDefault: row['is_default'] as bool,
   isArchived: row['is_archived'] as bool,
   hasEstimatedPower: row['has_estimated_power'] as bool,

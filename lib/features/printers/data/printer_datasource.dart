@@ -16,6 +16,12 @@ const _detail =
     'powers:printer_material_powers(material_type_id, power_w::text, '
     'material:material_types(name))';
 
+const _option =
+    'id, name, is_default, purchase_price::text, lifespan_hours, '
+    'default_power_w::text, maintenance_cost_per_hour::text, '
+    'powers:printer_material_powers(material_type_id, power_w::text, '
+    'material:material_types(name))';
+
 const _order = {
   PrinterSort.nameAsc: ('name', true),
   PrinterSort.nameDesc: ('name', false),
@@ -69,6 +75,18 @@ class PrinterDatasource {
       size: query.size,
     );
   }
+
+  Future<List<Map<String, dynamic>>> listActive() => fetchAll(
+    (from, to) => _client
+        .from(_table)
+        .select(_option)
+        .eq('is_archived', false)
+        .order('name', ascending: true)
+        .order('id', ascending: true)
+        .range(from, to)
+        .count(CountOption.exact),
+    (row) => row['id'] as String,
+  );
 
   Future<Map<String, dynamic>?> find(String id) =>
       _client.from(_table).select(_detail).eq('id', id).maybeSingle();

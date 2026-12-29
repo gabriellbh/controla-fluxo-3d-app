@@ -24,9 +24,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/domain/{simulation,simulate,compare_channels,snapshot,initial_draft}.dart`, `printers/domain/{printer,printer_rules}.dart`, `materials/domain/roll.dart`, `test/features/simulations/`, `test/features/printers/printer_rules_test.dart`.
 
 ## T003 — Consultas para escolha
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** RF-M008-03 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** RF-M008-03 · **Plano:** §3
 - **Pronto quando:** o contrato prova que arquivados não vêm, que decimais chegam exatos e que a leitura em blocos não perde nem repete itens; e `rollLabel` é igual ao do web.
 - **Commit:** `feat(simulations): lê cadastros para a simulação [T003]`
+- **Resultado (29/12/2026):** `flutter test test/contract/simulation_sources_contract_test.dart` (Supabase local), 5 verdes, com 1.100 rolos para passar do limite do PostgREST; `tool/check.sh` verde. `rollLabel` já era igual ao do web e tem os quatro casos dele em `roll_rules_test.dart`. `LoadSources` fica na T007.
+- **Arquivos:** `domain/*_repository.dart` e `data/` de `printers`, `materials` e `channels`; os três fakes de teste; o contrato novo.
 
 ## T004 — Dados das simulações
 **Situação:** Pendente · **Depende de:** T002 · **Cobre:** CA-M008-02 (parte), RN-M008-07 · **Plano:** §3

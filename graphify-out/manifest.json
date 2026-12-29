@@ -2844,9 +2844,9 @@
     "semantic_hash": ""
   },
   "lib/features/materials/domain/material_type_repository.dart": {
-    "mtime": 1798484964.4070127,
-    "seen": 1798523428.6230028,
-    "ast_hash": "f839c36fc0d23a014e6cfe67cb3d23e0",
+    "mtime": 1798523768.7382493,
+    "seen": 1798523865.130612,
+    "ast_hash": "2505fd04dc4d89b020f46f208e3afc17",
     "semantic_hash": ""
   },
   "lib/features/materials/domain/roll.dart": {
@@ -2856,9 +2856,9 @@
     "semantic_hash": ""
   },
   "lib/features/materials/domain/roll_repository.dart": {
-    "mtime": 1798484964.4071622,
-    "seen": 1798523428.623005,
-    "ast_hash": "56332b836ffb61d6458841ce6f2f78d1",
+    "mtime": 1798523768.7385502,
+    "seen": 1798523865.130615,
+    "ast_hash": "0f37a81eb43a198a61d46b0f1bd9a6c0",
     "semantic_hash": ""
   },
   "lib/features/materials/domain/roll_rules.dart": {
@@ -2892,9 +2892,9 @@
     "semantic_hash": ""
   },
   "lib/features/materials/data/material_type_datasource.dart": {
-    "mtime": 1798484964.4064322,
-    "seen": 1798523428.622995,
-    "ast_hash": "36dcabb68b2ce1a1271a2b9ef04f75fd",
+    "mtime": 1798523768.7400248,
+    "seen": 1798523865.130604,
+    "ast_hash": "8b9f79203831deb09db5ce839b3c2922",
     "semantic_hash": ""
   },
   "lib/features/materials/data/material_type_dto.dart": {
@@ -2904,9 +2904,9 @@
     "semantic_hash": ""
   },
   "lib/features/materials/data/material_type_repository_impl.dart": {
-    "mtime": 1798484964.406605,
-    "seen": 1798523428.622998,
-    "ast_hash": "cd79e3a4ae31e4028559b1231cc734e5",
+    "mtime": 1798523768.7403336,
+    "seen": 1798523865.1306062,
+    "ast_hash": "c88d36aaa534034b3fa0832ad3caccdc",
     "semantic_hash": ""
   },
   "lib/infrastructure/supabase/record_access.dart": {
@@ -2934,21 +2934,21 @@
     "semantic_hash": ""
   },
   "lib/features/materials/data/roll_datasource.dart": {
-    "mtime": 1798484964.4066687,
-    "seen": 1798523428.622999,
-    "ast_hash": "9c78d7ea1427a0d3a27779fa38c873e5",
+    "mtime": 1798523768.7406063,
+    "seen": 1798523865.1306071,
+    "ast_hash": "3a824855e48ca72a3424068b8881f444",
     "semantic_hash": ""
   },
   "lib/features/materials/data/roll_dto.dart": {
-    "mtime": 1798484964.4067435,
-    "seen": 1798523428.6230001,
-    "ast_hash": "7ad0f1645349d46185b6bcac2bf00c34",
+    "mtime": 1798523768.7408788,
+    "seen": 1798523865.130608,
+    "ast_hash": "db0a17da6988537a2a089c6c943bbbf5",
     "semantic_hash": ""
   },
   "lib/features/materials/data/roll_repository_impl.dart": {
-    "mtime": 1798484964.4068196,
-    "seen": 1798523428.623001,
-    "ast_hash": "bfc20d98c53179944dd6a6afa217ee4c",
+    "mtime": 1798523768.7410266,
+    "seen": 1798523865.1306088,
+    "ast_hash": "631fad7d08f17f845daed2928e6b60f7",
     "semantic_hash": ""
   },
   "test/contract/roll_contract_test.dart": {
@@ -3018,9 +3018,9 @@
     "semantic_hash": ""
   },
   "test/features/materials/materials_fakes.dart": {
-    "mtime": 1798484964.4137032,
-    "seen": 1798523428.623172,
-    "ast_hash": "950706b33aa0df65ec1d72c8974223de",
+    "mtime": 1798523769.4531982,
+    "seen": 1798523865.13082,
+    "ast_hash": "72be75c1614ad00bbae2fae5a9be3551",
     "semantic_hash": ""
   },
   "lib/features/materials/presentation/rolls/roll_filter_sheet.dart": {
@@ -3120,9 +3120,9 @@
     "semantic_hash": ""
   },
   "lib/features/printers/domain/printer_repository.dart": {
-    "mtime": 1798490975.920243,
-    "seen": 1798523428.623035,
-    "ast_hash": "897262624edd327582c4d94ac3ab224f",
+    "mtime": 1798523768.7378926,
+    "seen": 1798523865.1306539,
+    "ast_hash": "729423cab7f8d545417959267627677b",
     "semantic_hash": ""
   },
   "lib/features/printers/domain/printer_rules.dart": {
@@ -3138,21 +3138,21 @@
     "semantic_hash": ""
   },
   "lib/features/printers/data/printer_datasource.dart": {
-    "mtime": 1798490975.9199998,
-    "seen": 1798523428.62303,
-    "ast_hash": "2cb87dd322b020b438d2cabffd076b5b",
+    "mtime": 1798523768.7391717,
+    "seen": 1798523865.130649,
+    "ast_hash": "5e8f28b1c4849d18886a3717559d680a",
     "semantic_hash": ""
   },
   "lib/features/printers/data/printer_dto.dart": {
-    "mtime": 1798484964.4097476,
-    "seen": 1798523428.623032,
-    "ast_hash": "8d83db1666355e02685c7173efb7fcca",
+    "mtime": 1798523768.7395492,
+    "seen": 1798523865.13065,
+    "ast_hash": "dd5ace9c07d0802075ae0d71686bb15d",
     "semantic_hash": ""
   },
   "lib/features/printers/data/printer_repository_impl.dart": {
-    "mtime": 1798490975.9201198,
-    "seen": 1798523428.623033,
-    "ast_hash": "8dafd5e4919d5b92f5b85a7f7ff19cef",
+    "mtime": 1798523768.7397368,
+    "seen": 1798523865.130651,
+    "ast_hash": "a2468767970ca013c15b307cb95e814a",
     "semantic_hash": ""
   },
   "test/contract/printer_contract_test.dart": {
@@ -3216,9 +3216,9 @@
     "semantic_hash": ""
   },
   "test/features/printers/printers_fakes.dart": {
-    "mtime": 1798490975.9279213,
-    "seen": 1798523428.623196,
-    "ast_hash": "d22d958d01e90b7160c1aecce5e2ae89",
+    "mtime": 1798523768.7422235,
+    "seen": 1798523865.130848,
+    "ast_hash": "b0463a7bf66f42fc1d03e5cedf2577b7",
     "semantic_hash": ""
   },
   "lib/features/printers/presentation/detail/printer_detail_page.dart": {
@@ -3282,9 +3282,9 @@
     "semantic_hash": ""
   },
   "lib/features/channels/domain/channel_repository.dart": {
-    "mtime": 1798490975.9177704,
-    "seen": 1798523428.622976,
-    "ast_hash": "0c9b8a451d6f1ceb2d1f26681802166b",
+    "mtime": 1798523768.7388873,
+    "seen": 1798523865.130583,
+    "ast_hash": "eeb4f7087ad27b396654821cdd290a18",
     "semantic_hash": ""
   },
   "lib/features/channels/domain/channel_rules.dart": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/008-simulation/tasks.md": {
-    "mtime": 1798523712.8435817,
-    "seen": 1798523716.654447,
-    "ast_hash": "ee8923090c2ed96ad3a383dffed631d2",
+    "mtime": 1798523861.5894225,
+    "seen": 1798523865.130933,
+    "ast_hash": "cc501c6fa9691063c4ab64d84b3e179d",
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/009-simulation-history/plan.md": {
@@ -3396,9 +3396,9 @@
     "semantic_hash": ""
   },
   "lib/features/channels/data/channel_datasource.dart": {
-    "mtime": 1798490975.917018,
-    "seen": 1798523428.622972,
-    "ast_hash": "31194e2f7a2a2728e9495d6069cf2758",
+    "mtime": 1798523768.7413573,
+    "seen": 1798523865.130576,
+    "ast_hash": "f2790d8f206ac8a313b6b8cb6766611c",
     "semantic_hash": ""
   },
   "lib/features/channels/data/channel_dto.dart": {
@@ -3408,9 +3408,9 @@
     "semantic_hash": ""
   },
   "lib/features/channels/data/channel_repository_impl.dart": {
-    "mtime": 1798490975.9174912,
-    "seen": 1798523428.622974,
-    "ast_hash": "7632d454ec36636f9618983ae22ada22",
+    "mtime": 1798523768.741557,
+    "seen": 1798523865.13058,
+    "ast_hash": "f8f76a415cf35e9c2517e19ce052b1b5",
     "semantic_hash": ""
   },
   "test/contract/channel_contract_test.dart": {
@@ -3462,9 +3462,9 @@
     "semantic_hash": ""
   },
   "test/features/channels/channels_fakes.dart": {
-    "mtime": 1798490975.9272273,
-    "seen": 1798523428.623163,
-    "ast_hash": "859d562aaddfa4fbe0c35774d45400a8",
+    "mtime": 1798523768.7418919,
+    "seen": 1798523865.13081,
+    "ast_hash": "7f6babbe5e574935444b025b4d7d8b73",
     "semantic_hash": ""
   },
   "lib/features/channels/presentation/form/channel_form_page.dart": {
@@ -3867,6 +3867,12 @@
     "mtime": 1798523590.509818,
     "seen": 1798523716.654376,
     "ast_hash": "344d326152d41db8ac87cb52b962b5c2",
+    "semantic_hash": ""
+  },
+  "test/contract/simulation_sources_contract_test.dart": {
+    "mtime": 1798523787.050915,
+    "seen": 1798523865.130784,
+    "ast_hash": "fa540147f10172d25818184da5130fac",
     "semantic_hash": ""
   }
 }

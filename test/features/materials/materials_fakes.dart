@@ -139,6 +139,20 @@ class _Types implements MaterialTypeRepository {
   }
 
   @override
+  Future<List<MaterialTypeSummary>> listWithCosts() async {
+    db._read();
+    return [
+      for (final id in _sorted())
+        MaterialTypeSummary(
+          id: id,
+          name: db.types[id]!.name,
+          defaultCostPerKg: db.types[id]!.cost,
+          defaultCostUpdatedAt: db.types[id]!.costAt,
+        ),
+    ];
+  }
+
+  @override
   Future<List<MaterialTypeOption>> options() async {
     db._read();
     return [for (final id in _sorted()) (id: id, name: db.types[id]!.name)];
@@ -224,6 +238,25 @@ class _Rolls implements RollRepository {
     purchasePrice: i.purchasePrice,
     shippingCost: i.shippingCost,
   );
+
+  @override
+  Future<List<RollOption>> listActive() async {
+    db._read();
+    final ids = db.rolls.keys.where((id) => !db.rolls[id]!.archived).toList()
+      ..sort((a, b) => db.rolls[b]!.order.compareTo(db.rolls[a]!.order));
+    return [
+      for (final id in ids)
+        RollOption(
+          id: id,
+          materialTypeId: db.rolls[id]!.input.materialTypeId,
+          materialName: db.types[db.rolls[id]!.input.materialTypeId]!.name,
+          cost: _cost(db.rolls[id]!.input),
+          brand: db.rolls[id]!.input.brand,
+          color: db.rolls[id]!.input.color,
+          purchaseDate: db.rolls[id]!.input.purchaseDate,
+        ),
+    ];
+  }
 
   @override
   Future<PageResult<RollSummary>> list(ListQuery<RollFilters> query) async {
