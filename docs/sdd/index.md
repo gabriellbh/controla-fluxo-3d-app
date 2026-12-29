@@ -6,7 +6,7 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 
 | ID | Nome | Status | Localização | Arquivada em | Observação |
 | --- | --- | --- | --- | --- | --- |
-| 010 | Catálogo de produtos | `blocked` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. T002–T010 feitas em 29/12/2026; T001 (protótipo da foto, aparelho real) bloqueada, e com ela a T011 e a T012. Branch `feat/010-products` sobre a da 009 |
+| 010 | Catálogo de produtos | `in_validation` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. T002–T011 feitas em 29/12/2026; falta a validação em Android físico (T012, com a PM9 da T001). iOS não será conferido em aparelho, por decisão do usuário. Branch `feat/010-products` |
 
 As próximas, M011 a M015, estão descritas em [`docs/prompts/`](../prompts/README.md#lista-e-ordem) e ainda não foram planejadas.
 

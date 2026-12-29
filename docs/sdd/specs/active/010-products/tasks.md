@@ -15,7 +15,9 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - Tela descartável, em aparelho real nos dois sistemas. Precisa do usuário para fotografar em HEIC.
 - **Pronto quando:** tempo, memória, orientação, metadados e permissão estão registrados por aparelho; os pacotes estão fixados; e PM9 está resolvida em `architecture.md`.
 - **Commit:** `build(products): define pacotes de foto [T001]`
-- **Bloqueio (29/12/2026):** não há aparelho conectado, e a tarefa precisa de uma foto em HEIC tirada pelo usuário. Os pacotes não foram adicionados. PM9 continua aberta.
+- **Bloqueio (29/12/2026):** não há aparelho conectado, e a tarefa precisa de uma foto em HEIC tirada pelo usuário. PM9 continua aberta.
+- **Desvio (29/12/2026):** o usuário pediu para finalizar a implementação, e os pacotes de §8.1 (`image_picker` 1.2.4 e `image` 4.15.1) foram fixados na T011, sem o protótipo.
+- **Decisão do usuário (29/12/2026):** testar em aparelho somente no Android. A conferência no iOS fica **não verificada**.
 
 ## T002 — Domínio
 **Situação:** Concluída · **Depende de:** — · **Cobre:** RN-010-06 a 16, RN-M010-01, CA-M010-08, 10 · **Plano:** §2
@@ -89,13 +91,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/{domain/photo,domain/photo_cache,data/photo_repository_impl,presentation/photo/product_thumbnail}.dart`, `lib/app/{photo_cleanup,start,injection,injection.config}.dart`, `lib/infrastructure/supabase/supabase_errors.dart`, `test/features/products/{photo_test,products_app,products_fakes}.dart`, `test/contract/photo_contract_test.dart`.
 
 ## T011 — Foto no cadastro
-**Situação:** Bloqueada · **Depende de:** T001, T006, T010 · **Cobre:** RF-M010-08, 09, RN-M010-02, 03, 05, 06, CA-M010-03, 06, 12, 15 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T001, T006, T010 · **Cobre:** RF-M010-08, 09, RN-M010-02, 03, 05, 06, CA-M010-03, 06, 12, 15 · **Plano:** §4
 - **Pronto quando:** cada linha da tabela de falhas tem teste, o JPG não tem metadados, o arquivo temporário é apagado, a cópia envia arquivo próprio e o recorte funciona sem gesto.
 - **Commit:** `feat(products): adiciona foto ao produto [T011]`
-- **Bloqueio (29/12/2026):** depende da T001, que fixa os pacotes (PM9). Nada foi implementado. Consequências hoje: não há como escolher ou trocar a foto no aplicativo; a edição mantém a foto existente; **a cópia sai sem foto**.
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.325 testes; contrato no Supabase local, 74 verdes, com o envio das duas imagens. `flutter build apk --debug` compilou. Cada falha de envio e gravação, o JPG sem metadados (com orientação e localização na origem), o temporário apagado, a cópia com arquivo próprio, o recorte por botões, a câmera negada e 360 px com fonte em 200% têm teste. **Sem conferência em aparelho.**
+- **Diferenças:** "Recortar" é um botão ao lado de "Trocar foto", que o design não desenha; a moldura vazia não é tracejada. A regra de arquitetura passou a aceitar `double` e a cor do fundo do JPG em `infrastructure/images/`, e `double` em `presentation/photo/`. O detalhe ganhou "Tentar novamente" quando a foto não carrega, que faltava na T010.
+- **Arquivos:** `lib/features/products/{domain/{photo,save_product},data/photo_repository_impl,presentation/{photo/{photo_field,crop_page,product_thumbnail},form/{product_form_page,product_values},products_area}}.dart`, `lib/infrastructure/images/*`, `lib/app/{injection,injection.config,start}.dart`, `lib/app/theme/app_icons.dart`, `lib/core/errors/app_error.dart`, `lib/shared/forms/record_form_scaffold.dart`, `ios/Runner/{Info,Info-dev}.plist`, `pubspec.{yaml,lock}`, testes.
 
 ## T012 — Validação
-**Situação:** Bloqueada · **Depende de:** T001 a T011 · **Cobre:** todos os critérios
+**Situação:** Em andamento · **Depende de:** T001 a T011 · **Cobre:** todos os critérios
 - `tool/check.sh`, `flutter test --tags contract` no Supabase **local** e `graphify update .`.
 - Em aparelho, com o web no mesmo banco: CA-M010-01, 02, 03, 06, 07, 13, 14, 15 e 16.
 - **Pronto quando:** cada critério tem evidência com data e aparelho ou está como **não verificado**, e o índice está em `in_validation`.
@@ -103,26 +107,26 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 
 ### Validação parcial de 29/12/2026
 
-Nenhum aparelho conectado (`flutter devices` sem Android nem iOS). `tool/check.sh` verde (formatação, análise sem problemas, 1.298 testes); `flutter test --tags contract` no Supabase **local**, 73 verdes; `graphify update .` feito.
+Nenhum aparelho conectado. `tool/check.sh` verde (formatação, análise sem problemas, 1.325 testes); `flutter test --tags contract` no Supabase **local**, 74 verdes; APK de depuração compilado; `graphify update .` feito. O usuário decidiu testar somente em Android físico; a sonda no simulador iOS foi cancelada a pedido dele, sem resultado.
 
 | Critério | Situação | Evidência (29/12/2026, sem aparelho) |
 | --- | --- | --- |
 | CA-M010-01 | Parcial | contrato e testes de domínio, DTO e tela: o custo da simulação é copiado. Comparação lado a lado com o web **não feita** |
-| CA-M010-02 | **Não verificado** | bloqueado (T001, T011) |
-| CA-M010-03 | **Não verificado** | bloqueado (T011) |
+| CA-M010-02 | **Não verificado** | orientação e ausência de metadados por `ui_photo_codec_test`, com JPG; HEIC em aparelho e a foto no web não |
+| CA-M010-03 | Verificado por teste | `save_product_test`, `product_photo_form_test`; queda de rede real não |
 | CA-M010-04 | Verificado por teste | `product_contract_test`, `product_form_test` |
 | CA-M010-05 | Verificado por teste | `recalculate_test`, `product_cost_test` |
-| CA-M010-06 | **Não verificado** | bloqueado (T011) |
+| CA-M010-06 | Parcial | `product_photo_form_test`, com a câmera negada simulada |
 | CA-M010-07 | **Não verificado** | precisa de aparelho e das 200 fotos |
 | CA-M010-08 | Verificado por teste | `recalculate_test`, com os valores do web |
 | CA-M010-09 | Verificado por teste | `product_from_simulation_test` |
 | CA-M010-10 | Verificado por teste | `product_form_test` |
 | CA-M010-11 | Verificado por teste | `product_contract_test`, `product_cost_test` |
-| CA-M010-12 | **Não verificado** | a cópia ainda não envia foto própria (T011) |
+| CA-M010-12 | Verificado por teste | `save_product_test`, `product_photo_form_test` |
 | CA-M010-13 | Parcial | `product_contract_test`, `product_detail_test`; venda feita no web não conferida no aparelho |
 | CA-M010-14 | Parcial | versão antiga gera conflito (contrato e tela); os dois sistemas lado a lado não |
-| CA-M010-15 | Parcial | `photo_test`: a memória é limpa ao sair. Arquivo temporário do seletor é da T011; armazenamento do aparelho não conferido |
-| CA-M010-16 | **Não verificado** | bloqueado (T011); sem VoiceOver ou TalkBack |
+| CA-M010-15 | Parcial | `photo_test` (memória) e `device_photo_source_test` (temporário); armazenamento do aparelho não conferido |
+| CA-M010-16 | Parcial | 360 px com fonte em 200% por teste; sem TalkBack |
 
 ## Cobertura
 
