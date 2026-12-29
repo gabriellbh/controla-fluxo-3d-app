@@ -1,6 +1,7 @@
 import 'package:controla_fluxo_3d/app/origin_slots.dart';
 import 'package:controla_fluxo_3d/core/decimal.dart';
 import 'package:controla_fluxo_3d/features/channels/domain/channel.dart';
+import 'package:controla_fluxo_3d/features/products/domain/photo_cache.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product_from.dart';
 import 'package:controla_fluxo_3d/features/products/presentation/products_area.dart';
@@ -79,9 +80,13 @@ class ProductWorld extends SimulationWorld {
 
   Future<void> archivePrinter() => printers.archive((id: _printer, version: 1));
 
+  final photos = FakePhotos();
+  late final photoCache = PhotoCache(photos);
+
   ProductsDeps get productDeps => (
     products: products,
     categories: categories,
+    photos: photoCache,
     printers: printers,
     types: materials.typeRepository,
     rolls: materials.rollRepository,

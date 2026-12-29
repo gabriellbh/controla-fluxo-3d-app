@@ -30,9 +30,12 @@ import '../features/printers/data/printer_datasource.dart';
 import '../features/printers/data/printer_repository_impl.dart';
 import '../features/printers/domain/printer_repository.dart';
 import '../features/products/data/category_repository_impl.dart';
+import '../features/products/data/photo_repository_impl.dart';
 import '../features/products/data/product_datasource.dart';
 import '../features/products/data/product_repository_impl.dart';
 import '../features/products/domain/category_repository.dart';
+import '../features/products/domain/photo.dart';
+import '../features/products/domain/photo_cache.dart';
 import '../features/products/domain/product_repository.dart';
 import '../features/settings/data/settings_datasource.dart';
 import '../features/settings/data/settings_repository_impl.dart';
@@ -195,6 +198,13 @@ abstract class AppModule {
     RecordChanges changes,
     SessionSignals signals,
   ) => ProductRepositoryImpl(ProductDatasource(client), changes, signals);
+
+  @lazySingleton
+  PhotoRepository photos(SupabaseClient client, SessionSignals signals) =>
+      PhotoRepositoryImpl(client, signals);
+
+  @lazySingleton
+  PhotoCache photoCache(PhotoRepository photos) => PhotoCache(photos);
 
   @lazySingleton
   CategoryRepository categories(

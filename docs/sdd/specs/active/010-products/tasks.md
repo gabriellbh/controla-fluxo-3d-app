@@ -79,10 +79,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/presentation/{cost/*,products_area,detail/product_detail_page}.dart`, `lib/features/simulations/presentation/update/{update_page,change_row,substitute_fields}.dart`, `test/features/products/{product_cost_test,products_app,products_fakes,product_fixtures}.dart`, `test/contract/product_contract_test.dart`.
 
 ## T010 — Exibição das fotos
-**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RN-M010-04, CA-M010-07, 15 · **Plano:** §3, §4
+**Situação:** Concluída · **Depende de:** T005 · **Cobre:** RN-M010-04, CA-M010-07, 15 · **Plano:** §3, §4
 - Inclui o contrato dos códigos do Storage (PM5).
 - **Pronto quando:** cache, limite, falha de uma foto e limpeza ao sair têm teste, e PM5 está resolvida em `architecture.md`.
 - **Commit:** `feat(products): exibe fotos [T010]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.297 testes; contrato do Storage 5 verdes no Supabase local. Cache com limite de 30 MB, um pedido por foto, falha não guardada, falha de uma foto na lista e limpeza ao sair têm teste; PM5 resolvida em `architecture.md`. CA-M010-07 (rolar 200 produtos com foto em aparelho) **não verificado**; o CA-M010-15 foi conferido só por teste (memória).
+- **Arquivos:** `lib/features/products/{domain/photo,domain/photo_cache,data/photo_repository_impl,presentation/photo/product_thumbnail}.dart`, `lib/app/{photo_cleanup,start,injection,injection.config}.dart`, `lib/infrastructure/supabase/supabase_errors.dart`, `test/features/products/{photo_test,products_app,products_fakes}.dart`, `test/contract/photo_contract_test.dart`.
 
 ## T011 — Foto no cadastro
 **Situação:** Pendente · **Depende de:** T001, T006, T010 · **Cobre:** RF-M010-08, 09, RN-M010-02, 03, 05, 06, CA-M010-03, 06, 12, 15 · **Plano:** §4

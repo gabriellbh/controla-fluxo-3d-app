@@ -121,7 +121,10 @@ class _ProductListPageState extends State<ProductListPage> {
       value: price,
       valueSemantics: 'preço $price',
       subtitle: item.sku,
-      leading: const ProductThumbnail(),
+      leading: ProductThumbnail(
+        photos: widget.deps.photos,
+        photoId: item.photoId,
+      ),
       details: CfPairWrap(
         start: Text(
           'Custo ${formatMoney(item.unitCost)} · '

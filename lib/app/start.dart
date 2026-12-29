@@ -8,12 +8,14 @@ import 'areas.dart';
 import 'default_printer_pending.dart';
 import 'env.dart';
 import 'injection.dart';
+import 'photo_cleanup.dart';
 import 'router.dart';
 
 /// Monta as dependências e devolve o aplicativo, já conferindo a sessão.
 Future<Widget> buildApp(AppEnv env) async {
   await configureDependencies(env);
   final session = getIt<SessionCubit>();
+  clearPhotosOnAccountChange(session, getIt());
   unawaited(session.start());
   return App(
     session: session,
@@ -56,6 +58,7 @@ Future<Widget> buildApp(AppEnv env) async {
         products: (
           products: getIt(),
           categories: getIt(),
+          photos: getIt(),
           printers: getIt(),
           types: getIt(),
           rolls: getIt(),

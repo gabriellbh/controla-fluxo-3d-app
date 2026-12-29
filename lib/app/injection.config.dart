@@ -36,6 +36,9 @@ import 'package:controla_fluxo_3d/features/printers/domain/printer_repository.da
     as _i871;
 import 'package:controla_fluxo_3d/features/products/domain/category_repository.dart'
     as _i82;
+import 'package:controla_fluxo_3d/features/products/domain/photo.dart' as _i694;
+import 'package:controla_fluxo_3d/features/products/domain/photo_cache.dart'
+    as _i121;
 import 'package:controla_fluxo_3d/features/products/domain/product_repository.dart'
     as _i795;
 import 'package:controla_fluxo_3d/features/settings/domain/settings_repository.dart'
@@ -161,6 +164,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i884.RecordChanges>(),
         gh<_i507.SessionSignals>(),
       ),
+    );
+    gh.lazySingleton<_i694.PhotoRepository>(
+      () => appModule.photos(
+        gh<_i454.SupabaseClient>(),
+        gh<_i507.SessionSignals>(),
+      ),
+    );
+    gh.lazySingleton<_i121.PhotoCache>(
+      () => appModule.photoCache(gh<_i694.PhotoRepository>()),
     );
     gh.lazySingleton<_i401.CheckAccess>(
       () => appModule.checkAccess(gh<_i447.AuthRepository>()),

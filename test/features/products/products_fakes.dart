@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:controla_fluxo_3d/core/decimal.dart';
 import 'package:controla_fluxo_3d/core/decimal_math.dart';
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
@@ -5,6 +9,7 @@ import 'package:controla_fluxo_3d/core/page_result.dart';
 import 'package:controla_fluxo_3d/core/records.dart';
 import 'package:controla_fluxo_3d/features/products/domain/category.dart';
 import 'package:controla_fluxo_3d/features/products/domain/category_repository.dart';
+import 'package:controla_fluxo_3d/features/products/domain/photo.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product_from.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product_repository.dart';
@@ -372,5 +377,31 @@ final class FakeCategories implements CategoryRepository {
     if (failWrite case final error?) throw error;
     items.removeWhere((c) => c.id == id);
     changes.publish('productCategory', id);
+  }
+}
+
+/// Um PNG de 1 ponto.
+final onePixel = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGA'
+  'WjR9awAAAABJRU5ErkJggg==',
+);
+
+class FakePhotos implements PhotoRepository {
+  /// Os pedidos, como `id/tamanho.jpg`.
+  final requests = <String>[];
+  final failing = <String>{};
+  Uint8List bytes = onePixel;
+
+  /// Segura as respostas até ser completado.
+  Completer<void>? gate;
+
+  @override
+  Future<Uint8List> download(String photoId, PhotoSize size) async {
+    requests.add(photoPath(photoId, size));
+    await gate?.future;
+    if (failing.contains(photoId)) {
+      throw const AppError(AppErrorCode.unavailable);
+    }
+    return bytes;
   }
 }

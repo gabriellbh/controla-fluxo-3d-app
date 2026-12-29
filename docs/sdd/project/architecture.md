@@ -68,7 +68,7 @@ Os arquivos `config/*.json` ficam fora do Git. O repositório tem só `config/ex
 | PM7 | **Resolvida (28/12/2026):** `active:filament_rolls(count), archived:filament_rolls(count)`, com `is_archived` filtrado em cada apelido, devolve as duas contagens na consulta da lista. `test/contract/material_type_contract_test.dart` | 005 |
 | PM8 | **Resolvida (29/12/2026):** `context.push` de um formulário da aba "Mais", com o de Simulações no navegador raiz, volta ao primeiro com o estado intacto, sem rota alternativa. `test/app/shell/stacked_forms_test.dart` | 008 |
 | PM4 | **Resolvida (28/12/2026):** os 6.325 vetores do web passam, texto com texto. `test/features/pricing/vectors_test.dart` | 007 |
-| PM5 | Códigos de erro do Storage no cliente Dart | 010 |
+| PM5 | **Resolvida (29/12/2026):** o envio responde 409 `Duplicate`, 413 `Payload too large` e 415 `invalid_mime_type`; o `download` de arquivo ausente chega como status 400, com o 404 `NoSuchKey` dentro do texto. O mapeamento é pelo status, em `infrastructure/supabase/supabase_errors.dart`. `test/contract/photo_contract_test.dart` | 010 |
 | PM9 | Foto HEIC de 12 MP em aparelho: leitura, orientação, memória, tempo e metadados; câmera sem declarar `CAMERA` no Android | 010 |
 
 ## Pendências para o repositório web

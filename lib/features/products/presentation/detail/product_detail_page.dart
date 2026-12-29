@@ -176,7 +176,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     final secondary = AppText.support.copyWith(
       color: context.colors.textSecondary,
     );
-    const photo = ProductThumbnail(large: true);
+    final photo = ProductThumbnail(
+      photos: widget.deps.photos,
+      photoId: product.photoId,
+      large: true,
+    );
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.xs,

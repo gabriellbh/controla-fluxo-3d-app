@@ -1,0 +1,23 @@
+import 'dart:typed_data';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/session_signals.dart';
+import '../../../infrastructure/supabase/record_access.dart';
+import '../domain/photo.dart';
+
+const photoBucket = 'product-photos';
+
+/// Arquivos no bucket privado, lidos com a sessão.
+final class PhotoRepositoryImpl implements PhotoRepository {
+  PhotoRepositoryImpl(this._client, this._signals);
+
+  final SupabaseClient _client;
+  final SessionSignals _signals;
+
+  @override
+  Future<Uint8List> download(String photoId, PhotoSize size) => guardRead(
+    _signals,
+    () => _client.storage.from(photoBucket).download(photoPath(photoId, size)),
+  );
+}
