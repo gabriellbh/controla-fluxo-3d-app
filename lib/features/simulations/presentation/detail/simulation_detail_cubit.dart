@@ -3,7 +3,7 @@ import '../../../../shared/forms/record_detail_cubit.dart';
 import '../../domain/simulation.dart';
 import '../../domain/simulation_repository.dart';
 
-/// Uma simulação aberta e a aprovação.
+/// Uma simulação aberta e as ações sobre ela.
 class SimulationDetailCubit extends RecordDetailCubit<Simulation>
     with SingleAction {
   SimulationDetailCubit({
@@ -14,10 +14,11 @@ class SimulationDetailCubit extends RecordDetailCubit<Simulation>
 
   final SimulationRepository _simulations;
 
-  Future<ActionResult?> approve(Simulation simulation) => act(
-    () => _simulations.setStatus(
-      simulation.info.target,
-      SimulationStatus.approved,
-    ),
-  );
+  Future<ActionResult?> setStatus(
+    Simulation simulation,
+    SimulationStatus status,
+  ) => act(() => _simulations.setStatus(simulation.info.target, status));
+
+  Future<ActionResult?> remove(Simulation simulation) =>
+      act(() => _simulations.remove(simulation.info.id));
 }

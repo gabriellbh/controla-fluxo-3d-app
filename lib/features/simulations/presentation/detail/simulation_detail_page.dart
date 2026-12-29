@@ -18,6 +18,8 @@ import '../simulations_area.dart';
 import 'simulation_data.dart';
 import 'simulation_detail_cubit.dart';
 
+enum _Action { review, create, duplicate, remove }
+
 class SimulationDetailPage extends StatefulWidget {
   const SimulationDetailPage({required this.deps, required this.id, super.key});
 
@@ -49,24 +51,138 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
 
-  Future<void> _approve(Simulation simulation) async {
+  Future<void> _setStatus(
+    Simulation simulation,
+    SimulationStatus status,
+  ) async {
     setState(() {
       _error = null;
-      _approving = true;
+      _approving = status == SimulationStatus.approved;
     });
-    final result = await _cubit.approve(simulation);
+    final result = await _cubit.setStatus(simulation, status);
     if (result == null || !mounted) return;
     setState(() => _approving = false);
     switch (result.error) {
       case null:
-        _toast('Simulação aprovada.');
+        _toast(
+          status == SimulationStatus.approved
+              ? 'Simulação aprovada.'
+              : 'Simulação em análise.',
+        );
       case AppErrorCode.notFound:
-        _toast('Este registro foi excluído.');
-        context.go(SimulationRoutes.list);
+        _leave('Este registro foi excluído.');
       case final code:
         setState(() => _error = code.message);
-        if (code == AppErrorCode.conflict) await _cubit.refresh();
+        // Relê: pode ter sido alterada, ou já ter gravado.
+        if (code == AppErrorCode.conflict ||
+            code == AppErrorCode.unknownResult) {
+          await _cubit.refresh();
+        }
     }
+  }
+
+  void _leave(String message) {
+    _toast(message);
+    context.go(SimulationRoutes.list);
+  }
+
+  Future<void> _remove(Simulation simulation) async {
+    final confirmed = await showCfConfirm(
+      context,
+      title: 'Excluir a simulação ${simulation.snapshot.details.name}?',
+      message: 'Ela some do histórico, e isso não pode ser desfeito.',
+      confirmLabel: 'Excluir simulação',
+      cancelLabel: 'Manter',
+      kind: CfConfirmKind.destructive,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _error = null);
+    final result = await _cubit.remove(simulation);
+    if (result == null || !mounted) return;
+    switch (result.error) {
+      case null || AppErrorCode.notFound:
+        _leave('Simulação excluída.');
+      case final code:
+        setState(() => _error = code.message);
+        // Se já não existe, a releitura mostra.
+        if (code == AppErrorCode.unknownResult) await _cubit.refresh();
+    }
+  }
+
+  Future<void> _actions() async {
+    final simulation = _cubit.state.record;
+    if (simulation == null) return;
+    final action = await showCfActionSheet<_Action>(
+      context,
+      title: simulation.snapshot.details.name,
+      actions: [
+        if (simulation.snapshot.details.status == SimulationStatus.approved)
+          const CfAction(
+            value: _Action.review,
+            label: 'Voltar para Em análise',
+            icon: AppIcons.waiting,
+          ),
+        const CfAction(
+          value: _Action.create,
+          label: 'Nova simulação',
+          icon: AppIcons.add,
+        ),
+        const CfAction(
+          value: _Action.duplicate,
+          label: 'Duplicar',
+          icon: AppIcons.duplicate,
+        ),
+        const CfAction(
+          value: _Action.remove,
+          label: 'Excluir',
+          icon: AppIcons.delete,
+          danger: true,
+        ),
+      ],
+    );
+    if (action == null || !mounted) return;
+    switch (action) {
+      case _Action.review:
+        await _setStatus(simulation, SimulationStatus.underReview);
+      case _Action.create:
+        await openNewSimulation(context, widget.deps);
+      case _Action.duplicate:
+        await context.push(SimulationRoutes.copy(simulation.info.id));
+      case _Action.remove:
+        await _remove(simulation);
+    }
+  }
+
+  /// "Editar" fica visível, ao lado de "Aprovar" quando em análise. Com a
+  /// fonte ampliada, um embaixo do outro.
+  Widget _primary(Simulation simulation) {
+    final buttons = [
+      if (simulation.snapshot.details.status == SimulationStatus.underReview)
+        CfButton(
+          label: 'Aprovar',
+          icon: AppIcons.done,
+          loading: _approving,
+          onPressed: () => _setStatus(simulation, SimulationStatus.approved),
+        ),
+      CfButton(
+        label: 'Editar',
+        icon: AppIcons.adjusted,
+        variant: CfButtonVariant.secondary,
+        onPressed: () =>
+            context.push(SimulationRoutes.edit(simulation.info.id)),
+      ),
+    ];
+    if (isLargeText(context) || buttons.length == 1) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.sm,
+        children: buttons,
+      );
+    }
+    return Row(
+      spacing: AppSpacing.sm,
+      children: [for (final button in buttons) Expanded(child: button)],
+    );
   }
 
   String _authorship(Simulation simulation) {
@@ -116,14 +232,8 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       ResultRuler(unitCost: costing.cost.unitCost, quote: costing.quote),
       const SizedBox(height: AppSpacing.sm),
       DiscountRoom(quote: costing.quote),
-      if (details.status == SimulationStatus.underReview) ...[
-        gap,
-        CfButton(
-          label: 'Aprovar',
-          loading: _approving,
-          onPressed: () => _approve(simulation),
-        ),
-      ],
+      gap,
+      _primary(simulation),
       gap,
       CfButton(
         label: 'Testar um preço',
@@ -155,13 +265,6 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       if (notes != null) textSection(context, 'Observações', notes),
       gap,
       Text(_authorship(simulation), style: secondary),
-      gap,
-      CfButton(
-        label: 'Nova simulação',
-        icon: AppIcons.add,
-        variant: CfButtonVariant.secondary,
-        onPressed: () => openNewSimulation(context, widget.deps),
-      ),
     ];
   }
 
@@ -172,6 +275,13 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
     titleOf: (simulation) => simulation.snapshot.details.name,
     errorTitle: 'Não foi possível carregar a simulação',
     missingTitle: 'Esta simulação não existe mais',
+    actions: [
+      IconButton(
+        onPressed: _actions,
+        tooltip: 'Ações da simulação',
+        icon: const Icon(AppIcons.actions),
+      ),
+    ],
     backLabel: 'Ver as simulações',
     onBack: () => context.go(SimulationRoutes.list),
     builder: _content,

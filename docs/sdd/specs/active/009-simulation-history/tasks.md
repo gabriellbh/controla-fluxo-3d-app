@@ -64,9 +64,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{simulations_area,form/simulation_form_page,form/simulation_form_cubit}.dart`, `test/features/simulations/simulation_copy_test.dart`.
 
 ## T008 — Ações do detalhe
-**Situação:** Pendente · **Depende de:** T006, T007 · **Cobre:** RF-M009-03, 04, CA-M009-13 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T006, T007 · **Cobre:** RF-M009-03, 04, CA-M009-13 · **Plano:** §6
 - **Pronto quando:** o menu muda conforme a situação, e voltar para Em análise e excluir tratam conflito, inexistente e resultado desconhecido.
 - **Commit:** `feat(simulations): cria ações do detalhe [T008]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. "Editar" ao lado de "Aprovar" e menu com voltar para Em análise, nova simulação, duplicar e excluir. "Atualizar parâmetros" entra no menu na T009 e "Comparar com outras" na T011. Os testes da 008 passaram a abrir "Nova simulação" pelo menu.
+- **Arquivos:** `lib/features/simulations/presentation/detail/{simulation_detail_cubit,simulation_detail_page}.dart`, `test/features/simulations/{simulation_actions_test,simulation_save_test}.dart`.
 
 ## T009 — Atualizar parâmetros
 **Situação:** Pendente · **Depende de:** T002, T008 · **Cobre:** RF-M009-06, RN-M009-03, CA-M009-04, 11 · **Plano:** §6
