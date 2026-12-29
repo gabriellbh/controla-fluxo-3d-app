@@ -4,6 +4,7 @@ import 'package:controla_fluxo_3d/features/channels/domain/channel.dart';
 import 'package:controla_fluxo_3d/features/products/domain/photo_cache.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product.dart';
 import 'package:controla_fluxo_3d/features/products/domain/product_from.dart';
+import 'package:controla_fluxo_3d/features/products/domain/save_product.dart';
 import 'package:controla_fluxo_3d/features/products/presentation/products_area.dart';
 import 'package:controla_fluxo_3d/features/simulations/domain/load_sources.dart';
 import 'package:controla_fluxo_3d/features/simulations/domain/simulation.dart';
@@ -82,11 +83,22 @@ class ProductWorld extends SimulationWorld {
 
   final photos = FakePhotos();
   late final photoCache = PhotoCache(photos);
+  final photoSource = FakePhotoSource();
+  final codec = FakeCodec();
+  var _photoIds = 0;
+  late final saveProduct = SaveProduct(
+    photos,
+    photoCache,
+    newId: () => 'new-${++_photoIds}',
+  );
 
   ProductsDeps get productDeps => (
     products: products,
     categories: categories,
     photos: photoCache,
+    saveProduct: saveProduct,
+    photoSource: photoSource,
+    photoCodec: codec,
     printers: printers,
     types: materials.typeRepository,
     rolls: materials.rollRepository,

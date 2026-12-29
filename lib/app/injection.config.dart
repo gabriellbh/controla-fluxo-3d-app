@@ -41,6 +41,8 @@ import 'package:controla_fluxo_3d/features/products/domain/photo_cache.dart'
     as _i121;
 import 'package:controla_fluxo_3d/features/products/domain/product_repository.dart'
     as _i795;
+import 'package:controla_fluxo_3d/features/products/domain/save_product.dart'
+    as _i797;
 import 'package:controla_fluxo_3d/features/settings/domain/settings_repository.dart'
     as _i802;
 import 'package:controla_fluxo_3d/features/simulations/domain/simulation_repository.dart'
@@ -74,6 +76,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i984.OpenForms>(() => appModule.openForms());
     gh.lazySingleton<_i1042.LocalData>(() => appModule.localData());
     gh.lazySingleton<_i884.RecordChanges>(() => appModule.recordChanges());
+    gh.lazySingleton<_i694.PhotoSource>(() => appModule.photoSource());
+    gh.lazySingleton<_i694.PhotoCodec>(() => appModule.photoCodec());
     gh.lazySingleton<_i170.DraftStore>(
       () => appModule.drafts(gh<_i1042.LocalData>()),
     );
@@ -184,6 +188,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i507.SessionSignals>(),
         gh<_i984.OpenForms>(),
         gh<_i1042.LocalData>(),
+      ),
+    );
+    gh.lazySingleton<_i797.SaveProduct>(
+      () => appModule.saveProduct(
+        gh<_i694.PhotoRepository>(),
+        gh<_i121.PhotoCache>(),
       ),
     );
     return this;

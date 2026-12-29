@@ -37,6 +37,7 @@ import '../features/products/domain/category_repository.dart';
 import '../features/products/domain/photo.dart';
 import '../features/products/domain/photo_cache.dart';
 import '../features/products/domain/product_repository.dart';
+import '../features/products/domain/save_product.dart';
 import '../features/settings/data/settings_datasource.dart';
 import '../features/settings/data/settings_repository_impl.dart';
 import '../features/settings/domain/settings_repository.dart';
@@ -47,6 +48,8 @@ import '../infrastructure/connection/network_interface.dart';
 import '../infrastructure/drafts/file_draft_store.dart';
 import '../infrastructure/http/reachability_client.dart';
 import '../infrastructure/http/timeout_client.dart';
+import '../infrastructure/images/device_photo_source.dart';
+import '../infrastructure/images/ui_photo_codec.dart';
 import '../infrastructure/session/local_data.dart';
 import '../infrastructure/session/secure_session_storage.dart';
 import '../infrastructure/supabase/revocation_detector.dart';
@@ -205,6 +208,16 @@ abstract class AppModule {
 
   @lazySingleton
   PhotoCache photoCache(PhotoRepository photos) => PhotoCache(photos);
+
+  @lazySingleton
+  SaveProduct saveProduct(PhotoRepository photos, PhotoCache cache) =>
+      SaveProduct(photos, cache);
+
+  @lazySingleton
+  PhotoSource photoSource() => DevicePhotoSource();
+
+  @lazySingleton
+  PhotoCodec photoCodec() => UiPhotoCodec();
 
   @lazySingleton
   CategoryRepository categories(

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../features/auth/presentation/session_cubit.dart';
+import '../features/products/domain/photo.dart';
 import 'app.dart';
 import 'areas.dart';
 import 'default_printer_pending.dart';
@@ -17,6 +18,7 @@ Future<Widget> buildApp(AppEnv env) async {
   final session = getIt<SessionCubit>();
   clearPhotosOnAccountChange(session, getIt());
   unawaited(session.start());
+  unawaited(getIt<PhotoSource>().discardLost());
   return App(
     session: session,
     auth: getIt(),
@@ -59,6 +61,9 @@ Future<Widget> buildApp(AppEnv env) async {
           products: getIt(),
           categories: getIt(),
           photos: getIt(),
+          saveProduct: getIt(),
+          photoSource: getIt(),
+          photoCodec: getIt(),
           printers: getIt(),
           types: getIt(),
           rolls: getIt(),

@@ -9,6 +9,7 @@ import '../../../../core/decimal_math.dart';
 import '../../../../shared/fields/field_rules.dart';
 import '../../../materials/domain/roll_rules.dart';
 import '../../../simulations/domain/simulation.dart';
+import '../../domain/photo.dart';
 import '../../domain/product.dart';
 
 typedef Duration2 = ({String hours, String minutes});
@@ -88,6 +89,7 @@ typedef ProductValues = ({
   ParseResult unitsPerOrder,
   ParseResult salePrice,
   TechnicalValues? technical,
+  PhotoChange photo,
 });
 
 final _count = Decimal('999999');

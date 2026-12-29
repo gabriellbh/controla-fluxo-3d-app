@@ -6,6 +6,9 @@ const _visual = [
   'lib/app/theme/',
   'lib/app/gallery/',
   'lib/shared/components/',
+  // Medidas de imagem em pixels e posição do recorte.
+  'lib/infrastructure/images/',
+  'lib/features/products/presentation/photo/',
 ];
 
 bool isGenerated(String path) =>
@@ -97,6 +100,8 @@ final _literalSize = RegExp(
 Iterable<String> styleViolations(Map<String, String> sources) => [
   for (final MapEntry(key: path, value: source) in sources.entries)
     if (!path.startsWith('lib/app/theme/') &&
+        // O branco do fundo do JPG é dado da imagem, não da tela.
+        !path.startsWith('lib/infrastructure/images/') &&
         (_literalColor.hasMatch(_code(source)) ||
             (!_visual.any(path.startsWith) &&
                 _literalSize.hasMatch(_code(source)))))

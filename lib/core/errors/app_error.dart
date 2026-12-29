@@ -19,6 +19,7 @@ enum AppErrorCode {
   samePassword('A nova senha deve ser diferente da atual.'),
   rateLimited('Muitas tentativas. Aguarde alguns minutos e tente de novo.'),
   fileTooLarge('A imagem deve ter até 2 MB.'),
+  photoUpload('Não foi possível enviar a foto. Nada foi salvo.'),
   invalidFileType('Use uma imagem JPG, PNG ou WebP.'),
   dataChanged('Os dados mudaram durante a leitura. Tente novamente.'),
   unknown('Ocorreu um erro inesperado.');

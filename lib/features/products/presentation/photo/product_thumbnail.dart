@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_dimens.dart';
 import '../../../../app/theme/app_icons.dart';
+import '../../../../app/theme/app_typography.dart';
+import '../../../../shared/components/components.dart';
 import '../../domain/photo.dart';
 import '../../domain/photo_cache.dart';
 
@@ -51,6 +53,36 @@ class _ProductThumbnailState extends State<ProductThumbnail> {
     _bytes?.ignore();
   }
 
+  /// No tamanho grande, a falha é explicada e dá para tentar de novo.
+  Widget _retry(BuildContext context, Widget box) => FutureBuilder(
+    future: _bytes,
+    builder: (context, snapshot) =>
+        !snapshot.hasError || snapshot.connectionState != ConnectionState.done
+        ? box
+        : SizedBox(
+            width: AppSizes.photo,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [
+                box,
+                Text(
+                  'Não foi possível carregar a foto.',
+                  style: AppText.support.copyWith(
+                    color: context.colors.textSecondary,
+                  ),
+                ),
+                CfButton(
+                  label: 'Tentar novamente',
+                  variant: CfButtonVariant.text,
+                  compact: true,
+                  onPressed: () => setState(_read),
+                ),
+              ],
+            ),
+          ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -61,7 +93,7 @@ class _ProductThumbnailState extends State<ProductThumbnail> {
       color: c.textSecondary,
     );
     final id = widget.photoId;
-    return ExcludeSemantics(
+    final box = ExcludeSemantics(
       child: Container(
         width: size,
         height: size,
@@ -74,7 +106,7 @@ class _ProductThumbnailState extends State<ProductThumbnail> {
         child: id == null
             ? empty
             : FutureBuilder(
-                key: ValueKey(id),
+                key: ObjectKey(_bytes),
                 future: _bytes,
                 initialData: widget.photos.peek(id, _photoSize),
                 builder: (context, snapshot) {
@@ -93,5 +125,6 @@ class _ProductThumbnailState extends State<ProductThumbnail> {
               ),
       ),
     );
+    return widget.large && id != null ? _retry(context, box) : box;
   }
 }

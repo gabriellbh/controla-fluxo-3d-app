@@ -396,6 +396,14 @@ class FakePhotos implements PhotoRepository {
   Completer<void>? gate;
 
   final removed = <String>[];
+  final uploaded = <String, PreparedPhoto>{};
+  AppError? failUpload;
+
+  @override
+  Future<void> upload(String photoId, PreparedPhoto photo) async {
+    if (failUpload case final error?) throw error;
+    uploaded[photoId] = photo;
+  }
 
   @override
   Future<void> remove(String photoId) async {
@@ -413,5 +421,40 @@ class FakePhotos implements PhotoRepository {
       throw const AppError(AppErrorCode.unavailable);
     }
     return bytes;
+  }
+}
+
+final class FakePhotoSource implements PhotoSource {
+  final picked = <PhotoOrigin>[];
+  bool cameraDenied = false;
+  Uint8List? bytes = onePixel;
+
+  @override
+  Future<Uint8List?> pick(PhotoOrigin origin) async {
+    picked.add(origin);
+    if (cameraDenied && origin == PhotoOrigin.camera) {
+      throw const CameraDenied();
+    }
+    return bytes;
+  }
+
+  @override
+  Future<void> discardLost() async {}
+}
+
+/// Devolve a própria imagem; o codec de verdade tem teste próprio.
+final class FakeCodec implements PhotoCodec {
+  final crops = <PhotoCrop?>[];
+  bool unreadable = false;
+
+  /// Segura o preparo até ser completado.
+  Completer<void>? gate;
+
+  @override
+  Future<PreparedPhoto> prepare(Uint8List bytes, {PhotoCrop? crop}) async {
+    crops.add(crop);
+    await gate?.future;
+    if (unreadable) throw const UnreadablePhoto();
+    return (thumb: bytes, full: bytes, width: 400, height: 300);
   }
 }

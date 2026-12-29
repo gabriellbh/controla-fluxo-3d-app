@@ -63,6 +63,14 @@ void main() {
   Matcher fails(AppErrorCode code) =>
       throwsA(isA<AppError>().having((error) => error.code, 'code', code));
 
+  test('RF-M010-08: envia a miniatura e a foto, e remove as duas', () async {
+    final sent = _uuid();
+    await repository.upload(sent, (thumb: jpg, full: jpg, width: 1, height: 1));
+    expect(await repository.download(sent, PhotoSize.thumb), jpg);
+    expect(await repository.download(sent, PhotoSize.full), jpg);
+    await repository.remove(sent);
+  });
+
   test('PM5: baixa o que foi enviado', () async {
     final path = photoPath(id, PhotoSize.thumb);
     await upload(path, jpg);

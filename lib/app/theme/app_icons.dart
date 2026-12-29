@@ -26,6 +26,14 @@ abstract final class AppIcons {
   static const IconData compare = LucideIcons.gitCompareArrows;
   static const IconData best = LucideIcons.trophy;
   static const IconData noPhoto = LucideIcons.imageOff;
+  static const IconData camera = LucideIcons.camera;
+  static const IconData gallery = LucideIcons.images;
+  static const IconData zoomIn = LucideIcons.zoomIn;
+  static const IconData zoomOut = LucideIcons.zoomOut;
+  static const IconData moveLeft = LucideIcons.arrowLeft;
+  static const IconData moveRight = LucideIcons.arrowRight;
+  static const IconData moveUp = LucideIcons.arrowUp;
+  static const IconData moveDown = LucideIcons.arrowDown;
   static const IconData update = LucideIcons.refreshCw;
   static const IconData filters = LucideIcons.slidersHorizontal;
   static const IconData chevronDown = LucideIcons.chevronDown;

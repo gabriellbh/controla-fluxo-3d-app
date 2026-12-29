@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart' hide Simulation;
 import 'package:go_router/go_router.dart';
 
@@ -25,11 +27,14 @@ import '../../../simulations/presentation/update_required.dart';
 import '../../domain/category.dart';
 import '../../domain/channel_fees.dart';
 import '../../domain/estimate.dart';
+import '../../domain/photo.dart';
 import '../../domain/product.dart';
 import '../../domain/product_from.dart';
 import '../categories/category_dialog.dart';
 import '../categories/category_sheet.dart';
 import '../origin/origin_warning.dart';
+import '../photo/crop_page.dart';
+import '../photo/photo_field.dart';
 import '../products_area.dart';
 import 'form_fields.dart';
 import 'product_values.dart';
@@ -159,6 +164,13 @@ class _ProductFormState extends State<_ProductForm> {
   CategoryRef? _category;
   bool _isActive = true;
   ProductFees? _fees;
+  PhotoChange _photo = const NoPhoto();
+
+  /// Da foto escolhida agora: os bytes originais e a versão sem recorte.
+  Uint8List? _original;
+  PreparedPhoto? _uncropped;
+  bool _preparing = false;
+  String? _photoError;
   final _focus = <String, FocusNode>{};
 
   ProductSeed? _seedOf(_Opened opened) {
@@ -225,6 +237,14 @@ class _ProductFormState extends State<_ProductForm> {
     _description.text = seed?.description ?? '';
     _notes.text = seed?.notes ?? '';
     _category = seed?.category;
+    _photo = switch (seed?.photoId) {
+      null => const NoPhoto(),
+      final id when widget.editing => KeptPhoto(id),
+      final id => CopiedPhoto(id),
+    };
+    _original = null;
+    _uncropped = null;
+    _photoError = null;
     _isActive = seed?.isActive ?? true;
     _unitCost.decimal = seed?.unitCost;
     _price.decimal = seed?.salePrice;
@@ -256,6 +276,7 @@ class _ProductFormState extends State<_ProductForm> {
     unitsPerOrder: _units.parsed,
     salePrice: _price.parsed,
     technical: _technical?.read,
+    photo: _photo,
   );
 
   void _changed([String? field]) {
@@ -263,11 +284,22 @@ class _ProductFormState extends State<_ProductForm> {
     setState(() {});
   }
 
-  Future<String> _save(ProductValues values, RecordTarget? target) {
+  Future<String> _save(ProductValues values, RecordTarget? target) =>
+      widget.deps.saveProduct(
+        values.photo,
+        previous: widget.editing ? _seed!.photoId : null,
+        save: (photoId) => _write(values, target, photoId),
+      );
+
+  Future<String> _write(
+    ProductValues values,
+    RecordTarget? target,
+    String? photoId,
+  ) {
     if (_source != null) {
       return widget.deps.products.createFromSimulation(
         target!,
-        detailsOf(values),
+        detailsOf(values, photoId: photoId),
       );
     }
     final input = toProductInput(
@@ -275,11 +307,67 @@ class _ProductFormState extends State<_ProductForm> {
       _sources,
       _seed,
       withCost: _editableCost,
-      photoId: widget.editing ? _seed!.photoId : null,
+      photoId: photoId,
     );
     return target == null
         ? widget.deps.products.create(input)
         : widget.deps.products.update(target, input);
+  }
+
+  Future<void> _choosePhoto() async {
+    final origin = await showPhotoOrigin(context);
+    if (origin != null && mounted) await _pickPhoto(origin);
+  }
+
+  Future<void> _pickPhoto(PhotoOrigin origin) async {
+    final Uint8List? bytes;
+    try {
+      bytes = await widget.deps.photoSource.pick(origin);
+    } on CameraDenied {
+      if (!mounted) return;
+      final gallery = await showCameraDenied(context);
+      if (gallery && mounted) await _pickPhoto(PhotoOrigin.gallery);
+      return;
+    } on UnreadablePhoto {
+      if (mounted) setState(() => _photoError = unreadablePhotoMessage);
+      return;
+    }
+    if (bytes != null && mounted) await _prepare(bytes);
+  }
+
+  /// Sem [crop], é uma foto nova.
+  Future<void> _prepare(Uint8List bytes, {PhotoCrop? crop}) async {
+    setState(() {
+      _preparing = true;
+      _photoError = null;
+    });
+    PreparedPhoto? prepared;
+    try {
+      prepared = await widget.deps.photoCodec.prepare(bytes, crop: crop);
+    } on UnreadablePhoto {
+      _photoError = unreadablePhotoMessage;
+    }
+    if (!mounted) return;
+    _preparing = false;
+    if (prepared != null) {
+      _original = bytes;
+      if (crop == null) _uncropped = prepared;
+      _photo = NewPhoto(prepared);
+    }
+    _changed();
+  }
+
+  Future<void> _cropPhoto() async {
+    final crop = await openCrop(context, _uncropped!);
+    if (crop != null && mounted) await _prepare(_original!, crop: crop);
+  }
+
+  void _removePhoto() {
+    _photo = const NoPhoto();
+    _original = null;
+    _uncropped = null;
+    _photoError = null;
+    _changed();
   }
 
   Future<(ProductValues, RecordTarget)> _reload() async {
@@ -453,6 +541,15 @@ class _ProductFormState extends State<_ProductForm> {
     );
 
     return [
+      PhotoField(
+        photos: widget.deps.photos,
+        photo: _photo,
+        preparing: _preparing,
+        error: _photoError,
+        onChoose: _choosePhoto,
+        onCrop: _original == null ? null : _cropPhoto,
+        onRemove: _removePhoto,
+      ),
       text('name', 'Nome', _name),
       FieldPair(
         text('sku', 'SKU (opcional)', _sku),
@@ -686,6 +783,7 @@ class _ProductFormState extends State<_ProductForm> {
     onDeleted: (context) => context.go(ProductRoutes.list),
     onViewList: (context) => context.go(ProductRoutes.list),
     focusNodes: _focus,
+    busy: _preparing,
     summary: _summary,
     fields: _fields,
   );

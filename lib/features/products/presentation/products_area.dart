@@ -14,8 +14,10 @@ import '../../printers/domain/printer_repository.dart';
 import '../../settings/domain/settings_repository.dart';
 import '../../simulations/domain/simulation_repository.dart';
 import '../domain/category_repository.dart';
+import '../domain/photo.dart';
 import '../domain/photo_cache.dart';
 import '../domain/product_repository.dart';
+import '../domain/save_product.dart';
 import 'categories/category_list_page.dart';
 import 'cost/recalculate_page.dart';
 import 'cost/set_cost_page.dart';
@@ -27,6 +29,9 @@ typedef ProductsDeps = ({
   ProductRepository products,
   CategoryRepository categories,
   PhotoCache photos,
+  SaveProduct saveProduct,
+  PhotoSource photoSource,
+  PhotoCodec photoCodec,
   PrinterRepository printers,
   MaterialTypeRepository types,
   RollRepository rolls,

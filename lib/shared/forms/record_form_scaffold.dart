@@ -45,6 +45,7 @@ class RecordFormScaffold<V> extends StatefulWidget {
     this.actions,
     this.edgeToEdge = false,
     this.conflict,
+    this.busy = false,
     super.key,
   });
 
@@ -86,6 +87,9 @@ class RecordFormScaffold<V> extends StatefulWidget {
 
   /// Quando quem mudou não é o próprio registro.
   final ({String title, String message})? conflict;
+
+  /// Algo ainda está sendo preparado: salvar espera.
+  final bool busy;
 
   @override
   State<RecordFormScaffold<V>> createState() => _RecordFormScaffoldState<V>();
@@ -277,7 +281,7 @@ class _RecordFormScaffoldState<V> extends State<RecordFormScaffold<V>> {
                             ? 'Tentar salvar de novo'
                             : widget.texts.submit,
                         loading: saving,
-                        onPressed: _cubit.submit,
+                        onPressed: widget.busy ? null : _cubit.submit,
                       ),
                     ],
               ),

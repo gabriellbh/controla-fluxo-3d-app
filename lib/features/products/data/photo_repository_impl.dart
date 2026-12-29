@@ -23,6 +23,30 @@ final class PhotoRepositoryImpl implements PhotoRepository {
   );
 
   @override
+  Future<void> upload(String photoId, PreparedPhoto photo) async {
+    for (final (size, bytes) in [
+      (PhotoSize.thumb, photo.thumb),
+      (PhotoSize.full, photo.full),
+    ]) {
+      await guardWrite(
+        _signals,
+        () => _client.storage
+            .from(photoBucket)
+            .uploadBinary(
+              photoPath(photoId, size),
+              bytes,
+              // Como o web: o conteúdo de um `photo_id` nunca muda, e o cache
+              // é o do aplicativo.
+              fileOptions: const FileOptions(
+                contentType: 'image/jpeg',
+                cacheControl: '0',
+              ),
+            ),
+      );
+    }
+  }
+
+  @override
   Future<void> remove(String photoId) => guardWrite(
     _signals,
     () => _client.storage.from(photoBucket).remove([
