@@ -33,9 +33,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/domain/{compare_simulations,copy_name,simulation}.dart`, `test/features/simulations/compare_simulations_test.dart`.
 
 ## T004 — Dados
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RN-009-13, 14, 22 a 24, CA-M009-05, 14 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T001 · **Cobre:** RN-009-13, 14, 22 a 24, CA-M009-05, 14 · **Plano:** §4
 - **Pronto quando:** o contrato cobre cada linha da §4 do plano, com total correto para dois materiais iguais, virada do dia, conflito e excluída.
 - **Commit:** `feat(simulations): filtra, edita e exclui simulações [T004]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde; contrato local verde, 60 testes. `approve` virou `setStatus`. As opções dos filtros saem de `listOptions()` de impressoras e canais, com os arquivados.
+- **Arquivos:** `lib/features/simulations/{domain/{simulation,simulation_repository}.dart,data/{simulation_datasource,simulation_repository_impl}.dart,presentation/detail/simulation_detail_cubit.dart}`, `lib/features/{printers,channels}/{domain,data}`, `lib/core/{records,sao_paulo}.dart`, `test/contract/simulation_contract_test.dart`, `test/features/simulations/{simulation_filters_test,simulations_fakes}.dart`, fakes de impressoras e canais.
 
 ## T005 — Busca, filtros e ordem
 **Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M009-01, 02 · **Plano:** §6

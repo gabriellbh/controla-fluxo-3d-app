@@ -76,6 +76,18 @@ class PrinterDatasource {
     );
   }
 
+  /// Todas, com as arquivadas, para os filtros.
+  Future<List<Map<String, dynamic>>> listOptions() => fetchAll(
+    (from, to) => _client
+        .from(_table)
+        .select('id, name, is_archived')
+        .order('name', ascending: true)
+        .order('id', ascending: true)
+        .range(from, to)
+        .count(CountOption.exact),
+    (row) => row['id'] as String,
+  );
+
   Future<List<Map<String, dynamic>>> listActive() => fetchAll(
     (from, to) => _client
         .from(_table)

@@ -558,19 +558,76 @@ final class SimulationSummary {
   final Decimal? netMargin;
 }
 
-/// Os filtros da lista chegam na M009.
+enum SimulationSort { newest, name, costAsc, priceDesc, marginDesc }
+
+/// Um item escolhido como filtro; o nome vai no resumo.
+typedef FilterChoice = ({String id, String name});
+
+/// Uma opção por grupo, combinadas (RF-M009-02). [from] e [to] são dias, como
+/// `2026-12-24`, em São Paulo.
 final class SimulationFilters implements ListFilters {
-  const SimulationFilters();
+  const SimulationFilters({
+    this.status,
+    this.channel,
+    this.printer,
+    this.materialType,
+    this.from,
+    this.to,
+    this.sort = SimulationSort.newest,
+  });
+
+  final SimulationStatus? status;
+  final FilterChoice? channel;
+  final FilterChoice? printer;
+  final FilterChoice? materialType;
+  final String? from;
+  final String? to;
+  final SimulationSort sort;
+
+  /// A data inicial depois da final não é consultada.
+  bool get periodInverted =>
+      from != null && to != null && from!.compareTo(to!) > 0;
+
+  /// A ordem não conta; o período conta uma vez.
+  @override
+  int get activeCount => [
+    status != null,
+    channel != null,
+    printer != null,
+    materialType != null,
+    from != null || to != null,
+  ].where((active) => active).length;
 
   @override
-  int get activeCount => 0;
+  String get summary {
+    String day(String value) => value.split('-').reversed.join('/');
+    return [
+      if (status == SimulationStatus.approved) 'aprovadas',
+      if (status == SimulationStatus.underReview) 'em análise',
+      if (channel != null) 'canal ${channel!.name}',
+      if (printer != null) 'impressora ${printer!.name}',
+      if (materialType != null) 'material ${materialType!.name}',
+      if (from != null && to != null)
+        'de ${day(from!)} a ${day(to!)}'
+      else if (from != null)
+        'desde ${day(from!)}'
+      else if (to != null)
+        'até ${day(to!)}',
+    ].join(', ');
+  }
 
   @override
-  String get summary => '';
+  bool operator ==(Object other) =>
+      other is SimulationFilters &&
+      other.status == status &&
+      other.channel == channel &&
+      other.printer == printer &&
+      other.materialType == materialType &&
+      other.from == from &&
+      other.to == to &&
+      other.sort == sort;
 
   @override
-  bool operator ==(Object other) => other is SimulationFilters;
-
-  @override
-  int get hashCode => 0;
+  int get hashCode =>
+      Object.hash(status, channel, printer, materialType, from, to, sort);
 }

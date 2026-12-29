@@ -80,6 +80,15 @@ class FakePrinters implements PrinterRepository {
   }
 
   @override
+  Future<List<ArchivableOption>> listOptions() async {
+    _read();
+    return [
+      for (final MapEntry(key: id, value: p) in printers.entries)
+        (id: id, name: p.input.name, isArchived: p.archived),
+    ]..sort((a, b) => a.name.compareTo(b.name));
+  }
+
+  @override
   Future<List<PrinterOption>> listActive() async {
     _read();
     return [

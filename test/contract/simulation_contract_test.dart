@@ -8,6 +8,7 @@ import 'dart:math';
 
 import 'package:controla_fluxo_3d/core/decimal.dart';
 import 'package:controla_fluxo_3d/core/records.dart';
+import 'package:controla_fluxo_3d/core/sao_paulo.dart';
 import 'package:controla_fluxo_3d/core/session_signals.dart';
 import 'package:controla_fluxo_3d/features/channels/data/channel_datasource.dart';
 import 'package:controla_fluxo_3d/features/channels/data/channel_repository_impl.dart';
@@ -15,6 +16,8 @@ import 'package:controla_fluxo_3d/features/materials/data/material_type_datasour
 import 'package:controla_fluxo_3d/features/materials/data/material_type_repository_impl.dart';
 import 'package:controla_fluxo_3d/features/materials/data/roll_datasource.dart';
 import 'package:controla_fluxo_3d/features/materials/data/roll_repository_impl.dart';
+import 'package:controla_fluxo_3d/features/printers/data/printer_datasource.dart';
+import 'package:controla_fluxo_3d/features/printers/data/printer_repository_impl.dart';
 import 'package:controla_fluxo_3d/features/simulations/data/costing_dto.dart';
 import 'package:controla_fluxo_3d/features/simulations/data/simulation_datasource.dart';
 import 'package:controla_fluxo_3d/features/simulations/data/simulation_repository_impl.dart';
@@ -258,14 +261,177 @@ void main() {
   test('RF-M008-13: aprovar, conflito e excluída', () async {
     final id = await create(snapshot());
     final target = (await repository.find(id)).info.target;
-    await repository.approve(target);
+    await repository.setStatus(target, SimulationStatus.approved);
     final approved = await repository.find(id);
     expect(approved.snapshot.details.status, SimulationStatus.approved);
     expect(approved.info.version, 2);
-    await expectLater(repository.approve(target), throwsCode('conflict'));
+    await expectLater(
+      repository.setStatus(target, SimulationStatus.approved),
+      throwsCode('conflict'),
+    );
     await client.from('simulations').delete().eq('id', id);
-    await expectLater(repository.approve(target), throwsCode('notFound'));
+    await expectLater(
+      repository.setStatus(target, SimulationStatus.approved),
+      throwsCode('notFound'),
+    );
     await expectLater(repository.find(id), throwsCode('notFound'));
+  });
+
+  Future<List<String>> ids(
+    SimulationFilters filters, {
+    String search = '',
+    int size = 20,
+  }) async {
+    final page = await repository.list((
+      page: 1,
+      size: size,
+      search: search.isEmpty ? tag : search,
+      filters: filters,
+    ));
+    expect(page.total, greaterThanOrEqualTo(page.items.length));
+    return [for (final item in page.items) item.id];
+  }
+
+  test('CA-M009-05: filtros combinados e período em São Paulo', () async {
+    await client.from('simulations').delete().like('name', '$tag%');
+    final first = await create(snapshot(name: '$tag 100% peça', roll: rollId));
+    final second = await create(
+      snapshot(name: '$tag outra', status: SimulationStatus.approved),
+    );
+    final printerChoice = (id: printerId, name: 'x');
+    final channelChoice = (id: channelId, name: 'x');
+    final typeChoice = (id: type, name: 'x');
+
+    expect(await ids(const SimulationFilters()), [second, first]);
+    expect(await ids(const SimulationFilters(), search: '100% PEÇA'), [first]);
+    expect(
+      await ids(const SimulationFilters(status: SimulationStatus.approved)),
+      [second],
+    );
+    expect(
+      await ids(
+        SimulationFilters(
+          status: SimulationStatus.approved,
+          printer: printerChoice,
+          channel: channelChoice,
+          materialType: typeChoice,
+        ),
+      ),
+      [second],
+    );
+    final filtered = await repository.list((
+      page: 1,
+      size: 1,
+      search: tag,
+      filters: SimulationFilters(materialType: typeChoice),
+    ));
+    expect(filtered.total, 2);
+    expect(filtered.items, hasLength(1));
+    expect(
+      await ids(
+        const SimulationFilters(
+          materialType: (id: '00000000-0000-4000-8000-00000000000f', name: 'x'),
+        ),
+      ),
+      isEmpty,
+    );
+
+    // Criadas agora: entram no dia de hoje de São Paulo.
+    final today = todayInSaoPaulo();
+    expect(await ids(SimulationFilters(from: today, to: today)), [
+      second,
+      first,
+    ]);
+    expect(await ids(const SimulationFilters(to: '2020-01-01')), isEmpty);
+  });
+
+  test('CA-M009-05: as ordens, com margem nula no fim', () async {
+    await client.from('simulations').delete().like('name', '$tag%');
+    final a = await create(snapshot(name: '$tag a'));
+    final b = await create(snapshot(name: '$tag b'));
+    await client
+        .from('simulations')
+        .update({'net_margin_percent': null})
+        .eq('id', b);
+
+    Future<List<String>> by(SimulationSort sort) =>
+        ids(SimulationFilters(sort: sort));
+    expect(await by(SimulationSort.name), [a, b]);
+    expect(await by(SimulationSort.marginDesc), [a, b]);
+    // Empate: desempata pelo id.
+    final tied = [a, b]..sort();
+    expect(await by(SimulationSort.costAsc), tied);
+    expect(await by(SimulationSort.priceDesc), tied);
+  });
+
+  test('CA-M009-14: atualizar, mudar situação e excluir', () async {
+    final id = await create(
+      snapshot(status: SimulationStatus.approved, roll: rollId),
+    );
+    final target = (await repository.find(id)).info.target;
+
+    await repository.update(target, snapshot(name: '$tag editada'));
+    final edited = await repository.find(id);
+    expect(edited.snapshot.details.name, '$tag editada');
+    expect(edited.snapshot.details.status, SimulationStatus.approved);
+    expect(edited.snapshot.costing.materials.single.rollId, isNull);
+    expect(edited.info.version, 2);
+    await expectLater(
+      repository.update(target, snapshot()),
+      throwsCode('conflict'),
+    );
+
+    await repository.setStatus(
+      edited.info.target,
+      SimulationStatus.underReview,
+    );
+    expect(
+      (await repository.find(id)).snapshot.details.status,
+      SimulationStatus.underReview,
+    );
+
+    expect(
+      [
+        for (final item in await repository.findMany([id])) item.info.id,
+      ],
+      [id],
+    );
+    await repository.remove(id);
+    await expectLater(repository.remove(id), throwsCode('notFound'));
+    await expectLater(
+      repository.update(edited.info.target, snapshot()),
+      throwsCode('notFound'),
+    );
+    expect(await repository.findMany([id]), isEmpty);
+  });
+
+  test('RN-009-24: as opções dos filtros trazem os arquivados', () async {
+    final channels = ChannelRepositoryImpl(
+      ChannelDatasource(client),
+      changes,
+      signals,
+    );
+    await client
+        .from('sales_channels')
+        .update({'is_archived': true})
+        .eq('id', channelId);
+    addTearDown(
+      () => client
+          .from('sales_channels')
+          .update({'is_archived': false})
+          .eq('id', channelId),
+    );
+
+    final option = (await channels.listOptions()).firstWhere(
+      (item) => item.id == channelId,
+    );
+    expect(option.isArchived, isTrue);
+    final printers = await PrinterRepositoryImpl(
+      PrinterDatasource(client),
+      changes,
+      signals,
+    ).listOptions();
+    expect(printers.map((item) => item.id), contains(printerId));
   });
 
   test('RN-006-07: cadastro usado numa simulação não é excluído', () async {

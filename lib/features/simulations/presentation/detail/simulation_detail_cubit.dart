@@ -14,6 +14,10 @@ class SimulationDetailCubit extends RecordDetailCubit<Simulation>
 
   final SimulationRepository _simulations;
 
-  Future<ActionResult?> approve(Simulation simulation) =>
-      act(() => _simulations.approve(simulation.info.target));
+  Future<ActionResult?> approve(Simulation simulation) => act(
+    () => _simulations.setStatus(
+      simulation.info.target,
+      SimulationStatus.approved,
+    ),
+  );
 }
