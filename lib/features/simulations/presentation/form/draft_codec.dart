@@ -101,6 +101,8 @@ StoredDraft? decodeDraft(Map<String, Object?> data) {
         materials: [
           for (final line in v['materials']! as List<Object?>)
             (
+              // Só a simulação nova tem rascunho (RN-M009-02).
+              savedLine: null,
               materialTypeId:
                   (line! as Map<String, Object?>)['materialTypeId'] as String?,
               rollId: (line as Map<String, Object?>)['rollId'] as String?,

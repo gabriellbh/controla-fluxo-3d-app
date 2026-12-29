@@ -49,7 +49,9 @@ void main() {
       name: 'A',
       pieces: '0',
       printTime: (hours: '', minutes: '99'),
-      materials: [(materialTypeId: 't', rollId: null, weight: '1,2,3')],
+      materials: [
+        (savedLine: null, materialTypeId: 't', rollId: null, weight: '1,2,3'),
+      ],
       averagePower: Adjustment(''),
       fixedFeeBasis: Adjustment(null),
     );

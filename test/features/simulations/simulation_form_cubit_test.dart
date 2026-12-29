@@ -48,7 +48,9 @@ SimulationValues example(Seed ids) => SimulationValues(
   channelId: ids.shopee,
   pieces: '4',
   printTime: (hours: '5', minutes: '30'),
-  materials: [(materialTypeId: ids.pla, rollId: null, weight: '120')],
+  materials: [
+    (savedLine: null, materialTypeId: ids.pla, rollId: null, weight: '120'),
+  ],
   preparation: (hours: '0', minutes: '10'),
   finishing: (hours: '0', minutes: '10'),
   assembly: (hours: '0', minutes: '10'),

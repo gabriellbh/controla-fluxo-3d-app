@@ -37,6 +37,25 @@ T? _pick<T>(
   final issues = <SourceIssue>[];
   final materials = <MaterialCalculation>[];
   for (final (index, line) in draft.materials.indexed) {
+    final saved = index < sources.savedLines.length
+        ? sources.savedLines[index]
+        : null;
+    // A linha salva não depende de cadastro: nome, rolo e custo vêm dela
+    // (RN-009-02).
+    if (saved != null && saved.costPerKg != null) {
+      final weight = line.weight;
+      final perKg = saved.costPerKg!;
+      materials.add((
+        type: (id: saved.materialTypeId, name: saved.materialName),
+        roll: saved.rollId == null
+            ? null
+            : (id: saved.rollId!, label: saved.rollLabel ?? ''),
+        costPerKg: perKg,
+        costPerGram: divideDecimals(perKg, Decimal('1000'), scale: 40),
+        cost: weight == null ? null : materialRowCost(weight, perKg),
+      ));
+      continue;
+    }
     final type = _pick(
       sources.materialTypes,
       line.materialTypeId,

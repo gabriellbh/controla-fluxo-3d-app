@@ -10,6 +10,7 @@ import '../../../pricing/domain/pricing.dart';
 import '../../domain/simulation.dart';
 
 typedef MaterialValues = ({
+  int? savedLine,
   String? materialTypeId,
   String? rollId,
   String weight,
@@ -18,6 +19,7 @@ typedef MaterialValues = ({
 typedef DurationValues = ({String hours, String minutes});
 
 const MaterialValues emptyMaterial = (
+  savedLine: null,
   materialTypeId: null,
   rollId: null,
   weight: '',
@@ -63,7 +65,12 @@ final class SimulationValues {
     channelId: draft.channelId,
     materials: [
       for (final line in draft.materials)
-        (materialTypeId: line.materialTypeId, rollId: line.rollId, weight: ''),
+        (
+          savedLine: null,
+          materialTypeId: line.materialTypeId,
+          rollId: line.rollId,
+          weight: '',
+        ),
     ],
   );
 
@@ -283,6 +290,7 @@ const _maxMinutes = 99999 * 60 + 59;
     materials: [
       for (final (index, line) in values.materials.indexed)
         (
+          savedLine: line.savedLine,
           materialTypeId: line.materialTypeId,
           rollId: line.rollId,
           weight: number(

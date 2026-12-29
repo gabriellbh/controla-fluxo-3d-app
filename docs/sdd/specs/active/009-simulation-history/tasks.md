@@ -8,11 +8,15 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 
 **Só começa** com a 008 concluída.
 
+**Desvio de 29/12/2026:** o usuário pediu para executar a 009 em seguida à 008, que está em `in_validation`. A branch saiu de `feat/008-simulation`, e não de `main`. Entra em `main` só depois da 008.
+
 ## T001 — Camada de valores salvos
-**Situação:** Pendente · **Depende de:** — · **Cobre:** RN-009-01 a 12, 17, CA-M009-02, 03, 08, 09 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** — · **Cobre:** RN-009-01 a 12, 17, CA-M009-02, 03, 08, 09 · **Plano:** §3
 - `saved_values.dart`, `keep_saved_result.dart` e as mudanças em `simulate`, `snapshot` e `compareChannels`.
 - **Pronto quando:** os casos do web passam, e os testes da 008 também, sem mudança de verificação.
 - **Commit:** `feat(simulations): cria camada de valores salvos [T001]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Os casos de `savedValues.test.ts` e `keepSavedResult.test.ts` do web passam. `MaterialDraft` ganhou `savedLine`; os testes da 008 só mudaram a montagem das linhas, sem mudar verificações. `Calculation.kept` guarda o retrato de custo, e não o registro inteiro.
+- **Arquivos:** `lib/features/simulations/domain/{saved_values,keep_saved_result,simulation,simulate,compare_channels,snapshot,initial_draft}.dart`, `test/features/simulations/saved_values_test.dart`.
 
 ## T002 — Plano de atualização
 **Situação:** Pendente · **Depende de:** T001 · **Cobre:** RN-009-18 a 21, CA-M009-03, 10, 11 · **Plano:** §3

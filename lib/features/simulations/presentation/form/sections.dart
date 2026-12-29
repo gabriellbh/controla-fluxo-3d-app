@@ -176,6 +176,7 @@ Widget _material(BuildContext context, FormView view, int index) {
     if (choice == null) return view.open(MaterialRoutes.newRoll);
     view.cubit.change(
       replace((
+        savedLine: view.values.materials[index].savedLine,
         materialTypeId: choice.materialTypeId,
         rollId: choice.rollId,
         weight: view.values.materials[index].weight,
@@ -206,6 +207,7 @@ Widget _material(BuildContext context, FormView view, int index) {
           'materials.$index.weight',
           text,
           replace((
+            savedLine: line.savedLine,
             materialTypeId: line.materialTypeId,
             rollId: line.rollId,
             weight: text,

@@ -31,7 +31,18 @@ final class Adjustment<T> {
   String toString() => 'Adjustment($value)';
 }
 
+/// O que a simulação salvou de uma linha; `costPerKg` nulo usa o cadastro.
+typedef SavedLine = ({
+  String materialTypeId,
+  String materialName,
+  String? rollId,
+  String? rollLabel,
+  Decimal? costPerKg,
+});
+
+/// [savedLine] é a posição da linha no registro que se edita ou copia.
 typedef MaterialDraft = ({
+  int? savedLine,
   String? materialTypeId,
 
   /// `null` usa o custo padrão do tipo.
@@ -94,13 +105,44 @@ final class SimulationSources {
     required this.rolls,
     required this.channels,
     required this.settings,
+    this.savedLines = const [],
   });
+
+  /// Por linha do rascunho: os valores salvos que valem para ela.
+  final List<SavedLine?> savedLines;
 
   final List<PrinterOption> printers;
   final List<MaterialTypeSummary> materialTypes;
   final List<RollOption> rolls;
   final List<ChannelSummary> channels;
   final Settings settings;
+}
+
+/// O rolo salvo que não está mais disponível, oferecido só à linha que o
+/// salvou.
+typedef LineRoll = ({String id, String materialTypeId, String label});
+
+/// Os cadastros atuais com os valores salvos por cima.
+final class EffectiveSources extends SimulationSources {
+  const EffectiveSources({
+    required super.printers,
+    required super.materialTypes,
+    required super.rolls,
+    required super.channels,
+    required super.settings,
+    required super.savedLines,
+    required this.lineRolls,
+    required this.archived,
+    required this.powerToCheck,
+  });
+
+  final List<LineRoll?> lineRolls;
+
+  /// O item escolhido é o salvo e não está mais disponível.
+  final ({bool printer, bool channel, List<bool> lines}) archived;
+
+  /// Tipos trocados sem sugestão atual de potência (RN-009-09).
+  final bool powerToCheck;
 }
 
 /// Onde falta um cadastro, ou onde o escolhido deixou de estar disponível.
@@ -216,8 +258,29 @@ final class Calculation {
     required this.costIssues,
     required this.priceIssues,
     required this.rulesVersion,
+    this.kept,
   });
 
+  /// O resultado e a versão das regras do registro, sem recálculo (RN-009-04).
+  Calculation keeping(CostingSnapshot original) => Calculation(
+    printer: printer,
+    channel: channel,
+    suggestions: suggestions,
+    materials: materials,
+    totalWeight: totalWeight,
+    maintenance: maintenance,
+    batch: batch,
+    terms: terms,
+    cost: original.cost,
+    quote: original.quote,
+    costIssues: const [],
+    priceIssues: const [],
+    rulesVersion: original.rulesVersion,
+    kept: original,
+  );
+
+  /// O registro cujo resultado foi mantido.
+  final CostingSnapshot? kept;
   final PrinterOption? printer;
   final ChannelSummary? channel;
   final Suggestions suggestions;
@@ -307,6 +370,48 @@ final class CostingSnapshot {
     required this.cost,
     required this.quote,
   });
+
+  /// O mesmo retrato com os nomes e as marcas de agora.
+  CostingSnapshot renamed({
+    required String printerName,
+    required String channelName,
+    required List<SnapshotMaterial> materials,
+    required List<AdjustedField> adjustedFields,
+  }) => CostingSnapshot(
+    printerId: printerId,
+    printerName: printerName,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    averagePower: averagePower,
+    energyTariff: energyTariff,
+    printerPrice: printerPrice,
+    printerLifespanHours: printerLifespanHours,
+    maintenanceCostPerHour: maintenanceCostPerHour,
+    maintenanceSource: maintenanceSource,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    laborCostPerHour: laborCostPerHour,
+    failureRate: failureRate,
+    packagingPerPiece: packagingPerPiece,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    channelName: channelName,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+    adjustedFields: adjustedFields,
+    rulesVersion: rulesVersion,
+    materials: materials,
+    totalWeight: totalWeight,
+    cost: cost,
+    quote: quote,
+  );
 
   final String printerId;
   final String printerName;
