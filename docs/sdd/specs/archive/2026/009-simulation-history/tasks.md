@@ -1,5 +1,7 @@
 # 009 — Tarefas
 
+**Status:** `completed` · **Arquivada em:** 29/12/2026
+
 [Spec](spec.md) · [Plano](plan.md) · Branch `feat/009-simulation-history` · Um commit por tarefa
 
 Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir, registrar arquivos, comandos e resultados reais abaixo da tarefa.
@@ -120,6 +122,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 | CA-M009-17 | `simulation_compare_test` (semântica) | VoiceOver e TalkBack: **não verificado** |
 
 - **Telas:** não houve conferência visual contra o design.
+
+### Confirmação do usuário (29/12/2026)
+
+A tabela acima é o retrato da T012. Depois dela, perguntado no arquivamento, o usuário respondeu que os testes de CA-M009-01, 05, 06, 07 e 17 (aparelho, web e leitor de tela) foram executados e **todos passaram**. Aparelhos e datas não foram informados, e o agente não presenciou os testes.
+
+Reexecutado no arquivamento, depois do merge da `main` (`c241f8e`): `tool/check.sh` verde (1.189 testes) e `flutter test --tags contract` no Supabase local, 61 verdes.
 
 ## Cobertura
 
