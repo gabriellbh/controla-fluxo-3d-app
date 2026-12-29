@@ -109,3 +109,15 @@ Product product({
     costing: snapshot,
   );
 }
+
+/// O mesmo produto, com a composição salva por regras que o app não conhece.
+ProductSeed withNewerRules(Product base) => ProductSeed(
+  name: base.name,
+  isActive: true,
+  costOrigin: base.costOrigin,
+  unitCost: base.unitCost,
+  salePrice: base.salePrice,
+  fees: base.fees,
+  technical: base.technical,
+  costing: newerRules(base.costing!),
+);

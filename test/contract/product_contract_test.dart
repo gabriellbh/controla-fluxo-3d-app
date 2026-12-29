@@ -407,6 +407,15 @@ void main() {
         costing: seed.costing,
       ));
       expect((await repository.find(copyId)).unitCost, edited.unitCost);
+
+      // CA-M010-11: informar descarta a composição e registra o anterior.
+      await repository.setCost(edited.info.target, d('7.000000'));
+      final informed = await repository.find(id);
+      expect(informed.costing, isNull);
+      expect(informed.costOrigin, CostOrigin.manual);
+      expect(informed.technical, isNotNull);
+      final latest = (await repository.costHistory(id, 1)).items.first;
+      expect(latest.previousCost, edited.unitCost);
       expect(published.map((change) => change.id), containsAll([id, copyId]));
     },
   );

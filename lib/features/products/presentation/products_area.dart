@@ -16,6 +16,8 @@ import '../../simulations/domain/simulation_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/product_repository.dart';
 import 'categories/category_list_page.dart';
+import 'cost/recalculate_page.dart';
+import 'cost/set_cost_page.dart';
 import 'detail/product_detail_page.dart';
 import 'form/product_form_page.dart';
 import 'list/product_list_page.dart';
@@ -39,6 +41,8 @@ abstract final class ProductRoutes {
   static const categories = '/products/categories';
   static String edit(String id) => '/products/$id/edit';
   static String copy(String id) => '/products/new?from=$id';
+  static String recalculate(String id) => '/products/$id/recalculate';
+  static String cost(String id) => '/products/$id/cost';
   static String fromSimulation(String id) => '/products/new?simulation=$id';
   static String product(String id) => '/products/$id';
 }
@@ -87,6 +91,18 @@ AppArea productsArea(ProductsDeps deps) => AppArea(
             : _missing(context);
       },
     ),
+    for (final (path, page) in [
+      ('recalculate', RecalculatePage.new),
+      ('cost', SetCostPage.new),
+    ])
+      formRoute(
+        root,
+        path: ':id/$path',
+        builder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return isRecordId(id) ? page(deps: deps, id: id) : _missing(context);
+        },
+      ),
     recordRoute(
       missingTitle: 'Este produto não existe mais',
       backLabel: 'Ver os produtos',

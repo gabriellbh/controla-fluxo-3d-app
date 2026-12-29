@@ -23,7 +23,7 @@ import 'cost_history.dart';
 import 'product_detail_cubit.dart';
 import 'product_sections.dart';
 
-enum _Action { duplicate, toggle, remove }
+enum _Action { recalculate, cost, duplicate, toggle, remove }
 
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({required this.deps, required this.id, super.key});
@@ -127,6 +127,17 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       context,
       title: product.name,
       actions: [
+        if (product.technical != null)
+          const CfAction(
+            value: _Action.recalculate,
+            label: 'Recalcular custo',
+            icon: AppIcons.update,
+          ),
+        const CfAction(
+          value: _Action.cost,
+          label: 'Informar custo',
+          icon: AppIcons.adjusted,
+        ),
         const CfAction(
           value: _Action.duplicate,
           label: 'Duplicar',
@@ -147,6 +158,10 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     );
     if (action == null || !mounted) return;
     switch (action) {
+      case _Action.recalculate:
+        await context.push(ProductRoutes.recalculate(product.info.id));
+      case _Action.cost:
+        await context.push(ProductRoutes.cost(product.info.id));
       case _Action.duplicate:
         await context.push(ProductRoutes.copy(product.info.id));
       case _Action.toggle:

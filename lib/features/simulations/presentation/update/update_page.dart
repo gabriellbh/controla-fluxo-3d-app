@@ -7,17 +7,14 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/decimal.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/format/formats.dart';
-import '../../../materials/domain/roll_rules.dart';
 import '../../domain/compare_simulations.dart';
 import '../../domain/parameter_update.dart';
 import '../../domain/simulation.dart';
-import '../form/pick_sheet.dart';
 import '../form/simulation_form_cubit.dart';
 import '../form/simulation_values.dart';
+import 'change_row.dart';
+import 'substitute_fields.dart';
 import 'update_texts.dart';
-
-/// O custo padrão, que não é um rolo.
-const _defaultCost = '';
 
 /// Mostra o que muda antes de aplicar; devolve o plano confirmado, ou nada
 /// (RF-M009-06). Uma releitura dos cadastros refaz os valores na tela.
@@ -51,148 +48,6 @@ class _UpdatePageState extends State<_UpdatePage> {
     ),
   );
 
-  Widget _change(
-    String label,
-    String before,
-    String after, [
-    String? difference,
-  ]) {
-    final c = context.colors;
-    final secondary = AppText.support.copyWith(color: c.textSecondary);
-    return MergeSemantics(
-      child: Semantics(
-        label: [
-          '$label: de $before para $after',
-          if (difference != null) 'diferença $difference',
-        ].join(', '),
-        excludeSemantics: true,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: c.border)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.xs,
-              children: [
-                Text(label, style: secondary),
-                CfPairWrap(
-                  start: Wrap(
-                    spacing: AppSpacing.md,
-                    children: [
-                      Text(
-                        before,
-                        style: AppText.body.copyWith(color: c.textSecondary),
-                      ),
-                      Text(
-                        '→',
-                        style: AppText.body.copyWith(color: c.textSecondary),
-                      ),
-                      Text(
-                        after,
-                        style: AppText.section.copyWith(color: c.text),
-                      ),
-                    ],
-                  ),
-                  end: Text(difference ?? '', style: secondary),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _substitute({
-    required String label,
-    required String? selected,
-    required List<PickOption> options,
-    required ValueChanged<String> onChosen,
-  }) => CfSelectField(
-    label: label,
-    value: options.where((option) => option.id == selected).firstOrNull?.title,
-    onTap: () async {
-      final id = await showPickSheet(
-        context,
-        title: label,
-        selected: selected,
-        options: options,
-      );
-      if (id != null && mounted) onChosen(id);
-    },
-  );
-
-  List<Widget> _substitutes(SimulationFormState state, Unavailable missing) {
-    final registry = state.registry;
-    final values = state.values;
-    return [
-      if (missing.printer)
-        _substitute(
-          label: 'Impressora no lugar da arquivada',
-          selected: _chosen.printerId,
-          options: [
-            for (final item in registry.printers)
-              (id: item.id, title: item.name, subtitle: null),
-          ],
-          onChosen: (id) => setState(
-            () => _chosen = (
-              printerId: id,
-              channelId: _chosen.channelId,
-              rolls: _chosen.rolls,
-            ),
-          ),
-        ),
-      for (final index in missing.lines)
-        _substitute(
-          label: 'Rolo no lugar do arquivado, material ${index + 1}',
-          selected: _chosen.rolls.containsKey(index)
-              ? _chosen.rolls[index] ?? _defaultCost
-              : null,
-          options: [
-            for (final roll in registry.rolls)
-              if (roll.materialTypeId == values.materials[index].materialTypeId)
-                (
-                  id: roll.id,
-                  title: [
-                    rollTitle(
-                      materialName: roll.materialName,
-                      color: roll.color,
-                    ),
-                    ?roll.brand,
-                  ].join(' · '),
-                  subtitle: null,
-                ),
-            (id: _defaultCost, title: 'Custo padrão', subtitle: null),
-          ],
-          onChosen: (id) => setState(
-            () => _chosen = (
-              printerId: _chosen.printerId,
-              channelId: _chosen.channelId,
-              rolls: {..._chosen.rolls, index: id == _defaultCost ? null : id},
-            ),
-          ),
-        ),
-      if (missing.channel)
-        _substitute(
-          label: 'Canal no lugar do arquivado',
-          selected: _chosen.channelId,
-          options: [
-            for (final item in registry.channels)
-              (id: item.id, title: item.name, subtitle: null),
-          ],
-          onChosen: (id) => setState(
-            () => _chosen = (
-              printerId: _chosen.printerId,
-              channelId: id,
-              rolls: _chosen.rolls,
-            ),
-          ),
-        ),
-    ];
-  }
-
   List<Widget> _effect(Calculation now, Calculation after) {
     final cost = after.cost;
     final quote = after.quote;
@@ -202,11 +57,11 @@ class _UpdatePageState extends State<_UpdatePage> {
     Widget row(String label, Decimal? before, Decimal next) {
       final [_, cell] = compareValues([before, next]);
       final difference = cell.difference;
-      return _change(
-        label,
-        formatMoney(before),
-        formatMoney(next),
-        difference == null ? null : moneyDifference(difference),
+      return ChangeRow(
+        label: label,
+        before: formatMoney(before),
+        after: formatMoney(next),
+        difference: difference == null ? null : moneyDifference(difference),
       );
     }
 
@@ -250,18 +105,22 @@ class _UpdatePageState extends State<_UpdatePage> {
             body: ListView(
               padding: AppSpacing.screen,
               children: [
-                for (final field in _substitutes(state, plan.unavailable))
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                    child: field,
-                  ),
+                SubstituteFields(
+                  unavailable: plan.unavailable,
+                  registry: state.registry,
+                  lineTypes: [
+                    for (final line in values.materials) line.materialTypeId,
+                  ],
+                  chosen: _chosen,
+                  onChanged: (chosen) => setState(() => _chosen = chosen),
+                ),
                 if (plan.changes.isNotEmpty) ...[
                   _title('O que mudou nos cadastros'),
                   for (final change in plan.changes)
-                    _change(
-                      changeLabel(values, change),
-                      valueText(change.parameter, change.before),
-                      valueText(change.parameter, change.after),
+                    ChangeRow(
+                      label: changeLabel(values, change),
+                      before: valueText(change.parameter, change.before),
+                      after: valueText(change.parameter, change.after),
                     ),
                   const SizedBox(height: AppSpacing.xl),
                 ],

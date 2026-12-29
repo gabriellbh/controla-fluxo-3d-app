@@ -227,16 +227,28 @@ final class FakeProducts implements ProductRepository {
     return target.id;
   }
 
+  final recalculated = <({CostingSnapshot costing, Decimal? salePrice})>[];
+  final costs = <Decimal>[];
+
   @override
   Future<String> recalculate(
     RecordTarget target,
     CostingSnapshot costing,
     Decimal? salePrice,
-  ) => throw UnimplementedError();
+  ) async {
+    _open(target);
+    recalculated.add((costing: costing, salePrice: salePrice));
+    changes.publish('product', target.id);
+    return target.id;
+  }
 
   @override
-  Future<String> setCost(RecordTarget target, Decimal unitCost) =>
-      throw UnimplementedError();
+  Future<String> setCost(RecordTarget target, Decimal unitCost) async {
+    _open(target);
+    costs.add(unitCost);
+    changes.publish('product', target.id);
+    return target.id;
+  }
 
   /// Zero linhas: conflito ou excluído.
   Product _open(RecordTarget target) {

@@ -71,9 +71,12 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/app/{origin_slots,areas,start}.dart`, `lib/features/products/presentation/{origin/*,form/product_form_page,products_area}.dart`, `lib/features/simulations/presentation/{simulations_area,detail/simulation_detail_page}.dart`, `lib/shared/forms/record_form_scaffold.dart` (texto de conflito), testes de `products` e `test/architecture/no_double_test.dart`.
 
 ## T009 — Recalcular e informar custo
-**Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M010-06, CA-M010-05, 08, 11 · **Plano:** §2, §5
+**Situação:** Concluída · **Depende de:** T005 · **Cobre:** RF-M010-06, CA-M010-05, 08, 11 · **Plano:** §2, §5
 - **Pronto quando:** substituto, sem valor atual, pendência, sem diferença, opção de preço, primeira vez e descarte da composição têm teste.
 - **Commit:** `feat(products): recalcula e informa custo [T009]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.291 testes; contrato de produtos 6 verdes no Supabase local, agora conferindo que informar o custo descarta a composição, mantém os dados técnicos e registra o anterior (CA-M010-11). Substituto, sem valor atual, pendência com atalho, sem diferença, opção de preço e primeira vez têm teste.
+- **Diferenças:** recalcular e informar custo são telas próprias (`/products/:id/recalculate` e `/cost`); o texto "rolo a R$ …/g e energia a …" do desenho deu lugar à lista do que mudou; o desenho não tem o sugerido nem a margem, incluídos pela spec.
+- **Arquivos:** `lib/features/products/presentation/{cost/*,products_area,detail/product_detail_page}.dart`, `lib/features/simulations/presentation/update/{update_page,change_row,substitute_fields}.dart`, `test/features/products/{product_cost_test,products_app,products_fakes,product_fixtures}.dart`, `test/contract/product_contract_test.dart`.
 
 ## T010 — Exibição das fotos
 **Situação:** Pendente · **Depende de:** T005 · **Cobre:** RN-M010-04, CA-M010-07, 15 · **Plano:** §3, §4
