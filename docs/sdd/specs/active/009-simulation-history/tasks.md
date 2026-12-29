@@ -79,9 +79,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/presentation/{update/update_page,update/update_texts,detail/simulation_detail_page,form/simulation_form_page,form/simulation_form_cubit,simulations_area}.dart`, `lib/app/theme/app_icons.dart`, `test/features/simulations/simulation_update_test.dart`.
 
 ## T010 — Comparar canais no detalhe
-**Situação:** Pendente · **Depende de:** T006 · **Cobre:** RF-M009-09, RN-009-12 · **Plano:** §6
+**Situação:** Concluída · **Depende de:** T006 · **Cobre:** RF-M009-09, RN-009-12 · **Plano:** §6
 - **Pronto quando:** a linha do canal salvo é igual ao detalhe, e escolher outro abre a edição com ele e o preço da linha.
 - **Commit:** `feat(simulations): compara canais no detalhe [T010]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. "Comparar canais" no detalhe, com a linha do canal salvo igual ao resultado salvo e as outras com os valores salvos. Escolher outro abre `/simulations/:id/edit?channel=<id>`, sem gravar.
+- **Arquivos:** `lib/features/simulations/presentation/{detail/simulation_detail_page,form/simulation_form_page,simulations_area}.dart`, `test/features/simulations/simulation_update_test.dart`.
 
 ## T011 — Seleção e comparação
 **Situação:** Pendente · **Depende de:** T003, T005, T008 · **Cobre:** RF-M009-07, 08, RN-M009-04, 05, CA-M009-06, 17 · **Plano:** §6

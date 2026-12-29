@@ -1,7 +1,8 @@
 import 'package:controla_fluxo_3d/core/decimal.dart';
 import 'package:controla_fluxo_3d/core/errors/app_error.dart';
 import 'package:controla_fluxo_3d/shared/components/components.dart';
-import 'package:flutter/material.dart' show CloseButton, Size;
+import 'package:controla_fluxo_3d/shared/format/formats.dart';
+import 'package:flutter/material.dart' show CloseButton, Size, Text;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../auth/auth_fakes.dart';
@@ -218,5 +219,31 @@ void main() {
     expect(find.textContaining(_changed), findsNothing);
     await tapOn(tester, find.byTooltip('Ações da simulação'));
     expect(find.text('Atualizar parâmetros'), findsNothing);
+  });
+
+  testWidgets('RF-M009-09: comparar canais no detalhe mostra o salvo e abre a '
+      'edição com o escolhido', (tester) async {
+    final id = await save();
+    final saved = world.simulations.records[id]!.snapshot.costing;
+    raiseTariff();
+    await open(tester);
+    await tapOn(tester, find.text('Comparar canais'));
+
+    // O canal salvo mostra o resultado salvo, mesmo com a tarifa nova.
+    expect(find.text('R\$\u00a028,40'), findsOneWidget);
+    final shown = [
+      for (final element in find.byType(Text).evaluate())
+        (element.widget as Text).data,
+    ];
+    await tapOn(tester, find.text('Mercado Livre'));
+
+    expect(find.text('Editar simulação'), findsOneWidget);
+    expect(world.simulations.writes, 0);
+    await tapOn(tester, find.text('Salvar alterações'));
+    final updated = world.simulations.records[id]!.snapshot.costing;
+    expect(updated.channelId, ids.other);
+    expect(updated.energyTariff, saved.energyTariff);
+    // O preço gravado é o que a linha mostrava.
+    expect(shown, contains(formatMoney(updated.quote.suggested.price)));
   });
 }

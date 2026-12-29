@@ -43,6 +43,8 @@ abstract final class SimulationRoutes {
   static String simulation(String id) => '/simulations/$id';
   static String edit(String id) => '/simulations/$id/edit';
   static String update(String id) => '${edit(id)}?update=1';
+  static String withChannel(String id, String channel) =>
+      '${edit(id)}?channel=$channel';
 
   /// Cópia: não passa por `openNewSimulation`, porque não mexe no rascunho.
   static String copy(String id) => '/simulations/new?from=$id';
@@ -129,6 +131,7 @@ AppArea simulationsArea(SimulationsDeps deps) => AppArea(
                 deps: deps,
                 editId: id,
                 update: state.uri.queryParameters['update'] == '1',
+                channelId: state.uri.queryParameters['channel'],
               )
             : _missing(context);
       },

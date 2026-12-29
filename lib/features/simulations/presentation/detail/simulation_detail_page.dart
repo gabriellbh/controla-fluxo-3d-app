@@ -14,14 +14,18 @@ import '../../../../shared/format/formats.dart';
 import '../../../../shared/forms/record_detail_scaffold.dart';
 import '../../../pricing/domain/pricing.dart';
 import '../../../pricing/domain/rules_version.dart';
+import '../../domain/compare_channels.dart';
 import '../../domain/load_sources.dart';
+import '../../domain/saved_values.dart';
 import '../../domain/simulation.dart';
+import '../channels/compare_channels_page.dart';
 import '../form/simulation_values.dart';
 import '../price_test/price_test_page.dart';
 import '../result/result_blocks.dart';
 import '../simulation_status.dart';
 import '../simulations_area.dart';
 import '../update/update_texts.dart';
+import '../update_required.dart';
 import 'simulation_data.dart';
 import 'simulation_detail_cubit.dart';
 
@@ -101,6 +105,59 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
       ...archivedTexts(values, plan),
     ];
     return texts.isEmpty ? null : texts;
+  }
+
+  /// A linha do canal salvo é o resultado salvo; as outras usam os valores
+  /// salvos (RN-009-12). Escolher outro abre a edição, sem gravar.
+  Future<void> _compare(Simulation simulation) async {
+    final costing = simulation.snapshot.costing;
+    final name = simulation.snapshot.details.name;
+    if (!canRecalculate(costing.rulesVersion)) {
+      await Navigator.of(context, rootNavigator: true).push<void>(
+        MaterialPageRoute(
+          fullscreenDialog: true,
+          builder: (context) => UpdateRequired(
+            name: name,
+            purpose: 'comparar canais',
+            onView: () => Navigator.of(context).pop(),
+          ),
+        ),
+      );
+      return;
+    }
+    if (_sources == null) await _readSources();
+    if (!mounted) return;
+    final sources = _sources;
+    if (sources == null) {
+      return _toast('Não foi possível carregar os canais.');
+    }
+    final values = SimulationValues.fromSaved(simulation);
+    final draft = readValues(values).draft;
+    final compared = compareChannels(
+      draft,
+      withSaved(draft, sources, values.saved!),
+      values.saved,
+    );
+    final id = await openChannelComparison(
+      context,
+      name: name,
+      comparisons: (
+        rows: [
+          for (final row in compared.rows)
+            row.isSelected
+                ? (
+                    channel: row.channel,
+                    isSelected: true,
+                    unitCost: costing.cost.unitCost,
+                    quote: costing.quote,
+                  )
+                : row,
+        ],
+        unconfigured: compared.unconfigured,
+      ),
+    );
+    if (id == null || id == costing.channelId || !mounted) return;
+    await context.push(SimulationRoutes.withChannel(simulation.info.id, id));
   }
 
   void _openUpdate(Simulation simulation) =>
@@ -252,18 +309,51 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
             context.push(SimulationRoutes.edit(simulation.info.id)),
       ),
     ];
-    if (isLargeText(context) || buttons.length == 1) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.sm,
-        children: buttons,
-      );
-    }
-    return Row(
-      spacing: AppSpacing.sm,
-      children: [for (final button in buttons) Expanded(child: button)],
-    );
+    return _sideBySide(buttons);
   }
+
+  Widget _secondary(Simulation simulation) {
+    final details = simulation.snapshot.details;
+    final costing = simulation.snapshot.costing;
+    final test = CfButton(
+      label: 'Testar um preço',
+      variant: CfButtonVariant.secondary,
+      // Com os valores salvos, não com os cadastros de hoje.
+      onPressed: () => openPriceTest(context, (
+        name: details.name,
+        channelName: costing.channelName,
+        unitCost: costing.cost.unitCost,
+        quote: costing.quote,
+        rulesVersion: costing.rulesVersion,
+        fees: SaleFees(
+          commission: costing.commission,
+          tax: costing.tax,
+          fixedFee: costing.fixedFee,
+          fixedFeeBasis: costing.fixedFeeBasis,
+          unitsPerOrder: costing.unitsPerOrder,
+        ),
+      )),
+    );
+    final compare = CfButton(
+      label: 'Comparar canais',
+      variant: CfButtonVariant.secondary,
+      onPressed: () => _compare(simulation),
+    );
+    return _sideBySide([test, compare]);
+  }
+
+  /// Com a fonte ampliada, um embaixo do outro.
+  Widget _sideBySide(List<Widget> buttons) =>
+      isLargeText(context) || buttons.length == 1
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.sm,
+          children: buttons,
+        )
+      : Row(
+          spacing: AppSpacing.sm,
+          children: [for (final button in buttons) Expanded(child: button)],
+        );
 
   String _authorship(Simulation simulation) {
     final info = simulation.info;
@@ -324,25 +414,7 @@ class _SimulationDetailPageState extends State<SimulationDetailPage> {
         ),
         gap,
       ],
-      CfButton(
-        label: 'Testar um preço',
-        variant: CfButtonVariant.secondary,
-        // Com os valores salvos, não com os cadastros de hoje.
-        onPressed: () => openPriceTest(context, (
-          name: details.name,
-          channelName: costing.channelName,
-          unitCost: costing.cost.unitCost,
-          quote: costing.quote,
-          rulesVersion: costing.rulesVersion,
-          fees: SaleFees(
-            commission: costing.commission,
-            tax: costing.tax,
-            fixedFee: costing.fixedFee,
-            fixedFeeBasis: costing.fixedFeeBasis,
-            unitsPerOrder: costing.unitsPerOrder,
-          ),
-        )),
-      ),
+      _secondary(simulation),
       gap,
       ResultAmounts(quote: costing.quote, pieces: costing.pieces),
       const SizedBox(height: AppSpacing.xl),

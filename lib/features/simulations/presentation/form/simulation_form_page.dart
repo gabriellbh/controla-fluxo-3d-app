@@ -54,10 +54,14 @@ class SimulationFormPage extends StatefulWidget {
     this.editId,
     this.copyOf,
     this.update = false,
+    this.channelId,
     super.key,
   });
 
   final SimulationsDeps deps;
+
+  /// Abrir com este canal escolhido, ainda sem gravar (RF-M009-09).
+  final String? channelId;
 
   /// Abrir já com "Atualizar parâmetros"; cancelar volta.
   final bool update;
@@ -141,6 +145,7 @@ class _SimulationFormPageState extends State<SimulationFormPage> {
         initial: seed.initial,
         draft: seed.draft,
         update: widget.update,
+        channelId: widget.channelId,
         opened: original == null
             ? null
             : (simulation: original, editing: widget.copyOf == null),
@@ -158,10 +163,12 @@ class SimulationForm extends StatefulWidget {
     this.draft,
     this.opened,
     this.update = false,
+    this.channelId,
     super.key,
   });
 
   final bool update;
+  final String? channelId;
 
   final SimulationsDeps deps;
   final OpenedSimulation? opened;
@@ -208,6 +215,15 @@ class SimulationFormViewState extends State<SimulationForm> {
     super.initState();
     _lifecycle;
     _drafts;
+    final channel = widget.channelId;
+    if (channel != null &&
+        cubit.state.sources.channels.any((item) => item.id == channel)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        cubit.changeChannel(channel);
+        unawaited(goTo('channelId'));
+      });
+    }
     if (widget.update) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_update(leaveOnCancel: true));
