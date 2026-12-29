@@ -38,9 +38,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/{domain/simulation_repository.dart,data/}`, `test/contract/simulation_contract_test.dart`, `test/features/simulations/simulation_dto_test.dart`, a fixture.
 
 ## T005 — Lista e aba
-**Situação:** Pendente · **Depende de:** T004 · **Cobre:** RF-M008-16 · **Plano:** §7
+**Situação:** Concluída · **Depende de:** T004 · **Cobre:** RF-M008-16 · **Plano:** §7
 - **Pronto quando:** a barra aparece com Simulações e Mais, `/` leva a Simulações, os estados da lista têm teste e os testes da casca continuam verdes.
 - **Commit:** `feat(simulations): lista simulações [T005]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 981 testes, com os da casca sem mudança. O botão de criar (cabeçalho e lista vazia) e o toque na linha entram com as rotas, na T008 e na T006: nenhum botão sem função.
+- **Arquivos:** `lib/features/simulations/presentation/{simulations_area,simulation_status}.dart`, `list/`, `app/{areas,start,injection}.dart`, `injection.config.dart`, `test/features/simulations/{simulation_list_test,simulations_app,simulations_fakes}.dart`.
 
 ## T006 — Detalhe e aprovação
 **Situação:** Pendente · **Depende de:** T005 · **Cobre:** RF-M008-13, RF-M008-17, RN-M008-02 · **Plano:** §7

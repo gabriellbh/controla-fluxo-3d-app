@@ -32,6 +32,9 @@ import '../features/printers/domain/printer_repository.dart';
 import '../features/settings/data/settings_datasource.dart';
 import '../features/settings/data/settings_repository_impl.dart';
 import '../features/settings/domain/settings_repository.dart';
+import '../features/simulations/data/simulation_datasource.dart';
+import '../features/simulations/data/simulation_repository_impl.dart';
+import '../features/simulations/domain/simulation_repository.dart';
 import '../infrastructure/connection/network_interface.dart';
 import '../infrastructure/drafts/file_draft_store.dart';
 import '../infrastructure/http/reachability_client.dart';
@@ -173,6 +176,13 @@ abstract class AppModule {
     RecordChanges changes,
     SessionSignals signals,
   ) => SettingsRepositoryImpl(SettingsDatasource(client), changes, signals);
+
+  @lazySingleton
+  SimulationRepository simulations(
+    SupabaseClient client,
+    RecordChanges changes,
+    SessionSignals signals,
+  ) => SimulationRepositoryImpl(SimulationDatasource(client), changes, signals);
 
   @lazySingleton
   ConnectionRepository connection(AppEnv env, http.Client client, AppLog log) =>
