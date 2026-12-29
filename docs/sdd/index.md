@@ -8,7 +8,7 @@ Catálogo do aplicativo. Leia antes a [constituição](constitution.md) e, se pr
 | --- | --- | --- | --- | --- | --- |
 | 008 | Nova simulação e resultado | `in_validation` | [`specs/active/008-simulation/`](specs/active/008-simulation/) | — | M008. Aprovada em 28/12/2026. Só começa com a 006 concluída e os vetores da 007 verdes. Implementada em 29/12/2026; faltam aparelho e conferência com o web |
 | 009 | Histórico e comparação de simulações | `in_validation` | [`specs/active/009-simulation-history/`](specs/active/009-simulation-history/) | — | M009. Aprovada em 28/12/2026. Implementada em 29/12/2026 sobre a branch da 008, a pedido; falta a verificação em aparelho e com o web |
-| 010 | Catálogo de produtos | `in_progress` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. Só começa com a 009 concluída; a T001 (protótipo da foto) pode ser adiantada |
+| 010 | Catálogo de produtos | `blocked` | [`specs/active/010-products/`](specs/active/010-products/) | — | M010. Aprovada em 28/12/2026. T002–T010 feitas em 29/12/2026; T001 (protótipo da foto, aparelho real) bloqueada, e com ela a T011 e a T012. Branch `feat/010-products` sobre a da 009 |
 
 As próximas, M011 a M015, estão descritas em [`docs/prompts/`](../prompts/README.md#lista-e-ordem) e ainda não foram planejadas.
 
