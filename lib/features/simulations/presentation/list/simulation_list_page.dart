@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_icons.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../shared/components/components.dart';
 import '../../../../shared/format/formats.dart';
@@ -68,7 +69,16 @@ class _SimulationListPageState extends State<SimulationListPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const CfTabHeader(title: 'Simulações'),
+          CfTabHeader(
+            title: 'Simulações',
+            actions: [
+              IconButton(
+                onPressed: () => openNewSimulation(context),
+                tooltip: 'Nova simulação',
+                icon: const Icon(AppIcons.add),
+              ),
+            ],
+          ),
           Expanded(
             child: PagedListView(
               cubit: _cubit,
@@ -77,6 +87,8 @@ class _SimulationListPageState extends State<SimulationListPage> {
               emptyMessage:
                   'Informe o que o fatiador mostrou para saber o custo e o '
                   'preço de uma peça.',
+              createLabel: 'Nova simulação',
+              onCreate: () => openNewSimulation(context),
               emptyFilteredTitle: 'Nenhuma simulação com esses filtros',
               errorTitle: 'Não foi possível carregar as simulações',
             ),

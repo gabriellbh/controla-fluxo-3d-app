@@ -61,9 +61,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/{domain/load_sources.dart,presentation/form/}`, `shared/forms/record_form_scaffold.dart`, `test/features/simulations/simulation_form_cubit_test.dart`, `test/shared/forms/record_form_options_test.dart`.
 
 ## T008 — Seções e campos
-**Situação:** Pendente · **Depende de:** T007 · **Cobre:** RF-M008-01 a 05, 15 · **Plano:** §4
+**Situação:** Concluída · **Depende de:** T007 · **Cobre:** RF-M008-01 a 05, 15 · **Plano:** §4
 - **Pronto quando:** as cinco seções, a folha de material e a marca "Ajustado" têm teste; focar sem digitar não cria ajuste; e levar a um campo abre a seção fechada.
 - **Commit:** `feat(simulations): cria campos da simulação [T008]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde, 1.016 testes. A rota `/simulations/new`, o "+" do cabeçalho e o botão do estado vazio entraram aqui. A energia usa pares só de leitura, como pede o RF-M008-15, no lugar dos campos desenhados em `NovaSimulacaoAjustado`. O rodapé com os botões de salvar entra na T012.
+- **Arquivos:** `lib/features/simulations/presentation/{form/,list/,simulations_area.dart}`, `domain/{simulate,simulation}.dart`, `test/features/simulations/simulation_form_test.dart`.
 
 ## T009 — Resumo, resultado e pendências
 **Situação:** Pendente · **Depende de:** T006, T008 · **Cobre:** RF-M008-07 a 09, RN-M008-03, CA-M008-01, 04 · **Plano:** §4, §7

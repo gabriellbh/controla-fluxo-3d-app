@@ -195,6 +195,9 @@ typedef MaterialCalculation = ({
   MaterialTypeOption? type,
   RollChoice? roll,
   Decimal? costPerKg,
+
+  /// Para exibição, ao lado da escolha.
+  Decimal? costPerGram,
   Decimal? cost,
 });
 

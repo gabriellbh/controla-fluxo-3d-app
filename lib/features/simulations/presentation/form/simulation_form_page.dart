@@ -1,0 +1,336 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart' hide Simulation;
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/theme/app_dimens.dart';
+import '../../../../core/decimal.dart';
+import '../../../../shared/components/components.dart';
+import '../../../../shared/fields/decimal_field_controller.dart';
+import '../../../../shared/format/formats.dart';
+import '../../../../shared/forms/form_loader.dart';
+import '../../../../shared/forms/record_form_scaffold.dart';
+import '../../domain/initial_draft.dart';
+import '../../domain/load_sources.dart';
+import '../../domain/simulation.dart';
+import '../simulations_area.dart';
+import 'field_ids.dart';
+import 'form_view.dart';
+import 'sections.dart';
+import 'simulation_form_cubit.dart';
+import 'simulation_values.dart';
+
+typedef _Seed = ({SimulationSources sources, SimulationValues initial});
+
+/// Nova simulação.
+class SimulationFormPage extends StatefulWidget {
+  const SimulationFormPage({required this.deps, super.key});
+
+  final SimulationsDeps deps;
+
+  @override
+  State<SimulationFormPage> createState() => _SimulationFormPageState();
+}
+
+class _SimulationFormPageState extends State<SimulationFormPage> {
+  late final _load = LoadSources(
+    printers: widget.deps.printers,
+    types: widget.deps.types,
+    rolls: widget.deps.rolls,
+    channels: widget.deps.channels,
+    settings: widget.deps.settings,
+  );
+
+  Future<_Seed> _seed() async {
+    final sources = await _load();
+    final last = await widget.deps.simulations.lastMaterial();
+    return (
+      sources: sources,
+      initial: SimulationValues.from(initialDraft(sources, last)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => FormLoader<_Seed>(
+    load: _seed,
+    errorTitle: 'Não foi possível carregar o formulário',
+    missingTitle: 'Os cadastros não estão disponíveis',
+    backLabel: 'Ver as simulações',
+    onBack: () => context.go(SimulationRoutes.list),
+    builder: (context, seed) => SimulationForm(
+      deps: widget.deps,
+      load: _load,
+      sources: seed.sources,
+      initial: seed.initial,
+    ),
+  );
+}
+
+class SimulationForm extends StatefulWidget {
+  const SimulationForm({
+    required this.deps,
+    required this.load,
+    required this.sources,
+    required this.initial,
+    super.key,
+  });
+
+  final SimulationsDeps deps;
+  final LoadSources load;
+  final SimulationSources sources;
+  final SimulationValues initial;
+
+  @override
+  State<SimulationForm> createState() => SimulationFormViewState();
+}
+
+class SimulationFormViewState extends State<SimulationForm> {
+  late final SimulationFormCubit cubit = SimulationFormCubit(
+    sources: widget.sources,
+    initial: widget.initial,
+    load: widget.load,
+    simulations: widget.deps.simulations,
+    changes: widget.deps.changes,
+  );
+
+  // Seção fechada desmonta os campos: controladores e nós ficam aqui.
+  final _texts = <String, TextEditingController>{};
+  final _focus = <String, FocusNode>{};
+  final _anchors = <String, GlobalKey>{};
+
+  /// O texto que os valores pediam na última vez: só a mudança vinda deles
+  /// reescreve o controlador, para não desfazer a formatação do campo.
+  final _shown = <String, String>{};
+
+  @override
+  void dispose() {
+    for (final controller in _texts.values) {
+      controller.dispose();
+    }
+    for (final node in _focus.values) {
+      node.dispose();
+    }
+    cubit.close();
+    super.dispose();
+  }
+
+  /// O que cada controlador deve mostrar.
+  String _textOf(String field, SimulationFormState state) {
+    final values = state.values;
+    final suggestions = state.calculation.suggestions;
+    String adjustable(Adjustment<String>? adjustment, Decimal? suggestion) =>
+        adjustment?.value ??
+        (suggestion == null ? '' : formatFieldNumber(suggestion, 2));
+    final parts = field.split('.');
+    if (parts.first == 'materials') {
+      final index = int.parse(parts[1]);
+      return index < values.materials.length
+          ? values.materials[index].weight
+          : '';
+    }
+    if (parts.length == 2) {
+      final time = switch (parts.first) {
+        'printTime' => values.printTime,
+        'preparation' => values.preparation,
+        'finishing' => values.finishing,
+        _ => values.assembly,
+      };
+      return parts[1] == 'hours' ? time.hours : time.minutes;
+    }
+    return switch (field) {
+      'name' => values.name,
+      'description' => values.description,
+      'notes' => values.notes,
+      'pieces' => values.pieces,
+      'extraCosts' => values.extraCosts,
+      'extraCostsDescription' => values.extraCostsDescription,
+      'unitsPerOrder' => values.unitsPerOrder,
+      'markup' => values.markup,
+      'averagePower' => adjustable(
+        values.averagePower,
+        suggestions.averagePower,
+      ),
+      'failureRate' => adjustable(values.failureRate, suggestions.failureRate),
+      'packaging' => adjustable(values.packaging, suggestions.packaging),
+      'commission' => adjustable(values.commission, suggestions.commission),
+      'tax' => adjustable(values.tax, suggestions.tax),
+      'fixedFee' => adjustable(values.fixedFee, suggestions.fixedFee),
+      'margin' => adjustable(values.margin, suggestions.margin),
+      _ => '',
+    };
+  }
+
+  TextEditingController _controller(
+    String field, [
+    TextEditingController Function()? create,
+  ]) => _texts.putIfAbsent(field, () {
+    final text = _shown[field] = _textOf(field, cubit.state);
+    final controller = create?.call() ?? TextEditingController();
+    controller.text = text;
+    return controller;
+  });
+
+  DecimalFieldController _number(String field, {int decimals = 2}) =>
+      _controller(field, () => DecimalFieldController(decimals: decimals))
+          as DecimalFieldController;
+
+  FocusNode _node(String field) => _focus.putIfAbsent(field, FocusNode.new);
+
+  GlobalKey _anchor(String field) => _anchors.putIfAbsent(field, GlobalKey.new);
+
+  void _sync(SimulationFormState state) {
+    for (final MapEntry(key: field, value: controller) in _texts.entries) {
+      final wanted = _textOf(field, state);
+      if (_shown[field] == wanted) continue;
+      _shown[field] = wanted;
+      if (controller.text != wanted) controller.text = wanted;
+    }
+  }
+
+  void _typed(String field, String text, SimulationValues values) {
+    _shown[field] = text;
+    cubit.change(values, field: field);
+  }
+
+  String? errorFor(String field) =>
+      cubit.state.fieldErrors[field] ?? cubit.state.form.errors[field];
+
+  /// Abre a seção, espera o quadro, rola e foca.
+  Future<void> goTo(String field) async {
+    final section = sectionOfField(field);
+    if (section != null) cubit.open(section);
+    await WidgetsBinding.instance.endOfFrame;
+    // A animação de abrir termina antes de rolar.
+    if (!mounted) return;
+    await Future<void>.delayed(AppMotion.of(context, AppMotion.section));
+    if (!mounted) return;
+    final node = _focus[field];
+    final target = node?.context ?? _anchors[field]?.currentContext;
+    if (target != null && target.mounted) {
+      await Scrollable.ensureVisible(target, alignment: 0.1);
+    }
+    node?.requestFocus();
+  }
+
+  FormView _view(SimulationFormState state) => FormView(
+    cubit: cubit,
+    state: state,
+    text: _controller,
+    number: _number,
+    anchor: _anchor,
+    focusOf: _node,
+    errorFor: errorFor,
+    typed: _typed,
+  );
+
+  bool _hasError(SimulationFormState state, SimulationSection section) => [
+    ...state.fieldErrors.keys,
+    ...state.form.errors.keys,
+  ].any((field) => sectionOfField(field) == section);
+
+  Widget _sections(BuildContext context, SimulationFormState state) {
+    final view = _view(state);
+    CfAccordionSection section(
+      SimulationSection id,
+      String title,
+      String summary,
+      Widget Function() child,
+    ) => CfAccordionSection(
+      title: title,
+      summary: summary,
+      open: state.openSections.contains(id),
+      hasError: _hasError(state, id),
+      onToggle: () => cubit.toggle(id),
+      child: state.openSections.contains(id)
+          ? child()
+          : const SizedBox.shrink(),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (state.sourcesStatus == SourcesStatus.stale)
+          CfNote(
+            kind: CfNoteKind.warning,
+            fullWidth: true,
+            message:
+                'Não foi possível atualizar os cadastros. Os valores podem '
+                'estar desatualizados.',
+            actionLabel: 'Tentar novamente',
+            onAction: cubit.refreshSources,
+          ),
+        section(
+          SimulationSection.piece,
+          'Peça',
+          pieceSummary(view),
+          () => pieceSection(view),
+        ),
+        section(
+          SimulationSection.print,
+          'Impressão',
+          printSummary(view),
+          () => printSection(context, view),
+        ),
+        section(
+          SimulationSection.energy,
+          'Energia e máquina',
+          energySummary(view),
+          () => energySection(context, view),
+        ),
+        section(
+          SimulationSection.work,
+          'Trabalho e extras',
+          workSummary(view),
+          () => workSection(view),
+        ),
+        section(
+          SimulationSection.channel,
+          'Canal',
+          channelSummary(view),
+          () => channelSection(context, view),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocListener<SimulationFormCubit, SimulationFormState>(
+        bloc: cubit,
+        listener: (context, state) {
+          _sync(state);
+        },
+        child: BlocListener<SimulationFormCubit, SimulationFormState>(
+          bloc: cubit,
+          listenWhen: (before, after) =>
+              before.form.attempt != after.form.attempt &&
+              after.form.errors.isNotEmpty,
+          listener: (context, state) =>
+              unawaited(goTo(state.form.errors.keys.first)),
+          child: RecordFormScaffold<SimulationValues>(
+            cubit: cubit.form,
+            forms: widget.deps.forms,
+            edgeToEdge: true,
+            texts: (
+              title: 'Nova simulação',
+              submit: 'Salvar',
+              saved: 'Simulação salva.',
+              failed: 'A simulação não foi salva.',
+              unknown: 'Não sabemos se a simulação foi salva',
+            ),
+            onSaved: (context, id) =>
+                context.pushReplacement(SimulationRoutes.simulation(id)),
+            onDeleted: (context) => context.go(SimulationRoutes.list),
+            onViewList: (context) => context.go(SimulationRoutes.list),
+            actions: (_, _) => const [],
+            fields: (_, _) => [
+              BlocBuilder<SimulationFormCubit, SimulationFormState>(
+                bloc: cubit,
+                builder: _sections,
+              ),
+            ],
+          ),
+        ),
+      );
+}

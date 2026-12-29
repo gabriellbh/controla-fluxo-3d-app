@@ -76,6 +76,9 @@ T? _pick<T>(
               ),
             ),
       costPerKg: costPerKg,
+      costPerGram: costPerKg == null
+          ? null
+          : divideDecimals(costPerKg, Decimal('1000'), scale: 40),
       cost: costPerKg == null || weight == null
           ? null
           : materialRowCost(weight, costPerKg),
