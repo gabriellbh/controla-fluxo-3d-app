@@ -33,7 +33,9 @@ final class SavedValues {
 
   final ({
     String id,
-    String name,
+
+    /// Nulo usa o nome atual.
+    String? name,
     Decimal? purchasePrice,
     int? lifespanHours,
 
@@ -48,7 +50,7 @@ final class SavedValues {
   final List<SavedLine> lines;
   final ({
     String id,
-    String name,
+    String? name,
     ChannelAdjustments adjustments,
     Decimal? packaging,
     Decimal? commission,
@@ -140,7 +142,7 @@ PrinterOption _savedPrinter(
   final useSaved = printer.power != null && (sameTypes || current == null);
   return PrinterOption(
     id: printer.id,
-    name: printer.name,
+    name: printer.name ?? current!.name,
     isDefault: current?.isDefault ?? false,
     purchasePrice: printer.purchasePrice ?? current?.purchasePrice,
     lifespanHours: printer.lifespanHours ?? current?.lifespanHours,
@@ -159,7 +161,7 @@ ChannelSummary _savedChannel(ChannelSummary? current, SavedValues saved) {
   final channel = saved.channel;
   return ChannelSummary(
     id: channel.id,
-    name: channel.name,
+    name: channel.name ?? current!.name,
     commission: channel.commission ?? current?.commission,
     tax: channel.tax ?? current?.tax,
     fixedFee: channel.fixedFee ?? current?.fixedFee,
@@ -173,14 +175,19 @@ ChannelSummary _savedChannel(ChannelSummary? current, SavedValues saved) {
 }
 
 /// Troca o item de mesmo `id`; o que não está mais disponível entra no fim.
+/// Sem nome salvo não há o que mostrar: a camada não tem esse item.
 List<T> _overlay<T>(
   List<T> items,
   String id,
+  String? name,
   String Function(T item) idOf,
   T Function(T? item) build,
-) => items.any((item) => idOf(item) == id)
-    ? [for (final item in items) idOf(item) == id ? build(item) : item]
-    : [...items, build(null)];
+) {
+  if (items.any((item) => idOf(item) == id)) {
+    return [for (final item in items) idOf(item) == id ? build(item) : item];
+  }
+  return name == null ? items : [...items, build(null)];
+}
 
 Settings _savedSettings(Settings current, SavedValues saved) => Settings(
   info: current.info,
@@ -236,6 +243,7 @@ EffectiveSources withSaved(
     printers: _overlay(
       current.printers,
       saved.printer.id,
+      saved.printer.name,
       (item) => item.id,
       (item) => _savedPrinter(draft, item, saved),
     ),
@@ -244,6 +252,7 @@ EffectiveSources withSaved(
     channels: _overlay(
       current.channels,
       saved.channel.id,
+      saved.channel.name,
       (item) => item.id,
       (item) => _savedChannel(item, saved),
     ),

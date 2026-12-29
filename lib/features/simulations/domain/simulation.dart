@@ -75,6 +75,32 @@ final class SimulationDraft {
     this.markup,
   });
 
+  SimulationDraft withSelection({
+    String? printerId,
+    List<MaterialDraft>? materials,
+  }) => SimulationDraft(
+    printerId: printerId ?? this.printerId,
+    pieces: pieces,
+    printMinutes: printMinutes,
+    materials: materials ?? this.materials,
+    averagePower: averagePower,
+    preparationMinutes: preparationMinutes,
+    finishingMinutes: finishingMinutes,
+    assemblyMinutes: assemblyMinutes,
+    failureRate: failureRate,
+    packaging: packaging,
+    extraCosts: extraCosts,
+    channelId: channelId,
+    commission: commission,
+    tax: tax,
+    fixedFee: fixedFee,
+    fixedFeeBasis: fixedFeeBasis,
+    unitsPerOrder: unitsPerOrder,
+    priceMode: priceMode,
+    margin: margin,
+    markup: markup,
+  );
+
   final String? printerId;
   final int? pieces;
   final int? printMinutes;

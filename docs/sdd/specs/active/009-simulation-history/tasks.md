@@ -19,9 +19,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/simulations/domain/{saved_values,keep_saved_result,simulation,simulate,compare_channels,snapshot,initial_draft}.dart`, `test/features/simulations/saved_values_test.dart`.
 
 ## T002 — Plano de atualização
-**Situação:** Pendente · **Depende de:** T001 · **Cobre:** RN-009-18 a 21, CA-M009-03, 10, 11 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** T001 · **Cobre:** RN-009-18 a 21, CA-M009-03, 10, 11 · **Plano:** §3
 - **Pronto quando:** os casos do web passam para cada parâmetro, ajustado, sem valor atual e com substitutos.
 - **Commit:** `feat(simulations): calcula atualização de parâmetros [T002]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde. Os casos de `parameterUpdate.test.ts` do web passam.
+- **Arquivos:** `lib/features/simulations/domain/{parameter_update,saved_values,simulation}.dart`, `test/features/simulations/parameter_update_test.dart`.
 
 ## T003 — Comparação e nome da cópia
 **Situação:** Pendente · **Depende de:** — · **Cobre:** RN-009-26 a 28 · **Plano:** §3
