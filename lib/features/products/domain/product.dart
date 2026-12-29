@@ -3,6 +3,7 @@
 library;
 
 import '../../../core/decimal.dart';
+import '../../../core/page_result.dart';
 import '../../../core/records.dart';
 import '../../channels/domain/channel.dart';
 import '../../simulations/domain/simulation.dart';
@@ -125,4 +126,115 @@ final class Product extends ProductSeed {
   });
 
   final RecordInfo info;
+}
+
+/// Linha da lista.
+final class ProductSummary {
+  const ProductSummary({
+    required this.id,
+    required this.name,
+    required this.isActive,
+    required this.createdAt,
+    required this.unitCost,
+    required this.salePrice,
+    required this.fees,
+    this.sku,
+    this.categoryName,
+    this.photoId,
+  });
+
+  final String id;
+  final String name;
+  final String? sku;
+  final String? categoryName;
+  final bool isActive;
+  final String? photoId;
+  final String createdAt;
+  final Decimal unitCost;
+  final Decimal salePrice;
+  final ProductFees fees;
+}
+
+enum CostReason { manual, recalculation }
+
+typedef CostChange = ({
+  String id,
+  Decimal previousCost,
+  Decimal newCost,
+  CostReason reason,
+  String changedAt,
+
+  /// Nulo é "Sistema".
+  String? changedBy,
+});
+
+typedef OriginatedProduct = ({String id, String name, bool isActive});
+
+/// O que o formulário preenche sobre o produto, sem os valores de custo.
+typedef ProductDetails = ({
+  String name,
+  String? sku,
+  String? description,
+  String? notes,
+  String? categoryId,
+  bool isActive,
+  String? photoId,
+  Decimal salePrice,
+});
+
+/// Um produto completo a gravar. Na edição, o banco ignora custo, origem e
+/// composição.
+typedef ProductInput = ({
+  ProductDetails details,
+  String? simulationId,
+  CostOrigin costOrigin,
+  Decimal unitCost,
+  Decimal? suggestedPrice,
+  ProductFees fees,
+  TechnicalData? technical,
+  CostingSnapshot? costing,
+});
+
+enum ProductStatus { active, inactive }
+
+enum ProductSort { newest, name, costAsc, priceDesc }
+
+/// A categoria escolhida como filtro; `id` nulo é "Sem categoria".
+typedef CategoryFilter = ({String? id, String name});
+
+final class ProductFilters implements ListFilters {
+  const ProductFilters({
+    this.status,
+    this.category,
+    this.sort = ProductSort.newest,
+  });
+
+  final ProductStatus? status;
+  final CategoryFilter? category;
+  final ProductSort sort;
+
+  /// A ordem não conta.
+  @override
+  int get activeCount =>
+      [status != null, category != null].where((active) => active).length;
+
+  @override
+  String get summary => [
+    if (status == ProductStatus.active) 'ativos',
+    if (status == ProductStatus.inactive) 'inativos',
+    if (category case (id: null, name: _))
+      'sem categoria'
+    else if (category case final category?)
+      'categoria ${category.name}',
+  ].join(', ');
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProductFilters &&
+      other.status == status &&
+      other.category == category &&
+      other.sort == sort;
+
+  @override
+  int get hashCode => Object.hash(status, category, sort);
 }

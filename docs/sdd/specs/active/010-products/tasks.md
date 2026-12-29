@@ -25,9 +25,11 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Arquivos:** `lib/features/products/domain/{product,estimate,channel_fees,product_from,recalculate}.dart`, `lib/features/simulations/domain/simulation.dart` (`withMargin`, `adjusts`, `withSaleInfo`), `test/features/products/{product_fixtures,product_domain_test,recalculate_test}.dart`.
 
 ## T003 — Dados
-**Situação:** Pendente · **Depende de:** T002 · **Cobre:** CA-M010-01, 04, 13 · **Plano:** §3
+**Situação:** Concluída · **Depende de:** T002 · **Cobre:** CA-M010-01, 04, 13 · **Plano:** §3
 - **Pronto quando:** o contrato cobre cada linha da §3 do plano, a busca com caracteres especiais e o custo igual ao da simulação.
 - **Commit:** `feat(products): grava e lê produtos [T003]`
+- **Resultado (29/12/2026):** `tool/check.sh` verde; contrato de produtos no Supabase local com 6 testes verdes (cinco funções, busca com vírgula, parênteses, aspas, `%` e `_`, custo igual ao da simulação, produto com venda, SKU, conflito, histórico e categorias). Os códigos do Storage (PM5) ficam na T010.
+- **Arquivos:** `lib/features/products/domain/{product,product_repository,category,category_repository}.dart`, `lib/features/products/data/*`, `test/features/products/product_dto_test.dart`, `test/contract/product_contract_test.dart`.
 
 ## T004 — Lista e aba
 **Situação:** Pendente · **Depende de:** T003 · **Cobre:** RF-M010-01 · **Plano:** §5
