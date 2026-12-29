@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/session_signals.dart';
 import '../../../infrastructure/supabase/record_access.dart';
+import '../../../infrastructure/supabase/supabase_errors.dart';
 import '../domain/photo.dart';
 
 const photoBucket = 'product-photos';
@@ -19,5 +20,14 @@ final class PhotoRepositoryImpl implements PhotoRepository {
   Future<Uint8List> download(String photoId, PhotoSize size) => guardRead(
     _signals,
     () => _client.storage.from(photoBucket).download(photoPath(photoId, size)),
+  );
+
+  @override
+  Future<void> remove(String photoId) => guardWrite(
+    _signals,
+    () => _client.storage.from(photoBucket).remove([
+      for (final size in PhotoSize.values) photoPath(photoId, size),
+    ]),
+    op: Operation.delete,
   );
 }

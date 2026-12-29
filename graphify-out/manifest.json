@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "docs/sdd/specs/active/010-products/tasks.md": {
-    "mtime": 1798534387.883486,
-    "seen": 1798534393.754774,
-    "ast_hash": "dec7737e9bbc4a11dfd1d3102e0dc2b2",
+    "mtime": 1798534739.9572976,
+    "seen": 1798534744.307332,
+    "ast_hash": "8532b33d27ff60aeab7b35a31f7458b4",
     "semantic_hash": ""
   },
   "docs/sdd/specs/archive/2026/004-printers/plan.md": {
@@ -4440,9 +4440,9 @@
     "semantic_hash": ""
   },
   "test/features/products/products_fakes.dart": {
-    "mtime": 1798534128.544535,
-    "seen": 1798534393.754611,
-    "ast_hash": "fa8007d17101b31acdda38e950d5fa34",
+    "mtime": 1798534494.024827,
+    "seen": 1798534744.307217,
+    "ast_hash": "9178c51e9ce9c8d88a1116f9718002da",
     "semantic_hash": ""
   },
   "lib/features/products/presentation/detail/cost_history.dart": {
@@ -4458,9 +4458,9 @@
     "semantic_hash": ""
   },
   "lib/features/products/presentation/detail/product_detail_page.dart": {
-    "mtime": 1798534128.542979,
-    "seen": 1798534393.754255,
-    "ast_hash": "41b5fb13d7ae8947b6b147cf7eb27288",
+    "mtime": 1798534494.0234845,
+    "seen": 1798534744.306963,
+    "ast_hash": "c4f60fa120572866dfe8832da41d3539",
     "semantic_hash": ""
   },
   "lib/features/products/presentation/detail/product_sections.dart": {
@@ -4596,33 +4596,33 @@
     "semantic_hash": ""
   },
   "lib/features/products/data/photo_repository_impl.dart": {
-    "mtime": 1798534128.4900289,
-    "seen": 1798534393.75422,
-    "ast_hash": "86c2395d8bf0e90c05696a431162012d",
+    "mtime": 1798534494.0246325,
+    "seen": 1798534744.3069382,
+    "ast_hash": "2b42dae6d4a46f15c85f0eb4590a2c47",
     "semantic_hash": ""
   },
   "lib/features/products/domain/photo.dart": {
-    "mtime": 1798534138.2996762,
-    "seen": 1798534393.7542331,
-    "ast_hash": "8018d404766e86771526cb402215ea4c",
+    "mtime": 1798534494.0238106,
+    "seen": 1798534744.3069482,
+    "ast_hash": "a2ecc8797ea7a961b9d609bb81eb8835",
     "semantic_hash": ""
   },
   "lib/features/products/domain/photo_cache.dart": {
-    "mtime": 1798534159.279449,
-    "seen": 1798534393.7542348,
-    "ast_hash": "d72b4c4fdaa1e9fcb1ef9f637dba3aff",
+    "mtime": 1798534494.0241888,
+    "seen": 1798534744.3069491,
+    "ast_hash": "b938e950158336b2ef2840224e6c0c89",
     "semantic_hash": ""
   },
   "test/contract/photo_contract_test.dart": {
-    "mtime": 1798534195.5536838,
-    "seen": 1798534393.754498,
-    "ast_hash": "38d26672563d0a1c2a6001f7b3c40ddd",
+    "mtime": 1798534494.0254653,
+    "seen": 1798534744.307137,
+    "ast_hash": "488d349d0c0df89bc99a80dc4c7beb26",
     "semantic_hash": ""
   },
   "test/features/products/photo_test.dart": {
-    "mtime": 1798534159.2796385,
-    "seen": 1798534393.754595,
-    "ast_hash": "beb293b7cfc9048b462331d3b954a094",
+    "mtime": 1798534494.0251014,
+    "seen": 1798534744.307206,
+    "ast_hash": "c3bb46151cfcd4fb3ca589444d0be065",
     "semantic_hash": ""
   }
 }

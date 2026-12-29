@@ -69,6 +69,17 @@ void main() {
     expect(await repository.download(id, PhotoSize.thumb), jpg);
   });
 
+  test('RF-M010-05: remove apaga as duas, e repetir não falha', () async {
+    final other = _uuid();
+    await upload(photoPath(other, PhotoSize.thumb), jpg);
+    await repository.remove(other);
+    await repository.remove(other);
+    await expectLater(
+      repository.download(other, PhotoSize.thumb),
+      fails(AppErrorCode.notFound),
+    );
+  });
+
   test('PM5: foto que não existe é notFound', () async {
     await expectLater(
       repository.download(_uuid(), PhotoSize.full),

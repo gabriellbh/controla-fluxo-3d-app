@@ -47,6 +47,8 @@ Situações: *Pendente*, *Em andamento*, *Bloqueada*, *Concluída*. Ao concluir,
 - **Diferenças:** o menu ainda não tem "Recalcular custo" nem "Informar custo" (T009), e "Editar" e "Duplicar" chegam na T006, junto com o bloqueio por regras mais novas. O preço de lista do design com "—" não ocorre.
 - **Arquivos:** `lib/features/products/presentation/{detail/*,products_area,list/product_list_page,photo/product_thumbnail}.dart`, `lib/app/theme/app_dimens.dart`, `test/features/products/{products_fakes,product_detail_test}.dart`.
 
+- **Correção (29/12/2026):** a exclusão agora apaga os arquivos da foto, como o web e como a confirmação promete. Teste de widget e de contrato.
+
 ## T006 — Formulário manual, edição e cópia
 **Situação:** Concluída · **Depende de:** T005 · **Cobre:** RF-M010-04, 05, 10, RN-M010-08, CA-M010-04, 10, 14 · **Plano:** §5
 - **Pronto quando:** dados técnicos opcionais, troca de canal, taxas alteradas, SKU repetido, conflito, prejuízo e saída têm teste.

@@ -9,6 +9,7 @@ import 'package:controla_fluxo_3d/shared/components/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../materials/materials_app.dart' show tapOn;
 import 'product_fixtures.dart';
 import 'products_app.dart';
 import 'products_fakes.dart';
@@ -95,6 +96,18 @@ void main() {
       await openProducts(tester, world, location: '/products/$id');
       expect(world.photos.requests, contains('boa/full.jpg'));
       expect(find.byType(Image), findsOneWidget);
+    });
+
+    testWidgets('RF-M010-05: excluir o produto apaga os arquivos da foto, e '
+        'a falha nisso não desfaz a exclusão', (tester) async {
+      world.photos.failing.add('boa');
+      final id = world.products.add(product(photoId: 'boa'));
+      await openProducts(tester, world, location: '/products/$id');
+      await tapOn(tester, find.byTooltip('Ações do produto'));
+      await tapOn(tester, find.text('Excluir'));
+      await tapOn(tester, find.text('Excluir produto'));
+      expect(world.photos.removed, ['boa']);
+      expect(find.text('Produto excluído.'), findsOneWidget);
     });
 
     testWidgets('CA-M010-15: sair da conta apaga as fotos', (tester) async {

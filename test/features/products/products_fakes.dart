@@ -395,6 +395,16 @@ class FakePhotos implements PhotoRepository {
   /// Segura as respostas até ser completado.
   Completer<void>? gate;
 
+  final removed = <String>[];
+
+  @override
+  Future<void> remove(String photoId) async {
+    removed.add(photoId);
+    if (failing.contains(photoId)) {
+      throw const AppError(AppErrorCode.unavailable);
+    }
+  }
+
   @override
   Future<Uint8List> download(String photoId, PhotoSize size) async {
     requests.add(photoPath(photoId, size));

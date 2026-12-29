@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import '../../../core/errors/app_error.dart';
 import 'photo.dart';
 
 /// As fotos da conta, só em memória (RN-M010-04). Passado o limite, sai a
@@ -47,6 +48,19 @@ final class PhotoCache {
       return bytes;
     } finally {
       if (generation == _generation) _pending.remove(key)?.ignore();
+    }
+  }
+
+  /// Apaga o arquivo de um produto excluído. A falha não é avisada: sobra um
+  /// arquivo sem uso.
+  Future<void> delete(String photoId) async {
+    for (final size in PhotoSize.values) {
+      _size -= _bytes.remove(photoPath(photoId, size))?.length ?? 0;
+    }
+    try {
+      await _photos.remove(photoId);
+    } on AppError {
+      // Sem efeito nos dados.
     }
   }
 

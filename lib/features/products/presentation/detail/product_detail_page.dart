@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -101,6 +103,10 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     if (result == null || !mounted) return;
     switch (result.error) {
       case null:
+        // Depois do registro, como no web: se falhar, sobra um arquivo.
+        if (product.photoId case final photo?) {
+          unawaited(widget.deps.photos.delete(photo));
+        }
         _leave('Produto excluído.');
       case AppErrorCode.inUse:
         final inactivate = await showInUseDialog(
